@@ -66,7 +66,9 @@ window.Hub = (function () {
 
   // PDF nào đọc được ngay trong Hub. hub/serve.py ghi danh sách này vào thẻ html.
   const localPdf = (document.documentElement.dataset.localPdf || "").split(" ").filter(Boolean);
-  const canRead = source => localPdf.includes(source);
+  const isLocal = source => localPdf.includes(source);
+  // Bản web thì đọc từ file người đọc tự chọn, xem js/library.js.
+  const canRead = source => isLocal(source) || Boolean(window.Hub.library?.opens(source));
   const pageIcon = source => icon(canRead(source) ? "book-open" : "external-link");
 
   /* ---------- Dữ liệu nặng, chỉ tải khi cần ---------- */
@@ -143,7 +145,7 @@ window.Hub = (function () {
   return {
     ok: true, CFG, STORE, DATA, $, $$, list, esc, rich, fold, icon, isEn, tr, pick, label, viOnly, viNotice,
     modules, moduleOf, lessons, plannedCount, groups, groupOf, topics, topicById, pitfalls, minutes, doneCount,
-    trackModules, trackLessons, nextLessons, color, level, percent, pageRanges, firstSentence, to, pdf, canRead, pageIcon, loadRef,
+    trackModules, trackLessons, nextLessons, color, level, percent, pageRanges, firstSentence, to, pdf, isLocal, canRead, pageIcon, loadRef,
     pageLink, refs, lessonRow, topicCard, keyParts, combo, keyTable, osSwitch, field, head, blockHead, more, bar, pdfNote,
     views: {}
   };

@@ -158,7 +158,7 @@
   /* ---------- Tài liệu gốc ---------- */
   views.manual = function (which) {
     const source = which === "new-features" ? "new_features" : "manual";
-    main.innerHTML = head(tr("Tài liệu gốc", "Manual"), tr("Mục lục hai tài liệu chính thức của Blackmagic Design. ", "The table of contents of Blackmagic Design's two official documents. ") + (H.canRead(source) ? tr("Bấm một mục để đọc ngay trong Hub.", "Select an entry to read it here.") : tr("Hub chỉ dẫn tới đúng trang, nội dung đầy đủ nằm trong PDF trên trang của hãng. Muốn đọc ngay trong Hub, hãy mở Hub bằng file Mo-Resolve-Hub.bat.", "The Hub only points to the right page; the full text stays in the PDFs on their site. To read it here, open the Hub with Mo-Resolve-Hub.bat."))) +
+    main.innerHTML = head(tr("Tài liệu gốc", "Manual"), tr("Mục lục hai tài liệu chính thức của Blackmagic Design. ", "The table of contents of Blackmagic Design's two official documents. ") + (H.canRead(source) ? tr("Bấm một mục để đọc ngay trong Hub.", "Select an entry to read it here.") : tr("Hub chỉ dẫn tới đúng trang, nội dung đầy đủ nằm trong PDF trên trang của hãng. Muốn đọc ngay trong Hub, xem mục Tài liệu gốc trong Cài đặt.", "The Hub only points to the right page; the full text stays in the PDFs on their site. To read it here, see Manual files in Settings."))) +
       `<div class="chips" style="margin-bottom:16px"><a class="chip" href="#/manual" ${source === "manual" ? 'aria-current="page"' : ""}>${icon("library")}Reference Manual 21.1</a><a class="chip" href="#/manual/new-features" ${source === "manual" ? "" : 'aria-current="page"'}>${icon("sparkles")}New Features Guide 21</a></div>
       <div class="tools">${field("man-q", tr("Tìm tiêu đề, bằng tiếng Anh", "Search headings"))}<a class="btn" href="${esc(CFG.pdfUrls[source])}" target="_blank" rel="noopener">${H.canRead(source) ? `${icon("book-open")}${tr("Mở khung đọc", "Open the reader")}` : `${icon("external-link")}${tr("Mở PDF", "Open the PDF")} (${CFG.pdfSizes[source]})`}</a></div><div id="man-list"></div>`;
     const box = $("#man-list");
@@ -234,7 +234,8 @@
       ${row(tr("Giao diện", "Theme"), tr("Tối là mặc định, giống Resolve.", "Dark is the default, like Resolve."), seg("theme", [["dark", tr("Tối", "Dark")], ["light", tr("Sáng", "Light")]], STORE.theme()))}
       ${row(tr("Phím tắt theo máy", "Shortcut style"), tr("Phím Windows được đổi từ phím macOS theo quy tắc trong manual.", "Windows keys are converted from the macOS keys using the manual's rule."), H.osSwitch())}
       ${row(tr("Hướng học", "Track"), tr("Lọc lộ trình và gợi ý ở Tổng quan.", "Filters the path and the suggestions on Overview."), seg("track", [["", tr("Tất cả", "Everything")], ...list(DATA.tracks).map(track => [track.id, pick(track)])], STORE.track()))}
-      ${row(tr("Tiến độ học", "Progress"), STORE.isPersistent() ? tr("Được lưu trên trình duyệt này.", "Saved in this browser.") : tr("Trình duyệt đang chặn lưu trữ, tiến độ sẽ mất khi đóng trang.", "Your browser blocks storage, so progress is lost when you close the page."), `<button class="btn danger" type="button" id="reset">${tr("Xóa tiến độ", "Clear progress")}</button>`)}</div>`;
+      ${row(tr("Tiến độ học", "Progress"), STORE.isPersistent() ? tr("Được lưu trên trình duyệt này.", "Saved in this browser.") : tr("Trình duyệt đang chặn lưu trữ, tiến độ sẽ mất khi đóng trang.", "Your browser blocks storage, so progress is lost when you close the page."), `<button class="btn danger" type="button" id="reset">${tr("Xóa tiến độ", "Clear progress")}</button>`)}</div><section id="files" style="margin-top:36px"></section>`;
+    files(row, seg);
     $$("[data-set]", main).forEach(node => node.addEventListener("click", () => H.setPref(node.dataset.set, node.dataset.value, `[data-set="${node.dataset.set}"][data-value="${node.dataset.value}"]`)));
     const button = $("#reset");
     button.addEventListener("click", () => {
@@ -247,6 +248,48 @@
       STORE.reset(); delete button.dataset.armed; button.textContent = tr("Đã xóa tiến độ", "Progress cleared"); H.drawSide();
     });
   };
+
+  // Tài liệu gốc: file đang lưu trong trình duyệt này, và cách mở khi bấm số trang.
+  function files(row, seg) {
+    const box = $("#files"), LIB = H.library, sources = Object.keys(CFG.pdfUrls), local = sources.filter(H.isLocal);
+    const title = source => (source === "manual" ? "Reference Manual 21.1" : "New Features Guide 21");
+    const size = bytes => `${number(Math.max(1, Math.round(bytes / 1e6)))} MB`;
+    const state = source => {
+      if (H.isLocal(source)) return tr("Đọc thẳng từ thư mục dự án trên máy này, không chép vào trình duyệt.", "Read straight from the project folder on this computer; nothing is copied into the browser.");
+      const saved = LIB.info(source), part = LIB.progress(source);
+      if (!saved) return tr("Chưa có file.", "No file yet.");
+      const day = new Date(saved.savedAt).toLocaleDateString(H.isEn() ? "en-GB" : "vi-VN");
+      return `${esc(saved.name)}, ${size(saved.size)}, ${tr("lưu ngày", "saved")} ${day}. ${part === 1 ? tr("Đã tìm chữ được trong toàn tài liệu.", "Text search covers the whole document.") : part ? tr(`Đang chuẩn bị tìm chữ, ${Math.round(part * 100)}%.`, `Preparing text search, ${Math.round(part * 100)}%.`) : tr("Phần tìm chữ sẽ được chuẩn bị tiếp khi bạn mở khung đọc.", "Text search is prepared while the reader is open.")}`;
+    };
+    const buttons = source => (H.isLocal(source) || !LIB.supported ? "" : LIB.info(source)
+      ? `<div class="r-acts" style="margin:0"><button class="btn small" type="button" data-choose="${source}">${tr("Thay file", "Replace")}</button><button class="btn small danger" type="button" data-drop="${source}">${tr("Xóa khỏi trình duyệt", "Delete from browser")}</button></div>`
+      : `<button class="btn small" type="button" data-choose="${source}">${tr("Chọn file PDF", "Choose the PDF")}</button>`);
+    box.innerHTML = H.blockHead("library", tr("Tài liệu gốc", "Manual files")) + (!LIB.supported && !local.length
+      ? `<div class="note">${icon("info")}<p>${tr("Cách mở này không có khung đọc, nên số trang mở trên trang của hãng. Để đọc ngay trong Hub, hãy dùng bản web, hoặc chạy Mo-Resolve-Hub.bat trên máy có sẵn PDF.", "The reader is not available when the Hub is opened this way, so page numbers open their site. To read here, use the web version, or run Mo-Resolve-Hub.bat on a computer that has the PDFs.")}</p></div>`
+      : `<div class="box">${local.length === sources.length ? "" : row(tr("Khi bấm số trang", "When you select a page number"), tr("Đọc trong Hub cần file PDF của bạn, chọn một lần ở dưới.", "Reading in the Hub needs your own PDF, chosen once below."), seg("manual", [["hub", tr("Đọc trong Hub", "Read in the Hub")], ["site", tr("Mở trang của hãng", "Open their site")]], STORE.manual()))}
+        ${sources.map(source => `<div class="setting" data-file="${source}"><div><b>${title(source)}</b><p>${state(source)}</p></div>${buttons(source)}</div>`).join("")}</div>
+        ${local.length === sources.length ? "" : `<h3 style="margin:24px 0 10px;font-size:16px">${tr("File của bạn được xử lý thế nào", "What happens to your file")}</h3>${H.fileFacts()}`}`);
+    if (!box.dataset.wired) {
+      box.dataset.wired = "1";
+      box.addEventListener("click", event => {
+        const choose = event.target.closest("[data-choose]"), drop = event.target.closest("[data-drop]");
+        if (choose) H.openReader(choose.dataset.choose, 0, true);
+        if (!drop) return;
+        if (drop.dataset.armed) { LIB.remove(drop.dataset.drop).then(() => $(`[data-choose="${drop.dataset.drop}"]`, box)?.focus()); return; }
+        drop.dataset.armed = "1"; drop.textContent = tr("Bấm lần nữa để xóa", "Select again to delete");
+        setTimeout(() => { if (drop.isConnected) { delete drop.dataset.armed; drop.textContent = tr("Xóa khỏi trình duyệt", "Delete from browser"); } }, 5000);
+      });
+    }
+    const update = event => {
+      if (!box.isConnected) { document.removeEventListener("hub-library", update); return; }
+      const line = $(`[data-file="${event.detail}"]`, box);
+      if (!line) return;
+      $("p", line).innerHTML = state(event.detail);
+      const has = Boolean($("[data-drop]", line)), now = Boolean(LIB.info(event.detail));
+      if (has !== now) { line.lastElementChild.remove(); line.insertAdjacentHTML("beforeend", buttons(event.detail)); }
+    };
+    document.addEventListener("hub-library", update);
+  }
 
   views.missing = function () {
     main.innerHTML = head(tr("Không tìm thấy trang này", "This page does not exist"), tr("Bài có thể chưa được soạn.", "The lesson may not be written yet.")) + `<a class="btn" href="#/path">${tr("Xem lộ trình", "See the path")}</a>`;

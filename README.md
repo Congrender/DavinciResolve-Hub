@@ -6,11 +6,13 @@ Trang web tự học DaVinci Resolve 21.1 bằng tiếng Việt: lộ trình bà
 
 - Xem trực tuyến: https://congrender.github.io/DavinciResolve-Hub/
 - Mở `hub/web/index.html` bằng trình duyệt, không cần cài gì.
-- Trên Windows có Python, chạy `Mo-Resolve-Hub.bat` để đọc và tìm trong manual ngay trong Hub. Cách này cần các tệp PDF và dữ liệu nêu ở dưới.
+- Trên Windows có Python, chạy `Mo-Resolve-Hub.bat` để đọc và tìm trong manual ngay trong Hub. Cách này đọc PDF thẳng từ thư mục dự án, xem mục dưới.
 
-## Tệp cần tự thêm
+## Đọc manual trong Hub
 
-Repo không chứa tài liệu của Blackmagic Design hay văn bản trích từ đó. Để dùng khung đọc manual, tải hai tệp sau từ trang của Blackmagic Design và đặt ở thư mục gốc:
+Repo không chứa tài liệu của Blackmagic Design hay văn bản trích từ đó. Trên bản web, bấm một số trang rồi chọn file PDF của bạn một lần; file được giữ trong trình duyệt trên máy bạn, không gửi lên mạng, và xóa được trong Cài đặt.
+
+Để dùng khung đọc khi chạy `Mo-Resolve-Hub.bat`, tải hai tệp sau từ trang của Blackmagic Design và đặt ở thư mục gốc:
 
 - [DaVinci_Resolve_21.1_Reference_Manual.pdf](https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_21.1_Reference_Manual.pdf)
 - [DaVinci_Resolve_21_New_Features_Guide.pdf](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_21_New_Features_Guide.pdf)

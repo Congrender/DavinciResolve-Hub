@@ -1,8 +1,8 @@
 /* Lưu tiến độ và tùy chọn vào localStorage. Nếu trình duyệt chặn lưu trữ, trang vẫn chạy bằng bộ nhớ tạm. */
 window.HubStore = (function () {
   const KEY = window.HUB_CONFIG.storageKey;
-  const PREFS = ["os", "lang", "theme", "collapsed", "track"];
-  const empty = () => ({ done: {}, quiz: {}, checks: {}, recent: [], os: null, lang: null, theme: null, collapsed: false, track: "" });
+  const PREFS = ["os", "lang", "theme", "collapsed", "track", "manual"];
+  const empty = () => ({ done: {}, quiz: {}, checks: {}, recent: [], os: null, lang: null, theme: null, collapsed: false, track: "", manual: "" });
   let persistent = true;
   let state = empty();
 
@@ -55,6 +55,8 @@ window.HubStore = (function () {
     theme: () => (state.theme === "light" ? "light" : "dark"),
     collapsed: () => Boolean(state.collapsed),
     track: () => state.track || "",
+    // "site": bấm số trang thì mở trên trang của hãng thay vì trong khung đọc.
+    manual: () => (state.manual === "site" ? "site" : "hub"),
     set(name, value) { if (PREFS.includes(name)) { state[name] = value; save(); } },
     // Xóa tiến độ nhưng giữ tùy chọn giao diện.
     reset() {

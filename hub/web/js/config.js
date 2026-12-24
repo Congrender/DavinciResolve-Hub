@@ -11,6 +11,9 @@ window.HUB_CONFIG = {
     manual: "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_21.1_Reference_Manual.pdf",
     new_features: "https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_21_New_Features_Guide.pdf"
   },
+  // Dung lượng và số trang của đúng bản mà số trang trong bài dựa vào, để nhận ra file người đọc chọn.
+  pdfBytes: { manual: 183209611, new_features: 8775376 },
+  pdfPages: { manual: 4351, new_features: 150 },
   pdfSizes: { manual: "183 MB", new_features: "9 MB" },
   sourceNames: { manual: "Manual", new_features: "New Features Guide" },
   levelNames: { co_ban: ["Cơ bản", "Basic"], trung_binh: ["Trung bình", "Intermediate"], nang_cao: ["Nâng cao", "Advanced"] },
