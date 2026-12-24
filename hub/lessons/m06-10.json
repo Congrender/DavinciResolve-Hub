@@ -1,0 +1,741 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-10",
+  "module_id": "m06",
+  "title_vi": "Gallery, Still và quản lý grade",
+  "title_en": "Gallery & Grade Management",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3332,
+      "end": 3383
+    }
+  ],
+  "summary": "Chỉnh đẹp một shot là việc của mắt, làm cho cả phim giống shot đó là việc của quản lý grade. Bài này gom bốn cách nhân một grade ra nhiều clip và chỉ rõ lúc nào dùng cách nào.",
+  "objectives": [
+    "Lưu still và so bằng wipe",
+    "Copy grade nhanh nhất cho từng tình huống",
+    "Dùng Version để thử nhiều look",
+    "Chọn giữa Shared Node, Group và Adjustment Clip"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Still là ảnh kèm công thức",
+      "term_en": "Still, Gallery",
+      "explanation": "Grab Still lưu một ảnh của frame cùng toàn bộ grade. Bấm đúp still để so với clip hiện tại, kéo vạch chia trên hình. Đặt tên cho still quan trọng, vì tên mặc định chỉ là số track, số shot, số phiên bản.",
+      "analogy": "Như chụp ảnh món ăn kèm công thức nấu.",
+      "example": "Still của shot chuẩn mở ở nửa trái, shot đang chỉnh ở nửa phải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3333,
+          "section": "Saving Stills"
+        },
+        {
+          "source": "manual",
+          "page": 3336
+        },
+        {
+          "source": "manual",
+          "page": 3338
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Album và PowerGrade",
+      "term_en": "Still albums, PowerGrade",
+      "explanation": "Album thường chỉ thuộc project này. Still trong PowerGrade dùng được ở mọi project cùng Project Library. Look hay dùng thì kéo vào PowerGrade. Muốn mang sang máy khác thì Export ra ảnh kèm file .drx.",
+      "example": "Look phim cưới của bạn: để trong PowerGrade, phim nào cũng có.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3341,
+          "section": "Organizing Stills Using Albums"
+        },
+        {
+          "source": "manual",
+          "page": 3342
+        },
+        {
+          "source": "manual",
+          "page": 3346
+        },
+        {
+          "source": "manual",
+          "page": 3347
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Copy grade trong một cú bấm",
+      "term_en": "Middle-click, Apply Grade",
+      "explanation": "Chọn các clip đích, bấm nút giữa chuột vào clip nguồn hoặc still. Shift-dấu bằng lấy grade của clip liền trước, Shift-dấu trừ lấy của clip trước nữa, rất hợp với hội thoại hai góc. Manual ghi hai phím này không có Shift, còn bản 21.2.2 trên Windows thì có. Cách này ghi đè grade cũ.",
+      "example": "Hội thoại A B A B: tới shot 3, bấm Shift-dấu trừ là có grade của shot 1.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3363,
+          "section": "Copying Grades Using the Pointer"
+        },
+        {
+          "source": "manual",
+          "page": 3364
+        },
+        {
+          "source": "manual",
+          "page": 3365
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Thêm vào chứ không ghi đè",
+      "term_en": "Append Node Graph, copy one node",
+      "explanation": "Kéo still vào đường nối trong Node Editor để nối thêm node, grade cũ còn nguyên. Chỉ cần một node thì right-click clip khác > Display Node Graph, kéo node đó sang. Đổi một node cho nhiều clip thì dùng Ripple Node Changes, các clip phải có cùng số node.",
+      "example": "Có sẵn still GLOW ba node: nối vào cuối grade nào cũng được.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3366,
+          "section": "Append Node Graph"
+        },
+        {
+          "source": "manual",
+          "page": 3368
+        },
+        {
+          "source": "manual",
+          "page": 3370
+        },
+        {
+          "source": "manual",
+          "page": 3372
+        },
+        {
+          "source": "manual",
+          "page": 3373
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Version: nhiều look cho một clip",
+      "term_en": "Local versions",
+      "explanation": "Ctrl-Y tạo version mới từ grade hiện tại, đổi thoải mái, bản cũ vẫn còn. Khi xuất, chỉ version đang chọn được render. Remote version là kiểu dùng chung cho mọi clip cùng file gốc, tiện nhưng dễ đổi nhầm, nên mới học thì ở Local.",
+      "example": "Version ẤM và version LẠNH, khách chọn trong 5 giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3351,
+          "section": "Using Versions to Manage Grades"
+        },
+        {
+          "source": "manual",
+          "page": 3352
+        },
+        {
+          "source": "manual",
+          "page": 3357
+        },
+        {
+          "source": "manual",
+          "page": 3360
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Shared Node",
+      "term_en": "Shared node",
+      "explanation": "Right-click node > Save as Shared Node. Node đó nằm trong nhiều clip và luôn giống nhau: sửa một nơi, mọi nơi đổi. Nó tự khóa để tránh sửa nhầm. Các node khác trong clip vẫn riêng.",
+      "analogy": "Như công thức tham chiếu trong bảng tính: đổi một ô, các ô khác đổi theo.",
+      "example": "Máy B luôn ngả lục: một Shared Node sửa cho cả 60 shot.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3373,
+          "section": "Using Shared Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 3374
+        },
+        {
+          "source": "manual",
+          "page": 3375
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Group: ba tầng",
+      "term_en": "Group Pre-Clip, Clip, Post-Clip",
+      "explanation": "Chọn clip > Add Into New Group. Node Editor có bốn chế độ. Pre-Clip làm trước, chung cho cả nhóm, hợp để đưa log về thường. Clip là riêng từng shot. Post-Clip làm sau, chung cả nhóm, hợp để đặt look. Timeline là cho cả phim.",
+      "example": "Cảnh bếp 12 shot: đổi look ở Post-Clip, cả 12 đổi theo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3377,
+          "section": "Using Groups"
+        },
+        {
+          "source": "manual",
+          "page": 3378
+        },
+        {
+          "source": "manual",
+          "page": 3379
+        },
+        {
+          "source": "manual",
+          "page": 3380
+        },
+        {
+          "source": "manual",
+          "page": 3381
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chọn cách nào?",
+      "term_en": "Choosing a method",
+      "explanation": "Hai góc đối thoại: Shift-bằng và Shift-trừ. Cả một cảnh cần look chung và hay đổi ý: Group. Lỗi cố định của một máy: Shared Node. Phủ look lên một đoạn, có thể tắt nhanh: Adjustment Clip ở track trên. Dùng lại cho phim khác: PowerGrade.",
+      "example": "Phim ngắn 5 cảnh: 5 group, một Shared Node cho máy B, một Timeline grade nhẹ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3374,
+          "section": "What Are Shared Nodes Good For?"
+        },
+        {
+          "source": "manual",
+          "page": 3375
+        },
+        {
+          "source": "manual",
+          "page": 3376
+        },
+        {
+          "source": "manual",
+          "page": 3379
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Lưu shot chuẩn",
+      "action": "Right-click Viewer > Grab Still, đặt tên CHUAN_BEP.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3333
+        },
+        {
+          "source": "manual",
+          "page": 3338
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "So bằng wipe",
+      "action": "Bấm đúp still, kéo vạch trên hình, chỉnh cho hai nửa giống nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3336
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Copy sang các shot",
+      "action": "Chọn các shot, bấm nút giữa chuột vào still.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3364
+        },
+        {
+          "source": "manual",
+          "page": 3366
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tạo group",
+      "action": "Chọn cả cảnh, right-click > Add Into New Group. Đặt look ở Group Post-Clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3377
+        },
+        {
+          "source": "manual",
+          "page": 3379
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử look thứ hai",
+      "action": "Ctrl-Y, chỉnh khác đi, đặt tên version.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3357
+        },
+        {
+          "source": "manual",
+          "page": 3358
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Cất look",
+      "action": "Kéo still vào album PowerGrade.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3341
+        },
+        {
+          "source": "manual",
+          "page": 3342
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Right-click trong Gallery, đặt Preserve number of nodes để giữ vài node đầu khi áp grade mới.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3361
+        }
+      ]
+    },
+    {
+      "text": "Bật Live Preview rồi rê chuột qua still để xem thử trên clip hiện tại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3335
+        }
+      ]
+    },
+    {
+      "text": "Chọn shot dễ nhất làm shot chuẩn của cảnh, đừng chọn shot đẹp nhất. Các shot khác sẽ theo kịp.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Áp still xong mất hết việc đã làm.",
+      "why": "Apply Grade ghi đè toàn bộ grade.",
+      "fix": "Ctrl-Z, dùng Append Node Graph, hoặc Ctrl-Y tạo version trước.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3357
+        },
+        {
+          "source": "manual",
+          "page": 3365
+        },
+        {
+          "source": "manual",
+          "page": 3366
+        }
+      ]
+    },
+    {
+      "mistake": "Sửa một shot mà shot khác cũng đổi.",
+      "why": "Đang ở chế độ Group hoặc đang sửa Shared Node, hoặc clip dùng Remote version.",
+      "fix": "Nhìn chấm chọn chế độ ở trên Node Editor, chuyển về Clip.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3353
+        },
+        {
+          "source": "manual",
+          "page": 3379
+        }
+      ]
+    },
+    {
+      "mistake": "Lưu still trong group mà thiếu look.",
+      "why": "Still chỉ lưu node của chế độ đang mở.",
+      "fix": "Mở đúng chế độ rồi lưu, hoặc dùng Collapse Group Grades trước.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3381
+        },
+        {
+          "source": "manual",
+          "page": 3382
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "So hai shot bằng wipe",
+      "brief": "Hai shot cùng cảnh lệch màu. Vạch chia kéo được, các kiểu wipe ngang, dọc, trộn, khác biệt. Thanh chỉnh nhiệt độ và độ sáng để khớp, báo còn lệch bao nhiêu.",
+      "alt": "Tập dùng still làm chuẩn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3336
+        },
+        {
+          "source": "manual",
+          "page": 3337
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Một thay đổi lan tới đâu?",
+      "brief": "Tám shot của hai cảnh, hai máy quay. Chọn cách: copy grade, Shared Node, Group Post-Clip, Adjustment Clip, Timeline. Kéo thanh ấm lạnh ở shot 1 và xem những shot nào đổi theo.",
+      "alt": "Thấy phạm vi của từng cách.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3364
+        },
+        {
+          "source": "manual",
+          "page": 3374
+        },
+        {
+          "source": "manual",
+          "page": 3376
+        },
+        {
+          "source": "manual",
+          "page": 3379
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Lưu still",
+      "mac": "Option-Command-G",
+      "windows": "Ctrl-Alt-G",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3333
+        }
+      ]
+    },
+    {
+      "action": "Tắt bật wipe",
+      "mac": "Command-W",
+      "windows": "Ctrl-W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3336
+        }
+      ]
+    },
+    {
+      "action": "Lấy grade clip trước / trước nữa",
+      "mac": "= / -",
+      "windows": "Shift-= / Shift--",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3364
+        }
+      ]
+    },
+    {
+      "action": "Version mới",
+      "mac": "Command-Y",
+      "windows": "Ctrl-Y",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3357
+        }
+      ]
+    },
+    {
+      "action": "Lưu memory A",
+      "mac": "Option-1",
+      "windows": "Alt-1",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3365
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một cảnh 8 shot quay bằng hai góc máy. Khớp màu trong Clip, đặt look ở Group Post-Clip, rồi đổi cả cảnh từ ngày sang chiều tối bằng một chỗ chỉnh.",
+    "hint": "Lưu still của shot chuẩn trước khi làm gì khác.",
+    "self_check": [
+      "Đổi look chỉ cần sửa một nơi",
+      "Hai góc máy trông cùng một phòng",
+      "Look nằm trong PowerGrade",
+      "Có hai version để so"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Hội thoại A B A B, đang ở shot 3. Phím nào lấy grade của shot 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shift-dấu bằng"
+        },
+        {
+          "id": "b",
+          "text": "Ctrl-Y"
+        },
+        {
+          "id": "c",
+          "text": "Ctrl-W"
+        },
+        {
+          "id": "d",
+          "text": "Shift-dấu trừ"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Phím này lấy grade cách hai clip, đúng góc A trước đó.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3364
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn thêm hiệu ứng từ still mà giữ grade cũ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply Grade"
+        },
+        {
+          "id": "b",
+          "text": "Append Node Graph"
+        },
+        {
+          "id": "c",
+          "text": "Load Memory"
+        },
+        {
+          "id": "d",
+          "text": "Delete Unused Versions"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Node mới nối vào cuối, không ghi đè.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3366
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Look chung của một cảnh, khách hay đổi ý. Đặt ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Group Post-Clip"
+        },
+        {
+          "id": "b",
+          "text": "Clip của từng shot"
+        },
+        {
+          "id": "c",
+          "text": "Local version của shot 1"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Sửa một lần, cả cảnh đổi theo.",
+      "concept_ids": [
+        "c7",
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3379
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Still trong album thường khác PowerGrade thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Không có ảnh"
+        },
+        {
+          "id": "b",
+          "text": "Không xuất được"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ dùng trong project này"
+        },
+        {
+          "id": "d",
+          "text": "Chỉ có một node"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "PowerGrade dùng chung cho mọi project cùng thư viện.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3342
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-04",
+    "m06-09",
+    "m07-06",
+    "m07-09",
+    "m06-03",
+    "m12-07"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,s1",
+    "H03": "skip: Chọn và xóa still, tự thấy khi dùng",
+    "H04": "skip: Chọn và xóa still, tự thấy khi dùng",
+    "H05": "skip: Nơi lưu still, theo ổ đầu trong Media Storage, học ở m01-05",
+    "H06": "skip: Đổi nơi lưu PowerGrade, ít dùng",
+    "H07": "skip: Đã đưa vào pro_tips",
+    "H08": "skip: Đã đưa vào pro_tips",
+    "H09": "c1,s2",
+    "H10": "skip: So với clip khác trên timeline, học ở m07-06",
+    "H11": "skip: So với clip khác trên timeline, học ở m07-06",
+    "H12": "skip: So với clip khác trên timeline, học ở m07-06",
+    "H13": "c1",
+    "H14": "skip: Tự đặt tên still trong Project Settings",
+    "H15": "c1",
+    "H16": "skip: Tìm still theo tên, tự thấy khi dùng",
+    "H17": "skip: Nhảy về frame của still, tự thấy khi dùng",
+    "H18": "skip: Tùy chọn hiển thị Gallery",
+    "H19": "c2",
+    "H20": "c2,s6",
+    "H21": "skip: Album Timelines cho xem grade của cả phim",
+    "H22": "skip: Cửa sổ Gallery lớn, dùng khi lấy still từ project khác",
+    "H23": "skip: Cửa sổ Gallery lớn, dùng khi lấy still từ project khác",
+    "H24": "skip: Cửa sổ Gallery lớn, dùng khi lấy still từ project khác",
+    "H25": "c2",
+    "H26": "skip: Memory, still có phím tắt, xem shortcuts",
+    "H27": "c5",
+    "H28": "c5",
+    "H29": "c5",
+    "H30": "c5",
+    "H31": "skip: Master Timeline, cách làm cũ",
+    "H32": "c5,s5",
+    "H33": "skip: Version đầu tiên khi conform lại, học ở m12-03",
+    "H34": "skip: Xóa version thừa, tự thấy trong menu",
+    "H35": "c5",
+    "H36": "c3",
+    "H37": "skip: Đã đưa vào pro_tips",
+    "H38": "skip: Ctrl-C và Ctrl-V giữa clip hoặc node",
+    "H39": "skip: Dán một trị số, ít dùng",
+    "H40": "c3",
+    "H41": "skip: Chọn copy màu hay sizing, học ở m07-09",
+    "H42": "c3,s3",
+    "H43": "c3",
+    "H44": "skip: Memory, xem shortcuts",
+    "H45": "skip: Xem thử memory, giống Live Preview",
+    "H46": "c3",
+    "H47": "c4",
+    "H48": "skip: Canh keyframe khi copy, học ở m07-09",
+    "H49": "c4",
+    "H50": "skip: Copy node bằng Ctrl-C và Ctrl-V",
+    "H51": "skip: Paste Attributes trong Color, giống Edit",
+    "H52": "c4",
+    "H53": "c4",
+    "H54": "c4",
+    "H55": "c6",
+    "H56": "c6,c8",
+    "H57": "c6",
+    "H58": "c6",
+    "H59": "c6",
+    "H60": "skip: Trả Shared Node về node thường, có trong menu",
+    "H61": "skip: Xóa Shared Node, có trong menu",
+    "H62": "c8",
+    "H63": "c7",
+    "H64": "c7,s4",
+    "H65": "c7",
+    "H66": "skip: Gộp group vào clip, đã nhắc ở common_pitfalls",
+    "H67": "c2"
+  },
+  "review_status": "draft"
+}

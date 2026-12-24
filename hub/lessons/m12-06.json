@@ -1,0 +1,580 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m12-06",
+  "module_id": "m12",
+  "title_vi": "Data Burn-In, Variables và Keywords",
+  "title_en": "Data Burn-In, Variables & Keywords",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 298,
+      "end": 302
+    },
+    {
+      "source": "manual",
+      "start": 334,
+      "end": 340
+    }
+  ],
+  "summary": "Bài này gom ba công cụ nhỏ giúp dự án gọn gàng: in thông tin lên hình để duyệt, tên file tự điền từ metadata, và từ khóa để tìm lại clip. Mỗi thứ học mất năm phút, dùng cả năm.",
+  "objectives": [
+    "In timecode, tên clip và logo lên bản duyệt",
+    "Đặt tên file xuất tự động bằng biến",
+    "Gắn từ khóa và gọi lại bằng Smart Bin",
+    "Tắt Burn-In trước khi xuất bản cuối"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Data Burn-In là gì?",
+      "term_en": "Data Burn-In, window burn",
+      "explanation": "Mở Workspace > Data Burn-In. Chọn thông tin bên trái, nó hiện đè lên hình: timecode, tên clip, ngày, logo. Nó được in vào file xuất và cả màn hình ngoài. Khách nói sửa ở 01:02:14 là bạn biết đúng chỗ.",
+      "analogy": "Như đóng dấu số trang lên bản thảo để ai góp ý cũng chỉ đúng chỗ.",
+      "example": "Bản duyệt có timecode ở dưới và chữ BẢN NHÁP mờ ở giữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 299,
+          "section": "Data Burn-In"
+        },
+        {
+          "source": "manual",
+          "page": 300
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Record hay Source timecode?",
+      "term_en": "Record TC, Source TC",
+      "explanation": "Record timecode là vị trí trên Timeline: dùng để khách góp ý. Source timecode là vị trí trong file gốc: dùng cho dailies, để tìm lại đúng đoạn trong ổ. Nhầm hai loại thì cả nhóm tìm sai chỗ.",
+      "example": "Gửi khách: Record. Gửi trợ lý đi tìm footage: Source kèm tên clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 299,
+          "section": "Data Burn-In"
+        },
+        {
+          "source": "manual",
+          "page": 300
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Project hay Clip?",
+      "term_en": "Project mode, Clip mode",
+      "explanation": "Project áp cho cả Timeline. Clip chỉ áp cho clip đang chọn. Dùng cùng lúc được. Mỗi trường chỉnh được phông, cỡ, vị trí, độ mờ, và thời gian hiện ở đầu hay cuối clip.",
+      "example": "Cả phim có timecode, riêng shot VFX có thêm chữ CHỜ VFX.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 301,
+          "section": "Project vs. Clip Mode"
+        },
+        {
+          "source": "manual",
+          "page": 300
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Lưu thành preset",
+      "term_en": "Burn-In presets",
+      "explanation": "Bấm menu ba chấm > Save As New Preset. Nên có ba bộ: KHACH, DAILIES, KHONG GI. Trước khi xuất bản cuối, chọn bộ không gì cả hoặc tắt công tắc chung.",
+      "example": "Lỡ giao bản cuối có chữ BẢN NHÁP là lỗi rất hay gặp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 301,
+          "section": "Saving and Loading Burn-In Presets"
+        },
+        {
+          "source": "manual",
+          "page": 302
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Biến: gõ % để lấy metadata",
+      "term_en": "Metadata variables",
+      "explanation": "Trong ô có hỗ trợ, gõ dấu % rồi chọn tên biến. Biến được thay bằng giá trị của từng clip. Ghép nhiều biến với gạch dưới là có tên dài mà không phải gõ tay. Ô trống thì biến không hiện gì.",
+      "analogy": "Như thư mời trộn sẵn: viết một lần, tên từng người tự điền.",
+      "example": "Gõ %Scene_%Shot_%Take, clip đó hiện tên 12_A_3.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 335,
+          "section": "Using Metadata Variables"
+        },
+        {
+          "source": "manual",
+          "page": 336
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Dùng biến ở đâu?",
+      "term_en": "Where variables can be used",
+      "explanation": "Tên clip trong Media Pool, tên file ở Deliver, nhãn ảnh trong Gallery, chữ Burn-In. Có cả %date và %time là ngày giờ lúc xuất. Tên file có ngày thì không bao giờ ghi đè bản cũ.",
+      "example": "%Timeline Name_%date: PHIM_v7_2026-12-23.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 335,
+          "section": "Where Variables Can Be Used"
+        },
+        {
+          "source": "manual",
+          "page": 336
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Từ khóa để tìm lại clip",
+      "term_en": "Keywords, Keyword Dictionary",
+      "explanation": "Mỗi clip gắn được nhiều từ khóa. Gõ vài chữ, Resolve gợi ý từ đã có để tránh viết lệch. Mở Workspace > Keyword Manager để nhập sẵn danh sách từ file .txt. Từ khóa là nền cho Smart Bin và lọc clip ở Color.",
+      "example": "Nhập 30 từ: phongvan, flycam, dem, cho, tre em. Cả nhóm dùng chung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 337,
+          "section": "Using Keywords"
+        },
+        {
+          "source": "manual",
+          "page": 338
+        },
+        {
+          "source": "manual",
+          "page": 339
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chín từ khóa bấm phím",
+      "term_en": "Favorite keywords",
+      "explanation": "Đặt chín từ hay dùng vào các ô bên trái Keyword Manager. Chọn clip rồi bấm Alt-Shift và một số là gắn xong. Xem footage một lượt, vừa xem vừa bấm, là phân loại xong cả ngày quay.",
+      "example": "Alt-Shift-1 là HAY, Alt-Shift-2 là BO.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 340,
+          "section": "Assign and Apply Favorite Keywords to Clips and Markers"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Bật Burn-In",
+      "action": "Mở Workspace > Data Burn-In, bấm + ở Record Timecode và Record Frame hoặc Source Clip Name.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 299
+        },
+        {
+          "source": "manual",
+          "page": 300
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chỉnh vị trí",
+      "action": "Chọn trường, chọn ô Placement ở giữa dưới, hạ Background Opacity.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 300
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thêm logo mờ",
+      "action": "Bấm + ở Logo, Import một ảnh PNG, hạ độ mờ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 301
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Lưu preset",
+      "action": "Menu ba chấm > Save As New Preset, đặt tên KHACH.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 302
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Đặt tên bằng biến",
+      "action": "Trong Deliver, ở ô Filename gõ %, chọn Timeline Name, thêm gạch dưới và %date.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 335
+        },
+        {
+          "source": "manual",
+          "page": 336
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Gắn từ khóa",
+      "action": "Mở Keyword Manager, đặt ba từ vào ô ưa thích. Chọn clip và bấm Alt-Shift-1.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 338
+        },
+        {
+          "source": "manual",
+          "page": 340
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Burn-In nằm trên cả viền đen, nên đặt timecode vào dải đen cho đỡ che hình.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 299
+        },
+        {
+          "source": "manual",
+          "page": 300
+        }
+      ]
+    },
+    {
+      "text": "Bật Gang Render Text Styles để chỉnh phông một lần cho mọi trường.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 302
+        }
+      ]
+    },
+    {
+      "text": "Từ khóa không dấu, viết thường, số ít. Đặt luật này ngay ngày đầu, sửa sau rất mệt.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Bản giao khách cuối cùng còn timecode.",
+      "why": "Burn-In vẫn bật.",
+      "fix": "Tắt công tắc chung, xuất lại, và đưa bước này vào danh sách kiểm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 299
+        },
+        {
+          "source": "manual",
+          "page": 300
+        }
+      ]
+    },
+    {
+      "mistake": "Tên file ra toàn gạch dưới.",
+      "why": "Clip chưa có metadata Scene, Shot, Take.",
+      "fix": "Điền metadata trước, hoặc dùng biến luôn có như Timeline Name.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 335
+        }
+      ]
+    },
+    {
+      "mistake": "Tìm từ khóa ra thiếu clip.",
+      "why": "Cùng một ý mà gõ nhiều kiểu.",
+      "fix": "Nhập danh sách chuẩn vào Keyword Dictionary và xóa từ sai.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 338
+        },
+        {
+          "source": "manual",
+          "page": 339
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đóng dấu lên bản duyệt",
+      "brief": "Khung hình với các ô bật tắt: Record TC, Source TC, tên clip, ngày, logo, chữ nháp. Chọn vị trí, độ mờ nền. Nút chọn bộ Khách, Dailies, Bản cuối.",
+      "alt": "Thử dựng một bộ Burn-In.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 299
+        },
+        {
+          "source": "manual",
+          "page": 300
+        },
+        {
+          "source": "manual",
+          "page": 301
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Ghép tên bằng biến",
+      "brief": "Bấm các biến để thêm vào công thức, có dấu gạch. Ba clip mẫu với metadata khác nhau hiện tên kết quả. Có clip thiếu Scene để thấy tên bị hổng.",
+      "alt": "Hiểu metadata variables.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 335
+        },
+        {
+          "source": "manual",
+          "page": 336
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Gắn từ khóa và lọc",
+      "brief": "Mười hai clip nhỏ. Chọn từ khóa rồi bấm vào clip để gắn. Bên dưới là Smart Bin tự gom theo từ khóa đang chọn, có nút kết hợp hai từ.",
+      "alt": "Thấy vì sao từ khóa đi cùng Smart Bin.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 337
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Gắn từ khóa ưa thích",
+      "mac": "Option-Shift-1 tới 9",
+      "windows": "Alt-Shift-1 tới 9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 340
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Làm ba preset Burn-In: KHACH, DAILIES, KHONG GI. Xuất một bản duyệt có tên tự điền ngày. Gắn từ khóa cho 20 clip và tạo hai Smart Bin.",
+    "hint": "Thử tên bằng cách xem trước trong Deliver trước khi bấm render.",
+    "self_check": [
+      "Chuyển preset chỉ mất một cú bấm",
+      "Tên file có ngày và số phiên bản",
+      "Smart Bin tự nhận clip mới khi gắn từ khóa"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Khách cần góp ý theo vị trí trong phim. In loại timecode nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Record timecode"
+        },
+        {
+          "id": "b",
+          "text": "Source timecode"
+        },
+        {
+          "id": "c",
+          "text": "Không cần"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Record là vị trí trên Timeline.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 299
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Gõ ký tự nào để thêm biến?",
+      "options": [
+        {
+          "id": "a",
+          "text": "#"
+        },
+        {
+          "id": "b",
+          "text": "@"
+        },
+        {
+          "id": "c",
+          "text": "%"
+        },
+        {
+          "id": "d",
+          "text": "&"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Danh sách biến hiện ra ngay sau khi gõ.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 336
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Clip chưa điền Scene thì biến Scene hiện gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Số 0"
+        },
+        {
+          "id": "b",
+          "text": "Không hiện gì"
+        },
+        {
+          "id": "c",
+          "text": "Báo lỗi"
+        },
+        {
+          "id": "d",
+          "text": "Tên file"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Biến trống thì bỏ qua.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 335
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Việc nào phải làm trước khi xuất bản cuối?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Xóa từ khóa"
+        },
+        {
+          "id": "b",
+          "text": "Đổi phông"
+        },
+        {
+          "id": "c",
+          "text": "Đổi fps"
+        },
+        {
+          "id": "d",
+          "text": "Tắt Data Burn-In"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Burn-In được in thẳng vào file xuất.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 299
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-02",
+    "m02-03",
+    "m11-01",
+    "m07-11",
+    "m12-04"
+  ],
+  "coverage": {
+    "H01": "c1,c2",
+    "H02": "c1,c3,s1,s2",
+    "H03": "s3",
+    "H04": "c3",
+    "H05": "c4,s4",
+    "H06": "skip: Đã đưa vào pro_tips",
+    "H07": "c5",
+    "H08": "c6",
+    "H09": "c5,s5",
+    "H10": "c6",
+    "H11": "c7",
+    "H12": "c7,s6",
+    "H13": "c8,s6"
+  },
+  "review_status": "draft"
+}

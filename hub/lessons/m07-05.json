@@ -1,0 +1,578 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-05",
+  "module_id": "m07",
+  "title_vi": "Magic Mask",
+  "title_en": "Magic Mask",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3280,
+      "end": 3306
+    }
+  ],
+  "summary": "Magic Mask tách người hoặc vật khỏi nền chỉ bằng vài cú bấm, rồi tự bám theo suốt clip. Bài này dạy bấm đúng chỗ, sửa khi mask sai, và biết khi nào nên kết hợp với Qualifier. Tính năng này chỉ có trong bản Studio.",
+  "objectives": [
+    "Tạo mask bằng click cộng và click trừ",
+    "Track mask suốt clip và xử lý lúc bị che",
+    "Làm sạch viền bằng nhóm Matte Finesse",
+    "Biết giới hạn với tóc bay và vật trong suốt"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Bấm để chỉ, máy tự hiểu hình dáng",
+      "term_en": "Magic Mask v2",
+      "explanation": "Bạn bấm lên thứ cần tách, máy tự đoán đường viền dựa trên hình dáng chứ không dựa vào màu. Vì vậy nó tách được áo be trên tường be, chỗ mà Qualifier chịu thua. Bản v2 không còn chia chế độ người hay vật, một công cụ làm cả hai. Kết quả là một key gắn vào node đang chọn.",
+      "analogy": "Giống chỉ tay nói lấy cái kia, thay vì tả màu của nó.",
+      "example": "Tạp dề và áo cùng màu xám: bấm một phát vào tạp dề là chỉ tạp dề được chọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3281,
+          "section": "Magic Mask v2 (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 3292
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Click cộng, click trừ",
+      "term_en": "Positive click, subtractive click",
+      "explanation": "Click xanh nghĩa là lấy chỗ này. Click đỏ nghĩa là bỏ chỗ này. Bấm vào giữa vật, đừng bấm sát viền. Click còn sống: kéo nó sang chỗ khác nếu kết quả chưa ưng, không cần bấm lại. Bật Mask Overlay để thấy vùng chọn phủ màu đỏ.",
+      "example": "Tách thớt gỗ: một click xanh lên thớt, click đỏ lên khay gỗ bên cạnh và lên cánh tay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3282,
+          "section": "Magic Mask v2 (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 3286
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Track để mask sống suốt clip",
+      "term_en": "Tracking",
+      "explanation": "Click chỉ có hiệu lực tại frame bạn bấm. Bấm Track Forward and Reverse để máy bám hết clip theo hai chiều. Mọi click được track cùng lúc. Thanh xanh cho biết frame nào đã track. Đứng ở frame thấy rõ chủ thể nhất rồi mới bấm, sau đó track ra hai phía.",
+      "example": "Người bước vào cửa ở giây thứ 2: đứng ở giây thứ 4 khi thấy cả người, bấm, rồi track hai chiều.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3283,
+          "section": "Tracking"
+        },
+        {
+          "source": "manual",
+          "page": 3285
+        },
+        {
+          "source": "manual",
+          "page": 3305
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Sửa vài frame bằng cọ",
+      "term_en": "Paint tool",
+      "explanation": "Track xong vẫn sót vài frame thì dùng cọ cộng hoặc trừ tô thẳng lên mask. Cọ chỉ tác động lên đúng frame đang đứng, không bám theo chuyển động. Sai hơn vài frame thì quay lại thêm click, đừng ngồi tô.",
+      "example": "Ba frame mask ăn luôn chiếc nhẫn: chọn cọ trừ, tô vào nhẫn ở từng frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3283,
+          "section": "Fixing Masks with the Paint Tool"
+        },
+        {
+          "source": "manual",
+          "page": 3284
+        },
+        {
+          "source": "manual",
+          "page": 3286
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Faster hay Better?",
+      "term_en": "Quality, Smart Refine",
+      "explanation": "Faster tính nhanh, viền lỏng, đủ dùng khi mask chỉ để khoanh vùng cho công cụ khác. Better chậm hơn, viền sát hơn, dùng khi mask tự đứng một mình. Smart Refine chỉ có ở Better, nới hoặc co mask theo hình dáng vật mà không làm mờ viền.",
+      "example": "Tối hậu cảnh nhẹ quanh người: Faster là đủ. Đổi màu áo: Better.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3286,
+          "section": "Mask Adjustment Controls and Matte Finesse"
+        },
+        {
+          "source": "manual",
+          "page": 3292
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Làm mềm và ổn định viền",
+      "term_en": "Matte Finesse, Consistency",
+      "explanation": "Blur Radius làm mềm viền, In/Out Ratio đẩy phần mềm vào trong hoặc ra ngoài để tránh quầng sáng quanh người. Clean Black dọn đốm trắng ngoài vùng, Clean White lấp lỗ bên trong. Consistency giảm rung viền giữa các frame, nhưng cao quá thì mask chậm hơn chuyển động.",
+      "example": "Viền vai rung khi phát: tăng Consistency lên 20, rồi thêm Blur Radius 5.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3286,
+          "section": "Mask Adjustment Controls and Matte Finesse"
+        },
+        {
+          "source": "manual",
+          "page": 3287
+        },
+        {
+          "source": "manual",
+          "page": 3297
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Giới hạn: tóc bay, vật trong",
+      "term_en": "Garbage matte",
+      "explanation": "Magic Mask giỏi hình dáng, kém ở chi tiết nửa trong suốt như tóc rối, voan, khói. Khi đó để nó làm hàng rào: nới rộng mask rồi dùng Qualifier trong cùng node để lấy viền mịn. Hai key trong một node chỉ giữ phần giao nhau.",
+      "example": "Tóc xoăn ngược sáng: Magic Mask nới rộng quanh đầu, Qualifier lấy đúng màu tóc bên trong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3292,
+          "section": "What Magic Mask Is Good For, and What It’s Not"
+        },
+        {
+          "source": "manual",
+          "page": 3289
+        },
+        {
+          "source": "manual",
+          "page": 3297
+        },
+        {
+          "source": "manual",
+          "page": 3298
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Lưu mask thành file",
+      "term_en": "Render in Place Magic Mask",
+      "explanation": "Magic Mask nặng, mỗi lần đổi click là tính lại. Khi đã ưng, vào menu ba chấm và chọn Render in Place Magic Mask, mask thành một node matte riêng. Dùng lại được cho nhiều node khác, và phát nhẹ hơn.",
+      "example": "Một mask người dùng cho ba node: sáng da, tối nền, làm mờ nền. Render một lần, nối ba dây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3287,
+          "section": "Rendering AI Magic Mask 2 as an External Matte"
+        },
+        {
+          "source": "manual",
+          "page": 3288
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Bấm lần đầu",
+      "action": "Ở Color Page thêm node, mở palette Magic Mask, đứng ở frame thấy rõ người. Bật Mask Overlay và bấm vào giữa ngực.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3281
+        },
+        {
+          "source": "manual",
+          "page": 3286
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Bỏ phần thừa",
+      "action": "Chọn eyedropper dấu trừ, bấm vào thứ bị dính nhầm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3282
+        },
+        {
+          "source": "manual",
+          "page": 3286
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Track hai chiều",
+      "action": "Bấm Track Forward and Reverse, chờ thanh xanh đầy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3285
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Xem lại cả clip",
+      "action": "Phát qua một lượt với Highlight bật. Ghi lại frame hỏng, sửa bằng click trước, cọ sau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3283
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Chỉnh viền",
+      "action": "Chuyển Quality sang Better, thêm Blur Radius vừa đủ, chỉnh In/Out Ratio cho hết quầng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3286
+        },
+        {
+          "source": "manual",
+          "page": 3287
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Chỉnh nền",
+      "action": "Thêm Outside node, giảm sáng và giảm Saturation cho nền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3286
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Phải bật Track cho click thì Consistency mới có tác dụng, vì nó so các frame liền nhau.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3287
+        }
+      ]
+    },
+    {
+      "text": "Click ít mà đúng tốt hơn click nhiều. Quá năm click cho một chủ thể thường làm kết quả tệ đi.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3290
+        },
+        {
+          "source": "manual",
+          "page": 3300
+        }
+      ]
+    },
+    {
+      "text": "Chỉnh màu nhẹ thì viền hơi sai không ai thấy. Chỉ bỏ công làm viền sạch khi bạn đổi màu mạnh hoặc ghép nền.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Mask đúng ở một frame rồi biến mất.",
+      "why": "Mới bấm mà chưa track.",
+      "fix": "Bấm Track Forward and Reverse.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3283
+        },
+        {
+          "source": "manual",
+          "page": 3303
+        }
+      ]
+    },
+    {
+      "mistake": "Người đi sau cột rồi mask nhảy sang cột.",
+      "why": "Click bám nhầm vào vật che.",
+      "fix": "Dừng track, xóa đoạn hỏng, kéo click về phần còn thấy, rồi track tiếp.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3305
+        },
+        {
+          "source": "manual",
+          "page": 3306
+        }
+      ]
+    },
+    {
+      "mistake": "Quầng sáng quanh người sau khi chỉnh.",
+      "why": "Blur Radius đẩy mask ra ngoài viền.",
+      "fix": "Hạ In/Out Ratio xuống dưới 0 và giảm Blur Radius.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3286
+        },
+        {
+          "source": "manual",
+          "page": 3287
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bấm để tách",
+      "brief": "Cảnh có người, áo cùng màu tường, túi xách và cây. Chọn click cộng hoặc trừ rồi bấm vào từng vật; vật được chọn phủ đỏ. Có nút xem Qualifier chọn theo màu áo để so: tường dính theo.",
+      "alt": "Mô phỏng click cộng, click trừ và so với chọn theo màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3282
+        },
+        {
+          "source": "manual",
+          "page": 3292
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Dùng Magic Mask hay công cụ khác?",
+      "brief": "Bốn tình huống: người trước nền trùng màu, tóc bay ngược sáng, trời xanh đều, biển số xe hình chữ nhật. Mỗi ô ghi công cụ hợp và lý do.",
+      "alt": "Chọn giữa Magic Mask, Qualifier, Power Window và cách kết hợp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3292
+        },
+        {
+          "source": "manual",
+          "page": 3297
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy một clip có người đi ngang khung hình. Tách người, làm nền tối và nhạt màu, giữ người như cũ trong suốt clip.",
+    "hint": "Đứng ở frame thấy trọn người rồi mới bấm click đầu tiên.",
+    "self_check": [
+      "Thanh track xanh hết clip",
+      "Không có quầng sáng quanh người",
+      "Phát ở tốc độ thật không thấy viền rung"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Áo be trên tường be, muốn đổi màu áo. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "HSL Qualifier"
+        },
+        {
+          "id": "b",
+          "text": "Luma Qualifier"
+        },
+        {
+          "id": "c",
+          "text": "Magic Mask"
+        },
+        {
+          "id": "d",
+          "text": "RGB Mixer"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Màu giống nhau nên phải dựa vào hình dáng.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3292
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Mask dính thêm khay gỗ bên cạnh. Làm gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bấm click trừ lên khay"
+        },
+        {
+          "id": "b",
+          "text": "Tô cọ từng frame"
+        },
+        {
+          "id": "c",
+          "text": "Tăng Blur Radius"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Click trừ sửa cho cả clip sau khi track, cọ chỉ sửa một frame.",
+      "concept_ids": [
+        "c2",
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3282
+        },
+        {
+          "source": "manual",
+          "page": 3283
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Vì sao mask biến mất ở frame kế?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hết bộ nhớ"
+        },
+        {
+          "id": "b",
+          "text": "Clip quá dài"
+        },
+        {
+          "id": "c",
+          "text": "Quality đang là Faster"
+        },
+        {
+          "id": "d",
+          "text": "Click chưa được track"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Click chỉ có hiệu lực ở frame bấm cho tới khi track.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3283
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Tóc xoăn ngược sáng nên làm thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng số click lên 20"
+        },
+        {
+          "id": "b",
+          "text": "Nới Magic Mask làm hàng rào rồi dùng Qualifier"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ dùng Power Window tròn"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Qualifier lấy được viền mịn, Magic Mask chặn phần nền xa.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3297
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-07",
+    "m06-08",
+    "m07-08",
+    "m08-05"
+  ],
+  "coverage": {
+    "H01": "c1,c2,s1,s2",
+    "H02": "c3,s3",
+    "H03": "c4",
+    "H04": "c2,c3",
+    "H05": "c5,c6,s5",
+    "H06": "c8",
+    "H07": "skip: Magic Mask v1 là bản cũ, chỉ cần khi mở project cũ",
+    "H08": "c7",
+    "H09": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H10": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H11": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H12": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H13": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H14": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H15": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H16": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H17": "skip: Giao diện và chế độ của bản v1 đã được v2 thay",
+    "H18": "c6",
+    "H19": "c7",
+    "H20": "c7",
+    "H21": "skip: Trường hợp riêng về mũ và phụ kiện ở bản v1",
+    "H22": "skip: Trường hợp riêng về mũ và phụ kiện ở bản v1",
+    "H23": "skip: Cách vẽ nét ở bản v1, ý chính đã đưa vào pro_tips",
+    "H24": "skip: Danh sách nét vẽ của bản v1",
+    "H25": "skip: Danh sách nét vẽ của bản v1",
+    "H26": "skip: Danh sách nét vẽ của bản v1",
+    "H27": "skip: Danh sách nét vẽ của bản v1",
+    "H28": "skip: Danh sách nét vẽ của bản v1",
+    "H29": "c3"
+  },
+  "review_status": "draft"
+}

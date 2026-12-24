@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m12-03",
+  "module_id": "m12",
+  "title_vi": "Conform: relink và khớp media",
+  "title_en": "Conforming and Relinking Media",
+  "level": "nang_cao",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 463,
+      "end": 499
+    }
+  ],
+  "summary": "Conform là lắp lại bản dựng từ phần mềm khác bằng đúng footage gốc. Phần khó không phải bấm nút, mà là hiểu vì sao clip đỏ và chọn đúng cách nối lại. Bài này cho bạn một cây quyết định và cách kiểm bằng bản tham chiếu.",
+  "objectives": [
+    "Phân biệt unlinked và missing",
+    "Biết Resolve so tên, timecode và reel thế nào",
+    "Đổi proxy sang file gốc hàng loạt",
+    "Kiểm từng shot bằng Offline Reference"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Hai mối nối khác nhau",
+      "term_en": "Conform, Relink",
+      "explanation": "Clip trên Timeline nối tới clip trong Media Pool: đó là conform. Clip trong Media Pool nối tới file trên ổ: đó là relink. Hỏng ở đâu thì sửa ở đó. Biết mối nào đứt là đã giải được một nửa.",
+      "analogy": "Giống phiếu mượn sách: phiếu ghi mã sách, thư viện ghi sách ở kệ nào. Sai mã hay sai kệ là hai lỗi khác nhau.",
+      "example": "Đổi tên ổ cứng: đứt mối thứ hai, dùng Relink.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 478,
+          "section": "Conforming and Relinking Media"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Unlinked hay missing?",
+      "term_en": "Unlinked clip, missing clip",
+      "explanation": "Unlinked: clip còn trong Media Pool nhưng không thấy file. Sửa bằng Relink, màu vẫn còn. Missing: clip không còn trong Media Pool. Phải nhập lại media rồi conform, và Remote grade cùng metadata tự gõ thì mất.",
+      "example": "Lỡ xóa bin trong Media Pool: missing, nặng hơn nhiều so với rút ổ cứng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 479,
+          "section": "The Difference Between Unlinked and Missing Clips"
+        },
+        {
+          "source": "manual",
+          "page": 480
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Resolve nhận ra clip bằng gì?",
+      "term_en": "File name, timecode, reel name",
+      "explanation": "Với XML và AAF: đường dẫn, rồi tên file, rồi timecode. Với EDL: chỉ timecode và reel name, không dùng tên file. Reel name mặc định để trống, bật bằng Assist using reel names trong Project Settings > General Options.",
+      "example": "Hai máy quay cùng bắt đầu ở 00:00:00:00: phải có reel name thì mới phân biệt được.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 484,
+          "section": "Essential Clip Metadata for Easy Conforming and Relinking"
+        },
+        {
+          "source": "manual",
+          "page": 482
+        },
+        {
+          "source": "manual",
+          "page": 485
+        },
+        {
+          "source": "manual",
+          "page": 486
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Đổi proxy sang file gốc",
+      "term_en": "Ignore file extensions when matching",
+      "explanation": "Dựng bằng .mov nhẹ, tô màu bằng .braw gốc. Khi nhập XML, bật cả Automatically import source clips và Ignore file extensions, rồi chỉ vào thư mục file gốc. Điều kiện là tên và timecode giống nhau.",
+      "example": "A001_C003.mov nối sang A001_C003.braw.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 483,
+          "section": "Conforming Clips During XML and AAF Import"
+        },
+        {
+          "source": "manual",
+          "page": 482
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Reconform From Bins",
+      "term_en": "Reconform From Bins, Conform Lock",
+      "explanation": "Đã làm được nửa chừng mới nhận file mới, ví dụ VFX v3. Đưa file mới vào một bin riêng, tắt Conform Lock Enabled ở các clip, right-click timeline > Timelines > Reconform From Bins và tích bin đó. Clip nào không khớp thì giữ nguyên.",
+      "example": "20 shot VFX đổi từ v2 sang v3 trong một lần bấm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 491,
+          "section": "Using the “Reconform From Bins” Command"
+        },
+        {
+          "source": "manual",
+          "page": 492
+        },
+        {
+          "source": "manual",
+          "page": 493
+        },
+        {
+          "source": "manual",
+          "page": 494
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Dấu đỏ <!> là hai clip cùng khớp",
+      "term_en": "Clip conflict",
+      "explanation": "Có hai clip cùng tên và trùng timecode thì Resolve hỏi bạn muốn cái nào. Bấm đúp vào dấu, chọn, Apply. Dấu này chỉ hiện khi tắt Conform Lock. Có khi nó có ích: đổi qua lại giữa bản nhẹ và bản gốc.",
+      "example": "Bản ProRes và bản BRAW cùng nằm trong Media Pool.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 497,
+          "section": "Understanding, Fixing, and Using Reel Conflicts"
+        },
+        {
+          "source": "manual",
+          "page": 498
+        },
+        {
+          "source": "manual",
+          "page": 499
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Hiệu ứng nào qua được?",
+      "term_en": "Supported effects on import",
+      "explanation": "Vị trí, cỡ, xoay, opacity, tốc độ, cross dissolve qua được với XML. Composite mode qua được với XML, còn AAF chỉ có Overlay. EDL chỉ có dissolve và tốc độ đều. Hiệu ứng riêng của phần mềm kia thì không. Muốn giữ thì render nó thành file.",
+      "example": "Chữ động làm trong Premiere: render ra ProRes 4444 có alpha.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 468,
+          "section": "Importing Effects when Conforming Edits"
+        },
+        {
+          "source": "manual",
+          "page": 469
+        },
+        {
+          "source": "manual",
+          "page": 471
+        },
+        {
+          "source": "manual",
+          "page": 472
+        },
+        {
+          "source": "manual",
+          "page": 473
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Kiểm bằng bản tham chiếu",
+      "term_en": "Offline Reference",
+      "explanation": "Xin người dựng một file H.264 xuất từ chính bản dựng đó. Add as Offline Reference Clip, gắn vào timeline, đổi Source Viewer sang Offline. Phát song song, hoặc dùng kiểu Difference: đen là khớp.",
+      "example": "Chế độ Difference thấy shot 41 sáng lên: sai cỡ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 474,
+          "section": "Verifying Imported Timelines Using Offline References"
+        },
+        {
+          "source": "manual",
+          "page": 475
+        },
+        {
+          "source": "manual",
+          "page": 476
+        },
+        {
+          "source": "manual",
+          "page": 477
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Dặn người dựng",
+      "action": "Dồn clip về V1, bỏ track tắt, render hiệu ứng lạ, xuất XML và một file tham chiếu có timecode.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 466
+        },
+        {
+          "source": "manual",
+          "page": 473
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt tốc độ khung trước",
+      "action": "Mở project trống, đặt Timeline frame rate và Mixed frame rate format trước khi nhập media.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 467
+        },
+        {
+          "source": "manual",
+          "page": 468
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Nhập XML",
+      "action": "Bấm Ctrl-Shift-I, chọn file. Bật Automatically import, bật Ignore file extensions nếu đổi sang file gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 482
+        },
+        {
+          "source": "manual",
+          "page": 483
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tìm clip đỏ",
+      "action": "Right-click clip đỏ và kiểm nó còn trong Media Pool không để biết unlinked hay missing.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 479
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Nối lại",
+      "action": "Unlinked: Relink Selected Clips. Missing: Timelines > Import > Additional Clips With Loose Filename Match.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 489
+        },
+        {
+          "source": "manual",
+          "page": 490
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "So với tham chiếu",
+      "action": "Gắn Offline Reference, chọn Difference, phát cả phim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 475
+        },
+        {
+          "source": "manual",
+          "page": 477
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Đổi tên file trên ổ sau khi đã nhập là cách nhanh nhất để làm hỏng conform. Đặt tên trước, nhập sau.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 484
+        }
+      ]
+    },
+    {
+      "text": "Cấu trúc thư mục giữ nguyên, chỉ đổi ổ: dùng Change Source Folder, nhanh hơn Relink.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 491
+        }
+      ]
+    },
+    {
+      "text": "Đừng bắt đầu chỉnh màu khi còn clip đỏ. Sửa conform sau khi đã có màu mất công gấp đôi.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Clip hiện hình đúng nhưng sai đoạn.",
+      "why": "Hai file trùng tên hoặc timecode đều bắt đầu từ 0.",
+      "fix": "Bật reel name theo thư mục, hoặc chia bin rồi Reconform From Bins.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 485
+        },
+        {
+          "source": "manual",
+          "page": 497
+        }
+      ]
+    },
+    {
+      "mistake": "Không đổi được Mixed frame rate format.",
+      "why": "Media Pool đã có clip.",
+      "fix": "Tạo project mới, đặt trước rồi mới nhập.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 467
+        }
+      ]
+    },
+    {
+      "mistake": "Clip nhập vào to gấp đôi.",
+      "why": "Vừa có cỡ từ XML vừa bị tự co theo khung.",
+      "fix": "Đổi Mismatched resolution sang Center crop with no resizing.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 467
+        },
+        {
+          "source": "manual",
+          "page": 471
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đứt ở mối nào?",
+      "brief": "Ba tầng: Timeline, Media Pool, ổ cứng. Nút tạo lỗi: rút ổ, đổi thư mục, xóa clip khỏi Media Pool, đổi tên file. Đường nối đứt ở đúng chỗ, hiện cách sửa và thứ bị mất.",
+      "alt": "Phân biệt conform và relink bằng hình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 478
+        },
+        {
+          "source": "manual",
+          "page": 479
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Clip này có khớp không?",
+      "brief": "Bên trái là thông tin clip trong XML hoặc EDL, bên phải là bốn file trên ổ. Bật tắt Ignore extensions, reel name, chọn XML hay EDL. File khớp sáng lên và ghi rõ vì sao.",
+      "alt": "Thực hành quy tắc so khớp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 482
+        },
+        {
+          "source": "manual",
+          "page": 483
+        },
+        {
+          "source": "manual",
+          "page": 484
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Tìm lỗi bằng Difference",
+      "brief": "Hai khung hình: bản dựng và bản tham chiếu. Chọn side by side, wipe, difference. Các shot có lỗi khác nhau: lệch cỡ, lệch frame, sai màu.",
+      "alt": "Thấy vì sao Difference tìm lỗi nhanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 474
+        },
+        {
+          "source": "manual",
+          "page": 477
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Xuất một timeline ra XML, tạo project mới, đổi tên thư mục footage rồi nhập lại và nối cho hết clip đỏ. Kiểm bằng bản tham chiếu.",
+    "hint": "Chỉ đổi tên thư mục thì là unlinked, dùng Relink.",
+    "self_check": [
+      "Không còn clip đỏ",
+      "Difference đen ở mọi shot",
+      "Nói được mối nối nào đã đứt"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Clip còn trong Media Pool nhưng không thấy file. Gọi là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Missing"
+        },
+        {
+          "id": "b",
+          "text": "Conflict"
+        },
+        {
+          "id": "c",
+          "text": "Locked"
+        },
+        {
+          "id": "d",
+          "text": "Unlinked"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "File đổi chỗ hoặc mất ổ, sửa bằng Relink.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 479
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "EDL không dùng thông tin nào để so khớp?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tên file"
+        },
+        {
+          "id": "b",
+          "text": "Timecode"
+        },
+        {
+          "id": "c",
+          "text": "Reel name"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "EDL chỉ dùng reel và timecode.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 484
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Dựng bằng .mov, tô màu bằng .braw. Bật gì khi nhập XML?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use color information"
+        },
+        {
+          "id": "b",
+          "text": "Ignore file extensions when matching"
+        },
+        {
+          "id": "c",
+          "text": "Conform Lock"
+        },
+        {
+          "id": "d",
+          "text": "Drop frame"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Resolve sẽ so tên mà bỏ qua đuôi file.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 483
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Có VFX v3 cho 20 shot. Cách nhanh nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kéo từng shot"
+        },
+        {
+          "id": "b",
+          "text": "Nhập lại XML"
+        },
+        {
+          "id": "c",
+          "text": "Reconform From Bins với bin chứa v3"
+        },
+        {
+          "id": "d",
+          "text": "Relink cả Media Pool"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Chỉ clip khớp mới bị thay.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 491
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m12-04",
+    "m11-04",
+    "m02-02",
+    "m02-04",
+    "m07-11"
+  ],
+  "coverage": {
+    "H01": "s1",
+    "H02": "s1",
+    "H03": "s1",
+    "H04": "c8,s1",
+    "H05": "c7",
+    "H06": "s2",
+    "H07": "c7",
+    "H08": "c7",
+    "H09": "c7",
+    "H10": "skip: Bảng đổi tên transition của Avid",
+    "H11": "c7",
+    "H12": "skip: Lật hình từ Avid",
+    "H13": "skip: Pitch và Yaw từ Avid",
+    "H14": "skip: Ken Burns từ Final Cut thành Dynamic Zoom",
+    "H15": "c7",
+    "H16": "skip: Compound clip từ Final Cut",
+    "H17": "c7",
+    "H18": "skip: Danh sách định dạng ảnh, tra khi cần",
+    "H19": "c7",
+    "H20": "c7",
+    "H21": "skip: Âm thanh từ AAF, xem m12-04",
+    "H22": "c8",
+    "H23": "c8",
+    "H24": "c8,s6",
+    "H25": "c8",
+    "H26": "c1",
+    "H27": "c1",
+    "H28": "c1",
+    "H29": "c2,s4",
+    "H30": "skip: Clip nhân đôi là nguồn riêng, tự thấy khi dùng",
+    "H31": "c1,c2,c5",
+    "H32": "skip: Conform nhiều timeline cùng lúc",
+    "H33": "skip: Lệnh Unlink, tự thấy khi dùng",
+    "H34": "c3,c4,s3",
+    "H35": "c3",
+    "H36": "c3",
+    "H37": "c3",
+    "H38": "c3",
+    "H39": "c2",
+    "H40": "s5",
+    "H41": "c5",
+    "H42": "s5",
+    "H43": "skip: Đã đưa vào pro_tips",
+    "H44": "c5",
+    "H45": "skip: Như Reconform From Bins nhưng lấy thẳng từ ổ",
+    "H46": "c6",
+    "H47": "c6",
+    "H48": "c6",
+    "H49": "skip: Thay clip bằng tay, học ở m04-02",
+    "H50": "skip: Remote grade giữa các timeline, học ở m07-09"
+  },
+  "review_status": "draft"
+}

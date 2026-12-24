@@ -1,0 +1,581 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-10",
+  "module_id": "m04",
+  "title_vi": "Dựng dựa trên lời thoại",
+  "title_en": "Text Based Editing",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 994,
+      "end": 1009
+    }
+  ],
+  "summary": "Resolve Studio chép lời nói thành chữ, rồi cho bạn dựng phim bằng cách bôi đen chữ. Với phỏng vấn, bài giảng, podcast, cách này nhanh hơn nghe từng phút. Bài này đi từ chép lời tới bản dựng thô.",
+  "objectives": [
+    "Chép lời cho clip tiếng Việt",
+    "Chọn đoạn hay bằng cách đọc",
+    "Bỏ khoảng lặng và câu nói vấp",
+    "Đảo câu trên timeline bằng cắt dán chữ"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Chữ gắn với timecode",
+      "term_en": "Audio Transcription",
+      "explanation": "Mỗi chữ chép ra nhớ đúng vị trí của nó trong clip. Bấm vào chữ thì playhead nhảy tới đó. Bôi đen một câu là đặt In Out cho câu đó. Vì vậy sửa chữ cũng là dựng phim. Cần bản Studio.",
+      "analogy": "Như mục lục sách: tìm bằng mắt, không phải lật từng trang.",
+      "example": "Đọc 5 trang chữ mất 6 phút, nghe hết 40 phút thì mất 40 phút.",
+      "studio_only": true,
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 995,
+          "section": "Audio Transcription (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 1004
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Tiếng Việt cần tải thêm",
+      "term_en": "Supported languages",
+      "explanation": "Tiếng Việt nằm trong gói Extended AI Transcription Support, tải ở Extras Download Manager. Chọn ngôn ngữ ở Project Settings > Subtitle and Transcription. Đặt rõ tiếng Việt thay vì Auto để đỡ nhầm.",
+      "example": "Clip nói xen tiếng Anh: đặt tiếng Việt, sửa tay vài từ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1002,
+          "section": "Audio Transcription Supported Languages"
+        },
+        {
+          "source": "manual",
+          "page": 1003
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Cửa sổ Transcription",
+      "term_en": "Transcription window",
+      "explanation": "Bên trái là danh sách clip, giữa là chữ, trên có tìm kiếm và thay thế, dưới có nút tạo subclip, marker và ba nút đưa vào timeline: Place on Top, Insert, Append. Kéo cửa sổ sang màn hình thứ hai được.",
+      "example": "Gõ ước mơ vào ô tìm: hiện 7 chỗ trong 12 clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 996,
+          "section": "The Transcription Window"
+        },
+        {
+          "source": "manual",
+          "page": 997
+        },
+        {
+          "source": "manual",
+          "page": 998
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Xóa chữ là loại khỏi bản dựng",
+      "term_en": "Delete, Edit",
+      "explanation": "Right-click chữ đã chọn. Edit để sửa lỗi chính tả, tiếng không đổi. Delete để gạch bỏ: đoạn đó không vào timeline nhưng vẫn còn trong clip, bấm Undelete là lại có. Khoảng im hiện thành ba chấm và xóa được như chữ.",
+      "example": "Gạch à, ừm, câu nói vấp, rồi mới đưa vào timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 998,
+          "section": "Editing Text in the Transcription Window"
+        },
+        {
+          "source": "manual",
+          "page": 999
+        },
+        {
+          "source": "manual",
+          "page": 1000
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Bỏ hết khoảng lặng một lần",
+      "term_en": "Remove Silent Portions",
+      "explanation": "Bấm Remove Silent Portions: mọi ba chấm bị gạch. Chọn cả đoạn rồi Append, timeline có sẵn từng clip câu nói nằm sát nhau. Nghe lại, vì bỏ hết khoảng thở thì người nói như máy.",
+      "example": "Bài giảng 20 phút còn 15 phút trong hai cú bấm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1000,
+          "section": "Editing Text in the Transcription Window"
+        },
+        {
+          "source": "manual",
+          "page": 998
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Ai đang nói?",
+      "term_en": "Speaker Detection",
+      "explanation": "Bật Speaker Detection, Resolve đánh số từng giọng và nhớ cho cả project. Bấm đúp vào Speaker 1 để đặt tên thật, mọi chỗ đổi theo. Nhận nhầm thì dùng Assign To. Xuất ra file chữ có tên và timecode.",
+      "example": "Podcast ba người: ra biên bản có tên từng người.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1000,
+          "section": "Detect Speakers During Transcription (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 1001
+        },
+        {
+          "source": "manual",
+          "page": 1002
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Đảo câu ngay trên timeline",
+      "term_en": "Timeline Transcription mode",
+      "explanation": "Bấm biểu tượng timeline trong cửa sổ Transcription. Giờ chữ là lời của cả timeline. Bôi một câu, Cut, bấm chỗ khác, Paste: hình và tiếng dời theo. Chỗ trống còn lại hiện ba chấm, chọn và Delete.",
+      "example": "Đưa câu hay nhất lên đầu phim trong 5 giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1006,
+          "section": "Edit Timelines Based on Source Clip Transcription"
+        },
+        {
+          "source": "manual",
+          "page": 1007
+        },
+        {
+          "source": "manual",
+          "page": 1008
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Có kịch bản thì để AI ráp",
+      "term_en": "IntelliScript",
+      "explanation": "Lưu lời thoại thành file .txt, chỉ có câu nói, mỗi câu có dấu chấm. Chọn mọi clip > AI Tools > Create New Timeline Using IntelliScript. Take khớp nhất nằm ở track 1, các take khác nằm trên và đang tắt. Nó chọn theo chữ khớp, không biết diễn hay.",
+      "example": "Quảng cáo 8 câu, 40 take: có bản nháp sau vài phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1003,
+          "section": "IntelliScript for Creating Timelines from Scripts (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 1004
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tải gói tiếng Việt",
+      "action": "DaVinci Resolve > Extras Download Manager, tải Extended AI Transcription. Đặt ngôn ngữ trong Project Settings.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1002
+        },
+        {
+          "source": "manual",
+          "page": 1003
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chép lời",
+      "action": "Chọn các clip, right-click > AI Tools > Audio Transcription > Transcribe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 995
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sửa tên riêng",
+      "action": "Dùng Search and Replace cho tên người và địa danh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 997
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chọn câu",
+      "action": "Đọc, bôi đen câu hay, bấm Append. Làm hết clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1005
+        },
+        {
+          "source": "manual",
+          "page": 1006
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Dọn",
+      "action": "Gạch khoảng lặng quá dài và câu vấp trước khi đưa vào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 999
+        },
+        {
+          "source": "manual",
+          "page": 1000
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Đảo thứ tự",
+      "action": "Bật Timeline mode, cắt dán câu cho tới khi chuyện liền mạch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1006
+        },
+        {
+          "source": "manual",
+          "page": 1007
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bấm một chữ rồi phím X để chọn cả câu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 999
+        }
+      ]
+    },
+    {
+      "text": "Tạo phụ đề ngay từ cửa sổ này sau khi dựng xong: Create Subtitles from Audio.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 997
+        }
+      ]
+    },
+    {
+      "text": "Đọc để chọn, nghe để quyết. Câu đọc lên hay có khi giọng nói lại gượng.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Dựng xong nghe cụt hơi.",
+      "why": "Đã bỏ hết khoảng lặng.",
+      "fix": "Chừa 6 tới 10 frame ở cuối câu, dùng Ripple Trim để thêm lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1000
+        }
+      ]
+    },
+    {
+      "mistake": "Timeline mode báo Transcription Pending.",
+      "why": "Có clip mới chưa được chép lời.",
+      "fix": "Chọn Transcribe Missing Clips in Timeline.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1008
+        },
+        {
+          "source": "manual",
+          "page": 1009
+        }
+      ]
+    },
+    {
+      "mistake": "IntelliScript ráp lung tung.",
+      "why": "File kịch bản có tên nhân vật và tả cảnh.",
+      "fix": "Chỉ để lại câu nói, mỗi câu kết thúc bằng dấu chấm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1004
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Dựng bằng chữ",
+      "brief": "Đoạn phỏng vấn tiếng Việt 6 câu có à ừm và ba chấm. Bấm chữ để gạch, nút bỏ khoảng lặng, nút dời câu lên xuống. Timeline bên dưới và tổng thời lượng đổi theo.",
+      "alt": "Thấy sửa chữ là sửa phim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 999
+        },
+        {
+          "source": "manual",
+          "page": 1000
+        },
+        {
+          "source": "manual",
+          "page": 1006
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "IntelliScript ráp take",
+      "brief": "Kịch bản 4 câu bên trái, 7 take bên phải với lời hơi khác nhau. Bấm ráp, timeline hiện take chính và take phụ. Bấm vào take phụ để đổi.",
+      "alt": "Hiểu IntelliScript chọn theo chữ khớp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1003
+        },
+        {
+          "source": "manual",
+          "page": 1004
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Chọn cả câu",
+      "mac": "X",
+      "windows": "X",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 999
+        }
+      ]
+    },
+    {
+      "action": "Bỏ chọn",
+      "mac": "Option-X",
+      "windows": "Alt-X",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 999
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay một người kể chuyện 5 phút. Dựng lại còn 60 giây chỉ bằng cửa sổ Transcription, không kéo clip trên timeline.",
+    "hint": "Chọn câu kết trước, rồi mới chọn câu mở đầu.",
+    "self_check": [
+      "Chuyện vẫn dễ hiểu",
+      "Không có câu nào bị cụt chữ",
+      "Nghe tự nhiên, còn chỗ thở"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Delete chữ trong cửa sổ Transcription thì clip gốc thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bị cắt vĩnh viễn"
+        },
+        {
+          "id": "b",
+          "text": "Mất tiếng"
+        },
+        {
+          "id": "c",
+          "text": "Không đổi, chỉ loại khỏi bản dựng"
+        },
+        {
+          "id": "d",
+          "text": "Bị xóa khỏi ổ"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Chữ bị gạch và có thể Undelete.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 999
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Chép lời tiếng Việt cần gì thêm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gói Extended AI Transcription"
+        },
+        {
+          "id": "b",
+          "text": "Bàn phím tiếng Việt"
+        },
+        {
+          "id": "c",
+          "text": "File .srt"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Tiếng Việt không nằm trong nhóm có sẵn.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1003
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "IntelliScript chọn take dựa vào gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Good Take"
+        },
+        {
+          "id": "b",
+          "text": "Số sao"
+        },
+        {
+          "id": "c",
+          "text": "Diễn xuất"
+        },
+        {
+          "id": "d",
+          "text": "Lời khớp kịch bản"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Vì vậy bạn vẫn phải xem lại từng take.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1004
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Ba chấm trong bản chép là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chữ không nghe được"
+        },
+        {
+          "id": "b",
+          "text": "Khoảng im lặng"
+        },
+        {
+          "id": "c",
+          "text": "Chữ bị cấm"
+        },
+        {
+          "id": "d",
+          "text": "Đổi người nói"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Xóa chúng để dồn các câu lại gần nhau.",
+      "concept_ids": [
+        "c4",
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1000
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m05-06",
+    "m04-03",
+    "m03-03",
+    "m14-01",
+    "m04-08"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,s2",
+    "H03": "c3",
+    "H04": "c4",
+    "H05": "c6",
+    "H06": "skip: Cột Transcription trong danh sách clip",
+    "H07": "c6",
+    "H08": "c2,s1",
+    "H09": "c8",
+    "H10": "c1,s4",
+    "H11": "c7,s6",
+    "H12": "skip: Nhập xuất .srt, học ở m05-06"
+  },
+  "review_status": "draft"
+}

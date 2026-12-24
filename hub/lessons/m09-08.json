@@ -1,0 +1,622 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m09-08",
+  "module_id": "m09",
+  "title_vi": "Macro và Fusion Template",
+  "title_en": "Groups, Macros, and Fusion Templates",
+  "level": "nang_cao",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1426,
+      "end": 1449
+    }
+  ],
+  "summary": "Làm xong một tiêu đề đẹp thì đừng làm lại lần thứ hai. Gói nó thành template, từ đó kéo thả trong Edit như tiêu đề có sẵn, chỉ hiện đúng vài ô cần sửa. Bài này đi từ Group, tới Macro, tới template và cách chia sẻ.",
+  "objectives": [
+    "Phân biệt Group, Macro và Template",
+    "Chọn thông số nào cho người dùng thấy",
+    "Lưu đúng thư mục để hiện trong Edit",
+    "Làm chuyển động co giãn đúng khi đổi độ dài"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Group, Macro, Template khác nhau ra sao?",
+      "term_en": "Group, Macro, Fusion Template",
+      "explanation": "Group là hộp để dọn gọn cây node, mở ra vẫn thấy mọi thứ. Macro là node mới của bạn, chỉ hiện thông số bạn cho phép. Template là macro đặt đúng thư mục để Edit Page thấy. Cả ba bắt đầu bằng việc chọn một nhóm node.",
+      "analogy": "Group là ngăn kéo. Macro là máy có vài nút. Template là máy đó bày sẵn trên quầy.",
+      "example": "15 node tách phông: Group để gọn. Hiệu ứng viền sáng hay dùng: Macro. Lower third cho cả đội: Template.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1427,
+          "section": "Groups"
+        },
+        {
+          "source": "manual",
+          "page": 1429
+        },
+        {
+          "source": "manual",
+          "page": 1433
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Dọn cây node bằng Group",
+      "term_en": "Group",
+      "explanation": "Chọn các node, right-click > Group. Bấm đúp để mở thành cửa sổ nhỏ, sửa như thường. Ungroup để trả lại. Lưu bằng Settings > Save As thành file .setting, kéo thả vào comp khác để dùng lại.",
+      "example": "Cây 60 node còn 6 nhóm: KEY, NEN, CHU, ANH SANG, MAU, CUOI.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1427,
+          "section": "Creating Groups"
+        },
+        {
+          "source": "manual",
+          "page": 1428
+        },
+        {
+          "source": "manual",
+          "page": 1429
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Macro Editor: chọn nút cho người dùng",
+      "term_en": "Macro Editor",
+      "explanation": "Chọn node, right-click > Macro > Create Macro. Bên trái là mọi thông số, tích Export cái nào thì cái đó hiện ra. Đặt tên dễ hiểu, giới hạn Min Max, đặt Default. Bên phải là bản xem trước Inspector, kéo thả để sắp thứ tự. Càng ít nút càng dễ dùng.",
+      "example": "Lower third chỉ mở: tên, chức danh, màu chính. Ba ô, không phải ba trăm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1429,
+          "section": "Using the Macro Editor"
+        },
+        {
+          "source": "manual",
+          "page": 1430
+        },
+        {
+          "source": "manual",
+          "page": 1431
+        },
+        {
+          "source": "manual",
+          "page": 1432
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Bốn loại template và thư mục của nó",
+      "term_en": "Titles, Transitions, Generators, Effects",
+      "explanation": "Mục Save to ở đầu Macro Editor cho chọn loại template. Trên Windows, chúng nằm trong AppData > Roaming > Blackmagic Design > DaVinci Resolve > Support > Fusion > Templates > Edit, mỗi loại một thư mục con. Lưu xong phải đóng và mở lại Resolve mới thấy.",
+      "example": "Lưu vào Titles mà tìm trong Effects thì không thấy: sai thư mục.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1436,
+          "section": "Saving a Title Macro"
+        },
+        {
+          "source": "manual",
+          "page": 1437
+        },
+        {
+          "source": "manual",
+          "page": 1441
+        },
+        {
+          "source": "manual",
+          "page": 1444
+        },
+        {
+          "source": "manual",
+          "page": 1446
+        },
+        {
+          "source": "manual",
+          "page": 1430
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chọn node nào để gói?",
+      "term_en": "MediaIn, MediaOut in templates",
+      "explanation": "Tiêu đề: chọn mọi node trừ MediaIn và MediaOut. Transition: phải gồm cả hai MediaIn và MediaOut. Generator: gồm MediaOut. Effect: gồm MediaIn, các node và MediaOut. Sai chỗ này là lỗi hay gặp nhất khi template không chạy.",
+      "example": "Transition không hiện hình clip sau: quên chọn MediaIn2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1434,
+          "section": "Saving a Title Macro"
+        },
+        {
+          "source": "manual",
+          "page": 1440
+        },
+        {
+          "source": "manual",
+          "page": 1443
+        },
+        {
+          "source": "manual",
+          "page": 1445
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Cho chuyển động co giãn theo độ dài",
+      "term_en": "Keyframe Stretcher, Anim Curves, Resolve Parameter",
+      "explanation": "Keyframe thường đứng yên khi bạn kéo dài clip, nên tiêu đề 5 giây kéo thành 10 giây sẽ biến mất sớm. Keyframe Stretcher giữ nguyên đoạn vào và đoạn ra, chỉ kéo dài phần đứng yên. Anim Curves co giãn cả chuyển động. Transition thì dùng Resolve Parameter.",
+      "example": "Tên bay vào 15 frame, bay ra 15 frame, ở giữa dài bao nhiêu cũng được.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1446,
+          "section": "Changing Durations of a Template"
+        },
+        {
+          "source": "manual",
+          "page": 1447
+        },
+        {
+          "source": "manual",
+          "page": 1439
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Ô thả hình trong Edit",
+      "term_en": "Media drop zone",
+      "explanation": "Tích ô ClipName của MediaIn khi tạo macro. Trong Edit, Inspector sẽ có một ô để kéo clip từ Media Pool vào, thay hình bên trong template mà không mở Fusion.",
+      "example": "Template khung ảnh gia đình: người dựng kéo ảnh vào ô, xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1447,
+          "section": "Creating Media Drop Zones in Templates"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chia sẻ cho cả đội",
+      "term_en": "DRFX bundle, icon",
+      "explanation": "Đặt các file .setting vào đúng cây thư mục Edit > Titles, Effects và các loại khác, nén .zip rồi đổi đuôi thành .drfx. Người nhận bấm đúp là cài xong. Thêm ảnh .png trùng tên, cỡ 104x58, để làm biểu tượng. Xóa file .drfx là mất cả bộ.",
+      "example": "Bộ nhận diện của kênh: một file .drfx gồm intro, lower third, chuyển cảnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1448,
+          "section": "Using Fusion Template Bundles"
+        },
+        {
+          "source": "manual",
+          "page": 1449
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Dựng tiêu đề",
+      "action": "Trong Edit thêm Fusion Composition, mở Fusion, dựng Text+ và một thanh nền có chuyển động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1433
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Gắn Keyframe Stretcher",
+      "action": "Right-click thông số có keyframe > Modify With hoặc Insert > KeyStretcher, đặt khoảng giữ giữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1446
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo macro",
+      "action": "Chọn mọi node trừ MediaOut, right-click > Macro > Create Macro.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1434
+        },
+        {
+          "source": "manual",
+          "page": 1435
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chọn thông số",
+      "action": "Tích Styled Text, màu và cỡ. Đổi tên cho dễ hiểu. Xem bản xem trước bên phải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1431
+        },
+        {
+          "source": "manual",
+          "page": 1432
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Lưu vào Titles",
+      "action": "Đặt tên, chọn Save to là Titles, lưu. Đóng rồi mở lại Resolve.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1430
+        },
+        {
+          "source": "manual",
+          "page": 1437
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Dùng thử",
+      "action": "Trong Edit tìm ở Titles > Fusion Titles, kéo vào Timeline, đổi chữ và kéo dài clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1437
+        },
+        {
+          "source": "manual",
+          "page": 1438
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bấm Copy Macro trong menu của Macro Editor rồi dán vào Node Editor để thử ngay, không phải khởi động lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1432
+        }
+      ]
+    },
+    {
+      "text": "Command-click từng node theo thứ tự bạn muốn chúng hiện trong Macro Editor.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1435
+        }
+      ]
+    },
+    {
+      "text": "Thử template với tên dài nhất và tên ngắn nhất trước khi giao. Nguyễn Hoàng Phương Uyên và Lê An phải cùng đẹp.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Lưu xong mà Effects không có.",
+      "why": "Sai thư mục, hoặc chưa khởi động lại Resolve.",
+      "fix": "Kiểm Save to, đóng và mở lại Resolve.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1436
+        },
+        {
+          "source": "manual",
+          "page": 1437
+        }
+      ]
+    },
+    {
+      "mistake": "Kéo dài clip thì chữ biến mất sớm.",
+      "why": "Keyframe không co giãn theo clip.",
+      "fix": "Gắn Keyframe Stretcher vào mọi thông số có keyframe.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1446
+        }
+      ]
+    },
+    {
+      "mistake": "Inspector của template có hàng trăm thông số.",
+      "why": "Tích Export cả node thay vì từng thông số.",
+      "fix": "Mở lại bằng menu Macro, bỏ tích, chỉ giữ thứ người dùng cần.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1431
+        },
+        {
+          "source": "manual",
+          "page": 1433
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bạn cho người dựng thấy gì?",
+      "brief": "Trái là danh sách thông số có ô tích, phải là Inspector sẽ hiện trong Edit và lower third xem thử. Tích hoặc bỏ tích, Inspector đổi theo và chỉnh được thật. Đếm số nút và nhận xét.",
+      "alt": "Mô phỏng Macro Editor và Inspector của template.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1431
+        },
+        {
+          "source": "manual",
+          "page": 1432
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Kéo dài clip, chuyển động ra sao?",
+      "brief": "Tiêu đề bay vào, đứng, bay ra. Chọn: keyframe thường, Anim Curves, Keyframe Stretcher. Thanh kéo độ dài clip và playhead. Dải thời gian hiện đoạn vào, đứng, ra.",
+      "alt": "So sánh ba cách chuyển động phản ứng với độ dài clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1446
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Gom nhóm",
+      "mac": "Command-G",
+      "windows": "Ctrl-G",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1427
+        }
+      ]
+    },
+    {
+      "action": "Mở hoặc thu nhóm",
+      "mac": "Command-E",
+      "windows": "Ctrl-E",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1428
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Làm một lower third của riêng bạn: hai dòng chữ, một thanh màu, bay vào và bay ra. Gói thành template có đúng 4 ô chỉnh, dùng thử với clip 3 giây và 12 giây.",
+    "hint": "Làm chuyển động xong hết rồi mới tạo macro.",
+    "self_check": [
+      "Chuyển động vào và ra dài như nhau ở cả hai clip",
+      "Inspector chỉ có 4 ô",
+      "Tên dài không tràn khỏi thanh nền"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Muốn hiệu ứng hiện trong Edit như tiêu đề có sẵn, cần gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Group"
+        },
+        {
+          "id": "b",
+          "text": "Lưu PNG"
+        },
+        {
+          "id": "c",
+          "text": "Macro lưu đúng thư mục Templates"
+        },
+        {
+          "id": "d",
+          "text": "Compound Clip"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Template là macro nằm đúng chỗ.",
+      "concept_ids": [
+        "c1",
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1433
+        },
+        {
+          "source": "manual",
+          "page": 1436
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Gói Transition cần chọn node nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hai MediaIn, các node và MediaOut"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ các node ở giữa"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ MediaOut"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Transition cần cả clip trước và clip sau.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1440
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Tiêu đề kéo từ 5 lên 10 giây thì chữ mất sớm. Gắn gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perturb"
+        },
+        {
+          "id": "b",
+          "text": "Path"
+        },
+        {
+          "id": "c",
+          "text": "Publish"
+        },
+        {
+          "id": "d",
+          "text": "Keyframe Stretcher"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Nó giữ đoạn vào ra và kéo dài phần đứng yên.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1446
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Gửi bộ template cho người khác gọn nhất bằng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Từng file .setting"
+        },
+        {
+          "id": "b",
+          "text": "Một file .drfx"
+        },
+        {
+          "id": "c",
+          "text": "Cả project .drp"
+        },
+        {
+          "id": "d",
+          "text": "File .cube"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Bấm đúp vào .drfx là cài cả bộ.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1448
+        },
+        {
+          "source": "manual",
+          "page": 1449
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-08",
+    "m08-07",
+    "m05-02",
+    "m05-01",
+    "m08-03"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2",
+    "H03": "skip: Xóa nhóm, giống xóa node",
+    "H04": "c2",
+    "H05": "skip: Cửa sổ nhóm, tự thấy khi dùng",
+    "H06": "c2",
+    "H07": "c2",
+    "H08": "c1",
+    "H09": "c3,s3,s4",
+    "H10": "skip: Thêm macro từ menu Add Tool",
+    "H11": "skip: Đã đưa vào common_pitfalls",
+    "H12": "skip: Dùng macro làm LUT, ít gặp",
+    "H13": "c1",
+    "H14": "s1",
+    "H15": "c4,c5,s5",
+    "H16": "s6",
+    "H17": "c5",
+    "H18": "c5,c6",
+    "H19": "c5",
+    "H20": "c4,c5",
+    "H21": "skip: Giống cách dùng tiêu đề",
+    "H22": "c4,c5",
+    "H23": "c6,s2",
+    "H24": "c7",
+    "H25": "c8",
+    "H26": "c8"
+  },
+  "review_status": "draft"
+}

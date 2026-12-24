@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m04",
+  "title_vi": "Dựng phim với Edit Page",
+  "title_en": "Edit Page",
+  "stage": 2,
+  "level": "trung_binh",
+  "tracks": [
+    "editor"
+  ],
+  "summary": "Dựng chính xác bằng timeline, three-point editing và trim.",
+  "lesson_ids": [
+    "m04-01",
+    "m04-02",
+    "m04-03",
+    "m04-04",
+    "m04-05",
+    "m04-06",
+    "m04-07",
+    "m04-08",
+    "m04-09",
+    "m04-10",
+    "m04-11",
+    "m04-12"
+  ]
+}

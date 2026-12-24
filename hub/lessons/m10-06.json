@@ -1,0 +1,661 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-06",
+  "module_id": "m10",
+  "title_vi": "Automation và Track Group",
+  "title_en": "Mix Automation & Track Groups",
+  "level": "nang_cao",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3972,
+      "end": 3999
+    }
+  ],
+  "summary": "Automation ghi lại mọi cử động của fader, pan hay hiệu ứng để lần phát sau chúng tự chạy. Bài này dạy hai cách: vẽ bằng chuột và ghi khi đang nghe. Phần cuối là Track Group, để kéo một fader mà cả nhóm cùng đi.",
+  "objectives": [
+    "Phân biệt keyframe trên clip với automation trên track",
+    "Vẽ một đường nhỏ nhạc dưới lời",
+    "Chọn đúng Write hay Trim, Latch hay Snap",
+    "Gom track thành nhóm và biết cách tạm tách ra"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Trên clip hay trên track?",
+      "term_en": "Clip gain, track automation",
+      "explanation": "Clip gain gắn với clip, dùng để cân các câu cho đều. Track automation gắn với track, dùng để dẫn dắt cả bản mix: nhạc nhỏ dần khi có lời, tiếng vang dài ra khi vào hang. Cân clip trước, rồi mới tới automation.",
+      "example": "Câu 3 nhỏ hơn câu 2: clip gain. Nhạc hạ xuống suốt đoạn phỏng vấn: automation.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3973,
+          "section": "Why Use Track Automation?"
+        },
+        {
+          "source": "manual",
+          "page": 3974
+        },
+        {
+          "source": "manual",
+          "page": 3975
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Bật và chọn đường cần xem",
+      "term_en": "Toggle Automation, Automation View",
+      "explanation": "Bấm nút Toggle Automation cạnh nút Loop. Đầu track hiện một menu: chọn Fader, Pan, Mute, EQ hay thông số plugin. Clip tối đi và đường automation hiện ra. F4 chuyển qua lại giữa xem clip và xem automation.",
+      "example": "Right-click thẳng vào núm Gain của EQ để hiện đúng đường của núm đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3974,
+          "section": "Enabling and Viewing Automation"
+        },
+        {
+          "source": "manual",
+          "page": 3975
+        },
+        {
+          "source": "manual",
+          "page": 3977
+        },
+        {
+          "source": "manual",
+          "page": 3988
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Vẽ bằng chuột",
+      "term_en": "Drawing automation, Pencil",
+      "explanation": "Giữ Option rồi bấm vào đường để thêm điểm. Giữa hai điểm, giá trị đi thẳng đều. Quét một đoạn rồi kéo đường lên xuống thì hai đầu tự có điểm chặn, phần ngoài không đổi. Bút chì để vẽ tự do. Muốn cong thì đặt thêm vài điểm.",
+      "example": "Quét đúng đoạn có lời, kéo nhạc xuống 12 dB. Hai đầu tự giữ mức cũ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3976,
+          "section": "Enabling and Viewing Automation"
+        },
+        {
+          "source": "manual",
+          "page": 3977
+        },
+        {
+          "source": "manual",
+          "page": 3978
+        },
+        {
+          "source": "manual",
+          "page": 3979
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Ghi khi đang nghe",
+      "term_en": "Write, Trim",
+      "explanation": "Write ghi giá trị mới, thay cái cũ. Trim cộng trừ thêm vào cái cũ mà giữ nguyên hình dáng. Lần đầu dùng Write. Khi đường đã đẹp nhưng cả đoạn hơi to thì dùng Trim. Đang ghi thì fader đỏ, ghi xong thì xanh lá.",
+      "analogy": "Write là viết lại câu. Trim là đọc to hơn hay nhỏ hơn cả câu đó.",
+      "example": "Đạo diễn bảo nhạc nhỏ hơn một chút suốt cảnh 2: Trim, kéo xuống 2 dB.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3984,
+          "section": "Automation Controls"
+        },
+        {
+          "source": "manual",
+          "page": 3985
+        },
+        {
+          "source": "manual",
+          "page": 3986
+        },
+        {
+          "source": "manual",
+          "page": 3979
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Nhả tay thì sao?",
+      "term_en": "Latch, Snap, On Stop",
+      "explanation": "Latch: nhả tay thì giữ nguyên mức cuối cho tới khi dừng. Snap: nhả tay thì trượt về mức cũ, mặc định trong 250 ms. Khi dừng phát, On Stop quyết định phần còn lại: Event ghi tới điểm kế tiếp, Hold giữ mức cuối tới hết track, Return trở về mức cũ.",
+      "example": "Chỉ sửa một chỗ rồi muốn trở về như cũ: Snap.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3984,
+          "section": "Automation Controls"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Dời clip thì automation đi theo",
+      "term_en": "Automation Follows Edit",
+      "explanation": "Mặc định bật: dời clip thì đường automation trong đoạn đó đi theo. Chép clip cũng chép luôn. Tắt đi khi bạn thay clip mà muốn giữ đường, hoặc khi dán clip vào chỗ đã mix xong.",
+      "example": "Tiếng ô tô chạy từ trái sang phải: chép clip ra ba chỗ, pan đi theo cả ba.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3989,
+          "section": "Automation Follows Edit"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Pan đi theo người trên hình",
+      "term_en": "Audio Panning to Video",
+      "explanation": "IntelliTrack theo dõi một người hay một vật trong Viewer rồi tự ghi pan. Chọn track, quét đoạn, bật Tracker Controls, đặt khung lên vật, bấm Track. Phải quét một đoạn thì mới chạy. Chế độ tay thì Option-click trong Viewer tại từng thời điểm.",
+      "example": "Xe máy chạy ngang khung: tiếng máy chạy theo, không phải vẽ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3980,
+          "section": "Audio Panning to Video"
+        },
+        {
+          "source": "manual",
+          "page": 3981
+        },
+        {
+          "source": "manual",
+          "page": 3982
+        },
+        {
+          "source": "manual",
+          "page": 3983
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Track Group: kéo một, đi cả nhóm",
+      "term_en": "Track Groups",
+      "explanation": "Chọn vài track, right-click > Create Group, chọn những gì muốn dính với nhau: chỉnh sửa, fader, solo, mute, pan. Kéo một fader thì cả nhóm đi. Giữ Control-Shift trên Windows để tạm kéo riêng một fader. Bật tắt nhóm trong danh sách Groups.",
+      "example": "Sáu micro trống: gom một nhóm, kéo to nhỏ cả bộ mà vẫn giữ tỷ lệ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3996,
+          "section": "Editing with Track Groups"
+        },
+        {
+          "source": "manual",
+          "page": 3997
+        },
+        {
+          "source": "manual",
+          "page": 3998
+        },
+        {
+          "source": "manual",
+          "page": 3999
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Bật automation",
+      "action": "Bấm Toggle Automation. Ở track nhạc, chọn Fader trong menu đầu track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3974
+        },
+        {
+          "source": "manual",
+          "page": 3975
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Vẽ đoạn hạ nhạc",
+      "action": "Bấm W, quét đoạn có lời ở nửa trên, đưa chuột gần đường và kéo xuống 12 dB.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3978
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Làm mềm hai đầu",
+      "action": "Thêm điểm trước và sau đoạn đó khoảng nửa giây, kéo thành dốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3977
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Ghi khi nghe",
+      "action": "Mở thanh Automation: Write, Latch, Return, bật Fader. Phát và kéo fader.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3984
+        },
+        {
+          "source": "manual",
+          "page": 3985
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Chỉnh lại bằng Trim",
+      "action": "Đổi sang Trim và Snap, bấm nút automation arm trên kênh, phát lại và kéo nhẹ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3979
+        },
+        {
+          "source": "manual",
+          "page": 3980
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Tạo nhóm",
+      "action": "Chọn các track lời, right-click > Create Group, chọn Fader và Mute. Thử giữ Ctrl-Shift để kéo riêng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3997
+        },
+        {
+          "source": "manual",
+          "page": 3999
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Fairlight > Automation > Mix List lưu nhiều bản mix trong cùng một Timeline, gồm cả automation và đường đi tín hiệu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3993
+        }
+      ]
+    },
+    {
+      "text": "Bật Preview để thử fader thoải mái mà chưa ghi gì, ưng rồi mới Punch In.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3986
+        },
+        {
+          "source": "manual",
+          "page": 3987
+        }
+      ]
+    },
+    {
+      "text": "Mix cảnh khó nhất trước, lấy đó làm mốc. Automation nhiều điểm không có nghĩa là mix hay.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Kéo fader mà phát lại nó tự chạy về chỗ cũ.",
+      "why": "Track có automation và đang ở chế độ đọc.",
+      "fix": "Ghi đè bằng Write, hoặc dùng Trim để hạ cả đường.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3984
+        },
+        {
+          "source": "manual",
+          "page": 3988
+        }
+      ]
+    },
+    {
+      "mistake": "Dời clip xong thì chỗ khác bỗng to nhỏ lạ.",
+      "why": "Automation Follows Edit kéo đường đi theo clip.",
+      "fix": "Undo, tắt Follows Edit rồi dời lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3989
+        }
+      ]
+    },
+    {
+      "mistake": "Sửa một track mà track khác cũng bị cắt.",
+      "why": "Hai track cùng nhóm có bật Editing.",
+      "fix": "Tắt nhóm trong danh sách Groups trước khi sửa riêng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3996
+        },
+        {
+          "source": "manual",
+          "page": 3998
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Write và Trim khác nhau ở đâu?",
+      "brief": "Đường automation có sẵn hình dáng. Kéo fader khi phát, chọn Write hoặc Trim. Đường mới vẽ đè lên đường cũ màu xám.",
+      "alt": "Thấy Write xóa hình dáng còn Trim giữ hình dáng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3984
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Nhả tay rồi dừng",
+      "brief": "Đường cũ, đoạn chạm fader, điểm nhả, điểm dừng. Chọn Latch hoặc Snap, và On Stop: Event, Hold, Return. Đường kết quả đổi theo.",
+      "alt": "So sánh các kiểu nhả tay và dừng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3984
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Kéo một fader trong nhóm",
+      "brief": "Năm fader, ba cái trong nhóm. Kéo bằng thanh, bật tắt nhóm, và nút giữ tạm tách. Cho thấy khoảng cách giữa các fader được giữ.",
+      "alt": "Hiểu Track Group và phím tạm tách nhóm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3996
+        },
+        {
+          "source": "manual",
+          "page": 3999
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Xem clip hay xem automation",
+      "mac": "F4",
+      "windows": "F4",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3977
+        }
+      ]
+    },
+    {
+      "action": "Thêm điểm",
+      "mac": "Option-click",
+      "windows": "Alt-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3977
+        }
+      ]
+    },
+    {
+      "action": "Xóa điểm",
+      "mac": "Command-Option-click",
+      "windows": "Ctrl-Alt-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3977
+        }
+      ]
+    },
+    {
+      "action": "Tạm kéo riêng trong nhóm",
+      "mac": "Command-Shift",
+      "windows": "Ctrl-Shift",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3999
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy 1 phút có lời và nhạc. Lần một vẽ đường hạ nhạc bằng chuột. Lần hai ghi bằng tay khi nghe. Lưu hai bản trong Mix List và so.",
+    "hint": "Hạ nhạc trước lời khoảng nửa giây, trả lại chậm hơn.",
+    "self_check": [
+      "Không nghe thấy lúc nhạc bắt đầu hạ",
+      "Lời rõ mà nhạc vẫn còn",
+      "Biết đường nào ở clip, đường nào ở track"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Đường đã đẹp, chỉ cần cả đoạn nhỏ hơn 2 dB. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write"
+        },
+        {
+          "id": "b",
+          "text": "Latch"
+        },
+        {
+          "id": "c",
+          "text": "Trim"
+        },
+        {
+          "id": "d",
+          "text": "Erase"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Trim cộng trừ mà giữ hình dáng.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3984
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Chế độ nào tự trượt về mức cũ khi nhả tay?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snap"
+        },
+        {
+          "id": "b",
+          "text": "Latch"
+        },
+        {
+          "id": "c",
+          "text": "Hold"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Thời gian trượt đặt trong Preferences, mặc định 250 ms.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3984
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Audio Panning to Video bấm Track không chạy. Thiếu gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plugin"
+        },
+        {
+          "id": "b",
+          "text": "Stereo track"
+        },
+        {
+          "id": "c",
+          "text": "Preview"
+        },
+        {
+          "id": "d",
+          "text": "Chưa quét một đoạn trên Timeline"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Tự theo dõi chỉ chạy khi có vùng chọn.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3981
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn kéo riêng một fader trong nhóm mà không tắt nhóm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhấp đúp"
+        },
+        {
+          "id": "b",
+          "text": "Giữ Ctrl-Shift khi kéo"
+        },
+        {
+          "id": "c",
+          "text": "Bấm Solo"
+        },
+        {
+          "id": "d",
+          "text": "Không làm được"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Đó là phím tạm tách nhóm.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3999
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m10-05",
+    "m10-02",
+    "m10-07",
+    "m10-03",
+    "m10-08"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c2",
+    "H04": "c7",
+    "H05": "c3",
+    "H06": "c4",
+    "H07": "c3",
+    "H08": "c2,s1",
+    "H09": "c3",
+    "H10": "c3",
+    "H11": "c3,s2,s3",
+    "H12": "c4,s5",
+    "H13": "c7",
+    "H14": "c7",
+    "H15": "c7",
+    "H16": "c4",
+    "H17": "c4,c5",
+    "H18": "s4",
+    "H19": "s4",
+    "H20": "s4",
+    "H21": "skip: Đã đưa vào pro_tips",
+    "H22": "skip: Active Range giới hạn vùng ghi, tra khi cần",
+    "H23": "c2",
+    "H24": "c2",
+    "H25": "c2",
+    "H26": "c4",
+    "H27": "c6",
+    "H28": "c3",
+    "H29": "c3",
+    "H30": "skip: Xóa hết automation bằng right-click đầu track",
+    "H31": "skip: Lệnh Punch In, Punch Out, tra khi cần",
+    "H32": "skip: Chép automation theo đoạn, tra khi cần",
+    "H33": "skip: Đã đưa vào pro_tips",
+    "H34": "c4",
+    "H35": "c8",
+    "H36": "c8",
+    "H37": "c8,s6",
+    "H38": "c8"
+  },
+  "review_status": "draft"
+}

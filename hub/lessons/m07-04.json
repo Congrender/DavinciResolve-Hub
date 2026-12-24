@@ -1,0 +1,645 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-04",
+  "module_id": "m07",
+  "title_vi": "RGB Mixer, ColorSlice và Color Warper",
+  "title_en": "RGB Mixer, ColorSlice & Color Warper",
+  "level": "nang_cao",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3183,
+      "end": 3188
+    },
+    {
+      "source": "manual",
+      "start": 3209,
+      "end": 3237
+    }
+  ],
+  "summary": "Ba công cụ đổi màu theo ba cách nghĩ khác nhau. RGB Mixer trộn kênh, ColorSlice chỉnh từng họ màu theo kiểu phim nhựa, Color Warper kéo một màu sang chỗ khác. Bài này giúp bạn biết khi nào lấy công cụ nào.",
+  "objectives": [
+    "Làm hình đen trắng có chủ đích bằng RGB Mixer",
+    "Làm màu đậm mà không chói bằng ColorSlice",
+    "Đổi một màu mà giữ yên màu da bằng Color Warper",
+    "Chọn đúng công cụ cho từng việc"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "RGB Mixer: trộn kênh màu",
+      "term_en": "RGB Mixer",
+      "explanation": "Mỗi kênh ra là tổng của ba kênh vào. Bình thường kênh đỏ lấy 100% đỏ. Bạn có thể cho thêm một phần xanh lá vào đỏ, hoặc trừ bớt, từ -2 tới +2. Preserve Luminance giữ độ sáng chung khi bạn trộn. Ba nút Swap đổi chỗ hai kênh, dùng khi file bị lộn kênh.",
+      "example": "Cỏ quá xanh: bớt xanh lá trong kênh xanh lá, thêm chút đỏ, cỏ ngả vàng nắng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3184,
+          "section": "Introduction to the RGB Mixer Palette"
+        },
+        {
+          "source": "manual",
+          "page": 3186
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đen trắng có ý đồ",
+      "term_en": "Monochrome",
+      "explanation": "Bật Monochrome, còn lại ba thanh: đỏ, xanh lá, xanh dương góp bao nhiêu vào hình xám. Mặc định 21, 71, 7 giống cách mắt nhìn và cho kết quả y như kéo Saturation về 0. Tăng đỏ thì da sáng mịn, trời sẫm lại. Tăng xanh dương thì da tối và gồ ghề.",
+      "analogy": "Như gắn kính lọc đỏ trước ống kính khi chụp phim đen trắng.",
+      "example": "Chân dung: đỏ 60, xanh lá 40, xanh dương 0. Tàn nhang mờ đi, mây nổi trên trời đậm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3187,
+          "section": "Using the RGB Mixer in Monochrome Mode"
+        },
+        {
+          "source": "manual",
+          "page": 3188
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "ColorSlice: bảy họ màu",
+      "term_en": "ColorSlice",
+      "explanation": "Chia màu thành bảy lát: đỏ, vàng, xanh lá, xanh lơ, xanh dương, hồng tím và một lát riêng cho da. Các lát hòa vào nhau nên không lấm tấm như Qualifier. Mỗi lát có Center để dời tâm chọn, rồi Hue, Density và Saturation. Lát này lỡ dính vật khác thì kéo lại ở lát bên cạnh.",
+      "example": "Lát Skin làm da ấm nhưng dính cả đồi cát. Sang lát Yellow, giảm Saturation để trả đồi về như cũ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3210,
+          "section": "ColorSlice"
+        },
+        {
+          "source": "manual",
+          "page": 3211
+        },
+        {
+          "source": "manual",
+          "page": 3212
+        },
+        {
+          "source": "manual",
+          "page": 3213
+        },
+        {
+          "source": "manual",
+          "page": 3214
+        },
+        {
+          "source": "manual",
+          "page": 3215
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Density và màu kiểu trừ",
+      "term_en": "Density, subtractive saturation",
+      "explanation": "Saturation thường làm màu vừa đậm vừa sáng, trông như đèn neon. ColorSlice làm đậm theo kiểu mực và phim nhựa: càng đậm càng tối đi một chút. Density giảm độ sáng của những màu vốn đã đậm. Kết quả là đỏ sâu, xanh sâu, không chói. Hàng Global chỉnh Density và Saturation cho cả hình.",
+      "example": "Áo đỏ cần đậm hơn: Saturation thường cho đỏ chói. Lát Red tăng Density cho đỏ rượu vang.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3210,
+          "section": "ColorSlice"
+        },
+        {
+          "source": "manual",
+          "page": 3211
+        },
+        {
+          "source": "manual",
+          "page": 3212
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Color Warper: kéo màu này sang màu kia",
+      "term_en": "Hue-Saturation grid",
+      "explanation": "Lưới tròn đặt trên vectorscope. Mỗi chấm giữ một màu: xoay quanh tâm là đổi sắc, kéo ra ngoài là đậm hơn, vào tâm là nhạt đi. Trực quan nhất là bấm vào màu ngay trong Viewer, giữ chuột và kéo. Option-click một chấm để xem nó tác động lên chỗ nào.",
+      "example": "Bấm vào thảm cỏ trong Viewer, kéo về phía vàng: cỏ đổi mùa mà trời đứng yên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3221,
+          "section": "Hue-Saturation / Chroma-Luma Mode"
+        },
+        {
+          "source": "manual",
+          "page": 3224
+        },
+        {
+          "source": "manual",
+          "page": 3227
+        },
+        {
+          "source": "manual",
+          "page": 3231
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Khóa những màu không muốn đổi",
+      "term_en": "Pin, lock",
+      "explanation": "Chấm trắng thì co giãn theo chấm bên cạnh. Chấm viền đen là đã khóa, đứng yên. Command-Shift-click vào da trong Viewer để khóa màu da trước, rồi mới kéo màu khác. Tâm lưới khóa sẵn để xám vẫn là xám. Chấm nào bạn đã kéo thì tự khóa lại. Right-click vào chấm để trả về chỗ cũ.",
+      "example": "Khóa da, khóa áo trắng, rồi kéo tường vàng sang xanh. Người vẫn hồng hào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3225,
+          "section": "Using the Grid Controls to Manipulate Color"
+        },
+        {
+          "source": "manual",
+          "page": 3226
+        },
+        {
+          "source": "manual",
+          "page": 3228
+        },
+        {
+          "source": "manual",
+          "page": 3229
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Lưới thưa hay lưới dày?",
+      "term_en": "Grid resolution, Auto Lock",
+      "explanation": "Lưới 6x6 mặc định đổi cả mảng màu lớn, mượt và an toàn. Lưới dày cho phép chỉnh rất hẹp nhưng dễ vỡ hình với video 8-bit nén mạnh. Bắt đầu bằng lưới thưa. Auto Lock tự khóa một viền quanh chấm bạn kéo. Lưới Chroma-Luma là bản kéo sắc và độ sáng cùng lúc.",
+      "example": "Clip điện thoại H.264 8-bit: để 6x6. Clip ProRes 4444: tăng lên 12x8 để chỉ đổi màu son môi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3229,
+          "section": "Grid Resolution Affects The Specificity and Quality of Adjustments"
+        },
+        {
+          "source": "manual",
+          "page": 3233
+        },
+        {
+          "source": "manual",
+          "page": 3237
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chroma Warp: vẽ mũi tên trên bản đồ màu",
+      "term_en": "Chroma Warp",
+      "explanation": "Chế độ thứ hai của Color Warper; mỗi node chỉ dùng được một trong hai. Vẽ từ màu gốc, chấm xanh, tới màu mới, chấm cam. Normal kéo theo cả dải màu ở giữa, hợp cho trời, cỏ. Point to Point chỉ đổi đúng màu đó, hợp để đổi áo xanh thành vàng. Đặt Pin Point vào tâm trắng để xám không bị ám.",
+      "example": "Áo xanh dương thành vàng: Point to Point, thả Pin Point lên màu da trước.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3217,
+          "section": "Chroma Warp"
+        },
+        {
+          "source": "manual",
+          "page": 3218
+        },
+        {
+          "source": "manual",
+          "page": 3219
+        },
+        {
+          "source": "manual",
+          "page": 3220
+        },
+        {
+          "source": "manual",
+          "page": 3221
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Làm ba bản đen trắng",
+      "action": "Mở RGB Mixer, bật Monochrome. Thử đỏ cao, xanh lá cao, xanh dương cao. Lưu still mỗi bản để so.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3187
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Trời sâu hơn bằng ColorSlice",
+      "action": "Thêm node, mở ColorSlice, bật Highlight, chỉnh Center của Cyan cho trời hiện rõ. Tắt Highlight, tăng Density.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3212
+        },
+        {
+          "source": "manual",
+          "page": 3213
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Khóa da trong Color Warper",
+      "action": "Thêm node, mở Color Warper. Command-Shift-click vào má nhân vật trong Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3228
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kéo một màu",
+      "action": "Bấm vào cỏ hoặc tường trong Viewer, giữ và kéo. Xem mũi tên trên lưới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3227
+        },
+        {
+          "source": "manual",
+          "page": 3228
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Kiểm vùng tác động",
+      "action": "Option-click vào chấm vừa kéo để xem chỗ nào bị đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3227
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Auto Normalize ở từng kênh của RGB Mixer: sửa một thanh thì hai thanh kia tự bù, hình không ám cả mảng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3184
+        },
+        {
+          "source": "manual",
+          "page": 3185
+        }
+      ]
+    },
+    {
+      "text": "Kéo chấm giữa của lưới Hue-Saturation để đổi điểm trắng. Mọi màu khác nghiêng theo, một cách nhanh để thử look.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3227
+        }
+      ]
+    },
+    {
+      "text": "Đổi màu đồ vật xong thì xem lại ở cảnh có da người. Mắt tha thứ cho cái áo lệch màu, không tha cho khuôn mặt.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Hình xuất hiện sọc và vỡ mảng sau khi dùng Color Warper.",
+      "why": "Lưới quá dày cho footage 8-bit nén mạnh, hoặc kéo quá xa.",
+      "fix": "Đổi về lưới 6x6 và kéo ít lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3229
+        }
+      ]
+    },
+    {
+      "mistake": "Đổi màu cỏ thì tóc và da cũng ngả theo.",
+      "why": "Chưa khóa các màu ở gần.",
+      "fix": "Khóa da và tóc trước khi kéo, hoặc bật Auto Lock.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3228
+        },
+        {
+          "source": "manual",
+          "page": 3233
+        }
+      ]
+    },
+    {
+      "mistake": "Vừa dùng lưới vừa dùng Chroma Warp trong một node mà chỉ một cái chạy.",
+      "why": "Mỗi node chỉ nhận một chế độ.",
+      "fix": "Tách ra hai node.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3217
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Ba thanh, nhiều bức đen trắng",
+      "brief": "Cảnh có trời, da, áo xanh, biển đỏ. Ba thanh Red, Green, Blue và nút chọn nhanh: chuẩn, kính lọc đỏ, kính lọc xanh lá, chỉ xanh dương. Nhận xét da, trời, biển sáng hay tối.",
+      "alt": "Trộn ba kênh thành hình đen trắng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3187
+        },
+        {
+          "source": "manual",
+          "page": 3188
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đậm mà không chói",
+      "brief": "Hai hình cùng mức tăng: trái dùng Saturation thường, phải dùng kiểu trừ của ColorSlice. Thanh kéo mức đậm. Hiện độ sáng của biển đỏ ở hai bên.",
+      "alt": "So sánh Saturation cộng và Saturation trừ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3210
+        },
+        {
+          "source": "manual",
+          "page": 3211
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Kéo màu, khóa da",
+      "brief": "Nút chọn màu cần kéo: trời, áo, biển đỏ. Thanh kéo góc sắc và độ đậm. Nút khóa da. Khi không khóa, da bị kéo theo nếu nằm gần. Lưới tròn nhỏ hiện mũi tên.",
+      "alt": "Mô phỏng kéo một màu trên lưới và khóa màu da.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3224
+        },
+        {
+          "source": "manual",
+          "page": 3228
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Khóa màu ngay trong Viewer",
+      "mac": "Command-Shift-click",
+      "windows": "Ctrl-Shift-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3228
+        }
+      ]
+    },
+    {
+      "action": "Xem vùng tác động của một chấm",
+      "mac": "Option-click giữ",
+      "windows": "Alt-click giữ",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3227
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Từ một cảnh có người và cây cối, làm hai bản: một bản đen trắng da mịn trời sẫm, một bản mùa thu với cỏ cây ngả vàng mà da không đổi.",
+    "hint": "Khóa da trước khi kéo màu cây.",
+    "self_check": [
+      "Bản đen trắng khác với kéo Saturation về 0",
+      "So trước sau, da ở bản mùa thu không đổi",
+      "Trời không có sọc"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Muốn da sáng mịn trong ảnh đen trắng, tăng thanh nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Red"
+        },
+        {
+          "id": "b",
+          "text": "Blue"
+        },
+        {
+          "id": "c",
+          "text": "Green và Blue"
+        },
+        {
+          "id": "d",
+          "text": "Không thanh nào"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Da chứa nhiều đỏ, nên tăng Red làm da sáng lên.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3187
+        },
+        {
+          "source": "manual",
+          "page": 3188
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vì sao ColorSlice cho màu giống phim nhựa hơn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vì thêm hạt"
+        },
+        {
+          "id": "b",
+          "text": "Vì giảm độ phân giải"
+        },
+        {
+          "id": "c",
+          "text": "Vì màu càng đậm càng tối đi"
+        },
+        {
+          "id": "d",
+          "text": "Vì chỉ có bảy màu"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Đó là cách mực và phim nhựa tạo màu, gọi là kiểu trừ.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3210
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Trong Color Warper, chấm trắng viền đen nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đang được chọn"
+        },
+        {
+          "id": "b",
+          "text": "Bị lỗi"
+        },
+        {
+          "id": "c",
+          "text": "Đã xóa"
+        },
+        {
+          "id": "d",
+          "text": "Đã khóa, không tự di chuyển"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chấm cam là đang chọn, chấm trắng không viền là tự co giãn.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3225
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Đổi áo xanh dương thành vàng mà không động tới màu ở giữa. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chroma Warp Normal"
+        },
+        {
+          "id": "b",
+          "text": "Chroma Warp Point to Point"
+        },
+        {
+          "id": "c",
+          "text": "RGB Mixer Swap"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Point to Point nhảy thẳng tới màu đích, không kéo dải ở giữa.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3219
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-06",
+    "m06-07",
+    "m07-06",
+    "m07-08",
+    "m07-11"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "skip: Nút reset",
+    "H04": "c1",
+    "H05": "c2,s1",
+    "H06": "c3,c4",
+    "H07": "c3",
+    "H08": "c4",
+    "H09": "c3,s2",
+    "H10": "c5,c8",
+    "H11": "c8",
+    "H12": "c8",
+    "H13": "c8",
+    "H14": "c8",
+    "H15": "c8",
+    "H16": "c8",
+    "H17": "c5",
+    "H18": "skip: Mở palette thành cửa sổ lớn, tự thấy khi dùng",
+    "H19": "c6",
+    "H20": "c5,s5",
+    "H21": "c5,c6,s3,s4",
+    "H22": "c6",
+    "H23": "c7",
+    "H24": "skip: Đổi HSV, HSL, HSY, HSP là để thử khi lưới khó chọn",
+    "H25": "c5",
+    "H26": "skip: Các nút chọn nhiều chấm, để người dùng nâng cao",
+    "H27": "skip: Các nút chọn nhiều chấm, để người dùng nâng cao",
+    "H28": "skip: Các nút chọn nhiều chấm, để người dùng nâng cao",
+    "H29": "c7",
+    "H30": "skip: Nới lỏng thay đổi, tự thấy khi dùng",
+    "H31": "c7",
+    "H32": "skip: Công cụ riêng của Chroma-Luma, để người dùng nâng cao",
+    "H33": "skip: Công cụ riêng của Chroma-Luma, để người dùng nâng cao",
+    "H34": "skip: Công cụ riêng của Chroma-Luma, để người dùng nâng cao",
+    "H35": "skip: Công cụ riêng của Chroma-Luma, để người dùng nâng cao",
+    "H36": "c7",
+    "H37": "skip: Nới lỏng thay đổi, tự thấy khi dùng"
+  },
+  "review_status": "draft"
+}

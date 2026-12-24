@@ -1,0 +1,716 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m12-01",
+  "module_id": "m12",
+  "title_vi": "Proxy, Optimized Media và Render Cache",
+  "title_en": "Improving Performance",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 191,
+      "end": 218
+    }
+  ],
+  "summary": "Phát giật không có nghĩa là phải mua máy mới. Resolve có bốn cách làm nhẹ, mỗi cách chữa một bệnh khác nhau. Bài này dạy tìm đúng nguyên nhân, chọn đúng cách, và bảo đảm bản xuất cuối vẫn dùng footage gốc.",
+  "objectives": [
+    "Đọc chỉ báo FPS và GPU để biết vì sao phát chậm",
+    "Phân biệt Proxy Media, Optimized Media, Render Cache và Timeline Proxy",
+    "Tạo proxy và chuyển qua lại với bản gốc",
+    "Dùng Smart Cache và User Cache đúng lúc",
+    "Dọn cache mà không xóa nhầm footage"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Máy có đang đuối không?",
+      "term_en": "GPU status, FPS",
+      "explanation": "Trên thanh tiêu đề Viewer có đồng hồ GPU và số khung mỗi giây. Xanh là còn dư sức. Đỏ là phát chậm hơn tốc độ thật. Mặc định Resolve giữ tiếng liền và bỏ bớt khung hình. Bật Show All Video Frames thì ngược lại: đủ mọi khung nhưng chậm và tiếng bị vỡ, hợp khi soi hiệu ứng.",
+      "example": "Clip 25 fps mà số hiện 14 màu đỏ: bạn đang thấy khoảng nửa số khung, đừng vội chê nhịp dựng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 194,
+          "section": "Understanding the GPU Status Display"
+        },
+        {
+          "source": "manual",
+          "page": 194,
+          "section": "Prioritizing Audio or Video Playback in the Edit Page"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Nặng ở đâu?",
+      "term_en": "Decode or effects",
+      "explanation": "Có hai kiểu nặng. Footage nặng: giải nén H.264, H.265, raw hay 8K đã mệt, chưa có hiệu ứng nào cũng giật. Hiệu ứng nặng: clip gốc phát mượt, thêm khử nhiễu hay Fusion vào mới giật. Thử nhanh: bấm Shift-D để tắt màu. Vẫn giật thì do footage hoặc hiệu ứng ở Edit; hết giật thì do phần màu.",
+      "analogy": "Bếp ra món chậm: do nguyên liệu khó sơ chế hay do món cầu kỳ? Hai cách chữa khác nhau.",
+      "example": "Clip H.265 10-bit từ máy ảnh giật ngay trong Source Viewer. Đó là bệnh footage, Render Cache không giúp được ở chỗ này.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 197,
+          "section": "Optimized Media Improves Overall Performance"
+        },
+        {
+          "source": "manual",
+          "page": 196
+        },
+        {
+          "source": "manual",
+          "page": 217,
+          "section": "Which Playback Optimization Method Should I Use?"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Cách nhanh nhất: hạ độ phân giải tạm",
+      "term_en": "Timeline Proxy Resolution",
+      "explanation": "Vào Playback > Timeline Proxy Resolution, chọn Half hoặc Quarter. Resolve tính hình nhỏ hơn ngay khi phát, không tạo file nào và không phải chờ. Hợp khi Timeline chỉ chậm chút ít. Tên giống Proxy Media nhưng là hai thứ không liên quan. Với footage raw thì hạ Decode Quality trong Camera Raw của Project Settings mới có tác dụng.",
+      "example": "Timeline 4K chạy 20 trên 25 fps: chọn Half, chạy đủ 25, hình hơi mềm trong lúc làm việc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 195,
+          "section": "Timeline Proxy Mode Improves Effects Performance"
+        },
+        {
+          "source": "manual",
+          "page": 196
+        },
+        {
+          "source": "manual",
+          "page": 216
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Proxy Media: bản nhẹ mang đi được",
+      "term_en": "Proxy Media",
+      "explanation": "Chọn clip trong Media Pool, right-click, chọn Generate Proxy Media. Resolve tạo file riêng, nhẹ hơn, nối với bản gốc. Vì là file thật nên chép sang laptop được, gửi qua mạng được, phần mềm khác tạo cũng được, miễn là trùng tên, timecode và frame rate. Đây là lựa chọn mặc định tốt cho phần lớn dự án.",
+      "example": "Footage 2 TB ở văn phòng. Tạo proxy 60 GB, mang về dựng ở nhà, tới văn phòng nối lại bản gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 207,
+          "section": "Using Proxy Media"
+        },
+        {
+          "source": "manual",
+          "page": 208
+        },
+        {
+          "source": "manual",
+          "page": 212
+        },
+        {
+          "source": "manual",
+          "page": 216
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Đang xem bản nào?",
+      "term_en": "Proxy Handling",
+      "explanation": "Playback > Proxy Handling có ba lựa chọn: Prefer Proxies ưu tiên bản nhẹ, Prefer Camera Originals ưu tiên bản gốc, Disable All Proxies tắt hẳn. Góc clip có biểu tượng cho biết đang dùng bản nào: PXY là proxy, HQ là gốc. Vạch tím trên Timeline nghĩa là bản gốc đang thiếu, chỉ còn proxy.",
+      "example": "Dựng bằng Prefer Proxies. Trước khi chỉnh màu, đổi sang Prefer Camera Originals để thấy đúng chi tiết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 209,
+          "section": "Proxy Handling Display"
+        },
+        {
+          "source": "manual",
+          "page": 214,
+          "section": "Switching Between Proxy Media and Original Media"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Chọn cỡ và định dạng proxy",
+      "term_en": "Proxy Media Resolution, Format",
+      "explanation": "Trong Project Settings > Master Settings, mục Optimized Media and Render Cache. Resolution để Choose Automatically: chỉ clip lớn hơn Timeline mới bị thu nhỏ. Format: ProRes hoặc DNxHR nếu ưu tiên phát mượt; H.264 hoặc H.265 nếu ưu tiên file nhỏ để gửi qua mạng. Blackmagic Proxy Generator là ứng dụng riêng, canh một thư mục và tự tạo proxy khi có file mới.",
+      "example": "Dựng trên laptop: ProRes Proxy, Half. Gửi cho người dựng ở tỉnh khác: H.265, Quarter.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 208,
+          "section": "Creating and Using Proxy Media"
+        },
+        {
+          "source": "manual",
+          "page": 209,
+          "section": "Creating Proxy Files with the Blackmagic Proxy Generator"
+        },
+        {
+          "source": "manual",
+          "page": 215
+        },
+        {
+          "source": "manual",
+          "page": 199
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Optimized Media: bản nhẹ dùng tại chỗ",
+      "term_en": "Optimized Media",
+      "explanation": "Cũng là bản nhẹ của footage, nhưng Resolve tự giữ trong thư mục cache, bạn không mang đi được và không kèm trong Archive. Bù lại không phải lo quản lý file. Đổi thông số Camera Raw thì bản này bị bỏ, phải tạo lại. Nếu chỉ làm trên một máy thì dùng được; nếu có khả năng đổi máy, chọn Proxy Media.",
+      "example": "Một máy bàn, footage raw, không giao cho ai: Generate Optimized Media cho các clip raw là đủ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 197,
+          "section": "Creating Optimized Media"
+        },
+        {
+          "source": "manual",
+          "page": 198
+        },
+        {
+          "source": "manual",
+          "page": 199
+        },
+        {
+          "source": "manual",
+          "page": 216
+        },
+        {
+          "source": "manual",
+          "page": 217
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Render Cache: dành cho hiệu ứng",
+      "term_en": "Render Cache, Smart, User",
+      "explanation": "Resolve tính sẵn đoạn nặng rồi phát lại bản đã tính. Vạch đỏ trên thước là đang chờ, xanh dương là đã xong. Smart tự chọn mọi thứ nặng: H.264, raw, khử nhiễu, Fusion, transition. User chỉ làm những gì bạn đánh dấu, cộng Fusion theo mặc định. Sửa clip thì phần đó phải tính lại. Resolve cũng tự tính khi bạn ngừng tay vài giây.",
+      "analogy": "Nấu sẵn món khó rồi cất tủ. Đổi công thức thì phải nấu lại.",
+      "example": "Khử nhiễu làm clip chỉ còn 5 fps. Bật Smart, đi pha cà phê, quay lại vạch đã xanh và phát mượt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 200,
+          "section": "Using the Smart or User Cache Improves Effects Performance"
+        },
+        {
+          "source": "manual",
+          "page": 203,
+          "section": "When Caching Happens"
+        },
+        {
+          "source": "manual",
+          "page": 204
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Cache từng phần",
+      "term_en": "Fusion Output, Node Cache, Color Output",
+      "explanation": "Resolve chia cache thành nhiều tầng để bạn sửa phần sau mà không phải tính lại phần trước. Render Cache Fusion Output lưu clip trước khi vào Color. Node Cache lưu tới một node: đặt khử nhiễu ở node đầu, cache nó, rồi chỉnh các node sau thoải mái. Render Cache Color Output lưu cả grade; hợp khi màu đã xong và bạn quay lại dựng.",
+      "example": "Node 1 khử nhiễu, right-click, Node Cache > On. Chỉnh node 2 tới 5 không phải chờ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 201,
+          "section": "How Cached Media Is Organized"
+        },
+        {
+          "source": "manual",
+          "page": 202
+        },
+        {
+          "source": "manual",
+          "page": 205
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Chỗ chứa, định dạng và dọn dẹp",
+      "term_en": "Cache files location, Render Cache Format",
+      "explanation": "Cache nằm ở ổ đầu tiên trong Media Storage; nếu không đặt thì nằm trên ổ hệ thống và làm đầy nó. Hãy chọn ổ lớn và nhanh nhất. Làm HDR hoặc có vùng sáng mạnh thì chọn ProRes 4444, DNxHR 444 hoặc 16-bit float để không bị cắt vùng sáng. Dọn bằng Playback > Delete Render Cache > Unused. Manage Render Cache cho thấy mọi project, nhưng xóa ở đó không có cảnh báo và không undo được.",
+      "example": "Ổ C còn 4 GB dù project nhỏ. Mở Manage Render Cache, thấy phim năm ngoái chiếm 300 GB.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 202,
+          "section": "Choosing a Cache Format and Location"
+        },
+        {
+          "source": "manual",
+          "page": 203
+        },
+        {
+          "source": "manual",
+          "page": 206
+        },
+        {
+          "source": "manual",
+          "page": 207
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đo trước",
+      "action": "Phát một đoạn giật và nhìn số FPS trên Viewer. Bấm Shift-D để tắt màu rồi phát lại, so hai con số.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 194
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt chỗ chứa",
+      "action": "Bấm Shift-9, mở Master Settings, xem Proxy generation location và Cache files location. Đổi sang ổ nhanh, còn nhiều chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 208
+        },
+        {
+          "source": "manual",
+          "page": 203
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo proxy",
+      "action": "Chọn vài clip nặng trong Media Pool, right-click, chọn Generate Proxy Media và chờ xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 208
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đổi qua lại",
+      "action": "Vào Playback > Proxy Handling, chọn Prefer Proxies rồi Prefer Camera Originals. Nhìn biểu tượng ở góc clip và số FPS đổi theo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 209
+        },
+        {
+          "source": "manual",
+          "page": 214
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Bật Smart Cache",
+      "action": "Bấm Option-R tới khi menu Playback > Render Cache ở Smart. Phát qua đoạn vạch đỏ, đợi thành xanh dương rồi phát lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 201
+        },
+        {
+          "source": "manual",
+          "page": 203
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Dọn dẹp",
+      "action": "Chọn Playback > Delete Render Cache > Unused.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 206
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Mặc định, Deliver luôn quay về footage gốc dù bạn đang dựng bằng proxy. Chỉ khi tích Use proxy media thì bản xuất mới lấy proxy.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 214
+        }
+      ]
+    },
+    {
+      "text": "Khi xuất Archive, tích Proxy Media và bỏ Media Files để có một gói nhỏ mang sang máy khác.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 214
+        },
+        {
+          "source": "manual",
+          "page": 215
+        }
+      ]
+    },
+    {
+      "text": "Bật Delete cache older than trong Preferences > User > Cache Management để Resolve tự dọn cache cũ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 207
+        }
+      ]
+    },
+    {
+      "text": "Tạo proxy ngay tối ngày quay, trước khi dựng. Tạo giữa chừng thì vừa phải chờ vừa mất mạch.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Bật Timeline Proxy Resolution mà footage raw vẫn giật.",
+      "why": "Máy mệt vì giải mã raw, không phải vì kích thước Timeline.",
+      "fix": "Hạ Decode Quality trong Camera Raw, hoặc tạo Proxy Media.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 196
+        }
+      ]
+    },
+    {
+      "mistake": "Chép project sang máy khác thì Optimized Media biến mất.",
+      "why": "Optimized Media không đi kèm khi chuyển máy hoặc Archive.",
+      "fix": "Dùng Proxy Media cho việc cần mang đi.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 199
+        },
+        {
+          "source": "manual",
+          "page": 216
+        }
+      ]
+    },
+    {
+      "mistake": "Vùng trời sáng bị trắng trơn sau khi bật cache.",
+      "why": "Định dạng cache không giữ được phần vượt mức trắng.",
+      "fix": "Đổi Render Cache Format sang ProRes 4444, DNxHR 444 hoặc 16-bit float.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 202
+        },
+        {
+          "source": "manual",
+          "page": 203
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bệnh nào, thuốc nấy",
+      "brief": "Ba câu hỏi bấm chọn: giật ngay với clip gốc hay chỉ khi có hiệu ứng, chậm ít hay nhiều, có cần mang sang máy khác không. Kết quả là cách nên dùng, vì sao, và chỗ bấm trong menu.",
+      "alt": "Công cụ chọn cách tối ưu phù hợp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 217
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Smart hay User?",
+      "brief": "Timeline có clip nhẹ, clip H.264, clip có khử nhiễu, clip Fusion và một transition. Nút chọn Off, User, Smart. Vạch trên thước đỏ hoặc xanh dương theo từng chế độ. Nút phát để tính cache, nút sửa clip làm vạch đỏ lại, và nút đánh dấu clip khử nhiễu cho User Cache.",
+      "alt": "Mô phỏng vạch cache trên thước thời gian.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 203
+        },
+        {
+          "source": "manual",
+          "page": 204
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đổi Render Cache Off, Smart, User",
+      "mac": "Option-R",
+      "windows": "Alt-R",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 201
+        }
+      ]
+    },
+    {
+      "action": "Tắt bật toàn bộ grade để thử",
+      "mac": "Shift-D",
+      "windows": "Shift-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 194
+        }
+      ]
+    },
+    {
+      "action": "Mở Project Settings",
+      "mac": "Shift-9",
+      "windows": "Shift-9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 208
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy ba clip H.265 hoặc clip nặng nhất bạn có. Ghi lại FPS khi phát bản gốc, khi phát proxy, và khi thêm khử nhiễu có Smart Cache. Sau đó xuất thử và kiểm bản xuất dùng footage gốc.",
+    "hint": "Xem ô Use proxy media trong Advanced Settings của Deliver phải để trống.",
+    "self_check": [
+      "Bạn nói được clip chậm vì footage hay vì hiệu ứng",
+      "Biểu tượng PXY và HQ đổi khi đổi Proxy Handling",
+      "Biết thư mục cache và proxy nằm ở ổ nào"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Footage phát giật ngay trong Source Viewer, và bạn sẽ dựng tiếp trên laptop. Chọn gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Render Cache Smart"
+        },
+        {
+          "id": "b",
+          "text": "Proxy Media"
+        },
+        {
+          "id": "c",
+          "text": "Optimized Media"
+        },
+        {
+          "id": "d",
+          "text": "Show All Video Frames"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Proxy chữa footage nặng và là file riêng mang đi được.",
+      "concept_ids": [
+        "c2",
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 217
+        },
+        {
+          "source": "manual",
+          "page": 216
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vạch đỏ dưới thước thời gian nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clip bị lỗi"
+        },
+        {
+          "id": "b",
+          "text": "Thiếu bản gốc"
+        },
+        {
+          "id": "c",
+          "text": "Đã cache xong"
+        },
+        {
+          "id": "d",
+          "text": "Đang chờ cache"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Đỏ là chờ, xanh dương là đã xong. Thiếu bản gốc là vạch tím.",
+      "concept_ids": [
+        "c8",
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 203
+        },
+        {
+          "source": "manual",
+          "page": 214
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bạn dựng bằng proxy. Xuất bản cuối cần làm gì để dùng bản gốc?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Không cần làm gì, miễn là không tích Use proxy media"
+        },
+        {
+          "id": "b",
+          "text": "Xóa hết proxy"
+        },
+        {
+          "id": "c",
+          "text": "Tắt Render Cache"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Deliver mặc định quay về bản gốc.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 214
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Khử nhiễu ở node 1 làm chậm khi chỉnh node 4. Cách gọn nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hạ Timeline xuống 720p"
+        },
+        {
+          "id": "b",
+          "text": "Tạo Optimized Media"
+        },
+        {
+          "id": "c",
+          "text": "Đặt Node Cache cho node 1"
+        },
+        {
+          "id": "d",
+          "text": "Xóa node 1"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Các node sau được chỉnh mà không phải tính lại phần đã cache.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 202
+        },
+        {
+          "source": "manual",
+          "page": 205
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-01",
+    "m06-04",
+    "m07-02",
+    "m11-02",
+    "m12-02",
+    "m12-08"
+  ],
+  "coverage": {
+    "H01": "skip: Chạy nền, mặc định tắt vì tốn máy",
+    "H02": "c1,s1",
+    "H03": "c1",
+    "H04": "skip: Performance Mode bật sẵn và không ảnh hưởng bản xuất",
+    "H05": "skip: Performance Mode bật sẵn và không ảnh hưởng bản xuất",
+    "H06": "c3",
+    "H07": "c3",
+    "H08": "c2,c7",
+    "H09": "c7",
+    "H10": "c7",
+    "H11": "c6",
+    "H12": "c7",
+    "H13": "skip: Quản lý Optimized Media, ít cần khi dùng Proxy Media",
+    "H14": "skip: Quản lý Optimized Media, ít cần khi dùng Proxy Media",
+    "H15": "skip: Quản lý Optimized Media, ít cần khi dùng Proxy Media",
+    "H16": "skip: Đã có ở m11-02",
+    "H17": "c8",
+    "H18": "c9",
+    "H19": "c10",
+    "H20": "c8,s5",
+    "H21": "c8",
+    "H22": "c9",
+    "H23": "c9",
+    "H24": "c9",
+    "H25": "c9",
+    "H26": "skip: Cache riêng từng filter ở Edit, để người dùng nâng cao",
+    "H27": "skip: Đã có ở m11-02",
+    "H28": "c10,s6",
+    "H29": "c10",
+    "H30": "skip: Đã đưa vào pro_tips",
+    "H31": "c4,c6,s3",
+    "H32": "c4,c6,s3",
+    "H33": "c5",
+    "H34": "c6",
+    "H35": "c4",
+    "H36": "skip: Nối lại proxy bằng tay, chỉ khi dời file",
+    "H37": "c5,s4",
+    "H38": "skip: Đã đưa vào pro_tips",
+    "H39": "skip: Đã đưa vào pro_tips",
+    "H40": "c6",
+    "H41": "c3,c4,c7",
+    "H42": "skip: Các cách dùng chung được với nhau, đã thấy qua ví dụ",
+    "H43": "c2",
+    "H44": "skip: Các ô phụ trong Project Settings, để mặc định"
+  },
+  "review_status": "draft"
+}

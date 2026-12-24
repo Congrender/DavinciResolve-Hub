@@ -1,0 +1,585 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-11",
+  "module_id": "m04",
+  "title_vi": "Dựng Multicam",
+  "title_en": "Multicam Editing",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1035,
+      "end": 1048
+    }
+  ],
+  "summary": "Nhiều máy cùng quay một sự kiện thì ghép lại thành một clip multicam, rồi vừa phát vừa bấm số để đổi góc, như đạo diễn truyền hình. Bài này đi từ đồng bộ tới sửa lại chỗ cắt.",
+  "objectives": [
+    "Tạo clip multicam và chọn cách đồng bộ",
+    "Cắt trực tiếp bằng phím số",
+    "Đổi góc mà không thêm chỗ cắt",
+    "Dùng SmartSwitch làm bản nháp"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Multicam là gì?",
+      "term_en": "Multicam clip",
+      "explanation": "Một clip chứa mọi góc máy, xếp chồng và đã khớp giờ. Trên timeline nó trông như một clip thường. Mỗi đoạn hiện một góc, đổi góc lúc nào cũng được vì các góc kia vẫn nằm bên trong.",
+      "analogy": "Như TV nhiều kênh chiếu cùng một trận bóng, bạn cầm điều khiển.",
+      "example": "Phỏng vấn hai máy, hòa nhạc năm máy, podcast ba máy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1036,
+          "section": "Introduction to Multicam Editing"
+        },
+        {
+          "source": "manual",
+          "page": 1040
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đồng bộ bằng gì?",
+      "term_en": "Angle Sync",
+      "explanation": "Chọn mọi clip > Create Multicam Clip Using Selected Clips. Timecode nếu các máy có timecode chung. Sound nếu máy nào cũng thu tiếng, đây là cách hay dùng nhất. Marker hoặc In Point nếu phải canh tay theo tiếng vỗ tay.",
+      "example": "Ba điện thoại quay đám cưới: chọn Sound.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1036,
+          "section": "Creating and Modifying Multicam Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1037
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Tiếng lấy từ đâu?",
+      "term_en": "Reference Audio",
+      "explanation": "Trong Multicam Audio chọn Reference Audio thì mọi góc dùng chung tiếng của file âm thanh riêng, đổi góc mà tiếng không đổi. Nếu không có file tiếng riêng thì lấy góc đầu tiên. Nhờ vậy tiếng không nhảy theo mỗi lần cắt.",
+      "example": "Có máy ghi âm: đưa file đó vào cùng, chọn Reference Audio.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1038,
+          "section": "Multicam Audio Options"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Cắt trực tiếp",
+      "term_en": "Multicam Cut",
+      "explanation": "Đổi Source Viewer sang Multicam, bấm phát, bấm số 1 tới 9: mỗi lần bấm là một chỗ cắt sang góc đó. Chọn chỉ đổi hình bằng nút Video để tiếng chạy liền. Máy yếu thì giảm số góc hiện cùng lúc.",
+      "example": "Bài hát 4 phút: dựng xong bản thô trong 4 phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1041,
+          "section": "Performing a Multicam Edit"
+        },
+        {
+          "source": "manual",
+          "page": 1042
+        },
+        {
+          "source": "manual",
+          "page": 1043
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Đổi góc mà không cắt",
+      "term_en": "Multicam Switch",
+      "explanation": "Alt và số đổi góc của cả đoạn đang đứng, không thêm chỗ cắt. Hoặc right-click clip > Switch Multicam Clip Angle. Chỗ cắt sai nhịp thì Roll như clip thường. Chỗ cắt thừa thì chọn rồi Delete.",
+      "example": "Đoạn 7 đang ở máy 1, thích máy 3 hơn: Alt-3.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1042,
+          "section": "Performing a Multicam Edit"
+        },
+        {
+          "source": "manual",
+          "page": 1043
+        },
+        {
+          "source": "manual",
+          "page": 1044
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Sửa bên trong clip multicam",
+      "term_en": "Open in Timeline",
+      "explanation": "Right-click clip multicam > Open in Timeline: mỗi góc là một track. Tại đây dời góc bị lệch bằng phẩy và chấm, đổi thứ tự track để đổi số phím, đặt tên góc. Bấm tên timeline ở góc trái dưới để ra.",
+      "example": "Máy 2 lệch 2 frame: nhích một lần, cả phim đúng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1040,
+          "section": "Opening and Altering Multicam Clips"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "SmartSwitch cắt hộ",
+      "term_en": "Multicam SmartSwitch, Studio",
+      "explanation": "AI nghe và nhìn môi để cắt tới người đang nói, chèn toàn cảnh khi nhiều người nói cùng lúc. Chỉnh Minimum Edit Duration để không cắt liên tục, Edit Change Delay để cắt trễ hơn giọng nói. Coi là bản nháp rồi sửa tay. Cần Studio.",
+      "example": "Podcast 1 giờ: để SmartSwitch chạy, bạn sửa 20 chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1045,
+          "section": "Multicam SmartSwitch (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 1046
+        },
+        {
+          "source": "manual",
+          "page": 1047
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chỉnh màu và kết thúc",
+      "term_en": "Grading, Flatten",
+      "explanation": "Mỗi góc có grade riêng. Mở clip bằng Open in Timeline để chỉnh từng góc một lần, mọi đoạn cùng góc đổi theo. Xong hết thì Flatten Multicam Clip để thành clip thường, sau đó không đổi góc được nữa.",
+      "example": "Ba máy khác hãng: khớp màu ba góc, xong cả phim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1047,
+          "section": "Grading Multicam Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1044
+        },
+        {
+          "source": "manual",
+          "page": 1048
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo clip",
+      "action": "Chọn mọi góc và file tiếng, right-click > Create Multicam Clip Using Selected Clips, Angle Sync là Sound.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1036
+        },
+        {
+          "source": "manual",
+          "page": 1037
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Kiểm đồng bộ",
+      "action": "Open in Timeline, tìm một tiếng động rõ, so từng góc, nhích nếu lệch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1040
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đưa vào timeline",
+      "action": "Kéo clip multicam vào timeline, đổi Source Viewer sang Multicam, chọn lưới 2x2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1039
+        },
+        {
+          "source": "manual",
+          "page": 1041
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Cắt trực tiếp",
+      "action": "Bấm nút Video, phát, bấm 1, 2, 3 theo cảm giác. Sai cứ đi tiếp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1042
+        },
+        {
+          "source": "manual",
+          "page": 1043
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Sửa góc",
+      "action": "Đứng ở đoạn sai, Alt và số.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1044
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Sửa nhịp",
+      "action": "Đổi về Source, Roll các chỗ cắt cho đúng lời hoặc đúng nhịp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1042
+        },
+        {
+          "source": "manual",
+          "page": 1044
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Xếp góc theo số dễ nhớ: 1 là toàn cảnh, 2 là người dẫn, 3 là khách.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1040
+        }
+      ]
+    },
+    {
+      "text": "Đổi tạm sang proxy hoặc giảm lưới góc khi phát bị giật.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1041
+        },
+        {
+          "source": "manual",
+          "page": 1043
+        }
+      ]
+    },
+    {
+      "text": "Đừng đổi góc đúng lúc người ta bắt đầu nói. Cắt trễ khoảng 5 frame nghe tự nhiên hơn.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Mỗi lần đổi góc là tiếng đổi theo.",
+      "why": "Đang đổi cả Video và Audio.",
+      "fix": "Chọn nút Video Only, hoặc tạo lại với Reference Audio.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1038
+        },
+        {
+          "source": "manual",
+          "page": 1042
+        }
+      ]
+    },
+    {
+      "mistake": "Một góc không khớp dù chọn Sound.",
+      "why": "Máy đó tắt tiếng hoặc ở quá xa.",
+      "fix": "Đặt marker ở tiếng vỗ tay và ghép tay, hoặc nhích trong Open in Timeline.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1037
+        },
+        {
+          "source": "manual",
+          "page": 1040
+        }
+      ]
+    },
+    {
+      "mistake": "Flatten xong khách muốn đổi góc.",
+      "why": "Các góc không dùng đã bị bỏ.",
+      "fix": "Nhân bản timeline trước khi Flatten.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1044
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bàn cắt bốn góc",
+      "brief": "Bốn khung hình sân khấu đang chạy. Bấm góc hoặc phím số để cắt trong lúc phát, công tắc Cut hoặc Switch. Timeline bên dưới hiện các đoạn, có nút xem lại bản dựng và cảnh báo đoạn quá ngắn.",
+      "alt": "Trải nghiệm cắt multicam.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1041
+        },
+        {
+          "source": "manual",
+          "page": 1042
+        },
+        {
+          "source": "manual",
+          "page": 1043
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Cắt sang góc",
+      "mac": "1 tới 9",
+      "windows": "1 tới 9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1043
+        }
+      ]
+    },
+    {
+      "action": "Đổi góc không cắt",
+      "mac": "Option-1 tới 9",
+      "windows": "Alt-1 tới 9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1044
+        }
+      ]
+    },
+    {
+      "action": "Góc trước / sau",
+      "mac": "Command-Shift-Left / Right",
+      "windows": "Ctrl-Shift-Trái / Phải",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1044
+        }
+      ]
+    },
+    {
+      "action": "Chỉ đổi hình",
+      "mac": "Option-Shift-]",
+      "windows": "Alt-Shift-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1044
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay một người hát hoặc nói bằng hai điện thoại trở lên. Dựng 60 giây bằng multicam, tiếng lấy từ một máy duy nhất.",
+    "hint": "Vỗ tay một cái ở đầu cho chắc.",
+    "self_check": [
+      "Miệng khớp tiếng ở mọi góc",
+      "Tiếng không đổi khi đổi góc",
+      "Không có đoạn nào ngắn dưới nửa giây"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Phím số không kèm Alt làm gì khi đang phát?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đổi âm lượng"
+        },
+        {
+          "id": "b",
+          "text": "Tạo chỗ cắt và sang góc đó"
+        },
+        {
+          "id": "c",
+          "text": "Đổi góc cả đoạn"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Có Alt thì chỉ đổi góc, không cắt.",
+      "concept_ids": [
+        "c4",
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1043
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Ba máy đều thu tiếng, không có timecode chung. Đồng bộ bằng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sound"
+        },
+        {
+          "id": "b",
+          "text": "Timecode"
+        },
+        {
+          "id": "c",
+          "text": "Tên file"
+        },
+        {
+          "id": "d",
+          "text": "fps"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Resolve so dạng sóng của từng máy.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1037
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Máy 2 lệch 2 frame ở mọi đoạn. Sửa ở đâu nhanh nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Từng đoạn trên timeline"
+        },
+        {
+          "id": "b",
+          "text": "Color Page"
+        },
+        {
+          "id": "c",
+          "text": "Deliver"
+        },
+        {
+          "id": "d",
+          "text": "Open in Timeline rồi nhích track của máy 2"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Sửa một lần bên trong, mọi đoạn đúng theo.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1040
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "SmartSwitch cắt quá dày. Tăng thông số nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wide Angle Frequency"
+        },
+        {
+          "id": "b",
+          "text": "Frame Rate"
+        },
+        {
+          "id": "c",
+          "text": "Minimum Edit Duration"
+        },
+        {
+          "id": "d",
+          "text": "Start Timecode"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Đoạn nào cũng phải dài ít nhất chừng đó.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1047
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-04",
+    "m04-12",
+    "m07-06",
+    "m12-01",
+    "m04-05"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,s1",
+    "H03": "c3",
+    "H04": "c3",
+    "H05": "skip: Đổi timecode bắt đầu, ít dùng",
+    "H06": "skip: Đổi compound clip thành multicam, một chiều, học ở m04-12",
+    "H07": "skip: Marker trong clip multicam, giống clip thường",
+    "H08": "s3",
+    "H09": "c6,s2",
+    "H10": "c4,s4",
+    "H11": "c4",
+    "H12": "c4,c5",
+    "H13": "c5",
+    "H14": "c7",
+    "H15": "c7",
+    "H16": "c8"
+  },
+  "review_status": "draft"
+}

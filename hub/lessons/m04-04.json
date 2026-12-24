@@ -1,0 +1,789 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-04",
+  "module_id": "m04",
+  "title_vi": "Các thao tác dựng cơ bản",
+  "title_en": "Editing Basics",
+  "level": "co_ban",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 887,
+      "end": 917
+    }
+  ],
+  "summary": "Đây là bài nền của cả module: đưa clip xuống Timeline, chọn đúng thứ cần sửa, xóa mà không làm lệch phần còn lại và giữ hình tiếng khớp nhau. Nắm chắc bài này, các bài về three-point và trim sẽ dễ hơn nhiều.",
+  "objectives": [
+    "Đưa clip xuống Timeline bằng kéo thả và bằng phím",
+    "Chọn clip và chọn điểm cắt đúng ý",
+    "Phân biệt xóa để hở với xóa dồn",
+    "Tách và nối lại hình với tiếng mà không mất sync"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Kéo thả và các phím đi kèm",
+      "term_en": "Drag and Drop Editing",
+      "explanation": "Kéo clip từ Media Pool hay Source Viewer xuống Timeline là overwrite: đè lên những gì có sẵn. Giữ Command và Shift khi kéo thì thành insert: phần phía sau bị đẩy ra. Giữ Option khi kéo để chỉ lấy hình, giữ Shift để chỉ lấy tiếng. Kéo nhiều clip một lúc thì chúng xếp theo thứ tự sort của Media Pool. Kéo vào vùng trống phía trên track hình hay dưới track tiếng thì track mới được tạo.",
+      "example": "Bạn chỉ cần tiếng vỗ tay của một clip: giữ Shift và kéo xuống, phần hình không đi theo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 890,
+          "section": "Drag and Drop Editing"
+        },
+        {
+          "source": "manual",
+          "page": 891
+        },
+        {
+          "source": "manual",
+          "page": 892
+        },
+        {
+          "source": "manual",
+          "page": 893
+        },
+        {
+          "source": "manual",
+          "page": 894
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Dựng bằng phím, playhead là đích",
+      "term_en": "Overwrite, Insert, Append",
+      "explanation": "Mở clip ở Source Viewer, đặt In và Out, đưa playhead của Timeline tới chỗ cần, rồi bấm lệnh. F10 là Overwrite, F9 là Insert, F12 là Place on Top, Shift-F12 là Append to End. Sau khi dựng, playhead tự nhảy tới cuối clip vừa đặt, sẵn sàng cho clip kế tiếp. Các ô V1, A1 trên đầu track quyết định clip rơi vào track nào.",
+      "example": "Ráp 15 câu phỏng vấn: I, O, F10, chọn clip kế, I, O, F10. Không phải chạm chuột vào Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 896,
+          "section": "Using Keyboard Shortcuts and Three-Point Editing to Assemble a Program"
+        },
+        {
+          "source": "manual",
+          "page": 897
+        },
+        {
+          "source": "manual",
+          "page": 898
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Chọn clip",
+      "term_en": "Making Selections",
+      "explanation": "Bấm để chọn một clip, kéo khung để chọn một vùng, Shift-click để chọn một dãy liền, Command-click để thêm từng clip rời. Phím Y chọn mọi clip từ playhead trở về sau trên một track; Option-Y chọn trên mọi track. Shift-V chọn clip dưới playhead. Command-Shift-A bỏ chọn tất cả.",
+      "example": "Cần chừa 5 giây cho đoạn mở đầu: Option-Y tại clip đầu tiên, rồi kéo cả khối sang phải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 899,
+          "section": "Making Selections in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 900
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chọn điểm cắt",
+      "term_en": "Edit Point",
+      "explanation": "Điểm cắt có ba cách chọn. Bấm vào chính giữa để chọn cả hai phía, dùng khi muốn dời vị trí cắt. Bấm lệch trái để chọn đuôi clip trước, bấm lệch phải để chọn đầu clip sau. Bằng phím: V chọn điểm cắt gần playhead nhất, U đổi vòng giữa ba kiểu, Option-U đổi giữa hình kèm tiếng, chỉ hình và chỉ tiếng.",
+      "example": "Bạn muốn rút ngắn đuôi clip trước: V để chọn điểm cắt, U cho tới khi chỉ phía trái sáng lên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 900,
+          "section": "Selecting Edits in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 901
+        },
+        {
+          "source": "manual",
+          "page": 902
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Track nào bị ảnh hưởng",
+      "term_en": "Destination Track Selector",
+      "explanation": "Khi bạn làm việc với In, Out hoặc playhead, Resolve chỉ tác động lên những track có ô đỏ đang bật. Tắt ô của track cần giữ nguyên. Option-click vào một ô để chỉ bật riêng track đó. Nhưng nếu bạn đã tự chọn một clip bằng chuột, lựa chọn ấy thắng mọi thiết lập này.",
+      "example": "Muốn xóa một đoạn hình mà giữ nhạc: đặt In và Out, tắt ô của track nhạc rồi xóa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 903,
+          "section": "Using Destination Track Selector Controls to Define Selections"
+        },
+        {
+          "source": "manual",
+          "page": 904
+        },
+        {
+          "source": "manual",
+          "page": 905
+        },
+        {
+          "source": "manual",
+          "page": 906
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Hai kiểu xóa",
+      "term_en": "Delete, Ripple Delete",
+      "explanation": "Delete gỡ clip và để lại khoảng trống, phần sau đứng yên. Forward Delete gỡ clip và dồn phần sau lên lấp chỗ. Khi dồn, mọi track đang bật Sync Lock cùng di chuyển. Trên Windows, Backspace là kiểu để hở và Delete là kiểu dồn.",
+      "analogy": "Rút một cuốn sách khỏi kệ: hoặc để trống khe đó, hoặc đẩy các cuốn sau sát lại.",
+      "example": "Bỏ một câu thừa giữa cuộc phỏng vấn: dùng kiểu dồn. Bỏ một cảnh minh họa để thay cảnh khác: dùng kiểu để hở.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 909,
+          "section": "Deleting Clips From the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 910
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Khoảng trống",
+      "term_en": "Gaps",
+      "explanation": "Khoảng trống giữa hai clip hiện thành màn đen khi phát, kể cả khi chỉ dài một khung. Option-Command-dấu nháy đơn nhảy tới khoảng trống kế tiếp. Bấm vào khoảng trống rồi xóa để đóng nó. Edit > Delete Gaps đóng mọi khoảng trống chung của các track trong một lần, và dừng lại khi việc đóng làm clip đè lên nhau. Lệnh này rất mạnh, nên giữ Sync Lock bật trên mọi track trước khi dùng.",
+      "example": "Trước khi xuất, bạn nhảy qua từng khoảng trống và phát hiện một khung đen giữa hai cảnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 911,
+          "section": "Gaps in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 912
+        },
+        {
+          "source": "manual",
+          "page": 913
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Khóa và tắt để an toàn",
+      "term_en": "Lock, Position Lock, Disable Clip",
+      "explanation": "Lock Track chặn mọi chỉnh sửa trên một track. Position Lock chỉ chặn việc dời vị trí và dồn; bạn vẫn thay clip, slip và chỉnh hiệu ứng được, hợp với giai đoạn bản dựng đã chốt. Phím D tắt một clip mà không xóa nó: clip mờ đi, không phát và không xuất, nhưng vẫn giữ chỗ.",
+      "example": "Khách phân vân giữa có và không có một cảnh. Bấm D để tắt cho họ xem, bấm D lần nữa để bật lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 907,
+          "section": "Locking Tracks You Don’t Want to Change"
+        },
+        {
+          "source": "manual",
+          "page": 908
+        },
+        {
+          "source": "manual",
+          "page": 909
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Hình và tiếng đi cùng nhau",
+      "term_en": "Linked Selection",
+      "explanation": "Clip có tiếng thì hình và tiếng được nối, có biểu tượng mắt xích trước tên. Linked Selection bật thì chọn hình là chọn luôn tiếng. Giữ Option khi bấm để tạm chọn riêng một bên mà không phải tắt chế độ này. Right-click và chọn Link để bỏ nối hẳn hoặc nối lại. Bạn cũng nối được nhiều clip khác nhau, ví dụ title với cảnh nằm dưới nó, để chúng luôn đi cùng nhau.",
+      "example": "Muốn tiếng của câu sau vang lên trước khi hình đổi: giữ Option, bấm vào điểm cắt của tiếng rồi kéo sang trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 913,
+          "section": "Audio/Video Linking"
+        },
+        {
+          "source": "manual",
+          "page": 914
+        },
+        {
+          "source": "manual",
+          "page": 916
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Sửa khi hình tiếng lệch nhau",
+      "term_en": "Out-of-Sync Indicator",
+      "explanation": "Nếu bạn dời riêng hình hoặc tiếng, một ô đỏ hiện số khung bị lệch trên mỗi clip. Right-click vào ô đỏ: Move into place dời clip về đúng chỗ, Slip into place giữ nguyên vị trí nhưng đổi nội dung bên trong cho khớp. Lệch rất nhỏ thì chọn clip tiếng và dùng Option kèm dấu phẩy hoặc dấu chấm để dịch từng khung.",
+      "example": "Ô đỏ ghi 12 khung trên clip phỏng vấn. Right-click, chọn Move into place, môi và tiếng khớp lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 915,
+          "section": "Dealing with Audio Video Sync Offsets"
+        },
+        {
+          "source": "manual",
+          "page": 917
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Ráp năm clip bằng phím",
+      "action": "Mở clip ở Source Viewer bằng double-click, bấm I và O, bấm F10. Lặp lại với bốn clip khác. Để ý playhead tự nhảy tới cuối clip vừa đặt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 897
+        },
+        {
+          "source": "manual",
+          "page": 898
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chèn bằng kéo thả",
+      "action": "Giữ Command và Shift (Ctrl và Shift trên Windows), kéo một clip từ Media Pool vào giữa hai clip trên Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 893
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "So hai kiểu xóa",
+      "action": "Chọn clip thứ hai, xóa kiểu để hở, Undo, rồi xóa kiểu dồn. So sánh phần phía sau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 909
+        },
+        {
+          "source": "manual",
+          "page": 910
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chọn điểm cắt bằng phím",
+      "action": "Đưa playhead tới gần một điểm cắt, bấm V, rồi bấm U ba lần và quan sát phần nào của điểm cắt sáng lên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 902
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Cố ý làm lệch rồi sửa",
+      "action": "Giữ Option (Alt trên Windows), bấm vào phần hình của một clip và dời nó. Right-click vào ô đỏ và chọn Move into place.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 914
+        },
+        {
+          "source": "manual",
+          "page": 915
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Tìm khoảng trống",
+      "action": "Bấm Option-Command-dấu nháy đơn (Ctrl-Alt trên Windows) để nhảy tới khoảng trống kế tiếp, bấm vào nó và xóa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 911
+        },
+        {
+          "source": "manual",
+          "page": 912
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Đặt In, Out mà không thấy vùng sáng trên Timeline: thường có một clip khác đang được chọn ở nơi bạn không nhìn thấy. Bấm Command-Shift-A để bỏ chọn hết.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 904
+        }
+      ]
+    },
+    {
+      "text": "Nối title với cảnh nằm dưới nó bằng Link. Khi bạn dời cảnh, title đi theo.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 916
+        }
+      ]
+    },
+    {
+      "text": "Trước mỗi lệnh dồn trong timeline nhiều track, hãy nhìn đuôi Timeline sau khi bấm. Nếu nhạc cuối phim lệch khỏi hình, bạn biết ngay phải Undo.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Kéo một clip xuống và mất một phần clip khác.",
+      "why": "Kéo thả thường là overwrite nên đè lên clip có sẵn.",
+      "fix": "Undo, rồi giữ Command và Shift khi kéo để chèn, hoặc kéo lên vùng trống phía trên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 891
+        },
+        {
+          "source": "manual",
+          "page": 893
+        }
+      ]
+    },
+    {
+      "mistake": "Đặt một clip và Timeline tự mọc thêm nhiều track tiếng.",
+      "why": "File nguồn có nhiều kênh tiếng hơn số track đang có, và Resolve mặc định tự tạo track.",
+      "fix": "Tắt Edit > Edit Options > Automatically Create Tracks on Edit.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 896
+        }
+      ]
+    },
+    {
+      "mistake": "Dùng Delete Gaps khi vài track đang tắt Sync Lock, hình và tiếng lệch hàng loạt.",
+      "why": "Track tắt Sync Lock không dồn theo các track còn lại.",
+      "fix": "Bật Sync Lock ở mọi track trước khi chạy lệnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 913
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Xóa để hở và xóa dồn",
+      "brief": "Timeline có V1 và A1 với bốn clip A, B, C, D, hình và tiếng nối nhau. Người học bấm chọn một clip rồi bấm Delete hoặc Ripple Delete. Kết quả hiện khoảng trống hoặc phần sau trượt lên, kèm tổng độ dài trước và sau.",
+      "alt": "Delete để lại khoảng trống, Ripple Delete dồn phần sau lên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 909
+        },
+        {
+          "source": "manual",
+          "page": 910
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Làm lệch và chỉnh lại sync",
+      "brief": "Một clip có phần hình ở V1 và phần tiếng ở A1. Công tắc Linked Selection và thanh trượt dời phần hình. Bật: cả hai cùng dời. Tắt: chỉ hình dời, hai ô đỏ hiện số khung lệch. Nút Move into place đưa về khớp.",
+      "alt": "Tắt Linked Selection rồi dời hình thì ô đỏ báo số khung lệch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 914
+        },
+        {
+          "source": "manual",
+          "page": 915
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Xóa, để lại khoảng trống",
+      "mac": "Delete",
+      "windows": "Backspace",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Xóa và dồn phần sau",
+      "mac": "Forward Delete",
+      "windows": "Delete",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Insert",
+      "mac": "F9",
+      "windows": "F9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Overwrite",
+      "mac": "F10",
+      "windows": "F10",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Place on Top",
+      "mac": "F12",
+      "windows": "F12",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 890
+        }
+      ]
+    },
+    {
+      "action": "Append to End",
+      "mac": "Shift-F12",
+      "windows": "Shift-F12",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 890
+        }
+      ]
+    },
+    {
+      "action": "Chọn điểm cắt gần playhead",
+      "mac": "V",
+      "windows": "V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Đổi phía của điểm cắt",
+      "mac": "U",
+      "windows": "U",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Chọn clip dưới playhead",
+      "mac": "Shift-V",
+      "windows": "Shift-V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Chọn mọi clip về sau trên mọi track",
+      "mac": "Option-Y",
+      "windows": "Alt-Y",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Bỏ chọn tất cả",
+      "mac": "Command-Shift-A",
+      "windows": "Ctrl-Shift-A",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 902
+        }
+      ]
+    },
+    {
+      "action": "Tắt hoặc bật clip",
+      "mac": "D",
+      "windows": "D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 909
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Linked Selection",
+      "mac": "Command-Shift-L",
+      "windows": "Ctrl-Shift-L",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    },
+    {
+      "action": "Chẻ clip tại playhead",
+      "mac": "Command-Backslash (\\)",
+      "windows": "Ctrl-Backslash (\\)",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 889
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Ráp một đoạn phỏng vấn sáu câu bằng F10. Xóa dồn câu thứ ba, tắt câu thứ năm bằng phím D, rồi làm cho tiếng của câu cuối bắt đầu trước hình khoảng nửa giây. Cuối cùng kiểm tra không còn khoảng trống ngoài ý muốn.",
+    "hint": "Giữ Option khi bấm vào điểm cắt của phần tiếng để chọn riêng nó, rồi kéo sang trái.",
+    "self_check": [
+      "Sau khi xóa câu thứ ba, không có khoảng đen",
+      "Câu thứ năm mờ đi, không phát, nhưng vẫn giữ chỗ",
+      "Nghe được tiếng câu cuối trước khi thấy hình",
+      "Không clip nào có ô đỏ báo lệch"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn muốn bỏ một câu nói và phần sau tự lấp vào. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ripple Delete"
+        },
+        {
+          "id": "b",
+          "text": "Delete thường"
+        },
+        {
+          "id": "c",
+          "text": "Disable Clip"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Ripple Delete dồn phần sau lên; Delete thường để lại khoảng trống, Disable Clip vẫn giữ chỗ.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 909
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn kéo clip vào giữa hai clip khác mà không đè lên gì, giữ phím nào khi kéo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Option"
+        },
+        {
+          "id": "b",
+          "text": "Shift"
+        },
+        {
+          "id": "c",
+          "text": "Command và Shift"
+        },
+        {
+          "id": "d",
+          "text": "Không cần giữ phím"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Command và Shift biến kéo thả thành insert, đẩy phần sau ra. Option chỉ lấy hình, Shift chỉ lấy tiếng.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 893
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Trên clip xuất hiện ô đỏ có số. Nó báo điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clip bị offline"
+        },
+        {
+          "id": "b",
+          "text": "Số khung hình và tiếng đang lệch nhau"
+        },
+        {
+          "id": "c",
+          "text": "Clip bị khóa"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Ô đỏ là chỉ báo out-of-sync, ghi độ lệch giữa hình và tiếng của clip.",
+      "concept_ids": [
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 915
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Bản dựng đã chốt, bạn chỉ còn thay vài clip và chỉnh hiệu ứng. Bật gì để không lỡ dồn Timeline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lock mọi track"
+        },
+        {
+          "id": "b",
+          "text": "Snapping"
+        },
+        {
+          "id": "c",
+          "text": "Linked Selection"
+        },
+        {
+          "id": "d",
+          "text": "Position Lock"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Position Lock chặn dời và dồn nhưng vẫn cho thay clip, slip và chỉnh Inspector.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 907
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m04-01",
+    "m04-02",
+    "m04-05",
+    "m04-06",
+    "m04-07"
+  ],
+  "coverage": {
+    "H01": "skip: Đã đưa vào bảng phím tắt",
+    "H02": "c1,s2",
+    "H03": "c1,s2",
+    "H04": "c1,s2",
+    "H05": "c1,s2",
+    "H06": "c1,s2",
+    "H07": "c1,s2",
+    "H08": "c1",
+    "H09": "skip: Chèn nhiều clip theo timecode hoặc handles, thuộc bài m04-06",
+    "H10": "skip: Chèn nhiều clip theo timecode hoặc handles, thuộc bài m04-06",
+    "H11": "skip: Chèn nhiều clip theo timecode hoặc handles, thuộc bài m04-06",
+    "H12": "skip: Đã đưa vào common_pitfalls về track tự tạo",
+    "H13": "skip: Đã đưa vào common_pitfalls về track tự tạo",
+    "H14": "c2,s1",
+    "H15": "c2,s1",
+    "H16": "c2,s1",
+    "H17": "c3",
+    "H18": "c3",
+    "H19": "skip: Chọn theo màu marker và flag, thuộc bài m04-09",
+    "H20": "c4,s4",
+    "H21": "c4,s4",
+    "H22": "c5",
+    "H23": "c5",
+    "H24": "c5",
+    "H25": "c5",
+    "H26": "c8",
+    "H27": "c8",
+    "H28": "c8",
+    "H29": "c8",
+    "H30": "c8",
+    "H31": "c6,s3",
+    "H32": "c7,s6",
+    "H33": "c7,s6",
+    "H34": "c9",
+    "H35": "c9",
+    "H36": "c9",
+    "H37": "c10,s5",
+    "H38": "c9",
+    "H39": "c9",
+    "H40": "c10"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,695 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m09-01",
+  "module_id": "m09",
+  "title_vi": "Tracker và Planar Tracker",
+  "title_en": "Tracker & Planar Tracking",
+  "level": "nang_cao",
+  "estimated_minutes": 40,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1773,
+      "end": 1813
+    }
+  ],
+  "summary": "Track là để máy ghi lại một điểm hay một mặt phẳng di chuyển thế nào, rồi cho thứ khác đi theo. Bài này dạy chọn điểm bám tốt, xử lý khi điểm bị che, gắn chữ vào vật đang chạy và thay nội dung trên biển hiệu bằng Planar Tracker.",
+  "objectives": [
+    "Chọn đúng giữa Tracker và Planar Tracker",
+    "Đặt Pattern Box và Search Area cho track chạy được",
+    "Gắn chữ hoặc mask vào chuyển động bằng Connect To",
+    "Xử lý điểm bị che hoặc ra khỏi khung",
+    "Thay hình trên mặt phẳng bằng Planar Transform hoặc Corner Pin"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Ba loại tracker",
+      "term_en": "Tracker, Planar Tracker, Camera Tracker",
+      "explanation": "Tracker bám một điểm nhỏ rõ nét, cho ra đường đi hai chiều. Planar Tracker bám cả một mặt phẳng, hiểu được nghiêng và phối cảnh, chịu được khi mặt đó bị che một phần. Camera Tracker dựng lại chuyển động của máy quay trong không gian 3D. Bắt đầu bằng câu hỏi: vật tôi bám là điểm, là mặt phẳng, hay cả cảnh?",
+      "example": "Chữ đi theo một chiếc thuyền: Tracker. Thay quảng cáo trên biển hiệu: Planar Tracker. Đặt mô hình 3D lên mặt đất: Camera Tracker.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1775,
+          "section": "Introduction to Tracking"
+        },
+        {
+          "source": "manual",
+          "page": 1808
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ba bước của mọi lần track",
+      "term_en": "Track workflow",
+      "explanation": "Một, nối hình cần bám vào Background của Tracker. Hai, đặt khung lên chi tiết và cho phân tích. Ba, dùng dữ liệu. Tracker không cần nằm giữa đường nối: bạn có thể chẻ nhánh cho nó đứng riêng như một kho dữ liệu, rồi node khác lấy dữ liệu qua menu. Foreground không được dùng khi phân tích.",
+      "example": "MediaIn1 chẻ hai nhánh: một đi tới Merge, một đi vào Tracker1. Đầu ra của Tracker1 để trống cũng không sao.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1776,
+          "section": "Basic Tracker Node Operation"
+        },
+        {
+          "source": "manual",
+          "page": 1777
+        },
+        {
+          "source": "manual",
+          "page": 1778
+        },
+        {
+          "source": "manual",
+          "page": 1799
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Hai khung lồng nhau",
+      "term_en": "Pattern Box, Search Area",
+      "explanation": "Khung trong là Pattern: phần hình máy phải nhớ mặt. Khung ngoài nét đứt là Search Area: vùng máy đi tìm ở khung hình kế tiếp. Vật chạy nhanh hơn khung ngoài thì track hỏng. Khung ngoài càng rộng càng chắc nhưng càng chậm. Vật chỉ chạy ngang thì kéo khung rộng ra hai bên là đủ. Muốn dời khung, nắm chấm nhỏ ở góc trên bên trái của khung trong.",
+      "analogy": "Pattern là ảnh chân dung người cần tìm. Search Area là khu phố bạn đi tìm.",
+      "example": "Xe lao ngang màn hình, mỗi khung dời 60 pixel: kéo khung ngoài rộng hơn 60 pixel mỗi bên, chiều cao giữ nguyên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1782,
+          "section": "Position the Pattern Boxes"
+        },
+        {
+          "source": "manual",
+          "page": 1783
+        },
+        {
+          "source": "manual",
+          "page": 1784,
+          "section": "Refine the Search Area"
+        },
+        {
+          "source": "manual",
+          "page": 1800
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Điểm nào dễ bám?",
+      "term_en": "Choosing a good pattern",
+      "explanation": "Điểm tốt có tương phản cao, hình dáng riêng, thấy được suốt đoạn và không đổi hình. Góc nhọn tốt nhất. Mảng phẳng không có gì để nhận ra. Cạnh dài thì trượt dọc theo cạnh. Tránh chỗ hai vật ở xa gần khác nhau cắt nhau, vì giao điểm đó không có thật. Xem clip vài lần trước khi đặt khung.",
+      "example": "Bám áo trơn thì trôi. Bám cúc áo thì chắc. Bám mép tòa nhà cắt với trời mây thì trượt lên xuống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1785,
+          "section": "Tips for Choosing a Good Pattern"
+        },
+        {
+          "source": "manual",
+          "page": 1786
+        },
+        {
+          "source": "manual",
+          "page": 1783
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Khi điểm đổi dần hình dáng",
+      "term_en": "Adaptive Mode",
+      "explanation": "None chỉ nhớ hình ở khung đầu. Every Frame học lại ở mỗi khung: theo được vật xoay dần nhưng dễ trôi từng chút. Best Match cũng học lại, nhưng bỏ qua khung nào khác quá nhiều, ví dụ khi có bóng lướt qua. Hãy thử None trước, rồi Best Match, cuối cùng mới Every Frame. Cần kiểm lại: trang 1787 khuyên tránh Every Frame, còn ví dụ ở trang 1802 lại dùng nó cho cảnh bay vòng.",
+      "example": "Quay vòng quanh cây cầu, chân cầu xoay dần: None hỏng giữa chừng, Best Match theo được tới cuối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1787,
+          "section": "Using Adaptive Pattern Tracking"
+        },
+        {
+          "source": "manual",
+          "page": 1802
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Bị che hoặc ra khỏi khung",
+      "term_en": "Occlusion, Track Center (Append)",
+      "explanation": "Điểm bị cột che: track đoạn trước cột, rồi track đoạn sau cột; Fusion tự nối phần ở giữa. Điểm ra khỏi khung và không quay lại: dừng ở khung tốt cuối cùng, đổi Path Center thành Track Center (Append), dời khung sang điểm khác gần đó rồi track tiếp. Fusion tự tính độ lệch để đường đi liền mạch. Điểm mới nên ở cùng độ xa với điểm cũ.",
+      "example": "Bám đèn xe, tới giữa clip đèn ra khỏi hình: chuyển sang bám gương chiếu hậu bằng Append.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1787,
+          "section": "Dealing with Obscured Patterns"
+        },
+        {
+          "source": "manual",
+          "page": 1788,
+          "section": "Dealing with Patterns That Leave the Frame"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Cho vật khác đi theo",
+      "term_en": "Connect To, Offset Position",
+      "explanation": "Đặt tên cho tracker trong Tracker List trước. Sau đó chọn node cần đi theo, right-click vào Center trong Inspector, chọn Connect To > Tracker1 > tên tracker: Offset Position. Vật nhảy tới đúng điểm bám. Muốn nó nằm lệch ra, chỉnh X Offset và Y Offset trong Tracker, đừng chỉnh Center của vật vì Center đã bị nối.",
+      "example": "Nhãn giá treo phía trên chai nước: bám nắp chai, nối Center của Text, kéo Y Offset lên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1803,
+          "section": "Connecting Motion Track Data to Match Move"
+        },
+        {
+          "source": "manual",
+          "page": 1804
+        },
+        {
+          "source": "manual",
+          "page": 1805
+        },
+        {
+          "source": "manual",
+          "page": 1778
+        },
+        {
+          "source": "manual",
+          "page": 1788
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Một điểm, hai điểm, bốn điểm",
+      "term_en": "Match Move, Stabilize, Corner Position",
+      "explanation": "Một điểm chỉ biết vị trí. Hai điểm trở lên biết thêm xoay và phóng to thu nhỏ; các điểm phải gắn cứng với nhau và ở cùng độ xa. Trong tab Operation, Match Move với Merge là BG Only thì khử rung cho chính clip đó. Steady Position làm đứng yên, Unsteady Position trả lại chuyển động cũ sau khi bạn đã sửa xong.",
+      "example": "Khử rung cảnh cầm tay: hai điểm trên cùng bức tường, Match Move, BG Only, bật Position và Rotation.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1789,
+          "section": "Stabilizing with the Tracker Node"
+        },
+        {
+          "source": "manual",
+          "page": 1790
+        },
+        {
+          "source": "manual",
+          "page": 1791
+        },
+        {
+          "source": "manual",
+          "page": 1793
+        },
+        {
+          "source": "manual",
+          "page": 1786
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Planar Tracker: bám cả mặt phẳng",
+      "term_en": "Planar Tracker, Reference frame",
+      "explanation": "Đưa playhead tới khung mà mặt phẳng to nhất, rõ nhất, ít bị che và nhìn thẳng nhất, rồi bấm Set để đặt làm khung tham chiếu. Vẽ đa giác quanh phần phẳng ngay tại khung đó. Bấm Track To End. Vùng vẽ càng nhiều chi tiết càng chắc, và không cần đúng bằng vùng sẽ thay hình. Người đi ngang thì nối mask của người vào Occlusion Mask.",
+      "example": "Xe tiến lại gần biển báo: lấy khung cuối, khi biển to 400 pixel, làm tham chiếu rồi track ngược về đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1810,
+          "section": "A Basic Planar Tracker Match Move Workflow"
+        },
+        {
+          "source": "manual",
+          "page": 1811
+        },
+        {
+          "source": "manual",
+          "page": 1813,
+          "section": "Tips for Choosing Good Planes to Track"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Dùng kết quả Planar",
+      "term_en": "Planar Transform, Corner Pin, Steady, Stabilize",
+      "explanation": "Bấm Create Planar Transform để có một node áp chuyển động đó lên hình vẽ hoặc mask bất kỳ. Corner Pin ép một hình vào bốn góc bạn chỉ. Steady làm mặt phẳng đứng yên để tô vẽ, hoặc để kiểm track: nếu mặt phẳng vẫn rung là track chưa tốt. Stabilize chỉ làm mượt, giữ lại chuyển động máy.",
+      "example": "Vẽ graffiti lên tường: Background trong suốt, Paint, Planar Transform, rồi Merge lên cảnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1808,
+          "section": "Different Ways of Using the Planar Tracker Node"
+        },
+        {
+          "source": "manual",
+          "page": 1811
+        },
+        {
+          "source": "manual",
+          "page": 1812
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo Tracker",
+      "action": "Bỏ chọn mọi node, right-click nền Node Editor, chọn Add Tool > Tracking > Tracker. Nối MediaIn1 vào Tracker1.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1799
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt khung",
+      "action": "Đưa Tracker1 vào Viewer, về khung đầu. Nắm chấm ở góc trên bên trái khung trong và kéo tới một góc nhọn rõ nét.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1800
+        },
+        {
+          "source": "manual",
+          "page": 1801
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Phân tích",
+      "action": "Bấm nút track từ khung đầu trong Inspector. Xong thì phát lại và nhìn xem khung có dính vào chi tiết không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1802
+        },
+        {
+          "source": "manual",
+          "page": 1785
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Gắn chữ",
+      "action": "Đổi tên tracker. Chọn Text1, mở tab Layout, right-click Center, chọn Connect To và lấy Offset Position.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1803
+        },
+        {
+          "source": "manual",
+          "page": 1804
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Dời chữ lệch ra",
+      "action": "Chọn lại Tracker1, chỉnh Y Offset cho chữ nằm phía trên vật.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1805
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thử Planar",
+      "action": "Thêm Planar Tracker, chọn khung rõ nhất, bấm Set, vẽ đa giác quanh biển hiệu, bấm Track To End rồi Create Planar Transform.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1810
+        },
+        {
+          "source": "manual",
+          "page": 1811
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Cần gắn nhanh một mask vào mắt hay tay? Right-click Center, chọn Modify With > Tracker Position. Tracker nằm ngay trong tab Modifiers, không cần thêm node.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1796
+        },
+        {
+          "source": "manual",
+          "page": 1797
+        }
+      ]
+    },
+    {
+      "text": "Clip log quá nhạt để thấy điểm bám: thêm tạm một Brightness Contrast trước Tracker cho rõ, track xong thì bỏ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1784
+        }
+      ]
+    },
+    {
+      "text": "Ống kính rộng làm cong hình thì Planar Tracker hay trượt. Sửa méo bằng Lens Distort hoặc Lens Correction trước khi track.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1809
+        }
+      ]
+    },
+    {
+      "text": "Track xong đừng vội dựng tiếp. Nối tạm một chấm tròn đỏ vào điểm bám và phát ở 200%. Trượt một pixel cũng thấy ngay.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Track chạy vài khung rồi nhảy sang chỗ khác.",
+      "why": "Vật dời nhanh hơn Search Area.",
+      "fix": "Kéo rộng khung ngoài theo hướng chuyển động rồi track lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1784
+        }
+      ]
+    },
+    {
+      "mistake": "Khử rung xong hình càng méo và giật.",
+      "why": "Các điểm nằm ở độ xa khác nhau hoặc gắn trên vật tự chuyển động.",
+      "fix": "Chọn các điểm trên cùng một vật đứng yên, cùng độ xa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1786
+        }
+      ]
+    },
+    {
+      "mistake": "Chữ trượt nhẹ trên biển hiệu khi máy quay đổi góc.",
+      "why": "Tracker một điểm không biết nghiêng và phối cảnh.",
+      "fix": "Dùng Planar Tracker.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1775
+        },
+        {
+          "source": "manual",
+          "page": 1808
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Thử bám một điểm",
+      "brief": "Tấm biển chạy qua khung hình 40 khung. Nút chọn điểm bám: góc nhọn, cạnh dài, mảng phẳng. Thanh kéo Search Area. Máy tìm thật trên từng khung bằng cách so điểm ảnh. Đường xanh là đường đi đúng, đường hồng là đường máy tìm được, kèm sai lệch tính bằng pixel.",
+      "alt": "Mô phỏng track thật với điểm bám và Search Area khác nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1783
+        },
+        {
+          "source": "manual",
+          "page": 1784
+        },
+        {
+          "source": "manual",
+          "page": 1785
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Một điểm, hai điểm hay cả mặt phẳng?",
+      "brief": "Biển hiệu quay nghiêng dần khi máy đi vòng. Nút chọn kiểu track: một điểm, hai điểm, Planar. Hình mũi tên dán lên biển đi theo đúng mức thông tin của từng kiểu. Thanh kéo thời gian.",
+      "alt": "So sánh hình dán đi theo biển hiệu ở ba kiểu track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1775
+        },
+        {
+          "source": "manual",
+          "page": 1790
+        },
+        {
+          "source": "manual",
+          "page": 1808
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Dừng track",
+      "mac": "Esc",
+      "windows": "Esc",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1785
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay một biển hiệu hoặc cuốn sách bằng điện thoại, đi vòng nhẹ quanh nó khoảng 5 giây. Gắn một dòng chữ bám theo bằng Tracker, và thay mặt sách bằng một ảnh khác bằng Planar Tracker.",
+    "hint": "Chọn khung mặt sách to và thẳng nhất làm khung tham chiếu.",
+    "self_check": [
+      "Chữ không trượt khi phóng Viewer 200%",
+      "Ảnh thay thế nghiêng theo đúng mặt sách",
+      "Tracker có tên riêng, không phải Tracker 1"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Điểm nào bám chắc nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giữa bức tường trơn"
+        },
+        {
+          "id": "b",
+          "text": "Góc của ô cửa sổ"
+        },
+        {
+          "id": "c",
+          "text": "Giữa một sợi dây điện dài"
+        },
+        {
+          "id": "d",
+          "text": "Đám mây"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Góc nhọn chỉ khớp ở đúng một vị trí. Cạnh dài và mảng trơn khớp ở nhiều chỗ.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1785
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vật dời 50 pixel mỗi khung, Search Area chỉ cho 20 pixel. Chuyện gì xảy ra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Track chậm hơn"
+        },
+        {
+          "id": "b",
+          "text": "Track vẫn đúng nhưng mờ"
+        },
+        {
+          "id": "c",
+          "text": "Fusion tự nới khung"
+        },
+        {
+          "id": "d",
+          "text": "Máy không tìm thấy và bám nhầm"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Vật đã ra ngoài vùng tìm kiếm ở khung kế tiếp.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1784
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Thay quảng cáo trên bảng khi máy quay đi vòng. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Planar Tracker"
+        },
+        {
+          "id": "b",
+          "text": "Tracker một điểm"
+        },
+        {
+          "id": "c",
+          "text": "Loop keyframe"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Bảng đổi phối cảnh, chỉ Planar Tracker mới theo được.",
+      "concept_ids": [
+        "c1",
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1808
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Chữ đã nối vào Offset Position nhưng cần nằm cao hơn. Chỉnh ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Center của Text"
+        },
+        {
+          "id": "b",
+          "text": "Size của Merge"
+        },
+        {
+          "id": "c",
+          "text": "Y Offset trong Tracker"
+        },
+        {
+          "id": "d",
+          "text": "Search Area"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Center đã bị nối nên không chỉnh tay được. Offset của Tracker dời điểm mà chữ đi theo.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1805
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-05",
+    "m08-06",
+    "m08-07",
+    "m09-02",
+    "m09-06",
+    "m06-08"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2",
+    "H03": "c8",
+    "H04": "c2,s1",
+    "H05": "c2,s1",
+    "H06": "c2",
+    "H07": "c2,c7",
+    "H08": "skip: Đường Displacement đã có ở m08-07",
+    "H09": "skip: Tên các tab trong Inspector, tự thấy khi dùng",
+    "H10": "c2",
+    "H11": "c2",
+    "H12": "c7,c8",
+    "H13": "c3,s2",
+    "H14": "c3",
+    "H15": "s3",
+    "H16": "c4",
+    "H17": "skip: Flipbook là một cách kiểm track; bài dùng cách phát lại",
+    "H18": "c5",
+    "H19": "c6",
+    "H20": "c6",
+    "H21": "c7,s5",
+    "H22": "c8",
+    "H23": "c8",
+    "H24": "skip: Làm mượt chuyển động máy, bài m07-10 có Stabilization nhanh hơn",
+    "H25": "c8",
+    "H26": "c8",
+    "H27": "skip: Manual khuyên dùng Planar Tracker cho bốn góc",
+    "H28": "skip: Manual khuyên dùng Planar Tracker cho bốn góc",
+    "H29": "c7",
+    "H30": "c8",
+    "H31": "skip: Góc và kích thước đã gồm trong Match Move",
+    "H32": "c7,s4",
+    "H33": "c8",
+    "H34": "skip: Góc và kích thước đã gồm trong Match Move",
+    "H35": "c8",
+    "H36": "skip: Đã đưa vào pro_tips",
+    "H37": "s1",
+    "H38": "s1",
+    "H39": "s1",
+    "H40": "s2,s3",
+    "H41": "c7,s4",
+    "H42": "c7,s5",
+    "H43": "c1",
+    "H44": "c9",
+    "H45": "c10",
+    "H46": "c9",
+    "H47": "skip: Đã đưa vào pro_tips",
+    "H48": "c9,c10,s6",
+    "H49": "c9"
+  },
+  "review_status": "draft"
+}

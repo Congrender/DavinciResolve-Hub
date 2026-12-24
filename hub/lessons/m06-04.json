@@ -1,0 +1,721 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-04",
+  "module_id": "m06",
+  "title_vi": "Node Editor cơ bản",
+  "title_en": "Node Editing Basics",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3384,
+      "end": 3408
+    }
+  ],
+  "summary": "Mỗi node là một nhóm chỉnh sửa riêng, và hình đi qua các node từ trái sang phải. Bài này giúp bạn hiểu node nối với nhau thế nào, vì sao thứ tự làm thay đổi kết quả, và giữ cây node gọn để còn sửa được sau một tháng.",
+  "objectives": [
+    "Giải thích đường đi của hình qua các node",
+    "Thêm, tắt, xóa và đổi thứ tự node bằng phím",
+    "Đặt tên và sắp xếp cây node",
+    "Phân biệt chỉnh Clip với chỉnh Timeline"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Node là một bước chỉnh",
+      "term_en": "Corrector Node",
+      "explanation": "Mỗi clip có sẵn một node. Mọi thứ bạn chỉnh trong palette được ghi vào node đang chọn, là node có viền sáng. Bạn thêm node khi muốn tách một việc ra để bật tắt, sửa hoặc giới hạn riêng. Các node Serial hay Parallel đều là cùng một loại; tên gọi chỉ cho biết cách chúng được nối.",
+      "analogy": "Như các lớp kính lọc xếp trước đèn: rút một tấm ra, những tấm kia vẫn còn.",
+      "example": "Node 1 cân bằng, node 2 làm sáng mặt, node 3 ngả màu phim. Khách không thích màu phim: tắt node 3, hai node kia giữ nguyên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3385,
+          "section": "Node Editor Basics"
+        },
+        {
+          "source": "manual",
+          "page": 3388
+        },
+        {
+          "source": "manual",
+          "page": 3391
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đọc một cây node",
+      "term_en": "Node Tree",
+      "explanation": "Hình đi từ Source ở bên trái, qua từng node, tới Output ở bên phải. Đường xanh lá mang hình ảnh. Chấm và đường xanh dương mang key, tức là vùng được chọn. Mọi node đặt trong Node Editor phải được nối vào đường chính; chỉ một node bị rời ra là cả grade ngừng tác dụng.",
+      "example": "Bạn lỡ tay xóa một đường nối và hình trở về màu gốc. Kéo lại từ chấm bên phải node này sang chấm bên trái node kế.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3388,
+          "section": "The Components of a Node Tree"
+        },
+        {
+          "source": "manual",
+          "page": 3389
+        },
+        {
+          "source": "manual",
+          "page": 3396
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Thứ tự làm thay đổi kết quả",
+      "term_en": "Order of Operations",
+      "explanation": "Node sau nhận hình đã bị node trước thay đổi. Khử màu rồi nhuộm ấm cho ảnh nâu cổ điển; nhuộm ấm rồi khử màu thì chỉ còn đen trắng. Vì vậy hãy đặt việc sửa cơ bản trước, việc tách vùng ở giữa, phong cách ở cuối. Trong một node, Resolve có thứ tự xử lý cố định; muốn thứ tự khác thì tách ra hai node.",
+      "example": "Qualifier khó bắt màu trời sau node giảm màu. Bạn chuyển nó lên trước node đó và key sạch hẳn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3397,
+          "section": "Rearranging Node Order"
+        },
+        {
+          "source": "manual",
+          "page": 3408,
+          "section": "Image Processing Within Grades"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Thêm node bằng phím",
+      "term_en": "Add Serial Node",
+      "explanation": "Option-S thêm một node ngay sau node đang chọn; đây là phím dùng nhiều nhất. Shift-S thêm vào trước. Option-K thêm vào cuối cây. Option-P và Option-L thêm node song song và node theo lớp, sẽ học ở bài m06-09. Số thứ tự của node theo vị trí trong cây, không quan trọng bằng tên bạn đặt.",
+      "example": "Cần chen một node giữa node 1 và node 2: chọn node 1, bấm Option-S.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3394,
+          "section": "Adding Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 3395
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Tắt để so sánh",
+      "term_en": "Disable Nodes",
+      "explanation": "Bấm vào số của node để tắt hoặc bật riêng nó. Command-D tắt các node đang chọn, Option-D tắt hoặc bật tất cả. Lưu ý: khi bật lại tất cả, cả những node bạn đã tắt riêng trước đó cũng bật theo. Node đã tắt không được tính khi render.",
+      "example": "Cho khách xem từng bước: Option-D tắt hết, rồi bật lần lượt từng node và giải thích.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3392,
+          "section": "Disabling Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 3393
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Xóa, rút ra, đổi chỗ",
+      "term_en": "Extract, Insert, Reset",
+      "explanation": "Chọn node và bấm phím xóa thì hai node bên cạnh tự nối lại. Bấm E để rút node ra khỏi dòng mà không mất nội dung, rồi thả nó lên một đường nối khác để chèn vào. Giữ Command và kéo một node lên node khác để hoán đổi nội dung. Muốn làm lại, right-click và chọn Reset Node Grade.",
+      "example": "Node làm mờ nền đang đứng trước node cân bằng: bấm E, kéo nó thả lên đường nối phía sau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3395,
+          "section": "Deleting Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 3396
+        },
+        {
+          "source": "manual",
+          "page": 3397
+        },
+        {
+          "source": "manual",
+          "page": 3393,
+          "section": "Resetting Nodes"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Chép một node sang nơi khác",
+      "term_en": "Copy and Paste Node Settings",
+      "explanation": "Chọn node, bấm Command-C, chọn node ở clip khác rồi bấm Command-V: toàn bộ thiết lập đè lên node đó, kể cả window và tracking. Giữ Option và kéo node này lên node kia trong cùng cây cũng cho kết quả tương tự. Cách này chỉ chép một bước, khác với chép cả grade ở bài m06-10.",
+      "example": "Node làm dịu da ở shot 5 rất vừa ý. Chép sang shot 9 rồi chỉ sửa lại vị trí window.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3397,
+          "section": "Copying and Pasting All Settings From One Node to Another"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Đặt tên và dọn cây node",
+      "term_en": "Node Labels, Cleanup Node Graph",
+      "explanation": "Right-click vào node và chọn Change Label để đặt tên: Cân bằng, Da, Trời, Look. Biểu tượng nhỏ dưới node cho biết palette nào đã được dùng; rê chuột lên để đọc danh sách đầy đủ. Khi cây rối, right-click vào nền và chọn Cleanup Node Graph. Tên node được lưu cùng still nên vẫn còn khi dùng lại.",
+      "example": "Mở lại dự án sau hai tháng, bạn thấy ngay node nào là Da và sửa trong 10 giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3390,
+          "section": "Node Badges and Labels"
+        },
+        {
+          "source": "manual",
+          "page": 3391
+        },
+        {
+          "source": "manual",
+          "page": 3398,
+          "section": "Keeping Node Trees Organized"
+        },
+        {
+          "source": "manual",
+          "page": 3403
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Gom nhiều node thành một",
+      "term_en": "Compound Node",
+      "explanation": "Chọn vài node, right-click và chọn Create Compound Node. Chúng thu vào một node duy nhất, double-click để mở ra xem. Bạn chỉnh được chính compound node như một bước thêm vào phía sau. Tách ra bằng Decompose Compound Node, nhưng phần chỉnh trên chính compound node sẽ mất.",
+      "example": "Bốn node làm đẹp da gom lại thành một node tên Da, cây chính chỉ còn bốn ô.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3401,
+          "section": "Using Compound Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 3402
+        },
+        {
+          "source": "manual",
+          "page": 3403
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Clip và Timeline: chỉnh ở tầng nào",
+      "term_en": "Clip Mode, Timeline Mode",
+      "explanation": "Hai chấm phía trên Node Editor đổi tầng làm việc. Clip là mặc định: grade chỉ thuộc clip đang chọn. Timeline là một grade phủ lên mọi clip cùng lúc, xử lý sau grade của từng clip. Dùng Timeline cho phong cách chung hoặc viền tối cả phim. Nhớ trở về Clip khi xong.",
+      "example": "Phim đã khớp màu, đạo diễn muốn cả phim lạnh hơn một chút: thêm một node ở tầng Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3404,
+          "section": "Clip vs. Timeline Grading"
+        },
+        {
+          "source": "manual",
+          "page": 3405
+        },
+        {
+          "source": "manual",
+          "page": 3407,
+          "section": "Overall Image Processing"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo ba node và đặt tên",
+      "action": "Chọn một clip, bấm Option-S hai lần (Alt-S trên Windows). Right-click từng node, chọn Change Label và đặt: Cân bằng, Chủ thể, Look.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3390
+        },
+        {
+          "source": "manual",
+          "page": 3395
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chỉnh từng node",
+      "action": "Chọn node Cân bằng và đổi Contrast. Chọn node Look và kéo Temp. Nhìn biểu tượng hiện ra dưới mỗi node.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3390
+        },
+        {
+          "source": "manual",
+          "page": 3391
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Bật tắt để so",
+      "action": "Bấm vào số của node Look vài lần. Sau đó bấm Option-D hai lần và xem khác gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3392
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đổi thứ tự",
+      "action": "Thêm một node giảm Saturation về 0. Đặt nó trước rồi đặt sau node Look bằng phím E và kéo thả. So hai kết quả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3396
+        },
+        {
+          "source": "manual",
+          "page": 3397
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Dọn cây",
+      "action": "Kéo các node lộn xộn, rồi right-click vào nền và chọn Cleanup Node Graph.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3398
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thử tầng Timeline",
+      "action": "Bấm chấm Timeline phía trên Node Editor, tạo một node đổi màu rõ, đi qua vài clip để thấy tất cả đều đổi. Reset rồi trở về Clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3404
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Dùng cùng một khung node cho mọi clip trong dự án, ví dụ Cân bằng, Khớp shot, Da, Look. Node chưa dùng cứ để trống; lúc sửa bạn luôn biết tìm ở đâu.",
+      "basis": "practice"
+    },
+    {
+      "text": "Không có số node đúng. Có người làm xong với ba node, có người dùng hai mươi. Đủ là dừng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3387
+        }
+      ]
+    },
+    {
+      "text": "Nếu máy phát giật vì một node nặng, right-click vào node đó, chọn Node Cache > On, rồi để Render Cache ở User.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3394
+        }
+      ]
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Mọi chỉnh sửa biến mất, clip trở về hình gốc.",
+      "why": "Có một node bị rời hoặc đường tới Output bị đứt.",
+      "fix": "Tìm node chưa nối và nối lại, hoặc xóa nó đi.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3389
+        },
+        {
+          "source": "manual",
+          "page": 3396
+        }
+      ]
+    },
+    {
+      "mistake": "Chỉnh một clip mà cả phim đổi màu.",
+      "why": "Node Editor đang ở tầng Timeline.",
+      "fix": "Bấm chấm Clip phía trên Node Editor. Vào lại Timeline để Reset phần chỉnh nhầm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3404
+        }
+      ]
+    },
+    {
+      "mistake": "Khoanh Window xong thì phần cân bằng chỉ còn tác dụng bên trong Window.",
+      "why": "Window được tạo trên chính node cân bằng nên giới hạn cả node đó.",
+      "fix": "Undo, thêm node mới bằng Option-S rồi mới tạo Window.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3395
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đổi thứ tự hai node",
+      "brief": "Cảnh vẽ sẵn đi qua hai node: Khử màu và Nhuộm ấm. Nút đổi chỗ hai node, và mỗi node bật tắt được. Hình kết quả tính trực tiếp; dòng dưới giải thích vì sao khác nhau.",
+      "alt": "Khử màu rồi nhuộm ấm khác với nhuộm ấm rồi khử màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3392
+        },
+        {
+          "source": "manual",
+          "page": 3397
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Các phần của một node",
+      "brief": "Hai node nối nhau từ Source tới Output. Chú thích số thứ tự, tên, đầu vào và đầu ra hình ảnh màu xanh lá, đầu vào và đầu ra key màu xanh dương, biểu tượng palette đã dùng.",
+      "alt": "Sơ đồ đầu vào, đầu ra và nhãn của một node.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3388
+        },
+        {
+          "source": "manual",
+          "page": 3389
+        },
+        {
+          "source": "manual",
+          "page": 3390
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Thêm node nối tiếp",
+      "mac": "Option-S",
+      "windows": "Alt-S",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3395
+        }
+      ]
+    },
+    {
+      "action": "Thêm node vào trước node đang chọn",
+      "mac": "Shift-S",
+      "windows": "Shift-S",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3395
+        }
+      ]
+    },
+    {
+      "action": "Thêm node vào cuối cây",
+      "mac": "Option-K",
+      "windows": "Alt-K",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3395
+        }
+      ]
+    },
+    {
+      "action": "Tắt hoặc bật node đang chọn",
+      "mac": "Command-D",
+      "windows": "Ctrl-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3392
+        }
+      ]
+    },
+    {
+      "action": "Tắt hoặc bật mọi node",
+      "mac": "Option-D",
+      "windows": "Alt-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3392
+        }
+      ]
+    },
+    {
+      "action": "Rút node khỏi cây",
+      "mac": "E",
+      "windows": "E",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3396
+        }
+      ]
+    },
+    {
+      "action": "Node trước, node sau",
+      "mac": "Option-Shift-dấu chấm phẩy, Option-Shift-dấu nháy đơn",
+      "windows": "Alt-Shift-dấu chấm phẩy, Alt-Shift-dấu nháy đơn",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3391
+        }
+      ]
+    },
+    {
+      "action": "Reset node đang chọn",
+      "mac": "Shift-Home",
+      "windows": "Shift-Home",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3393
+        }
+      ]
+    },
+    {
+      "action": "Reset mọi grade và node",
+      "mac": "Command-Home",
+      "windows": "Ctrl-Home",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3393
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tạo khung bốn node có tên cho một clip: Cân bằng, Chủ thể, Look, Kiểm tra. Chỉnh ba node đầu, rồi chép riêng node Look sang ba clip khác. Cuối cùng gom Cân bằng và Chủ thể thành một compound node.",
+    "hint": "Muốn chép một node, chọn đúng node đó trước khi bấm Command-C.",
+    "self_check": [
+      "Đọc tên node là biết mỗi node làm gì",
+      "Tắt node Look thì chỉ phần phong cách biến mất",
+      "Ba clip kia có cùng Look nhưng giữ cân bằng riêng"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Node 1 nhuộm ấm, node 2 giảm Saturation về 0. Hình ra sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nâu ấm"
+        },
+        {
+          "id": "b",
+          "text": "Đen trắng"
+        },
+        {
+          "id": "c",
+          "text": "Ấm và rực hơn"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Node 2 xóa mọi màu, kể cả màu ấm vừa thêm ở node 1.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3397
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bạn chỉnh mà clip không thay đổi, và có một node nằm rời một góc. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Node đó bị khóa"
+        },
+        {
+          "id": "b",
+          "text": "Clip đang offline"
+        },
+        {
+          "id": "c",
+          "text": "Thiếu key"
+        },
+        {
+          "id": "d",
+          "text": "Một node chưa nối làm cả grade ngừng tác dụng"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Mọi node trong Node Editor phải được nối thì grade mới có hiệu lực.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3389
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn thêm viền tối cho mọi clip trong phim bằng một lần chỉnh, làm ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tầng Timeline trong Node Editor"
+        },
+        {
+          "id": "b",
+          "text": "Node cuối của clip đầu tiên"
+        },
+        {
+          "id": "c",
+          "text": "Gallery"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Grade ở tầng Timeline tác động lên mọi clip.",
+      "concept_ids": [
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3404
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Phím nào thêm một node ngay sau node đang chọn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shift-S"
+        },
+        {
+          "id": "b",
+          "text": "Option-K"
+        },
+        {
+          "id": "c",
+          "text": "Option-S"
+        },
+        {
+          "id": "d",
+          "text": "E"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Shift-S thêm vào trước, Option-K thêm vào cuối cây, E rút node ra.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3395
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-05",
+    "m06-07",
+    "m06-08",
+    "m06-09",
+    "m06-10"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "skip: Kiểu hiển thị node, tự khám phá được",
+    "H03": "skip: Kiểu hiển thị node, tự khám phá được",
+    "H04": "skip: Zoom và dời khung nhìn, giống thao tác chung ở bài m01-02",
+    "H05": "c2",
+    "H06": "c8,s1",
+    "H07": "c1",
+    "H08": "c5,s3",
+    "H09": "skip: Bypass grade đã có ở bài m06-03",
+    "H10": "c6",
+    "H11": "skip: Preview Memory và Original Memory, thuộc bài m06-10",
+    "H12": "skip: Đã đưa vào pro_tips",
+    "H13": "c4",
+    "H14": "c4",
+    "H15": "skip: Node kèm Window, thuộc bài m06-08",
+    "H16": "c6",
+    "H17": "c2",
+    "H18": "c6,s4",
+    "H19": "c6,s4",
+    "H20": "c6,s4",
+    "H21": "c7",
+    "H22": "skip: Gán phím riêng, thuộc bài m01-05",
+    "H23": "c8,s5",
+    "H24": "skip: Màu node cho nhóm nhiều người, thuộc bài m12-08",
+    "H25": "skip: Node Stack Layers dành cho dự án lớn, để người dùng nâng cao",
+    "H26": "skip: Node Stack Layers dành cho dự án lớn, để người dùng nâng cao",
+    "H27": "skip: Node Stack Layers dành cho dự án lớn, để người dùng nâng cao",
+    "H28": "c9",
+    "H29": "c9",
+    "H30": "c9",
+    "H31": "c9",
+    "H32": "c8",
+    "H33": "skip: HDR Mode của node, thuộc bài m07-12",
+    "H34": "c10,s6",
+    "H35": "c10",
+    "H36": "c3"
+  },
+  "review_status": "draft"
+}

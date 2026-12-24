@@ -1,0 +1,574 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m12-05",
+  "module_id": "m12",
+  "title_vi": "Scene Cut Detection",
+  "title_en": "Using Scene Detection",
+  "level": "trung_binh",
+  "estimated_minutes": 15,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 532,
+      "end": 540
+    }
+  ],
+  "summary": "Khách gửi một file phim đã xuất, không có project, không có EDL, và nhờ chỉnh màu lại. Scene Cut Detection tìm các điểm cắt và chia phim thành từng shot. Bài này dạy hai cách làm và cách kiểm kết quả nhanh.",
+  "objectives": [
+    "Cắt một phim liền thành từng shot",
+    "Đọc đồ thị và đặt thanh tin cậy",
+    "Nhận ra cắt nhầm và cắt sót",
+    "Chọn đúng cách theo bản Resolve đang dùng"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Nó so hai frame liền nhau",
+      "term_en": "Scene Cut Detection",
+      "explanation": "Trong một shot, frame sau gần giống frame trước. Tại điểm cắt, hình đổi hẳn. Resolve đo mức thay đổi đó cho cả phim và đánh dấu chỗ thay đổi đột ngột. Chỗ nào đổi càng mạnh thì càng chắc là điểm cắt.",
+      "analogy": "Như lật nhanh một cuốn sổ vẽ: chỗ nào hình nhảy là sang trang chuyện khác.",
+      "example": "Từ mặt người sang cánh đồng: cột rất cao. Người quay đầu: gần như bằng không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 536,
+          "section": "The Scene Detect Graph"
+        },
+        {
+          "source": "manual",
+          "page": 534
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Cách nhanh: ngay trên Timeline",
+      "term_en": "Detect Scene Cuts, Studio",
+      "explanation": "Đặt phim lên Timeline, chọn Timeline > Detect Scene Cuts. Neural Engine tự cắt. Muốn làm một đoạn thì đặt In Out. Track nào không muốn cắt thì khóa. Cách này cần bản Studio.",
+      "example": "Phim 5 phút, có 96 điểm cắt sau chưa tới một phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 533,
+          "section": "Scene Cut Detection on the Timeline (Studio Version Only)"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Cách cũ: trong Media page",
+      "term_en": "Scene Detect window",
+      "explanation": "Tìm file trong Media Storage, đừng kéo vào Media Pool trước. Right-click > Scene Cut Detection > Auto Scene Detect. Bạn có đồ thị, danh sách điểm cắt và ba khung hình để kiểm. Chậm hơn nhưng kiểm soát được từng điểm.",
+      "example": "Phim 90 phút cần kiểm kỹ: dùng cửa sổ này và lưu dần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 533,
+          "section": "Scene Detection in the Media Page"
+        },
+        {
+          "source": "manual",
+          "page": 534
+        },
+        {
+          "source": "manual",
+          "page": 539
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Ba khung hình: khác, giống, giống",
+      "term_en": "Scene Detect viewers",
+      "explanation": "Khung trái là frame cuối của shot trước. Khung giữa và phải là hai frame đầu của shot sau. Khác, giống, giống nghĩa là cắt đúng. Giống, giống, giống nghĩa là cắt nhầm. Nhìn quen thì mỗi điểm chỉ mất nửa giây.",
+      "example": "Trái là biển, giữa và phải là phòng khách: đúng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 534,
+          "section": "The Scene Detect Viewers"
+        },
+        {
+          "source": "manual",
+          "page": 535
+        },
+        {
+          "source": "manual",
+          "page": 539
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Thanh tin cậy màu hồng",
+      "term_en": "Confidence bar",
+      "explanation": "Kéo thanh lên cao thì chỉ còn các cột cao, ít cắt nhầm nhưng có thể sót. Kéo xuống thấp thì đủ nhưng nhiều nhiễu. Kéo tới khi các cột thấp vừa bị loại, rồi kiểm những cột nằm sát trên thanh.",
+      "example": "Kéo lên một chút là 30 điểm nhầm do rung máy biến mất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 536,
+          "section": "The Scene Detect Graph"
+        },
+        {
+          "source": "manual",
+          "page": 539
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Những thứ đánh lừa nó",
+      "term_en": "False positives, dissolves",
+      "explanation": "Đèn flash, lia máy nhanh, ánh sáng đổi đột ngột sinh ra cắt nhầm. Dissolve không được nhận ra mà hiện thành một cụm cột hình tam giác. Hai shot giống nhau về màu và sáng thì dễ bị sót.",
+      "example": "Đám cưới nhiều flash: mỗi lần chớp là một cột giả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 537,
+          "section": "The Scene Detect Graph"
+        },
+        {
+          "source": "manual",
+          "page": 539
+        },
+        {
+          "source": "manual",
+          "page": 540
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Prune, Add, Delete",
+      "term_en": "Pruning scene cuts",
+      "explanation": "Prune dọn cả cụm: đặt In Out quanh cụm rồi bấm, chỉ giữ lại cột chắc nhất. Delete xóa điểm đang đứng. Add thêm điểm bị sót. Trên Timeline thì bấm vào điểm cắt rồi Delete để nối lại, hoặc Ctrl-\\ để cắt thêm.",
+      "example": "Cụm 12 cột ở dissolve: Prune còn một.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 536,
+          "section": "The Scene Detect Viewers"
+        },
+        {
+          "source": "manual",
+          "page": 537
+        },
+        {
+          "source": "manual",
+          "page": 538
+        },
+        {
+          "source": "manual",
+          "page": 533
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Xong thì làm gì?",
+      "term_en": "Add Cuts to Media Pool",
+      "explanation": "Bấm Add Cuts to Media Pool, mỗi shot thành một clip. Chọn hết, tạo timeline mới theo đúng thứ tự, rồi tô màu từng shot. Danh sách cắt lưu được thành EDL hoặc file .sc để làm tiếp hôm sau.",
+      "example": "Lưu PHIM.sc lúc 11 giờ đêm, sáng mai mở lại kiểm nốt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 537,
+          "section": "Cut List"
+        },
+        {
+          "source": "manual",
+          "page": 538
+        },
+        {
+          "source": "manual",
+          "page": 540
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Kiểm fps trước",
+      "action": "Xem fps của file rồi đặt Timeline frame rate cho khớp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 539
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Cắt trên Timeline",
+      "action": "Đặt phim lên Timeline, chọn Timeline > Detect Scene Cuts.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 533
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đi qua từng điểm",
+      "action": "Bấm phím mũi tên xuống để nhảy tới từng điểm cắt, nhìn frame trước và sau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 533
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Sửa chỗ nhầm",
+      "action": "Điểm cắt nhầm: bấm chọn rồi Delete. Điểm sót: đặt playhead, bấm Ctrl-\\.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 533
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử cửa sổ cũ",
+      "action": "Trong Media page, right-click file ở Media Storage > Scene Cut Detection > Auto Scene Detect. Kéo thanh hồng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 534
+        },
+        {
+          "source": "manual",
+          "page": 536
+        },
+        {
+          "source": "manual",
+          "page": 539
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Đưa vào Media Pool",
+      "action": "Bấm Add Cuts to Media Pool, chọn hết clip, tạo timeline mới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 537
+        },
+        {
+          "source": "manual",
+          "page": 540
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Có EDL thì dùng Preconform, nhanh và chính xác hơn. Hỏi người gửi trước khi dò.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 532
+        }
+      ]
+    },
+    {
+      "text": "Trong danh sách, phím N và P đi tới điểm sau và điểm trước.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 537
+        }
+      ]
+    },
+    {
+      "text": "Shot có dissolve: cắt ở giữa, rồi keyframe màu dần sang nhau trong đoạn dissolve.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Không thấy lệnh Scene Cut Detection.",
+      "why": "File đã nằm trong Media Pool.",
+      "fix": "Tìm file ở Media Storage của trang Media rồi right-click.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 534
+        }
+      ]
+    },
+    {
+      "mistake": "Màu nhảy ở frame đầu của vài shot.",
+      "why": "Điểm cắt lệch một frame, hoặc nằm trong dissolve.",
+      "fix": "Roll điểm cắt một frame, hoặc cho màu chuyển dần.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 535
+        },
+        {
+          "source": "manual",
+          "page": 537
+        }
+      ]
+    },
+    {
+      "mistake": "Điểm cắt lệch dần về cuối phim.",
+      "why": "Timeline frame rate khác fps của file.",
+      "fix": "Đặt lại fps trong project trống rồi dò lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 539
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Dò điểm cắt",
+      "brief": "Đồ thị một phim ngắn có 9 điểm cắt thật, một lần flash, một lần lia nhanh, một dissolve. Kéo thanh tin cậy, bấm vào cột để xem ba khung hình, nút Prune và Delete. Đếm đúng, nhầm, sót.",
+      "alt": "Tập kiểm Scene Cut Detection.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 535
+        },
+        {
+          "source": "manual",
+          "page": 536
+        },
+        {
+          "source": "manual",
+          "page": 537
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đúng hay nhầm?",
+      "brief": "Lần lượt tám bộ ba khung hình. Bấm Đúng hoặc Nhầm, có chấm điểm và giải thích.",
+      "alt": "Luyện mắt với quy tắc khác, giống, giống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 534
+        },
+        {
+          "source": "manual",
+          "page": 535
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Cắt thêm tại playhead",
+      "mac": "Command-\\",
+      "windows": "Ctrl-\\",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 533
+        }
+      ]
+    },
+    {
+      "action": "Điểm cắt sau / trước",
+      "mac": "Down / Up",
+      "windows": "Xuống / Lên",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 533
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tải một phim ngắn của chính bạn đã xuất. Dò điểm cắt, kiểm hết, rồi so số shot với project gốc.",
+    "hint": "Chú ý các đoạn có flash, lia nhanh và dissolve.",
+    "self_check": [
+      "Số shot khớp với bản gốc",
+      "Không có shot nào dài 1 frame",
+      "Ghi được ba kiểu làm nó nhầm"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Ba khung hình giống, giống, giống nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cắt đúng"
+        },
+        {
+          "id": "b",
+          "text": "Cắt nhầm"
+        },
+        {
+          "id": "c",
+          "text": "Dissolve"
+        },
+        {
+          "id": "d",
+          "text": "Hết phim"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Đó là ba frame liền nhau trong cùng một shot.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 535
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Kéo thanh tin cậy lên cao thì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhiều điểm hơn"
+        },
+        {
+          "id": "b",
+          "text": "Phim chạy nhanh"
+        },
+        {
+          "id": "c",
+          "text": "Đổi màu"
+        },
+        {
+          "id": "d",
+          "text": "Ít điểm hơn, có thể sót"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chỉ cột cao hơn thanh được giữ.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 536
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Dissolve hiện ra thế nào trên đồ thị?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Một cụm cột hình tam giác"
+        },
+        {
+          "id": "b",
+          "text": "Một cột rất cao"
+        },
+        {
+          "id": "c",
+          "text": "Không có gì"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Nó không được tự nhận là điểm cắt.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 537
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn dùng cửa sổ Scene Detect, file phải ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trên Timeline"
+        },
+        {
+          "id": "b",
+          "text": "Trong Media Pool"
+        },
+        {
+          "id": "c",
+          "text": "Trong Media Storage, chưa nhập"
+        },
+        {
+          "id": "d",
+          "text": "Trong Gallery"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Phải dò trước khi nhập.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 534
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m12-04",
+    "m12-03",
+    "m07-11",
+    "m03-01"
+  ],
+  "coverage": {
+    "H01": "c2,s2,s3,s4",
+    "H02": "c3",
+    "H03": "c3",
+    "H04": "c4,c7",
+    "H05": "c1,c5,c6",
+    "H06": "c8",
+    "H07": "c7,c8",
+    "H08": "s1,s5,s6"
+  },
+  "review_status": "draft"
+}

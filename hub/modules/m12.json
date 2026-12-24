@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m12",
+  "title_vi": "Quy trình chuyên nghiệp",
+  "title_en": "Professional Workflows",
+  "stage": 3,
+  "level": "nang_cao",
+  "tracks": [
+    "editor",
+    "colorist",
+    "vfx"
+  ],
+  "summary": "Tăng tốc máy, conform và cộng tác nhiều người.",
+  "lesson_ids": [
+    "m12-01",
+    "m12-02",
+    "m12-03",
+    "m12-04",
+    "m12-05",
+    "m12-06",
+    "m12-07",
+    "m12-08"
+  ]
+}

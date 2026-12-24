@@ -1,0 +1,754 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DaVinci Resolve 21.1 Interactive Hub: module và lesson",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/lesson"
+    },
+    {
+      "$ref": "#/definitions/module"
+    }
+  ],
+  "definitions": {
+    "level": {
+      "type": "string",
+      "enum": [
+        "co_ban",
+        "trung_binh",
+        "nang_cao"
+      ]
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "editor",
+        "colorist",
+        "vfx",
+        "audio",
+        "photo"
+      ]
+    },
+    "module_id": {
+      "type": "string",
+      "pattern": "^m\\d{2}$"
+    },
+    "lesson_id": {
+      "type": "string",
+      "pattern": "^m\\d{2}-\\d{2}$"
+    },
+    "page_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "new_features"
+          ]
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "Dải trang PDF, đếm từ 1, tính cả hai đầu."
+    },
+    "manual_page_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "page"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "new_features"
+          ]
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Trang PDF, đếm từ 1"
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Tên mục tiếng Anh, chép nguyên văn"
+        }
+      },
+      "description": "Trỏ tới một trang cụ thể trong tài liệu gốc."
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "practice"
+      ],
+      "description": "manual: có trong nguồn, bắt buộc kèm manual_page_ref. practice: kinh nghiệm chung, cần người kiểm lại."
+    },
+    "concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "explanation",
+        "example",
+        "manual_page_ref"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^c\\d+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "term_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Thuật ngữ gốc trong giao diện Resolve"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 80,
+          "maxLength": 2500,
+          "description": "Giải thích dễ hiểu, tiếng Việt, giữ thuật ngữ tiếng Anh"
+        },
+        "analogy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "So sánh đời thường, không bắt buộc"
+        },
+        "example": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 900,
+          "description": "Tình huống làm việc thực tế"
+        },
+        "studio_only": {
+          "type": "boolean",
+          "description": "true nếu nguồn ghi Studio Version Only"
+        },
+        "manual_page_ref": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/manual_page_ref"
+          },
+          "minItems": 1
+        },
+        "illustration_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^i\\d+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "action"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^s\\d+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "action": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 700
+        },
+        "manual_page_ref": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/manual_page_ref"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "advice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "basis"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 600
+        },
+        "basis": {
+          "$ref": "#/definitions/basis"
+        },
+        "manual_page_ref": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/manual_page_ref"
+          },
+          "minItems": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "basis": {
+            "const": "manual"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "manual_page_ref"
+        ]
+      }
+    },
+    "pitfall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mistake",
+        "fix",
+        "basis"
+      ],
+      "properties": {
+        "mistake": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400,
+          "description": "Lỗi hoặc triệu chứng người học gặp"
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "fix": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "basis": {
+          "$ref": "#/definitions/basis"
+        },
+        "manual_page_ref": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/manual_page_ref"
+          },
+          "minItems": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "basis": {
+            "const": "manual"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "manual_page_ref"
+        ]
+      }
+    },
+    "illustration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "brief",
+        "alt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^i\\d+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "svg_diagram",
+            "interactive_demo",
+            "ui_screenshot",
+            "pdf_page_render"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "brief": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 1200,
+          "description": "Đủ chi tiết để vẽ hoặc chụp mà không cần đọc lại manual"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 300
+        },
+        "manual_page_ref": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/manual_page_ref"
+          },
+          "minItems": 1
+        },
+        "asset": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Đường dẫn file ảnh khi đã làm xong"
+        },
+        "callouts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "maxItems": 8,
+          "description": "Chú thích theo số đánh trên ảnh, hiện dưới ảnh"
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "pdf_page_render"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "manual_page_ref"
+        ]
+      }
+    },
+    "shortcut": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "mac",
+        "windows"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "mac": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "windows": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "manual_page_ref": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/manual_page_ref"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "quiz_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "question",
+        "options",
+        "correct_option_id",
+        "explanation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^q\\d+$"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "a",
+                  "b",
+                  "c",
+                  "d"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 250
+              }
+            }
+          },
+          "minItems": 3,
+          "maxItems": 4
+        },
+        "correct_option_id": {
+          "type": "string",
+          "enum": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 500
+        },
+        "concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^c\\d+$"
+          },
+          "minItems": 1
+        },
+        "manual_page_ref": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/manual_page_ref"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "self_check"
+      ],
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 900
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "self_check": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 250
+          },
+          "minItems": 2,
+          "maxItems": 5
+        }
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "id",
+        "module_id",
+        "title_vi",
+        "title_en",
+        "level",
+        "estimated_minutes",
+        "core",
+        "sources",
+        "summary",
+        "objectives",
+        "concepts",
+        "steps",
+        "pro_tips",
+        "common_pitfalls",
+        "illustrations",
+        "shortcuts",
+        "exercise",
+        "quiz",
+        "related_lesson_ids",
+        "coverage",
+        "review_status"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "lesson"
+        },
+        "id": {
+          "$ref": "#/definitions/lesson_id"
+        },
+        "module_id": {
+          "$ref": "#/definitions/module_id"
+        },
+        "title_vi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "title_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "level": {
+          "$ref": "#/definitions/level"
+        },
+        "estimated_minutes": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 90
+        },
+        "core": {
+          "type": "boolean"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/page_range"
+          },
+          "minItems": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 80,
+          "maxLength": 700,
+          "description": "2-4 câu, tiếng Việt, giữ thuật ngữ tiếng Anh"
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 200
+          },
+          "minItems": 2,
+          "maxItems": 5
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/concept"
+          },
+          "minItems": 2,
+          "maxItems": 10
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/step"
+          },
+          "minItems": 0,
+          "description": "Các bước làm trong Resolve; để rỗng nếu bài thuần khái niệm",
+          "maxItems": 12
+        },
+        "pro_tips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/advice"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "common_pitfalls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/pitfall"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "illustrations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/illustration"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "shortcuts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/shortcut"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "exercise": {
+          "$ref": "#/definitions/exercise"
+        },
+        "quiz": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/quiz_question"
+          },
+          "minItems": 3,
+          "maxItems": 6
+        },
+        "related_lesson_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/lesson_id"
+          },
+          "minItems": 0,
+          "uniqueItems": true,
+          "maxItems": 6
+        },
+        "coverage": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "Mỗi mục trong DANH SÁCH MỤC phải có mặt. Giá trị là các id concept/step chứa nội dung đó, hoặc 'skip: lý do'.",
+          "propertyNames": {
+            "pattern": "^H\\d{2,3}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^((c|s)\\d+(,\\s?(c|s)\\d+)*|skip: .{5,})$"
+          }
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "reviewed"
+          ],
+          "description": "AI luôn ghi draft; chỉ người kiểm đổi thành reviewed"
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "id",
+        "title_vi",
+        "title_en",
+        "stage",
+        "level",
+        "tracks",
+        "summary",
+        "lesson_ids"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "module"
+        },
+        "id": {
+          "$ref": "#/definitions/module_id"
+        },
+        "title_vi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "title_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "stage": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "level": {
+          "$ref": "#/definitions/level"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/track"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 500
+        },
+        "lesson_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/lesson_id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m10",
+  "title_vi": "Âm thanh với Fairlight",
+  "title_en": "Fairlight",
+  "stage": 2,
+  "level": "trung_binh",
+  "tracks": [
+    "audio",
+    "editor"
+  ],
+  "summary": "Dựng, thu, mix và kiểm tra âm thanh trước khi xuất.",
+  "lesson_ids": [
+    "m10-01",
+    "m10-02",
+    "m10-03",
+    "m10-04",
+    "m10-05",
+    "m10-06",
+    "m10-07",
+    "m10-08",
+    "m10-09"
+  ]
+}

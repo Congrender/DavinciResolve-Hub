@@ -1,0 +1,748 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-01",
+  "module_id": "m10",
+  "title_vi": "Giao diện Fairlight Page",
+  "title_en": "Using the Fairlight Page",
+  "level": "co_ban",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3746,
+      "end": 3799
+    }
+  ],
+  "summary": "Fairlight là phòng âm thanh nằm ngay trong Resolve, dùng chung Timeline với Edit Page. Bài này giúp bạn biết mỗi vùng để làm gì, đọc được track và lane, và chỉnh khung nhìn cho dễ làm việc trước khi học mix.",
+  "objectives": [
+    "Bật tắt đúng vùng giao diện cần dùng",
+    "Đọc được track, lane và các nút trên track header",
+    "Chọn đúng giữa Overwrite và Layered Audio Editing",
+    "Tìm và thử tiếng động từ Sound Library"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Một Timeline, góc nhìn khác",
+      "term_en": "Fairlight page",
+      "explanation": "Mở Fairlight là bạn thấy đúng Timeline đang dựng, không phải bản sao. Sửa ở đây thì Edit Page đổi theo. Thanh nút trên cùng bật tắt từng vùng: Media Pool, Effects, Index, Sound Library, ADR ở bên trái; Mixer, Meters, Metadata, Inspector ở bên phải. Mất vùng nào thì bấm lại nút của nó, hoặc chọn Workspace > Reset UI Layout.",
+      "analogy": "Edit Page là phòng khách, Fairlight là phòng thu trong cùng căn nhà. Đồ đạc dùng chung.",
+      "example": "Dựng xong hình ở Edit, bấm sang Fairlight để cân tiếng, rồi quay lại Edit đổi một shot. Không cần xuất hay nhập gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3748,
+          "section": "The Interface Toolbar"
+        },
+        {
+          "source": "manual",
+          "page": 3749
+        },
+        {
+          "source": "manual",
+          "page": 3797
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Track chia thành lane",
+      "term_en": "Audio track, lane",
+      "explanation": "Mỗi track có một kiểu kênh, và mỗi kênh hiện thành một lane. Track mono có một lane, stereo có hai, 5.1 có sáu. Edit Page gộp mọi kênh vào một dạng sóng cho gọn; Fairlight tách ra để bạn thấy từng kênh riêng.",
+      "example": "Phỏng vấn thu hai mic vào hai kênh: ở Edit chỉ thấy một dạng sóng, sang Fairlight thấy ngay kênh 2 gần như phẳng vì mic hỏng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3749,
+          "section": "The Audio Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 3751
+        },
+        {
+          "source": "manual",
+          "page": 3752
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Track header",
+      "term_en": "Track header",
+      "explanation": "Phần đầu track cho biết số, tên, màu, kiểu kênh, mức fader và đồng hồ mức. Các nút gồm khóa track, R để sẵn sàng thu, S để chỉ nghe track này, M để tắt tiếng. Tên và màu đặt ở đây sẽ hiện lại trong Mixer và Index. Solo và Mute ảnh hưởng cả file xuất ra, không chỉ lúc nghe.",
+      "example": "Đổi tên A1 đến A4 thành Thoại, Không khí, Tiếng động, Nhạc và cho mỗi track một màu. Mười phút sau vẫn tìm đúng fader.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3752,
+          "section": "Track header"
+        },
+        {
+          "source": "manual",
+          "page": 3753
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Ba chế độ con trỏ",
+      "term_en": "Pointer, Range, Focus Mode",
+      "explanation": "Pointer là mặc định, dùng để chọn và dời clip. Range để quét chọn một khoảng, có thể cắt qua nhiều clip. Focus đổi công cụ theo vị trí con trỏ: nửa trên lane là chọn khoảng, nửa dưới là bàn tay để dời clip, sát đường gain là chỉnh mức. Fixed Playhead hiện không dùng được trong Focus Mode.",
+      "example": "Cần giảm một tiếng ho dài nửa giây: ở Focus Mode, quét tiếng ho ở nửa trên lane rồi kéo đường gain xuống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3758,
+          "section": "Toolbar"
+        },
+        {
+          "source": "manual",
+          "page": 3765
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Nhìn cho rõ",
+      "term_en": "Timeline View Options",
+      "explanation": "Menu này bật Video Tracks để đối chiếu với hình, Full Waveforms để dạng sóng chiếm hết clip, và ba kiểu cuộn Timeline. Bạn cũng bật được Video Scroller và hai Audio Scroller ở đáy: chúng luôn phóng to quanh playhead, dù Timeline phía trên đang thu nhỏ. Phóng dạng sóng chỉ để nhìn, không đổi âm lượng.",
+      "example": "Canh tiếng đóng cửa: bật Video Scroller để thấy đúng khung cửa chạm khép, Audio Scroller để thấy đỉnh tiếng động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3759,
+          "section": "Timeline View Options"
+        },
+        {
+          "source": "manual",
+          "page": 3760
+        },
+        {
+          "source": "manual",
+          "page": 3761
+        },
+        {
+          "source": "manual",
+          "page": 3766
+        },
+        {
+          "source": "manual",
+          "page": 3754
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Lưới theo giờ hoặc theo nhịp",
+      "term_en": "Grid View Options",
+      "explanation": "Lưới giúp clip bám vào mốc đều nhau khi bật Snap to Grid. Timecode chia theo giây hoặc khung hình. Tempo chia theo ô nhịp: bạn nhập BPM và loại nhịp, rồi right-click vào thước thời gian và chọn Set Tempo Grid Start tại phách đầu của bài nhạc. Không biết BPM thì quét chọn vài ô nhịp, right-click vào thước và chọn Set Tempo Grid BPM.",
+      "example": "Đặt tiếng gõ đúng phách: quét bốn ô nhịp, nhập số 4, bấm Set Tempo From Range. Từ đó clip tự bám vào phách.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3762,
+          "section": "Grid View Options"
+        },
+        {
+          "source": "manual",
+          "page": 3763
+        },
+        {
+          "source": "manual",
+          "page": 3764
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Đè lên nhau thì sao?",
+      "term_en": "Overwrite, Layered Audio Editing",
+      "explanation": "Mặc định là Overwrite: kéo clip đè lên clip khác thì phần bị đè được cắt đi. Dời clip trên ra, clip dưới vẫn cụt, nhưng bạn trim lại được vì file gốc còn nguyên. Layered Audio Editing xếp clip thành lớp trong cùng track, lớp trên cùng phát tiếng. Bỏ lớp trên thì lớp dưới lại nghe được. Bật trong menu Timeline.",
+      "analogy": "Overwrite như viết đè lên bảng. Layered như đặt tờ giấy lên trên: nhấc ra thì chữ cũ còn đó.",
+      "example": "Ghép câu hay nhất từ ba lần đọc thuyết minh: bật Layered, xếp ba take chồng nhau, cắt để câu tốt nhất nằm trên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3755,
+          "section": "Audio Editing Modes"
+        },
+        {
+          "source": "manual",
+          "page": 3756
+        },
+        {
+          "source": "manual",
+          "page": 3757
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Mixer và dãy đồng hồ",
+      "term_en": "Mixer, Monitoring panel",
+      "explanation": "Mixer nằm bên phải, mỗi track một cột và mỗi bus một cột. Dãy đồng hồ phía trên cho thấy mức của mọi track, rồi tới bus, cuối cùng là Control Room và Loudness. Góc phải trên là Viewer nhỏ; bấm nút góc dưới để tách thành cửa sổ riêng.",
+      "example": "Phát phim và liếc dãy đồng hồ: track 6 không nhúc nhích ở đoạn đáng lẽ có tiếng mưa. Bạn biết ngay phải kiểm track 6.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3767,
+          "section": "Mixer"
+        },
+        {
+          "source": "manual",
+          "page": 3771,
+          "section": "The Monitoring Panel"
+        },
+        {
+          "source": "manual",
+          "page": 3772
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Sound Library",
+      "term_en": "Sound Library",
+      "explanation": "Chỉ Resolve tới thư mục tiếng động bằng Add Library, nó quét và lập danh mục để tìm theo tên hoặc mô tả. Hai từ cách nhau được hiểu là OR; muốn có cả hai phải gõ AND viết hoa. Audition đặt thử tiếng động vào track đang chọn, ngay tại playhead. Nghe hợp thì Confirm, không thì Cancel. Blackmagic có bộ hơn 500 tiếng miễn phí tải ngay trong panel này.",
+      "example": "Tìm tiếng cửa xe: gõ car AND door. Đặt Sync Point vào đỉnh tiếng sập, playhead vào khung cửa khép, rồi bấm Audition.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3781,
+          "section": "Sound Library Browser"
+        },
+        {
+          "source": "manual",
+          "page": 3782
+        },
+        {
+          "source": "manual",
+          "page": 3783
+        },
+        {
+          "source": "manual",
+          "page": 3784
+        },
+        {
+          "source": "manual",
+          "page": 3785
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Index và Inspector",
+      "term_en": "Index, Clip Mode, Track Mode",
+      "explanation": "Index liệt kê clip, track và marker; tab Tracks là chỗ nhanh nhất để ẩn, đổi tên và sắp lại nhiều track. Inspector có hai nút: Clip Mode chỉnh riêng clip đang chọn, Track Mode chỉnh cả track. Nhìn tên hiện ở đầu Inspector để biết mình đang chỉnh cái nào.",
+      "example": "Phim có 30 track nhưng bạn chỉ sửa thoại: mở Index > Tracks, kéo dọc cột con mắt để ẩn hết track khác.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3786,
+          "section": "Index"
+        },
+        {
+          "source": "manual",
+          "page": 3787
+        },
+        {
+          "source": "manual",
+          "page": 3790
+        },
+        {
+          "source": "manual",
+          "page": 3792,
+          "section": "Clip Mode vs. Track Mode"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Dọn chỗ làm việc",
+      "action": "Mở Fairlight, bật Mixer và Meters, tắt Media Pool và Effects. Kéo đường ranh giữa các vùng để Timeline rộng hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3748
+        },
+        {
+          "source": "manual",
+          "page": 3797
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt tên và màu cho track",
+      "action": "Click vào tên từng track và gõ tên mới. Right-click vào header, chọn Change Track Color.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3752
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Bật hình để đối chiếu",
+      "action": "Mở Timeline View Options, bật Video Tracks và Video Scroller. Phát thử và nhìn dải phim chạy ở đáy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3760
+        },
+        {
+          "source": "manual",
+          "page": 3766
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thử hai kiểu đè clip",
+      "action": "Kéo một clip đè lên clip cạnh nó rồi kéo ra. Undo, bật Timeline > Layered Audio Editing và làm lại để thấy khác biệt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3755
+        },
+        {
+          "source": "manual",
+          "page": 3756
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thêm một tiếng động",
+      "action": "Mở Sound Library, chọn Add Library và chỉ tới thư mục tiếng động. Tìm một tiếng, click track header, đặt playhead rồi bấm Audition.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3782
+        },
+        {
+          "source": "manual",
+          "page": 3785
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Kiểm chế độ Inspector",
+      "action": "Chọn một clip, xem tên ở đầu Inspector. Bấm Track Mode và xem tên đổi thành tên track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3792
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Gõ *** vào ô tìm của Sound Library để hiện toàn bộ danh mục. Khung kết quả luôn trống cho tới khi bạn tìm lần đầu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3782
+        },
+        {
+          "source": "manual",
+          "page": 3784
+        }
+      ]
+    },
+    {
+      "text": "Khóa chiều cao track bằng Lock Track Height To nếu muốn mở lại project vẫn giữ kích thước đã chỉnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3797
+        },
+        {
+          "source": "manual",
+          "page": 3753
+        }
+      ]
+    },
+    {
+      "text": "Xếp track theo cùng một thứ tự ở mọi project, ví dụ thoại, không khí, tiếng động, nhạc. Tay sẽ quen vị trí fader và bạn dùng lại được preset.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Xuất phim ra thiếu mất nhạc.",
+      "why": "Một track đang Solo hoặc Mute. Hai nút này ảnh hưởng cả lúc render.",
+      "fix": "Trước khi xuất, nhìn dọc cột S và M trong Index > Tracks và tắt hết.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3753
+        }
+      ]
+    },
+    {
+      "mistake": "Kéo clip nhạc qua chỗ khác rồi mà câu thoại vẫn cụt.",
+      "why": "Overwrite đã cắt phần bị đè, và dời clip trên đi không tự trả lại.",
+      "fix": "Undo, hoặc kéo mép clip thoại để mở lại phần bị cắt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3755
+        }
+      ]
+    },
+    {
+      "mistake": "Xuất AAF thì mất các lớp âm thanh ở trên.",
+      "why": "AAF chỉ giữ lớp thấp nhất khi dùng Layered Audio Editing.",
+      "fix": "Chạy Timeline > Flatten Audio Track Layers trước khi xuất AAF.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3757
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bản đồ Fairlight Page",
+      "brief": "Sơ đồ các vùng: thanh nút trên cùng, dãy đồng hồ và Viewer, cột trái (Media Pool, Sound Library, Index), Timeline có track header, Mixer, Inspector, scroller ở đáy. Bấm vào một vùng thì hiện công dụng.",
+      "alt": "Sơ đồ bấm được các vùng của Fairlight Page.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3748
+        },
+        {
+          "source": "manual",
+          "page": 3750
+        },
+        {
+          "source": "manual",
+          "page": 3766
+        },
+        {
+          "source": "manual",
+          "page": 3767
+        },
+        {
+          "source": "manual",
+          "page": 3771
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Overwrite và Layered",
+      "brief": "Một track có hai clip A và B. Nút chọn Overwrite hoặc Layered, và ba nút thao tác: kéo B đè lên A, kéo B ra, đặt lại. Ở Overwrite, A bị cụt và vẫn cụt khi B đi. Ở Layered, A nguyên vẹn ở lớp dưới, phần bị che hiện mờ.",
+      "alt": "Mô phỏng kết quả khi kéo clip đè lên nhau ở hai chế độ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3755
+        },
+        {
+          "source": "manual",
+          "page": 3756
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Fairlight Page",
+      "mac": "Shift-7",
+      "windows": "Shift-7",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3748
+        }
+      ]
+    },
+    {
+      "action": "Phóng to, thu nhỏ dạng sóng",
+      "mac": "Command-Option-cuộn chuột",
+      "windows": "Ctrl-Alt-cuộn chuột",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3754
+        }
+      ]
+    },
+    {
+      "action": "Cuộn ngang Timeline",
+      "mac": "Command-cuộn chuột",
+      "windows": "Ctrl-cuộn chuột",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3753
+        }
+      ]
+    },
+    {
+      "action": "Xem hình toàn màn hình",
+      "mac": "Command-F",
+      "windows": "Ctrl-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3772
+        }
+      ]
+    },
+    {
+      "action": "Undo, Redo",
+      "mac": "Command-Z, Shift-Command-Z",
+      "windows": "Ctrl-Z, Ctrl-Shift-Z",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3798
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Mở một video bạn đã dựng ở bài trước. Đặt tên và màu cho mọi track âm thanh, bật Video Scroller, rồi thêm ba tiếng động từ Sound Library khớp với hành động trong hình.",
+    "hint": "Dùng Sync Point ở đỉnh tiếng động và đặt playhead đúng khung va chạm.",
+    "self_check": [
+      "Nhìn Mixer là biết cột nào chứa thoại, cột nào chứa nhạc",
+      "Ba tiếng động khớp hình khi xem lại ở tốc độ thường",
+      "Không track nào còn bật Solo"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Track 5.1 hiện mấy lane trong Fairlight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Một"
+        },
+        {
+          "id": "b",
+          "text": "Hai"
+        },
+        {
+          "id": "c",
+          "text": "Sáu"
+        },
+        {
+          "id": "d",
+          "text": "Tám"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Mỗi kênh một lane, 5.1 có sáu kênh.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3749
+        },
+        {
+          "source": "manual",
+          "page": 3752
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bạn muốn ghép giọng từ ba lần đọc mà vẫn giữ các bản không dùng. Chọn gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layered Audio Editing"
+        },
+        {
+          "id": "b",
+          "text": "Overwrite"
+        },
+        {
+          "id": "c",
+          "text": "Fixed Playhead"
+        },
+        {
+          "id": "d",
+          "text": "Snap to Grid"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Layered giữ các take ở lớp dưới, có thể đổi lại bất cứ lúc nào.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3756
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Gõ car door vào Sound Library cho kết quả gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chỉ tiếng có đủ cả hai từ"
+        },
+        {
+          "id": "b",
+          "text": "Không có gì"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ đúng cụm từ car door"
+        },
+        {
+          "id": "d",
+          "text": "Tiếng có car hoặc door"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Dấu cách được hiểu là OR. Muốn đủ cả hai từ thì dùng AND viết hoa.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3783
+        },
+        {
+          "source": "manual",
+          "page": 3784
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Bạn phóng to dạng sóng của track thoại. Âm lượng thay đổi ra sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng theo tỷ lệ phóng"
+        },
+        {
+          "id": "b",
+          "text": "Không đổi"
+        },
+        {
+          "id": "c",
+          "text": "Giảm nhẹ"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Phóng dạng sóng chỉ thay đổi cách hiển thị.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3754
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m04-08",
+    "m10-02",
+    "m10-03",
+    "m10-04",
+    "m10-05",
+    "m10-08"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "c1,s1",
+    "H03": "c2",
+    "H04": "c3,s2",
+    "H05": "c5",
+    "H06": "skip: Smart Zoom chỉ là lệnh xem; phím Command-Option-E trong manual không có trong bộ phím mặc định 21.2.2",
+    "H07": "c7,s4",
+    "H08": "skip: Đổi timeline giống các page khác, đã có ở m04-01",
+    "H09": "c4",
+    "H10": "c5,s3",
+    "H11": "c6",
+    "H12": "c6",
+    "H13": "c6",
+    "H14": "skip: Tùy chọn hiển thị tên clip, người học tự bật khi cần",
+    "H15": "c5",
+    "H16": "c5",
+    "H17": "c5,s3",
+    "H18": "c5,s3",
+    "H19": "c8",
+    "H20": "c8",
+    "H21": "c8",
+    "H22": "skip: Media Pool dùng chung mọi page, đã có ở m02-02 và m02-03",
+    "H23": "skip: Media Pool dùng chung mọi page, đã có ở m02-02 và m02-03",
+    "H24": "skip: Media Pool dùng chung mọi page, đã có ở m02-02 và m02-03",
+    "H25": "skip: Media Pool dùng chung mọi page, đã có ở m02-02 và m02-03",
+    "H26": "skip: Media Pool dùng chung mọi page, đã có ở m02-02 và m02-03",
+    "H27": "skip: Media Pool dùng chung mọi page, đã có ở m02-02 và m02-03",
+    "H28": "skip: Media Pool dùng chung mọi page, đã có ở m02-02 và m02-03",
+    "H29": "skip: Media Pool dùng chung mọi page, đã có ở m02-02 và m02-03",
+    "H30": "skip: Thuộc bài m10-07 Fairlight FX và plugin",
+    "H31": "skip: Thuộc bài m10-07 Fairlight FX và plugin",
+    "H32": "skip: Thuộc bài m10-04 Thu âm và ADR",
+    "H33": "skip: Thuộc bài m10-04 Thu âm và ADR",
+    "H34": "skip: Thuộc bài m10-04 Thu âm và ADR",
+    "H35": "skip: Thuộc bài m10-04 Thu âm và ADR",
+    "H36": "c9,s5",
+    "H37": "c9,s5",
+    "H38": "c9",
+    "H39": "c9",
+    "H40": "c9",
+    "H41": "c10",
+    "H42": "c10",
+    "H43": "c10",
+    "H44": "c10",
+    "H45": "c10",
+    "H46": "c10",
+    "H47": "c10",
+    "H48": "c10",
+    "H49": "c10,s6",
+    "H50": "skip: Phát tín hiệu thử, chỉ dùng khi căn loa hoặc thiết bị",
+    "H51": "skip: Đồng bộ timecode với thiết bị ngoài, dành cho phòng thu",
+    "H52": "skip: Đồng bộ timecode với thiết bị ngoài, dành cho phòng thu",
+    "H53": "skip: Đồng bộ timecode với thiết bị ngoài, dành cho phòng thu",
+    "H54": "skip: Thuộc bài m11-04",
+    "H55": "skip: Dual Screen đã có ở m01-04",
+    "H56": "c1,s1",
+    "H57": "skip: Preset Fairlight thuộc bài m10-02",
+    "H58": "skip: Undo và History dùng chung mọi page"
+  },
+  "review_status": "draft"
+}

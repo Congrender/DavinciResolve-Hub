@@ -1,0 +1,775 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m03-02",
+  "module_id": "m03",
+  "title_vi": "Các lệnh dựng nhanh",
+  "title_en": "Fast Editing in the Cut Page",
+  "level": "co_ban",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 676,
+      "end": 714
+    }
+  ],
+  "summary": "Dựng nhanh ở Cut Page là một vòng lặp bốn bước: tìm clip, đánh dấu đoạn cần, bấm một lệnh dựng, xem lại. Bài này giải thích từng lệnh đặt clip vào đâu và Timeline phản ứng ra sao, để bạn chọn đúng lệnh thay vì kéo thả rồi sửa.",
+  "objectives": [
+    "Dựng theo vòng lặp bốn bước với phím I, O và Q",
+    "Chọn đúng giữa Smart Insert, Append, Ripple Overwrite và Place On Top",
+    "Dùng Source Tape để duyệt nhiều clip liền mạch",
+    "Biết khi nào dùng Sync Bin cho nhiều máy quay"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Vòng lặp dựng bốn bước",
+      "term_en": "Setting Up and Performing Edits",
+      "explanation": "Bước một: tìm clip bằng Source Tape hoặc thumbnail. Bước hai: đặt In bằng phím I và Out bằng phím O. Bước ba: chọn track nếu cần rồi bấm lệnh dựng dưới Media Pool. Bước bốn: bấm Q để Viewer chuyển sang Timeline xem kết quả, bấm Q lần nữa để quay về nguồn. Lặp lại cho đến hết. Mọi lệnh dựng đều theo trình tự này.",
+      "analogy": "Như đi chợ theo danh sách: chọn món, cân đúng lượng, bỏ vào giỏ, kiểm lại, sang món kế tiếp.",
+      "example": "Dựng 20 câu phỏng vấn: I, O, Append, rồi đi tiếp. Tay phải gần như không rời vùng tua clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 696,
+          "section": "Setting Up and Performing Edits"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Source Tape: xem cả bin như một cuốn băng",
+      "term_en": "Source Tape",
+      "explanation": "Source Tape nối mọi clip trong bin đang mở, gồm cả bin con, thành một dải liền theo thứ tự sort. Bạn tua một mạch thay vì mở từng clip. Clip nào playhead chạm tới thì được chọn trong Media Pool. Bấm vào từng cấp trên đường dẫn bin để thu hẹp hoặc mở rộng phạm vi. Đặt metadata Scene, Shot trước rồi sort theo Scene thì dải này theo đúng thứ tự kịch bản.",
+      "example": "Nhận 60 clip chưa có tên, bạn xem hết trong một lượt bằng Source Tape và đánh dấu đoạn dùng được ngay khi gặp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 680
+        },
+        {
+          "source": "manual",
+          "page": 703,
+          "section": "Source Tape Editing"
+        },
+        {
+          "source": "manual",
+          "page": 704
+        },
+        {
+          "source": "manual",
+          "page": 705
+        },
+        {
+          "source": "manual",
+          "page": 706
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Đánh dấu đoạn cần dùng",
+      "term_en": "In and Out Points",
+      "explanation": "Phím I đặt điểm vào, phím O đặt điểm ra. Đặt được trong Viewer, ngay trên thumbnail của Media Pool, và cả trên Timeline để chỉ định vùng sẽ bị thay. Kéo tay cầm hai đầu dải tua để tinh chỉnh từng frame. Ô Duration ở góc trên bên phải Viewer cho phép gõ thẳng độ dài. Với clip đã nằm trên Timeline, dùng Change Clip Duration để đổi độ dài một hoặc nhiều clip.",
+      "example": "Mỗi ảnh trong slideshow cần đúng 3 giây: chọn hết các ảnh trên Timeline, mở Change Clip Duration và nhập một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 691,
+          "section": "Setting In and Out Points"
+        },
+        {
+          "source": "manual",
+          "page": 692
+        },
+        {
+          "source": "manual",
+          "page": 693
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Smart Insert và Smart Indicator",
+      "term_en": "Smart Insert",
+      "explanation": "Smart Insert chèn clip vào điểm cắt gần playhead nhất và đẩy phần sau ra xa nếu bạn chèn ở Track 1. Biểu tượng Smart Indicator trên thước Timeline cho biết điểm cắt nào sẽ được dùng. Nhờ vậy bạn không cần canh playhead từng frame, và cũng không thể lỡ chèn vào giữa một clip.",
+      "example": "Quên một câu giữa hai câu đã dựng: đưa playhead tới gần chỗ nối, nhìn Smart Indicator, bấm Smart Insert.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 696,
+          "section": "Smart Indicators"
+        },
+        {
+          "source": "manual",
+          "page": 697,
+          "section": "Smart Insert"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Append và Ripple Overwrite",
+      "term_en": "Append, Ripple Overwrite",
+      "explanation": "Append luôn đặt clip vào cuối Timeline, bất kể playhead ở đâu; đây là lệnh chính khi ráp bản thô. Ripple Overwrite thay một clip bằng clip khác và Timeline tự dài ra hoặc ngắn lại cho khớp. Nếu bạn đặt In và Out trên Timeline, chỉ vùng đó bị thay.",
+      "example": "Khách muốn đổi take của câu thứ ba: đặt playhead lên clip đó, chọn take mới, bấm Ripple Overwrite. Không có khoảng trống nào phải dọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 697,
+          "section": "Append"
+        },
+        {
+          "source": "manual",
+          "page": 698
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Place On Top và Overwrite",
+      "term_en": "Place On Top, Overwrite",
+      "explanation": "Place On Top đặt clip lên track trên cùng, không làm xê dịch gì bên dưới, nên hợp với cảnh minh họa. Overwrite ghi đè lên nội dung có sẵn mà không dời clip nào; lệnh này không có nút, chỉ có phím F10. Cả hai canh theo In point trên Timeline nếu bạn đã đặt; nếu chỉ đặt Out thì clip được canh ngược từ điểm cuối.",
+      "example": "Lời nói nhắc tới sản phẩm: đặt In đúng từ đó, chọn cảnh sản phẩm, bấm Place On Top. Phỏng vấn bên dưới vẫn nguyên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 699,
+          "section": "Place On Top"
+        },
+        {
+          "source": "manual",
+          "page": 700
+        },
+        {
+          "source": "manual",
+          "page": 701
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Close Up và Source Overwrite",
+      "term_en": "Close Up, Source Overwrite",
+      "explanation": "Close Up đặt clip vào ở mức phóng khoảng 150 phần trăm, tự tìm khuôn mặt và canh lại khung hình. Nó hữu ích khi footage 4K nằm trong timeline 1080 vì phóng lên không mất nét. Source Overwrite dành cho nhiều máy quay có cùng timecode: nó đặt đúng đoạn trùng thời điểm lên trên clip đang có; nếu không trùng timecode thì không có gì xảy ra.",
+      "example": "Chỉ quay một góc máy, bạn dùng Close Up cho vài câu để có cảm giác hai góc và che điểm cắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 698,
+          "section": "Close Up"
+        },
+        {
+          "source": "manual",
+          "page": 699
+        },
+        {
+          "source": "manual",
+          "page": 700
+        },
+        {
+          "source": "manual",
+          "page": 701
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Kéo thả cũng có quy tắc",
+      "term_en": "Drag and Drop Editing",
+      "explanation": "Kéo clip ra đầu hoặc cuối Timeline là Append. Kéo đè lên một clip và thả ngay khi cả clip sáng lên là Ripple Overwrite. Giữ yên một chút cho tới khi chỉ phần bị đè sáng lên rồi mới thả là Overwrite. Nút Video Only và Audio Only bên trái Upper Timeline cho phép chỉ lấy hình hoặc chỉ lấy tiếng.",
+      "example": "Bạn thả nhanh và cả clip cũ biến mất, vì đó là Ripple Overwrite. Lần sau chờ vùng sáng thu nhỏ lại rồi hãy thả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 694,
+          "section": "Drag and Drop Editing"
+        },
+        {
+          "source": "manual",
+          "page": 695
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Sync Bin cho nhiều máy quay",
+      "term_en": "Sync Bin",
+      "explanation": "Khi nhiều máy quay cùng một sự kiện, Sync Bin hiện mọi góc khớp với vị trí playhead. Bạn tua Timeline, chọn góc bằng số trên bàn phím, bấm Source Overwrite và góc đó vào đúng chỗ. Điều kiện là các clip có chung timecode và mỗi máy có tên riêng. Nếu không có timecode chung, dùng cửa sổ Sync Clips để khớp theo âm thanh. Bạn cũng có thể nhấn giữ trên một góc và rê ngang để vẽ góc đó lên Timeline.",
+      "example": "Buổi hòa nhạc quay ba máy: bạn khớp theo âm thanh, đặt máy toàn cảnh ở Track 1 rồi tua và chọn góc cho từng đoạn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 706,
+          "section": "Sync Bin Multicam Editing"
+        },
+        {
+          "source": "manual",
+          "page": 707
+        },
+        {
+          "source": "manual",
+          "page": 708
+        },
+        {
+          "source": "manual",
+          "page": 709
+        },
+        {
+          "source": "manual",
+          "page": 710
+        },
+        {
+          "source": "manual",
+          "page": 711
+        },
+        {
+          "source": "manual",
+          "page": 712
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Làm chủ Timeline của Cut Page",
+      "term_en": "Fixed Playhead, Boring Detector",
+      "explanation": "Timeline được tạo tự động khi bạn đặt clip đầu tiên; bạn có thể có nhiều timeline và chuyển bằng menu trên Viewer. Playhead mặc định đứng yên, clip chạy qua nó, ngược với Edit Page; tắt được bằng Fixed Playhead trong Timeline Options. Track thêm bằng cách kéo clip lên vùng trống phía trên, và khóa được để tránh sửa nhầm. Fast Review phát nhanh qua clip dài. Boring Detector đánh dấu đoạn dài quá hoặc ngắn quá trên Upper Timeline.",
+      "example": "Dựng xong bản thô, bạn chạy Boring Detector với ngưỡng 10 giây để biết chỗ nào cần thêm cảnh minh họa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 678,
+          "section": "Creating and Modifying Timelines"
+        },
+        {
+          "source": "manual",
+          "page": 679
+        },
+        {
+          "source": "manual",
+          "page": 688
+        },
+        {
+          "source": "manual",
+          "page": 689
+        },
+        {
+          "source": "manual",
+          "page": 690
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mở Source Tape",
+      "action": "Mở bin chứa footage, bấm nút Source Tape ở góc trên bên trái Viewer rồi tua qua các clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 680
+        },
+        {
+          "source": "manual",
+          "page": 696
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Ráp bản thô bằng Append",
+      "action": "Với mỗi đoạn dùng được, bấm I ở đầu, O ở cuối rồi bấm Append. Lặp lại khoảng năm lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 691
+        },
+        {
+          "source": "manual",
+          "page": 697
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Xem lại",
+      "action": "Bấm Q để xem Timeline, bấm Spacebar để phát, rồi bấm Q để quay về nguồn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 688
+        },
+        {
+          "source": "manual",
+          "page": 696
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chèn và thay clip",
+      "action": "Đưa playhead tới gần một điểm cắt và dùng Smart Insert để chèn. Sau đó đặt playhead lên một clip và dùng Ripple Overwrite để thay nó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 697
+        },
+        {
+          "source": "manual",
+          "page": 698
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thêm cảnh minh họa",
+      "action": "Đặt In trên Timeline tại từ khóa trong lời nói, chọn một cảnh minh họa, bật Video Only nếu không cần tiếng, rồi bấm Place On Top.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 694
+        },
+        {
+          "source": "manual",
+          "page": 699
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Rà nhịp",
+      "action": "Trong Timeline Options, mở Boring Detector, đặt ngưỡng dài và ngắn rồi bấm Analyze. Sửa những đoạn được đánh dấu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 690
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Đặt ngưỡng Jump Cuts của Boring Detector là 2 frame để tự tìm những khung hình sót lại giữa hai clip.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 690
+        }
+      ]
+    },
+    {
+      "text": "Bật Safe Area ở khung 9:16 khi dựng video ngang mà sau này sẽ cắt thành bản dọc, để biết phần nào còn trong khung.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 682
+        },
+        {
+          "source": "manual",
+          "page": 683
+        }
+      ]
+    },
+    {
+      "text": "Ráp hết bản thô bằng Append trước rồi mới thêm cảnh minh họa. Vừa ráp vừa trang trí thường khiến bạn phải làm lại khi mạch chính thay đổi.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Đặt playhead ở giữa Timeline rồi bấm Append, clip lại chạy xuống cuối.",
+      "why": "Append bỏ qua vị trí playhead.",
+      "fix": "Dùng Smart Insert để chèn vào giữa, hoặc Place On Top nếu muốn đặt phía trên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 697
+        }
+      ]
+    },
+    {
+      "mistake": "Bấm Source Overwrite nhưng không có gì xảy ra.",
+      "why": "Clip nguồn không có timecode trùng với clip trên Timeline.",
+      "fix": "Sync các clip bằng cửa sổ Sync Clips trước, hoặc dùng Place On Top.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 700
+        },
+        {
+          "source": "manual",
+          "page": 706
+        }
+      ]
+    },
+    {
+      "mistake": "Lệnh dựng đặt clip vào chỗ lạ dù playhead đúng vị trí.",
+      "why": "In hoặc Out cũ còn sót trên Timeline được ưu tiên hơn playhead.",
+      "fix": "Bấm Option-X (Alt-X trên Windows) để xóa In, Out rồi làm lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 699
+        },
+        {
+          "source": "manual",
+          "page": 700
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "svg_diagram",
+      "title": "Vòng lặp dựng",
+      "brief": "Bốn ô nối thành vòng tròn: Tìm clip (Source Tape), Đánh dấu (I, O), Lệnh dựng (Append, Smart Insert, Place On Top), Xem lại (Q). Mũi tên từ ô cuối quay về ô đầu. Mỗi ô có phím tắt hiện nổi bật.",
+      "alt": "Vòng lặp bốn bước: tìm, đánh dấu, dựng, xem lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 696
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Mỗi lệnh đặt clip vào đâu",
+      "brief": "Timeline mô phỏng có ba clip AA, BB, CC và playhead kéo được; một clip nguồn DD ở trên. Người học bấm Smart Insert, Append, Ripple Overwrite, Overwrite hoặc Place On Top và xem Timeline thay đổi. Dưới Timeline hiện tổng độ dài trước và sau. Có nút đặt lại.",
+      "alt": "Mô phỏng kết quả của năm lệnh dựng trên cùng một Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 697
+        },
+        {
+          "source": "manual",
+          "page": 698
+        },
+        {
+          "source": "manual",
+          "page": 699
+        },
+        {
+          "source": "manual",
+          "page": 701
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đặt In, đặt Out",
+      "mac": "I, O",
+      "windows": "I, O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 691
+        }
+      ]
+    },
+    {
+      "action": "Chuyển Viewer giữa nguồn và Timeline",
+      "mac": "Q",
+      "windows": "Q",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 696
+        }
+      ]
+    },
+    {
+      "action": "Overwrite",
+      "mac": "F10",
+      "windows": "F10",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 701
+        }
+      ]
+    },
+    {
+      "action": "Xóa In và Out",
+      "mac": "Option-X",
+      "windows": "Alt-X",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 700
+        }
+      ]
+    },
+    {
+      "action": "Change Clip Duration",
+      "mac": "Command-D",
+      "windows": "Ctrl-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 693
+        }
+      ]
+    },
+    {
+      "action": "Tạo timeline mới",
+      "mac": "Command-N",
+      "windows": "Ctrl-N",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 678
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Enhanced Viewer",
+      "mac": "Option-F",
+      "windows": "Alt-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 688
+        }
+      ]
+    },
+    {
+      "action": "Nhảy tới marker trước hoặc sau",
+      "mac": "Shift-Up Arrow, Shift-Down Arrow",
+      "windows": "Shift-Up Arrow, Shift-Down Arrow",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 689
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Dựng một đoạn phỏng vấn 45 giây chỉ bằng nút lệnh và phím tắt, không kéo thả. Ráp năm câu bằng Append, chèn thêm một câu bằng Smart Insert, thay một câu bằng Ripple Overwrite, rồi phủ hai cảnh minh họa bằng Place On Top.",
+    "hint": "Nếu clip rơi vào chỗ lạ, kiểm tra In và Out còn sót trên Timeline.",
+    "self_check": [
+      "Track 1 không có khoảng trống",
+      "Hai cảnh minh họa nằm trên Track 2 và không làm lệch lời nói",
+      "Bạn nói được lệnh nào làm Timeline dài ra và lệnh nào không"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn cần thay một câu nói bằng take khác dài hơn mà không để hở. Dùng lệnh nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Append"
+        },
+        {
+          "id": "b",
+          "text": "Place On Top"
+        },
+        {
+          "id": "c",
+          "text": "Ripple Overwrite"
+        },
+        {
+          "id": "d",
+          "text": "Overwrite"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Ripple Overwrite thay clip và tự đẩy phần sau ra cho vừa.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 698
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn phủ cảnh minh họa lên lời phỏng vấn mà không làm lệch gì, chọn lệnh nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Place On Top"
+        },
+        {
+          "id": "b",
+          "text": "Smart Insert"
+        },
+        {
+          "id": "c",
+          "text": "Append"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Place On Top đặt clip lên track trên cùng, các track dưới giữ nguyên.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 699
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Smart Insert sẽ chèn clip vào đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đúng frame của playhead"
+        },
+        {
+          "id": "b",
+          "text": "Cuối Timeline"
+        },
+        {
+          "id": "c",
+          "text": "Đầu Timeline"
+        },
+        {
+          "id": "d",
+          "text": "Điểm cắt gần playhead nhất"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Smart Insert chỉ chèn vào điểm cắt có sẵn, được Smart Indicator chỉ ra.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 697
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Hai máy quay không có chung timecode. Làm gì trước khi dùng Sync Bin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đổi frame rate của project"
+        },
+        {
+          "id": "b",
+          "text": "Khớp clip bằng cửa sổ Sync Clips, theo âm thanh"
+        },
+        {
+          "id": "c",
+          "text": "Đặt cả hai clip lên Track 1"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Sync Bin cần các clip đã khớp; Sync Clips cho phép khớp theo âm thanh, In hoặc Out.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 706
+        },
+        {
+          "source": "manual",
+          "page": 707
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-01",
+    "m03-03",
+    "m03-04",
+    "m03-05",
+    "m04-04",
+    "m04-11"
+  ],
+  "coverage": {
+    "H01": "c10",
+    "H02": "c10",
+    "H03": "c10",
+    "H04": "c10",
+    "H05": "skip: Thao tác phóng to track, tự khám phá được",
+    "H06": "c10",
+    "H07": "c10",
+    "H08": "c2",
+    "H09": "c2",
+    "H10": "skip: Đã đưa vào pro_tips",
+    "H11": "skip: Guide và ruler tùy chỉnh, chưa cần khi mới học dựng",
+    "H12": "skip: Guide và ruler tùy chỉnh, chưa cần khi mới học dựng",
+    "H13": "c10",
+    "H14": "skip: Nút toàn màn hình, tự khám phá được",
+    "H15": "skip: Đã đưa vào bảng phím tắt",
+    "H16": "c10",
+    "H17": "skip: Đã đưa vào pro_tips của bài m03-01",
+    "H18": "skip: Scene Cut Detection, thuộc bài m12-05",
+    "H19": "c10,s6",
+    "H20": "c3",
+    "H21": "c3",
+    "H22": "c3",
+    "H23": "c3",
+    "H24": "c3",
+    "H25": "c8",
+    "H26": "c8",
+    "H27": "c8",
+    "H28": "c8",
+    "H29": "c8",
+    "H30": "c1",
+    "H31": "c4",
+    "H32": "c1",
+    "H33": "c4,s4",
+    "H34": "c5,s2",
+    "H35": "c5,s4",
+    "H36": "c7",
+    "H37": "c6,s5",
+    "H38": "c7",
+    "H39": "c6",
+    "H40": "skip: Sao chép thuộc tính, thuộc bài m04-05",
+    "H41": "skip: Phụ đề, thuộc bài m05-06",
+    "H42": "skip: Phụ đề, thuộc bài m05-06",
+    "H43": "skip: Phụ đề, thuộc bài m05-06",
+    "H44": "c2",
+    "H45": "c2",
+    "H46": "c2",
+    "H47": "c2",
+    "H48": "c9",
+    "H49": "c9",
+    "H50": "c9",
+    "H51": "c9",
+    "H52": "c9",
+    "H53": "c9",
+    "H54": "skip: Kiểu hiển thị timecode chuyên biệt",
+    "H55": "skip: Dựng theo lời thoại, thuộc bài m04-10"
+  },
+  "review_status": "draft"
+}

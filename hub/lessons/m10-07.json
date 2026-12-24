@@ -1,0 +1,660 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-07",
+  "module_id": "m10",
+  "title_vi": "Fairlight FX và plugin",
+  "title_en": "Audio Effects & Fairlight FX",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4000,
+      "end": 4048
+    }
+  ],
+  "summary": "Resolve có hơn ba mươi plugin âm thanh, nhưng việc hằng ngày chỉ cần khoảng tám cái. Bài này sắp chúng theo vấn đề bạn nghe thấy, dạy thứ tự đặt, và cách để máy không giật khi dùng nhiều.",
+  "objectives": [
+    "Chọn plugin theo lỗi nghe được",
+    "Đặt đúng chỗ: clip, track hay bus",
+    "Dùng Ducker để nhạc tự nhường lời",
+    "Kéo giãn tiếng cho khớp mà không đổi cao độ"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Đặt lên clip, track hay bus?",
+      "term_en": "Clip FX, track FX, bus FX",
+      "explanation": "Lỗi chỉ có ở một câu thì đặt lên clip. Lỗi của cả micro thì đặt lên track. Việc chung cho cả nhóm như reverb hay limiter thì đặt lên bus. Kéo từ Effects Library thả vào clip, vào đầu track, hoặc bấm dấu cộng trong Mixer.",
+      "example": "Máy lạnh kêu ở một cảnh: clip. Giọng khách luôn xì: track. Limiter cuối: bus chính.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4006,
+          "section": "Applying Plugins"
+        },
+        {
+          "source": "manual",
+          "page": 4005
+        },
+        {
+          "source": "manual",
+          "page": 4007
+        },
+        {
+          "source": "manual",
+          "page": 4010
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Track FX: bốn cứu tinh cho lời thoại",
+      "term_en": "Voice Isolation, Dialogue Leveler, Dialogue Separator, Ducker",
+      "explanation": "Có mục riêng trong Mixer tên Track FX. Voice Isolation bỏ mọi tiếng không phải giọng, để 70 tới 80 là tự nhiên. Dialogue Leveler tự nâng câu nhỏ, hạ câu to. Dialogue Separator chỉnh riêng lời, nền và tiếng phòng. Voice Isolation và Dialogue Separator cần bản Studio.",
+      "example": "Phỏng vấn quán cà phê: Voice Isolation 75, rồi Dialogue Leveler.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4014,
+          "section": "Track FX"
+        },
+        {
+          "source": "manual",
+          "page": 4015
+        },
+        {
+          "source": "manual",
+          "page": 4016
+        },
+        {
+          "source": "manual",
+          "page": 4018
+        },
+        {
+          "source": "manual",
+          "page": 4019
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Nhóm sửa lỗi",
+      "term_en": "De-Hummer, De-Esser, Noise Reduction",
+      "explanation": "De-Hummer bỏ tiếng ù điện 50 Hz ở Việt Nam và nhiều nước, 60 Hz ở Mỹ. De-Esser bỏ tiếng xì ở khoảng 5 tới 8 kHz. Noise Reduction bỏ tiếng rè đều. Cả ba có nút nghe riêng phần bị bỏ. Nghe thấy lời trong đó là đã bỏ quá tay.",
+      "analogy": "Như lọc nước: phải nhìn cả phần bã xem có lỡ đổ mất thứ còn dùng được không.",
+      "example": "Bật Listen to Noise Only, chỉnh tới khi chỉ còn tiếng rè, không còn chữ nào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4024,
+          "section": "De-Hummer"
+        },
+        {
+          "source": "manual",
+          "page": 4023
+        },
+        {
+          "source": "manual",
+          "page": 4041
+        },
+        {
+          "source": "manual",
+          "page": 4042
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Dialogue Processor: sáu bước trong một",
+      "term_en": "Dialogue Processor",
+      "explanation": "Nó xếp sẵn De-Rumble, De-Pop, De-Ess, Compressor, Expander, Excite theo thứ tự hợp lý cho giọng nói. Người mới nên dùng cái này thay vì tự xếp sáu plugin. Bật từng cái một và nghe khác biệt.",
+      "example": "Giọng thu bằng micro cài áo: De-Rumble 60 Hz, De-Ess nhẹ, Compressor nhẹ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4026,
+          "section": "Dialogue Processor"
+        },
+        {
+          "source": "manual",
+          "page": 4027
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Ducker: nhạc tự nhường lời",
+      "term_en": "Ducker, sidechain",
+      "explanation": "Đặt Ducker lên track nhạc, chọn Source là track lời. Có lời thì nhạc tự hạ. Duck Amount 2 tới 5 dB là vừa. Recovery Time quyết định nhạc trở lại nhanh hay chậm, ngắn quá thì nhạc nhấp nhô. Chọn được nhiều track lời cùng lúc.",
+      "analogy": "Như người đánh đàn quán cà phê: thấy khách nói thì tự đánh nhỏ lại.",
+      "example": "Podcast có nhạc nền: hạ 5 dB, Recovery 1200 ms cho êm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4016,
+          "section": "Ducker"
+        },
+        {
+          "source": "manual",
+          "page": 4017
+        },
+        {
+          "source": "manual",
+          "page": 4018
+        },
+        {
+          "source": "manual",
+          "page": 4009
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Tạo không gian",
+      "term_en": "Reverb, Echo, Delay",
+      "explanation": "Reverb tạo căn phòng, có sẵn mẫu nhà thờ, phòng hòa nhạc, studio. Echo và Delay lặp lại tiếng. Dry/Wet là phần tiếng gốc và phần hiệu ứng. Với lời thoại, bắt đầu ở mức wet rất nhỏ. Dùng chung một Reverb trên bus để mọi giọng ở cùng một phòng.",
+      "example": "Câu ADR thu trong phòng kín: thêm chút Reverb cho giống sảnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4043,
+          "section": "Reverb"
+        },
+        {
+          "source": "manual",
+          "page": 4013
+        },
+        {
+          "source": "manual",
+          "page": 4025
+        },
+        {
+          "source": "manual",
+          "page": 4028
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Elastic Wave: kéo giãn mà không đổi giọng",
+      "term_en": "Elastic Wave",
+      "explanation": "Right-click clip > Elastic Wave. Command-click để ghim các điểm, kéo điểm để chỗ này nhanh hơn, chỗ kia chậm lại. Cao độ giữ nguyên. Chọn Voice cho giọng người, General Purpose cho thứ khác. Dùng để khớp câu ADR với miệng.",
+      "example": "Take thu lại nói chữ cuối chậm 4 frame: ghim đầu chữ, kéo về trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4001,
+          "section": "Elastic Wave Audio Retiming"
+        },
+        {
+          "source": "manual",
+          "page": 4002
+        },
+        {
+          "source": "manual",
+          "page": 4003
+        },
+        {
+          "source": "manual",
+          "page": 4004
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Máy giật vì plugin?",
+      "term_en": "Cache Audio Effects",
+      "explanation": "Right-click clip > Cache Audio Effects: máy tính sẵn kết quả và phát nhẹ hơn. Vẫn sửa được plugin, nó tự tính lại. Nặng hơn nữa thì Export Audio Files để ra file mới, clip gốc nằm ở lớp dưới.",
+      "example": "Voice Isolation trên 40 clip: cache hết trước khi mix.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4010,
+          "section": "Caching Audio Clips With Plugins"
+        },
+        {
+          "source": "manual",
+          "page": 4011
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Thêm Track FX",
+      "action": "Trong Mixer, bật Voice Isolation trên track lời, đặt 75. Bật tắt để so.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4018
+        },
+        {
+          "source": "manual",
+          "page": 4019
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Dùng Dialogue Processor",
+      "action": "Bấm dấu cộng ở ô Effects của kênh, chọn Dialogue Processor, bật từng phần một.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4007
+        },
+        {
+          "source": "manual",
+          "page": 4026
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Nghe phần bị bỏ",
+      "action": "Thêm De-Esser, tích Listen to Ess Only, tìm đúng tần số rồi bỏ tích.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4023
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đặt Ducker",
+      "action": "Mở menu ba chấm của Mixer > Visible Track FX > Ducker. Trên track nhạc bật Ducker, chọn Source là track lời.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4014
+        },
+        {
+          "source": "manual",
+          "page": 4017
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Khớp thời gian",
+      "action": "Right-click một clip > Elastic Wave > Voice, ghim ba điểm và kéo điểm giữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4001
+        },
+        {
+          "source": "manual",
+          "page": 4003
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Cache",
+      "action": "Right-click clip có plugin > Cache Audio Effects.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4011
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Chỉnh A và B trong cùng plugin để so hai phương án bằng một cú bấm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4013
+        }
+      ]
+    },
+    {
+      "text": "Bộ plugin hay dùng thì gói thành Chain FX, tối đa sáu plugin, lưu thành preset.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4019
+        },
+        {
+          "source": "manual",
+          "page": 4021
+        }
+      ]
+    },
+    {
+      "text": "So sánh ở cùng độ to. Cái to hơn luôn nghe có vẻ hay hơn, dù thật ra không hay hơn.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Giọng nghe như dưới nước.",
+      "why": "Noise Reduction hoặc Voice Isolation quá mạnh.",
+      "fix": "Hạ xuống 70 tới 80, hoặc dùng hai bước nhẹ thay một bước mạnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4019
+        },
+        {
+          "source": "manual",
+          "page": 4042
+        }
+      ]
+    },
+    {
+      "mistake": "Nhạc phập phồng theo từng chữ.",
+      "why": "Ducker có Recovery quá ngắn hoặc Duck Amount quá lớn.",
+      "fix": "Tăng Recovery và Hold, giảm Duck Amount.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4018
+        }
+      ]
+    },
+    {
+      "mistake": "Dialogue Separator không bật được trên track stereo.",
+      "why": "Plugin này chỉ chạy với mono.",
+      "fix": "Tách thành dual-mono rồi xử lý từng track.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4016
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Nghe thấy gì thì dùng gì?",
+      "brief": "Chọn một lỗi: ù điện, xì chữ s, rè đều, quán ồn, câu to câu nhỏ, bụp chữ p, vang phòng. Đồ thị phổ hiện vùng bị lỗi, nút sửa cho thấy phần bị bỏ, kèm tên plugin và mức khởi đầu.",
+      "alt": "Tra plugin theo lỗi nghe được.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4014
+        },
+        {
+          "source": "manual",
+          "page": 4023
+        },
+        {
+          "source": "manual",
+          "page": 4024
+        },
+        {
+          "source": "manual",
+          "page": 4026
+        },
+        {
+          "source": "manual",
+          "page": 4041
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Nhạc tự nhường lời",
+      "brief": "Trên là các câu nói, dưới là đường mức nhạc. Thanh kéo Duck Amount, Lookahead, Hold, Recovery. Nút chọn nhanh: tự nhiên, phập phồng.",
+      "alt": "Hiểu từng thông số của Ducker.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4018
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Kéo giãn tiếng cho khớp",
+      "brief": "Hai dải sóng: mẫu và bản thu lại. Kéo ba điểm của bản thu lại để các tiếng trùng nhau. Báo lệch bao nhiêu frame.",
+      "alt": "Tập dùng Elastic Wave để khớp hai take.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4002
+        },
+        {
+          "source": "manual",
+          "page": 4003
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy một đoạn phỏng vấn ồn và một bản nhạc. Làm lời rõ và nhạc tự nhường, chỉ dùng tối đa bốn plugin.",
+    "hint": "Voice Isolation, Dialogue Leveler, Ducker. Còn một chỗ cho De-Esser hoặc Reverb.",
+    "self_check": [
+      "Tắt từng plugin và nói được nó đang làm gì",
+      "Giọng không bị rỗng hay kim loại",
+      "Không nghe thấy nhạc nhấp nhô"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Có tiếng ù trầm đều ở 50 Hz. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De-Esser"
+        },
+        {
+          "id": "b",
+          "text": "Reverb"
+        },
+        {
+          "id": "c",
+          "text": "Limiter"
+        },
+        {
+          "id": "d",
+          "text": "De-Hummer"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Đó là tiếng ù từ điện lưới.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4024
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bật Listen to Noise Only mà nghe rõ lời. Nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đang bỏ cả lời, cần giảm"
+        },
+        {
+          "id": "b",
+          "text": "Cài đặt rất tốt"
+        },
+        {
+          "id": "c",
+          "text": "Micro hỏng"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Phần bị bỏ chỉ nên có tiếng ồn.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4042
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Ducker đặt ở track nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Track lời"
+        },
+        {
+          "id": "b",
+          "text": "Track nhạc cần hạ"
+        },
+        {
+          "id": "c",
+          "text": "Bus chính"
+        },
+        {
+          "id": "d",
+          "text": "Track video"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Đặt lên track bị hạ, Source là track lời.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4017
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Elastic Wave làm tiếng dài ra thì cao độ thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trầm xuống"
+        },
+        {
+          "id": "b",
+          "text": "Cao lên"
+        },
+        {
+          "id": "c",
+          "text": "Giữ nguyên"
+        },
+        {
+          "id": "d",
+          "text": "Mất hẳn"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Kéo giãn mà giữ cao độ.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4001
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m10-05",
+    "m10-02",
+    "m10-06",
+    "m10-03",
+    "m10-04"
+  ],
+  "coverage": {
+    "H01": "c7,s5",
+    "H02": "c7",
+    "H03": "c7",
+    "H04": "c7",
+    "H05": "c1",
+    "H06": "c1",
+    "H07": "skip: Plugin VST từ hãng khác, cài thì tự hiện",
+    "H08": "skip: Audio Units chỉ có trên macOS",
+    "H09": "c1",
+    "H10": "c1,s2",
+    "H11": "skip: Mở bảng chỉnh plugin, tự thấy khi dùng",
+    "H12": "skip: Sắp thứ tự plugin trong Inspector, tự thấy khi dùng",
+    "H13": "c5",
+    "H14": "c1",
+    "H15": "c8",
+    "H16": "c8,s6",
+    "H17": "c8",
+    "H18": "skip: Đã đưa vào pro_tips",
+    "H19": "c2,s4",
+    "H20": "c2",
+    "H21": "c2",
+    "H22": "c5",
+    "H23": "skip: Music Remixer tách bản nhạc thành từng nhạc cụ",
+    "H24": "c2,s1",
+    "H25": "skip: Mục gom",
+    "H26": "skip: Đồng hồ Ambisonics, xem m10-09",
+    "H27": "skip: Đã đưa vào pro_tips",
+    "H28": "skip: Hiệu ứng nhạc, ít dùng cho phim",
+    "H29": "c3,s3",
+    "H30": "c3",
+    "H31": "c6",
+    "H32": "c4",
+    "H33": "skip: Méo tiếng để giả điện thoại, loa rè",
+    "H34": "c6",
+    "H35": "skip: EQ đã học ở m10-05",
+    "H36": "skip: Hiệu ứng nhạc, ít dùng cho phim",
+    "H37": "skip: Foley Sampler cần bàn phím MIDI",
+    "H38": "skip: Đồ thị tần số, xem khi tìm lỗi",
+    "H39": "skip: Tăng giảm mức, tự thấy khi dùng",
+    "H40": "skip: Lọc cho loa trầm, chỉ khi mix surround",
+    "H41": "skip: Limiter đã học ở m10-05",
+    "H42": "skip: Đồng hồ mức, học ở m10-08",
+    "H43": "skip: Hiệu ứng thiết kế âm thanh",
+    "H44": "skip: Nén nhiều dải, nâng cao",
+    "H45": "c3",
+    "H46": "skip: Đo lệch pha, xem khi trộn stereo ra mono",
+    "H47": "skip: Đổi cao độ, tự thấy khi dùng",
+    "H48": "c6",
+    "H49": "skip: Công cụ stereo và surround, tra khi cần",
+    "H50": "skip: Công cụ stereo và surround, tra khi cần",
+    "H51": "skip: Công cụ stereo và surround, tra khi cần",
+    "H52": "skip: Công cụ stereo và surround, tra khi cần",
+    "H53": "skip: Vocal Channel, gần giống Dialogue Processor"
+  },
+  "review_status": "draft"
+}

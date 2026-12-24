@@ -1,0 +1,652 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m13-02",
+  "module_id": "m13",
+  "title_vi": "Chỉnh ảnh và thêm hiệu ứng",
+  "title_en": "Editing Images & Effects",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 595,
+      "end": 623
+    }
+  ],
+  "summary": "Chỉnh ảnh trong Resolve đi theo một thứ tự: RAW trước, rồi ánh sáng, màu, cắt khung, hiệu ứng. Bài này đi qua từng bước, chỉ ra thanh nào nên kéo và cách chép cả bộ chỉnh sang ảnh khác.",
+  "objectives": [
+    "Biết khi nào chỉnh ở tab RAW, khi nào ở tab Photo",
+    "Cứu vùng sáng và vùng tối",
+    "Cắt khung theo tỷ lệ và dựng thẳng",
+    "Chép chỉnh sửa cho cả bộ ảnh"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Không bao giờ làm hỏng ảnh gốc",
+      "term_en": "Non-destructive editing",
+      "explanation": "Mọi chỉnh sửa lưu trong project, file ảnh trên ổ không đổi. Ctrl-Shift-R là trả ảnh về như mới. Vì vậy cứ kéo mạnh tay để hiểu một thanh làm gì, rồi kéo lại.",
+      "example": "Kéo Highlights hết cỡ xem nó đụng vùng nào, rồi trả về và kéo vừa đủ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 596,
+          "section": "Image Editing in the Photo Page"
+        },
+        {
+          "source": "manual",
+          "page": 611
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Tab RAW hay tab Photo?",
+      "term_en": "RAW, Photo",
+      "explanation": "File RAW có dữ liệu thô từ cảm biến, nên chỉnh Exposure và White Balance ở tab RAW cho kết quả tốt nhất. File JPEG không có tab này, chỉ dùng tab Photo. Đọc được CR3, RAF, NEF, ARW, RW2 và ProRAW.",
+      "analogy": "RAW là bột bánh chưa nướng, còn thêm bớt được. JPEG là bánh đã nướng.",
+      "example": "Ảnh trong nhà ngả vàng: RAW đổi Color Temp là sạch, JPEG thì chỉ đỡ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 607,
+          "section": "RAW"
+        },
+        {
+          "source": "manual",
+          "page": 608
+        },
+        {
+          "source": "manual",
+          "page": 609
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Thứ tự chỉnh cho mọi ảnh",
+      "term_en": "Editing order",
+      "explanation": "Một: White Balance. Hai: Exposure cho mặt người vừa sáng. Ba: hạ Highlights, nâng Shadows. Bốn: Lift và Gain để có đen và trắng thật. Năm: Contrast. Sáu: màu. Làm đúng thứ tự thì mỗi thanh chỉ phải chỉnh một lần.",
+      "example": "Ảnh ngược sáng: Exposure +1, Highlights -60, Shadows +30, rồi Contrast.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 607,
+          "section": "RAW"
+        },
+        {
+          "source": "manual",
+          "page": 608
+        },
+        {
+          "source": "manual",
+          "page": 609
+        },
+        {
+          "source": "manual",
+          "page": 610
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Color Boost và Saturation",
+      "term_en": "Color Boost, Saturation",
+      "explanation": "Saturation tăng mọi màu như nhau nên da dễ đỏ gắt. Color Boost chỉ tăng những màu đang nhạt, da ít bị ảnh hưởng. Bắt đầu bằng Color Boost.",
+      "example": "Trời nhạt và da đẹp: Color Boost +30, trời xanh lên mà da vẫn yên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 608,
+          "section": "RAW"
+        },
+        {
+          "source": "manual",
+          "page": 610
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Cắt khung và dựng thẳng",
+      "term_en": "Crop, Transform, guides",
+      "explanation": "Bấm nút Tools dưới Viewer. Crop có sẵn tỷ lệ 4:5, 1:1, 16:9 và nút khóa. Transform có Rotation để dựng thẳng, Pitch và Yaw để chỉnh nhà đổ. Bật Guides để có đường gióng, ảnh tự hút vào đường đó.",
+      "example": "Ảnh kiến trúc chụp ngẩng lên: Pitch để hai cạnh nhà song song.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 603,
+          "section": "Viewer Tools"
+        },
+        {
+          "source": "manual",
+          "page": 604
+        },
+        {
+          "source": "manual",
+          "page": 599
+        },
+        {
+          "source": "manual",
+          "page": 601
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Histogram: đọc trong ba giây",
+      "term_en": "Histogram",
+      "explanation": "Trái là tối, phải là sáng, cao là nhiều pixel. Dồn sát bên phải là cháy trắng. Dồn sát bên trái là mất chi tiết tối. Không có hình dáng nào là đúng nhất: ảnh đêm thì dồn trái là bình thường.",
+      "example": "Ảnh tuyết mà histogram nằm giữa: tuyết đang bị xám.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 607,
+          "section": "Scopes"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Hiệu ứng và look",
+      "term_en": "Looks, LUT, Resolve FX",
+      "explanation": "Looks là bộ màu có sẵn. Muốn dùng LUT riêng thì right-click ảnh. Hiệu ứng kéo từ thư viện vào ảnh trong album, xếp chồng được và chạy từ trên xuống dưới. CineFocus làm mờ hậu cảnh, Film Look Creator cho chất phim. Xuất LUT chỉ mang theo tab Photo.",
+      "example": "Ảnh điện thoại: CineFocus rồi Film Look Creator, trông như máy phim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 605,
+          "section": "Looks Toolbar"
+        },
+        {
+          "source": "manual",
+          "page": 611
+        },
+        {
+          "source": "manual",
+          "page": 614
+        },
+        {
+          "source": "manual",
+          "page": 615
+        },
+        {
+          "source": "manual",
+          "page": 616
+        },
+        {
+          "source": "manual",
+          "page": 620
+        },
+        {
+          "source": "manual",
+          "page": 621
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chép cho cả bộ",
+      "term_en": "Middle-click copy, Paste Attributes",
+      "explanation": "Chọn các ảnh cần sửa, bấm nút giữa chuột vào ảnh mẫu: chép hết chỉnh sửa trừ hiệu ứng. Muốn chép cả hiệu ứng thì Ctrl-C ảnh mẫu rồi Alt-V, tích Plugins. RAW chỉ chép được giữa các file cùng loại.",
+      "example": "Chỉnh một tấm chân dung, áp cho 40 tấm cùng ánh sáng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 612,
+          "section": "Copy and Paste Edits Between Images"
+        },
+        {
+          "source": "manual",
+          "page": 613
+        },
+        {
+          "source": "manual",
+          "page": 623
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Cân màu trước",
+      "action": "Chọn ảnh RAW, mở tab RAW, thử các White Balance có sẵn rồi tinh chỉnh Color Temp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 607
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chỉnh sáng",
+      "action": "Kéo Exposure theo mặt người, hạ Highlights, nâng Shadows. Nhìn histogram.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 608
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đặt đen và trắng",
+      "action": "Kéo Lift và Gain tới khi histogram gần chạm hai mép.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 608
+        },
+        {
+          "source": "manual",
+          "page": 610
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Cắt khung",
+      "action": "Bấm Tools > Crop, chọn 4:5, khóa tỷ lệ. Dùng Rotation để dựng thẳng đường chân trời.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 603
+        },
+        {
+          "source": "manual",
+          "page": 604
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thêm một hiệu ứng",
+      "action": "Mở Effects, kéo CineFocus vào ảnh, bấm vào chỗ cần nét.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 615
+        },
+        {
+          "source": "manual",
+          "page": 620
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Chép cho các ảnh khác",
+      "action": "Chọn các ảnh cùng cảnh, bấm nút giữa chuột vào ảnh mẫu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 612
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Shift-D để tắt bật toàn bộ chỉnh sửa và so trước sau.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 602
+        }
+      ]
+    },
+    {
+      "text": "Giữ Auto Balance làm điểm xuất phát khi chưa biết bắt đầu từ đâu, rồi chỉnh tiếp bằng tay.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 609
+        }
+      ]
+    },
+    {
+      "text": "Nghỉ mắt năm phút rồi nhìn lại. Hầu hết ảnh chỉnh xong đều hơi quá tay.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Da người đỏ cam sau khi tăng màu.",
+      "why": "Dùng Saturation cho cả ảnh.",
+      "fix": "Trả về, dùng Color Boost.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 608
+        }
+      ]
+    },
+    {
+      "mistake": "Xuất LUT rồi áp lên ảnh khác không giống.",
+      "why": "LUT chỉ mang chỉnh sửa ở tab Photo, không mang RAW và hiệu ứng.",
+      "fix": "Dùng Paste Attributes thay cho LUT.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 611
+        },
+        {
+          "source": "manual",
+          "page": 612
+        }
+      ]
+    },
+    {
+      "mistake": "Chép chỉnh sửa mà ảnh không đổi phần RAW.",
+      "why": "Hai ảnh khác loại file RAW.",
+      "fix": "Chỉnh RAW riêng cho từng loại máy, chép phần còn lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 612
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Chỉnh một ảnh ngược sáng",
+      "brief": "Ảnh có trời sáng, mặt tối. Thanh White Balance, Exposure, Highlights, Shadows, Contrast, Color Boost, Saturation. Histogram chạy theo. Nút RAW hoặc JPEG cho thấy trời cháy có cứu được không.",
+      "alt": "Tập quy trình chỉnh và thấy lợi ích của RAW.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 607
+        },
+        {
+          "source": "manual",
+          "page": 608
+        },
+        {
+          "source": "manual",
+          "page": 610
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Cắt khung và dựng thẳng",
+      "brief": "Ảnh nghiêng có đường chân trời. Chọn tỷ lệ, kéo xoay, kéo vị trí khung. Lưới một phần ba, báo còn nghiêng bao nhiêu độ và mất bao nhiêu diện tích.",
+      "alt": "Tập Crop và Rotation.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 603
+        },
+        {
+          "source": "manual",
+          "page": 604
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Tắt bật chỉnh sửa",
+      "mac": "Shift-D",
+      "windows": "Shift-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 602
+        }
+      ]
+    },
+    {
+      "action": "Dán thuộc tính",
+      "mac": "Option-V",
+      "windows": "Alt-V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 612
+        }
+      ]
+    },
+    {
+      "action": "Trả ảnh về ban đầu",
+      "mac": "Command-Shift-R",
+      "windows": "Ctrl-Shift-R",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 611
+        }
+      ]
+    },
+    {
+      "action": "Tìm hiệu ứng",
+      "mac": "Shift-Space",
+      "windows": "Shift-Space",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 620
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Chọn 12 ảnh cùng một buổi chụp. Chỉnh một ảnh cho thật ưng, chép cho cả bộ, rồi chỉnh riêng Exposure từng tấm cho đều.",
+    "hint": "Mở Lightbox để so cả bộ cùng lúc.",
+    "self_check": [
+      "Nhìn lưới không thấy tấm nào lạc",
+      "Da người tự nhiên ở mọi tấm",
+      "Mỗi ảnh mất chưa tới một phút"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Ảnh RAW ngả vàng. Chỉnh ở đâu tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tab RAW, Color Temp"
+        },
+        {
+          "id": "b",
+          "text": "Tab Photo, Hue"
+        },
+        {
+          "id": "c",
+          "text": "Thêm hiệu ứng"
+        },
+        {
+          "id": "d",
+          "text": "Crop"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "RAW còn dữ liệu thô nên đổi trắng sạch hơn.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 607
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn trời xanh hơn mà da không gắt?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saturation"
+        },
+        {
+          "id": "b",
+          "text": "Gain"
+        },
+        {
+          "id": "c",
+          "text": "Color Boost"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Nó chỉ tăng màu đang nhạt.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 608
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Histogram dồn sát mép phải nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ảnh quá tối"
+        },
+        {
+          "id": "b",
+          "text": "Ảnh nghiêng"
+        },
+        {
+          "id": "c",
+          "text": "Thiếu nét"
+        },
+        {
+          "id": "d",
+          "text": "Vùng sáng bị cháy"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Pixel đã chạm mức trắng nhất.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 607
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Bấm nút giữa chuột vào ảnh mẫu không chép thứ gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Độ sáng"
+        },
+        {
+          "id": "b",
+          "text": "Hiệu ứng"
+        },
+        {
+          "id": "c",
+          "text": "White Balance cùng loại RAW"
+        },
+        {
+          "id": "d",
+          "text": "Cắt khung"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Muốn chép hiệu ứng thì dùng Paste Attributes, tích Plugins.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 612
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m13-01",
+    "m13-03",
+    "m06-02",
+    "m06-05",
+    "m07-12"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "skip: Viewer và Lightbox, học ở m13-01",
+    "H03": "skip: Viewer và Lightbox, học ở m13-01",
+    "H04": "skip: Viewer và Lightbox, học ở m13-01",
+    "H05": "skip: Viewer và Lightbox, học ở m13-01",
+    "H06": "c5",
+    "H07": "c5",
+    "H08": "skip: Độ phân giải xem trước, học ở m13-01",
+    "H09": "skip: Đã đưa vào pro_tips",
+    "H10": "skip: Thanh dưới Viewer, học ở m13-01",
+    "H11": "c5",
+    "H12": "c5",
+    "H13": "c5,s4",
+    "H14": "c7",
+    "H15": "skip: Điều khiển hiệu ứng trên hình, tự thấy khi dùng",
+    "H16": "c2",
+    "H17": "c6",
+    "H18": "c2,c3,s1,s2",
+    "H19": "c2",
+    "H20": "c3,c4,s3",
+    "H21": "c7",
+    "H22": "skip: Tab File, xem thông tin ảnh",
+    "H23": "c7",
+    "H24": "c8",
+    "H25": "c8,s6",
+    "H26": "c8",
+    "H27": "skip: Gỡ thuộc tính, tự thấy khi dùng",
+    "H28": "skip: Bàn điều khiển màu, chỉ khi có thiết bị",
+    "H29": "skip: Làm chung qua Cloud, học ở m12-08",
+    "H30": "c7,s5",
+    "H31": "skip: Phím tắt, có ở shortcuts và m13-01",
+    "H32": "c7",
+    "H33": "skip: Rê chuột để xem trước hiệu ứng",
+    "H34": "skip: Tìm hiệu ứng, có ở shortcuts",
+    "H35": "c7,s5",
+    "H36": "skip: Đánh dấu hiệu ứng ưa thích",
+    "H37": "c7",
+    "H38": "skip: Chỉnh và tắt hiệu ứng, tự thấy khi dùng",
+    "H39": "skip: Chỉnh và tắt hiệu ứng, tự thấy khi dùng",
+    "H40": "c8"
+  },
+  "review_status": "draft"
+}

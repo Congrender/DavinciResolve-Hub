@@ -1,0 +1,566 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-06",
+  "module_id": "m07",
+  "title_vi": "Khớp màu giữa các shot và ColorTrace",
+  "title_en": "Shot Matching & ColorTrace",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3121,
+      "end": 3134
+    },
+    {
+      "source": "manual",
+      "start": 3466,
+      "end": 3475
+    }
+  ],
+  "summary": "Resolve có nhiều nút tự động để hình về trung tính và để các shot giống nhau. Bài này xếp chúng từ đơn giản tới chính xác, chỉ ra nút nào đáng tin trong trường hợp nào. Phần cuối là ColorTrace, cách chép grade khi bản dựng thay đổi.",
+  "objectives": [
+    "Cân bằng nhanh bằng Auto Color và eyedropper",
+    "Khớp nhiều shot bằng Shot Match đúng thứ tự",
+    "Dùng bảng màu để cân máy quay",
+    "Chép grade sang bản dựng mới bằng ColorTrace"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Nút A: đoán giúp bạn",
+      "term_en": "Auto Color",
+      "explanation": "Nút chữ A ở góc palette Primaries phân tích frame đang đứng rồi tự cân sáng tối và màu. Nhanh, không cần chỉ gì cả, nhưng lúc trúng lúc trật. Nó hoạt động tốt nhất khi hình đã là Rec.709 gamma 2.4, nên footage log cần đổi về bình thường trước. Trật thì Undo và làm tay.",
+      "example": "30 clip phỏng vấn cần xem nhanh: bấm A từng clip, chỉ sửa tay 4 clip bị sai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3128,
+          "section": "Auto Color"
+        },
+        {
+          "source": "manual",
+          "page": 3129
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Eyedropper: bạn chỉ, máy cân",
+      "term_en": "White Balance, Pick Black Point, Pick White Point",
+      "explanation": "Chọn eyedropper cân bằng trắng rồi bấm vào thứ đáng lẽ màu trắng: áo sơ mi, khung cửa. Có thêm hai eyedropper cho điểm đen và điểm trắng. Đừng bấm vào chỗ cháy sáng, vì ở đó cả ba kênh đều kịch trần nên trông trắng giả. Cân trắng không hiện trên bánh xe, còn hai nút kia thì hiện ở Lift và Gain.",
+      "example": "Cảnh văn phòng ám xanh lá: bấm vào tờ giấy trên bàn, hình trung tính lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3127,
+          "section": "Automatic Adjustments in the Primaries Palette"
+        },
+        {
+          "source": "manual",
+          "page": 3128
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Shot Match: làm clip này giống clip kia",
+      "term_en": "Shot Match",
+      "explanation": "Chọn các clip cần sửa, right-click vào clip mẫu, chọn Shot Match to This Clip. Nó không làm hình đẹp, chỉ làm hình giống nhau. Clip mẫu chỉ nên có chỉnh Primaries đơn giản, các clip cần khớp nên chưa chỉnh gì. Kết quả nằm ẩn trong node như một LUT, nên bạn không thấy bánh xe nào dịch chuyển.",
+      "example": "Master shot đẹp nhất: khớp thử một shot cận cảnh trước, ưng rồi mới chọn cả góc máy đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3130,
+          "section": "Shot Match"
+        },
+        {
+          "source": "manual",
+          "page": 3131
+        },
+        {
+          "source": "manual",
+          "page": 3132
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Khi nào Shot Match thua?",
+      "term_en": "Shot Match limits",
+      "explanation": "Nó dễ sai khi hai hậu cảnh có mảng màu lớn khác nhau, ví dụ một người đứng trước sân cỏ và một người trước tường tím. Nó cũng không khớp được clip log với clip thường, hay hai kiểu log khác nhau. Shot đã giống nhau sẵn thì đừng dùng, có thể lại lệch đi. Không hoàn tác được nhiều clip một lần.",
+      "example": "Shot A nền cỏ, shot B nền gạch đỏ: khớp bằng tay, so màu da trên Vectorscope.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3131,
+          "section": "Shot Match Guidelines"
+        },
+        {
+          "source": "manual",
+          "page": 3132
+        },
+        {
+          "source": "manual",
+          "page": 3133
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Khớp bằng tay: ba bước theo thứ tự",
+      "term_en": "Manual matching",
+      "explanation": "Lấy still của shot mẫu, bật wipe để so cạnh nhau. Khớp độ sáng và tương phản trước bằng Waveform, vì sai sáng làm mắt đọc sai màu. Khớp cân bằng màu sau bằng Parade. Cuối cùng mới tới độ đậm và màu da trên Vectorscope. Các nút tự động chỉ thay cho phần nặng nhọc ở đầu.",
+      "example": "Shot B tối hơn: kéo Gain cho đỉnh Waveform ngang shot A, rồi thấy nó chỉ hơi xanh, sửa một chút Gamma.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3130,
+          "section": "Shot Match"
+        },
+        {
+          "source": "manual",
+          "page": 3132
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Bảng màu: chính xác nhất nếu quay đúng",
+      "term_en": "Color Match, color chart",
+      "explanation": "Quay một bảng ô màu ở mỗi kiểu ánh sáng. Trong palette Color Match chọn đúng loại bảng và Source Gamma, đặt lưới trùng các ô, bấm Match. Bảng phải sáng đều, ô trắng nằm trong khoảng 70 tới 95 trên Waveform, không ô nào cháy. Chọn sai Source Gamma là sai hết.",
+      "example": "Hai máy khác hãng quay cùng cảnh: mỗi máy một shot có bảng, Match từng máy, hai máy gần như giống nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3122,
+          "section": "Color Match Palette"
+        },
+        {
+          "source": "manual",
+          "page": 3123
+        },
+        {
+          "source": "manual",
+          "page": 3124
+        },
+        {
+          "source": "manual",
+          "page": 3125
+        },
+        {
+          "source": "manual",
+          "page": 3126
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "ColorTrace: bản dựng đổi, grade còn nguyên",
+      "term_en": "ColorTrace",
+      "explanation": "Bạn chỉnh màu xong thì người dựng gửi bản mới. ColorTrace so timecode gốc của từng clip và chép grade từ Timeline cũ sang Timeline mới. Viền xanh lá là đã khớp, xanh dương là có nhiều ứng viên cần bạn chọn, đỏ là không tìm thấy. Vào từ menu Timelines > ColorTrace.",
+      "example": "Bản mới thêm 5 shot, đổi chỗ 12 shot: ColorTrace xong chỉ còn 5 shot đỏ phải chỉnh mới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3467,
+          "section": "Copying Grades Using ColorTrace"
+        },
+        {
+          "source": "manual",
+          "page": 3468
+        },
+        {
+          "source": "manual",
+          "page": 3469
+        },
+        {
+          "source": "manual",
+          "page": 3470
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "CDL và Broadcast Safe",
+      "term_en": "ASC CDL, Broadcast Safe",
+      "explanation": "CDL là cách ghi grade đơn giản bằng ba số Slope, Offset, Power để chuyển giữa phần mềm. Nó không mang theo cửa sổ hay curve. Broadcast Safe trong Project Settings chặn tín hiệu vượt mức đài cho phép; nó cắt gắt nên cần đi cùng Soft Clip.",
+      "example": "Đài yêu cầu tín hiệu trong 0 tới 100: bật Make Broadcast Safe mức 0-100, thêm Soft Clip ở node cuối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3133,
+          "section": "Broadcast Safe"
+        },
+        {
+          "source": "manual",
+          "page": 3473
+        },
+        {
+          "source": "manual",
+          "page": 3475
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Thử nút A",
+      "action": "Chọn một clip chưa chỉnh, bấm nút A ở Primaries. So trước sau. Undo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3129
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Cân bằng eyedropper",
+      "action": "Cùng clip đó, dùng eyedropper White Balance bấm vào vật trắng không cháy. So với kết quả nút A.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3127
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Khớp một shot",
+      "action": "Bấm A cho hai clip cùng cảnh. Chọn clip thứ hai, right-click clip thứ nhất, chọn Shot Match to This Clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3130
+        },
+        {
+          "source": "manual",
+          "page": 3132
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm bằng scope",
+      "action": "Lấy still clip mẫu, bật wipe, so Waveform và Vectorscope.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3132
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử ColorTrace",
+      "action": "Duplicate Timeline, đảo vài clip, xóa grade. Chọn Timelines > ColorTrace > ColorTrace From Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3467
+        },
+        {
+          "source": "manual",
+          "page": 3468
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Khớp từng góc máy một, thử với một clip trước khi áp cho cả góc.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3132
+        }
+      ]
+    },
+    {
+      "text": "Bật Split Screen kiểu Selected Clips để thấy mọi clip đang khớp trên cùng một lưới.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3132
+        }
+      ]
+    },
+    {
+      "text": "Xem cả cảnh ở dạng thumbnail nhỏ hoặc nheo mắt lại. Shot lệch sẽ nhảy ra ngay.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Cân trắng xong hình ám màu nặng hơn.",
+      "why": "Bấm vào chỗ cháy sáng hoặc vật vốn màu kem.",
+      "fix": "Undo, tìm vật trắng thật mà Waveform chưa chạm đỉnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3127
+        }
+      ]
+    },
+    {
+      "mistake": "Shot Match cho kết quả kỳ lạ.",
+      "why": "Clip đã có node chỉnh trước, hoặc clip đang ở log.",
+      "fix": "Xóa grade của clip cần khớp, đổi về Rec.709 bằng Color Management rồi làm lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3131
+        }
+      ]
+    },
+    {
+      "mistake": "ColorTrace chép nhầm grade cho clip đồ họa.",
+      "why": "Nhiều clip cùng timecode bắt đầu từ 00:00:00:00.",
+      "fix": "Chọn clip viền xanh dương và double-click đúng ứng viên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3468
+        },
+        {
+          "source": "manual",
+          "page": 3470
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bấm đâu thì trắng ở đó",
+      "brief": "Cảnh ám màu có tờ giấy trắng, áo kem, da người và đèn cháy sáng. Bấm vào từng thứ như dùng eyedropper, cả hình được cân theo. Hiện RGB tại chỗ bấm và nhận xét.",
+      "alt": "Mô phỏng eyedropper cân bằng trắng và hậu quả khi bấm sai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3127
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Khớp shot B theo shot A",
+      "brief": "Hai hình cạnh nhau và parade của từng hình. Bốn thanh kéo: Gain, Gamma, Temp, Saturation cho shot B. Thanh đo độ lệch sáng, màu và độ đậm, gợi ý bước kế tiếp.",
+      "alt": "Tập khớp shot theo thứ tự sáng, màu, độ đậm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3130
+        },
+        {
+          "source": "manual",
+          "page": 3132
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Auto Color",
+      "mac": "Option-Shift-C",
+      "windows": "Alt-Shift-C",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3129
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Chọn một cảnh có 5 shot. Khớp cả 5 về shot đẹp nhất: 3 shot bằng Shot Match, 2 shot bằng tay. Ghi lại shot nào nhanh hơn và vì sao.",
+    "hint": "Bấm A cho tất cả trước khi dùng Shot Match.",
+    "self_check": [
+      "Phát liền cả cảnh không thấy hình giật màu ở chỗ cắt",
+      "Màu da trên Vectorscope nằm gần nhau",
+      "Đáy và đỉnh Waveform của các shot ngang nhau"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Nên chọn vật nào để cân bằng trắng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bóng đèn đang sáng"
+        },
+        {
+          "id": "b",
+          "text": "Tờ giấy trắng sáng vừa"
+        },
+        {
+          "id": "c",
+          "text": "Áo màu kem"
+        },
+        {
+          "id": "d",
+          "text": "Da người"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Vật phải trắng thật và chưa cháy.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3127
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Shot Match dùng để làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Làm hình đẹp hơn"
+        },
+        {
+          "id": "b",
+          "text": "Tạo look điện ảnh"
+        },
+        {
+          "id": "c",
+          "text": "Tách nền"
+        },
+        {
+          "id": "d",
+          "text": "Làm các clip giống clip mẫu"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Nó chỉ cho điểm xuất phát chung, look vẫn do bạn làm.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3131
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Khớp bằng tay nên bắt đầu từ đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Độ sáng và tương phản"
+        },
+        {
+          "id": "b",
+          "text": "Màu da"
+        },
+        {
+          "id": "c",
+          "text": "Độ đậm màu"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Sai độ sáng làm mắt đánh giá sai màu.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3132
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Trong ColorTrace, clip viền xanh dương nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đã chép xong"
+        },
+        {
+          "id": "b",
+          "text": "Không tìm thấy"
+        },
+        {
+          "id": "c",
+          "text": "Có nhiều clip nguồn có thể khớp, cần chọn"
+        },
+        {
+          "id": "d",
+          "text": "Clip bị thiếu file"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Xanh lá là khớp, đỏ là không có.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3468
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-02",
+    "m06-04",
+    "m06-05",
+    "m07-01",
+    "m07-07",
+    "m10-05"
+  ],
+  "coverage": {
+    "H01": "c6",
+    "H02": "c6",
+    "H03": "c6",
+    "H04": "c6",
+    "H05": "skip: Nút reset",
+    "H06": "c2",
+    "H07": "c2,s2",
+    "H08": "c2",
+    "H09": "c1,s1",
+    "H10": "c3,c5",
+    "H11": "c3,c4",
+    "H12": "c3,s3",
+    "H13": "c4",
+    "H14": "c8",
+    "H15": "skip: Áp CDL từ menu, ý chính ở c8",
+    "H16": "skip: ARRI Look, chỉ dùng với máy ARRI",
+    "H17": "c7,s5",
+    "H18": "c7",
+    "H19": "skip: Chế độ Manual dùng khi hai Timeline không có timecode chung",
+    "H20": "c8",
+    "H21": "c8",
+    "H22": "c8"
+  },
+  "review_status": "draft"
+}

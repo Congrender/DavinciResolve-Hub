@@ -1,0 +1,688 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m02-02",
+  "module_id": "m02",
+  "title_vi": "Bins, Smart Bins và Power Bins",
+  "title_en": "Organizing the Media Pool",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 380,
+      "end": 404
+    }
+  ],
+  "summary": "Khi project có hàng trăm clip, tìm clip mất nhiều thời gian hơn dựng. Bài này dạy ba cách để không phải tìm: Smart Bin tự gom clip theo điều kiện, Power Bin giữ tài sản dùng lại cho mọi project, và công cụ tìm kiếm. Bạn cũng sẽ biết cách nối lại clip khi file bị dời chỗ.",
+  "objectives": [
+    "Phân biệt Bin, Smart Bin và Power Bin",
+    "Tạo Smart Bin với điều kiện All hoặc Any",
+    "Tìm clip từ Timeline về Media Pool và ngược lại",
+    "Relink clip bị offline đúng cách"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Smart Bin: bin tự cập nhật",
+      "term_en": "Smart Bin",
+      "explanation": "Bin thường chứa những gì bạn kéo vào. Smart Bin chứa những gì khớp điều kiện, và luôn tự cập nhật: clip mới nhập mà khớp thì xuất hiện ngay. Smart Bin không giữ clip; xóa nó không mất clip nào. Bạn dùng nó như một cách nhìn khác vào cùng một kho footage.",
+      "analogy": "Như danh sách phát tự động trong ứng dụng nghe nhạc: bạn đặt luật, bài hát tự vào.",
+      "example": "Bạn tạo Smart Bin gom mọi clip có frame rate 120. Ngày quay thứ hai vừa nhập xong, các clip quay chậm mới đã nằm sẵn trong đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 381,
+          "section": "Automated Organization Using Smart Bins"
+        },
+        {
+          "source": "manual",
+          "page": 385
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Metadata tốt thì Smart Bin mới mạnh",
+      "term_en": "Metadata",
+      "explanation": "Thông tin như codec, frame rate, độ phân giải có sẵn trong mọi clip. Nhưng máy không tự biết clip nào là cảnh đêm hay phỏng vấn ai; bạn phải ghi vào. Bắt đầu với vài trường có ích nhất: Scene, Shot, Take, Description và Keywords.",
+      "example": "Bạn bỏ 20 phút gắn keyword phỏng vấn, toàn cảnh, cận cảnh. Từ đó mỗi loại chỉ cách một cú bấm trong suốt dự án.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 381,
+          "section": "Smart Bins Are Only As Good As Your Metadata"
+        },
+        {
+          "source": "manual",
+          "page": 385
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Smart Bin tự sinh theo loại",
+      "term_en": "Automatic Smart Bins",
+      "explanation": "Resolve tự tạo sẵn các nhóm Smart Bin theo Keywords, People, Scene, Shot, Timelines, Offline Clips và vài loại khác. Bật tắt từng loại trong User Preferences, mục Editing. Riêng Keywords, Shot và Scene làm được chiều ngược lại: kéo nhiều clip thả lên Smart Bin thì clip nhận luôn thuộc tính của bin đó.",
+      "example": "Đã có Smart Bin của keyword hoàng hôn. Bạn chọn 15 clip hoàng hôn, thả lên bin đó, cả 15 clip được gắn keyword trong một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 382,
+          "section": "Automatic Smart Bin Creation"
+        },
+        {
+          "source": "manual",
+          "page": 383
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Viết điều kiện cho Smart Bin",
+      "term_en": "Create Smart Bin",
+      "explanation": "Mỗi điều kiện gồm loại metadata, trường cụ thể và giá trị. All nghĩa là clip phải thỏa mọi điều kiện, Any nghĩa là chỉ cần một. Option-click vào nút thêm điều kiện để tạo nhóm lồng bên trong khi luật phức tạp. Bật Show in all projects thì Smart Bin có mặt ở mọi project trong library. Nhiều Smart Bin có thể gom vào folder.",
+      "example": "Tìm cảnh ngoài trời lúc hoàng hôn nhưng không phải cận cảnh: ba điều kiện, chọn All.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 383,
+          "section": "Manual Smart Bin Creation"
+        },
+        {
+          "source": "manual",
+          "page": 384
+        },
+        {
+          "source": "manual",
+          "page": 385
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Power Bin: tủ đồ dùng chung",
+      "term_en": "Power Bins",
+      "explanation": "Clip đặt trong Power Bin có mặt ở mọi project của bạn. Nó hợp với logo, nhạc hiệu, sound effect, intro, title mẫu. Power Bin bị ẩn mặc định; bật bằng Show Power Bins trong menu ba chấm của Media Pool. Media trong đó vẫn chỉ là liên kết, nên file gốc cần nằm ở chỗ cố định.",
+      "example": "Kênh của bạn có intro 5 giây dùng cho mọi tập. Đặt vào Power Bin một lần, tập nào cũng có sẵn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 380,
+          "section": "Sharing Media Among Projects Using Power Bins"
+        },
+        {
+          "source": "manual",
+          "page": 381
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Chọn cách xem hợp với việc",
+      "term_en": "Thumbnail, List, Metadata View",
+      "explanation": "Thumbnail để chọn bằng mắt; bạn có thể rê chuột để lướt, hoặc chọn sort Custom để tự xếp vị trí. List để so nhiều thông tin và sắp xếp theo cột; right-click vào tiêu đề cột để chọn cột cần hiện. Metadata View nằm giữa hai kiểu và tự nhóm clip theo scene, ngày hoặc máy quay. Bạn có thể đặt một bin luôn mở ở một kiểu xem, và mở bin hay dùng thành tab.",
+      "example": "Bin nhạc để luôn mở ở List vì thumbnail âm thanh không giúp gì; bin footage để Thumbnail.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 387,
+          "section": "Choosing How to Display Bins"
+        },
+        {
+          "source": "manual",
+          "page": 388
+        },
+        {
+          "source": "manual",
+          "page": 389
+        },
+        {
+          "source": "manual",
+          "page": 390
+        },
+        {
+          "source": "manual",
+          "page": 391
+        },
+        {
+          "source": "manual",
+          "page": 392
+        },
+        {
+          "source": "manual",
+          "page": 393
+        },
+        {
+          "source": "manual",
+          "page": 394
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Tìm qua lại giữa Timeline, Media Pool và ổ đĩa",
+      "term_en": "Find in Media Pool",
+      "explanation": "Bấm biểu tượng kính lúp để tìm theo một trường hoặc mọi trường, trong bin đang chọn hoặc toàn project. Từ một clip trên Timeline, right-click và chọn Find in Media Pool để về clip gốc. Từ một clip trong Media Pool, chọn Reveal in Media Storage để biết file nằm ở đâu trên ổ đĩa.",
+      "example": "Đang dựng phỏng vấn, bạn muốn lấy thêm câu khác của cùng cuộc nói chuyện: Find in Media Pool đưa bạn thẳng về clip gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 394,
+          "section": "Finding Clips, Timelines, and Media"
+        },
+        {
+          "source": "manual",
+          "page": 395
+        },
+        {
+          "source": "manual",
+          "page": 396
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "IntelliSearch: tìm bằng mô tả",
+      "term_en": "IntelliSearch",
+      "explanation": "IntelliSearch dùng AI để tìm người, vật và lời thoại trong clip mà bạn không cần gắn metadata trước. Bạn tải model trong Extras Download Manager, chạy AI Clip Analysis, rồi gõ mô tả vào ô tìm kiếm. Có thể giới hạn theo hình ảnh, lời thoại hoặc khuôn mặt, và lưu kết quả thành Smart Bin. Chế độ Faster phân tích nhanh, Better chính xác hơn nhưng phân tích lâu hơn.",
+      "example": "Gõ từ khóa red dress sau khi chọn khuôn mặt của diễn viên chính, bạn chỉ thấy những đoạn cô ấy mặc váy đỏ.",
+      "studio_only": true,
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 396,
+          "section": "IntelliSearch (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 397
+        },
+        {
+          "source": "manual",
+          "page": 398
+        },
+        {
+          "source": "manual",
+          "page": 399
+        },
+        {
+          "source": "manual",
+          "page": 400
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Biết clip nào đã dùng",
+      "term_en": "Usage",
+      "explanation": "Khi mở một timeline, thumbnail trong Media Pool có vạch màu ở cạnh dưới, cho biết đoạn nào của clip đã nằm trên timeline đó. Right-click vào clip và mở Usage để nhảy tới từng chỗ dùng. Trong List view, cột Usage đếm số lần dùng; menu ba chấm có lệnh cập nhật cho toàn project.",
+      "example": "Đạo diễn hỏi còn cảnh thành phố nào chưa dùng. Bạn mở bin đó và chọn những thumbnail không có vạch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 401,
+          "section": "Tracking Media Usage"
+        },
+        {
+          "source": "manual",
+          "page": 402
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Relink: nối lại clip offline",
+      "term_en": "Relink Media",
+      "explanation": "Khi file bị dời, clip chuyển sang offline và biểu tượng Relink Media ở Cut hoặc Edit Page chuyển cam. Relink Selected Clips tìm theo tên file và timecode, dùng được cả khi thư mục đã bị sắp xếp lại; nếu không thấy, nó hỏi bạn có muốn tìm sâu không. Change Source Folder nhanh hơn, dành cho lúc bạn dời nguyên cả thư mục mà cấu trúc bên trong không đổi.",
+      "analogy": "Như báo địa chỉ mới cho bưu điện sau khi chuyển nhà.",
+      "example": "Bạn đổi ổ cứng và copy nguyên thư mục dự án sang. Dùng Change Source Folder chỉ tới ổ mới, mọi clip nối lại nhanh chóng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 402,
+          "section": "Relinking Media Simply"
+        },
+        {
+          "source": "manual",
+          "page": 403
+        },
+        {
+          "source": "manual",
+          "page": 404
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Hiện đủ ba loại bin",
+      "action": "Mở Bin list ở góc trên bên trái Media Pool. Trong menu ba chấm, bật Show Smart Bins và Show Power Bins.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 381
+        },
+        {
+          "source": "manual",
+          "page": 383
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Gắn keyword cho vài clip",
+      "action": "Hiện cột Keywords trong List view, bấm vào ô của clip, chờ một nhịp rồi bấm lần nữa để gõ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 390
+        },
+        {
+          "source": "manual",
+          "page": 391
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo Smart Bin",
+      "action": "Right-click vào vùng Smart Bin và chọn Create Smart Bin. Đặt tên, chọn All, thêm hai điều kiện, xem kết quả cập nhật trực tiếp rồi bấm Create Smart Bin.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 383
+        },
+        {
+          "source": "manual",
+          "page": 384
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tạo Power Bin",
+      "action": "Right-click trong vùng Power Bins, chọn Add Bin và nhập logo hoặc nhạc hiệu của bạn vào đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 380,
+          "section": "Sharing Media Among Projects Using Power Bins"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Tìm clip gốc từ Timeline",
+      "action": "Right-click vào một clip trên Timeline và chọn Find in Media Pool.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 395
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thử relink",
+      "action": "Dời một file sang thư mục khác để clip bị offline. Right-click vào clip, chọn Relink Selected Clips rồi chỉ tới thư mục mới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 403
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Cần gửi danh sách hình cho khách duyệt? Mở bin, vào menu ba chấm và chọn Export as PDF để có một bản contact sheet.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 388
+        },
+        {
+          "source": "manual",
+          "page": 389
+        }
+      ]
+    },
+    {
+      "text": "Nhân bản một Smart Bin phức tạp rồi sửa điều kiện, nhanh hơn tạo lại từ đầu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 385
+        }
+      ]
+    },
+    {
+      "text": "Đặt một folder cố định trên ổ đĩa cho mọi thứ nằm trong Power Bin và đừng bao giờ dời nó. Dời một lần là mọi project cùng mất liên kết.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Duplicate một clip rồi sửa marker ở bản copy và mong bản gốc đổi theo.",
+      "why": "Clip nhân bản được coi là một source clip hoàn toàn mới, có metadata và marker riêng.",
+      "fix": "Chỉ nhân bản khi cần hai bộ thông tin riêng. Nếu chỉ muốn thấy clip ở nhiều nhóm, dùng keyword và Smart Bin.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 386
+        }
+      ]
+    },
+    {
+      "mistake": "Kéo clip thả lên một Smart Bin tự tạo và không có gì xảy ra.",
+      "why": "Thao tác này chỉ có tác dụng với Smart Bin tự sinh thuộc loại Keywords, Shot hoặc Scene.",
+      "fix": "Gắn metadata cho clip, hoặc thả lên đúng loại Smart Bin nói trên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 383
+        }
+      ]
+    },
+    {
+      "mistake": "Cột Usage báo số 2 dù chỉ đặt clip lên timeline một lần.",
+      "why": "Usage đếm từng item trên timeline, nên phần hình và phần tiếng liên kết được tính riêng. Cần kiểm lại: trang 402 ghi hai video item, nhiều khả năng là in nhầm.",
+      "fix": "Hiểu số 2 là một lần dùng có cả hình và tiếng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 402
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "svg_diagram",
+      "title": "Ba loại bin",
+      "brief": "Ba cột. Bin thường: tay người kéo clip vào, chỉ có trong một project. Smart Bin: phễu lọc theo điều kiện, clip tự vào. Power Bin: một tủ nối tới ba project khác nhau. Dưới mỗi cột có một ví dụ: Phỏng vấn, Clip 120 fps, Logo và nhạc hiệu.",
+      "alt": "So sánh bin thường, Smart Bin và Power Bin.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 380
+        },
+        {
+          "source": "manual",
+          "page": 381
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "All hay Any",
+      "brief": "Mười hai thumbnail mô phỏng, mỗi cái có nhãn ngoài trời, hoàng hôn, cận cảnh. Người học bật tắt điều kiện và gạt All hoặc Any; các clip khớp sáng lên, clip không khớp mờ đi, kèm số lượng đang khớp.",
+      "alt": "Bộ lọc mô phỏng cho thấy All thu hẹp và Any mở rộng kết quả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 383
+        },
+        {
+          "source": "manual",
+          "page": 384
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "svg_diagram",
+      "title": "Chọn cách relink",
+      "brief": "Sơ đồ quyết định. Câu hỏi: cấu trúc bên trong thư mục có còn nguyên không? Có thì dẫn tới Change Source Folder, ghi nhanh. Không thì dẫn tới Relink Selected Clips, ghi tìm theo tên file và timecode, nếu không thấy thì deep search.",
+      "alt": "Thư mục còn nguyên thì dùng Change Source Folder, đã xáo trộn thì dùng Relink Selected Clips.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 403
+        },
+        {
+          "source": "manual",
+          "page": 404
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở tab mới trong Media Pool",
+      "mac": "Command-T",
+      "windows": "Ctrl-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 393
+        }
+      ]
+    },
+    {
+      "action": "Đóng tab hiện tại",
+      "mac": "Command-W",
+      "windows": "Ctrl-W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 393
+        }
+      ]
+    },
+    {
+      "action": "Thêm nhóm điều kiện lồng nhau",
+      "mac": "Option-click nút thêm điều kiện",
+      "windows": "Alt-click nút thêm điều kiện",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 384
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Với một project có ít nhất 15 clip, gắn keyword cho các clip theo hai chủ đề, tạo một Smart Bin dùng All và một Smart Bin dùng Any trên cùng hai điều kiện, rồi so sánh số clip. Tạo thêm một Power Bin chứa logo và kiểm tra nó trong project khác.",
+    "hint": "Nếu Smart Bin trống, kiểm tra lại chính tả keyword và chế độ All, Any.",
+    "self_check": [
+      "Smart Bin dùng Any có số clip bằng hoặc nhiều hơn Smart Bin dùng All",
+      "Gắn keyword cho một clip mới thì nó tự xuất hiện trong Smart Bin",
+      "Logo hiện trong Power Bin khi bạn mở project khác"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn có intro dùng cho mọi tập của kênh. Đặt ở đâu là tiện nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Power Bin"
+        },
+        {
+          "id": "b",
+          "text": "Smart Bin"
+        },
+        {
+          "id": "c",
+          "text": "Bin Master"
+        },
+        {
+          "id": "d",
+          "text": "Bin thường có color tag"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Power Bin có mặt ở mọi project trong library, các bin còn lại gắn với một project.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 380
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Smart Bin có hai điều kiện: ngoài trời, hoàng hôn. Chọn All thì clip nào xuất hiện?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clip có một trong hai điều kiện"
+        },
+        {
+          "id": "b",
+          "text": "Clip không có điều kiện nào"
+        },
+        {
+          "id": "c",
+          "text": "Clip có cả hai điều kiện"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "All đòi hỏi clip thỏa mọi điều kiện, Any chỉ cần một.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 383
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Xóa một Smart Bin thì clip bên trong ra sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bị gỡ khỏi Media Pool"
+        },
+        {
+          "id": "b",
+          "text": "Vẫn còn nguyên"
+        },
+        {
+          "id": "c",
+          "text": "Chuyển về bin Master"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Smart Bin chỉ hiển thị clip khớp điều kiện chứ không chứa clip.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 385
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Bạn copy nguyên thư mục footage sang ổ mới, giữ nguyên cấu trúc. Cách nối lại nhanh nhất là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhập lại toàn bộ clip"
+        },
+        {
+          "id": "b",
+          "text": "Remove Unused Clips"
+        },
+        {
+          "id": "c",
+          "text": "Duplicate Clip"
+        },
+        {
+          "id": "d",
+          "text": "Change Source Folder"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Change Source Folder dựa vào đường dẫn cũ nên rất nhanh khi cấu trúc bên trong không đổi.",
+      "concept_ids": [
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 404
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-01",
+    "m02-03",
+    "m03-02",
+    "m12-03"
+  ],
+  "coverage": {
+    "H01": "c5,s4",
+    "H02": "c1",
+    "H03": "c2",
+    "H04": "c1",
+    "H05": "c3",
+    "H06": "c4,s3",
+    "H07": "c4",
+    "H08": "skip: Đã đưa vào common_pitfalls về Duplicate Clip",
+    "H09": "skip: Nhân bản timeline thuộc bài m04-02",
+    "H10": "c6",
+    "H11": "c6",
+    "H12": "c6",
+    "H13": "c6",
+    "H14": "skip: Đã đưa vào pro_tips",
+    "H15": "c6",
+    "H16": "c6",
+    "H17": "c6",
+    "H18": "c6",
+    "H19": "c6",
+    "H20": "c7,s5",
+    "H21": "c7,s5",
+    "H22": "c7,s5",
+    "H23": "c7,s5",
+    "H24": "c7,s5",
+    "H25": "c7,s5",
+    "H26": "c7,s5",
+    "H27": "c7,s5",
+    "H28": "c8",
+    "H29": "c8",
+    "H30": "c8",
+    "H31": "c9",
+    "H32": "c9",
+    "H33": "c9",
+    "H34": "c10",
+    "H35": "c10,s6",
+    "H36": "c10,s6",
+    "H37": "c10,s6"
+  },
+  "review_status": "draft"
+}

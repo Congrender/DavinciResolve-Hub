@@ -1,0 +1,646 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-05",
+  "module_id": "m04",
+  "title_vi": "Inspector và chỉnh clip trên Timeline",
+  "title_en": "Inspector & Modifying Clips",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 918,
+      "end": 965
+    }
+  ],
+  "summary": "Sau khi clip đã nằm trên timeline, phần lớn thời gian là dời, chẻ, nhân bản, tắt và chỉnh chúng. Bài này gom các thao tác đó, cùng cách dùng Inspector cho một clip hoặc cho cả trăm clip.",
+  "objectives": [
+    "Dời, chẻ và đổi chỗ clip mà không để lại lỗ",
+    "Copy đúng track mình muốn",
+    "Chỉnh nhiều clip cùng lúc và lưu preset",
+    "Khớp nhiều clip bằng dạng sóng"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Inspector: chọn gì hiện nấy",
+      "term_en": "Inspector",
+      "explanation": "Chọn clip, Inspector hiện các tab dùng được: Video, Audio, Effects, Transition, Image, File. Bấm đúp vào tên nhóm để mở ra. Công tắc bên trái tắt tạm để so, mũi tên tròn bên phải trả về mặc định.",
+      "example": "Tắt Transform một giây để xem trước khi phóng hình trông thế nào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 919,
+          "section": "Using the Inspector"
+        },
+        {
+          "source": "manual",
+          "page": 932
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Chỉnh cả trăm clip",
+      "term_en": "Multiple selection, Inspector Presets",
+      "explanation": "Chọn nhiều clip rồi gõ một trị số, mọi clip nhận như nhau. Nhóm chỉnh hay dùng thì bấm biểu tượng preset cạnh tên nhóm để lưu vào Effects > User Presets, lần sau kéo vào clip. Nhiều Fusion Title cùng mẫu cũng đổi phông một lượt.",
+      "example": "80 clip có viền đen: Zoom 1.05 cho tất cả trong một lần gõ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 938,
+          "section": "Inspector Presets"
+        },
+        {
+          "source": "manual",
+          "page": 939
+        },
+        {
+          "source": "manual",
+          "page": 940
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Dời và nhích bằng phím",
+      "term_en": "Nudge",
+      "explanation": "Chọn clip rồi dấu phẩy, dấu chấm để nhích một frame, thêm Shift là 5 frame. Alt-mũi tên lên xuống để đổi track. Ở Selection Mode, nhích đè lên clip bên cạnh sẽ ăn mất nó, và chỗ cũ để lại khoảng trống.",
+      "example": "Tiếng súng chậm 3 frame so với khói: bấm dấu phẩy ba lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 943,
+          "section": "Moving, Resizing, and Rolling Clips in Selection Mode"
+        },
+        {
+          "source": "manual",
+          "page": 944
+        },
+        {
+          "source": "manual",
+          "page": 945
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Đổi chỗ hai clip",
+      "term_en": "Swap, Shuffle Insert",
+      "explanation": "Giữ Ctrl-Shift rồi kéo clip qua trái hoặc phải: các clip khác tự nhường chỗ, không có lỗ, không đè. Kéo từ phần hình thì xếp theo hình, kéo từ phần tiếng thì xếp theo tiếng.",
+      "analogy": "Như đổi chỗ người trong hàng: người khác bước sang một bên.",
+      "example": "Đổi thứ tự hai câu trả lời trong một giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 948,
+          "section": "Shuffle/Swap Insert Edits"
+        },
+        {
+          "source": "manual",
+          "page": 949
+        },
+        {
+          "source": "manual",
+          "page": 950
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chẻ và nối lại",
+      "term_en": "Split, Razor, Through Edit",
+      "explanation": "Ctrl-gạch chéo ngược chẻ tại playhead trên mọi track có Auto Select. Phím B là dao, bấm đâu chẻ đó. Chỗ chẻ mà hai bên vẫn liền nhau hiện đường chấm, gọi là through edit. Chọn nó rồi Delete là liền lại.",
+      "example": "Chẻ nhầm: bấm vào đường chấm, Delete.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 950,
+          "section": "Splitting and Joining Clips"
+        },
+        {
+          "source": "manual",
+          "page": 951
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Copy, dán và Auto Select",
+      "term_en": "Paste, Paste Insert, Auto Select",
+      "explanation": "Ctrl-V dán vào đúng track cũ và đè lên. Ctrl-Shift-V dán chèn, đẩy phần sau đi. Muốn dán sang track khác thì Alt-bấm vào Auto Select của track đó trước. Giữ Alt và kéo để nhân bản.",
+      "example": "Copy logo từ V2 sang V4: Alt-bấm Auto Select của V4, rồi Ctrl-V.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 953,
+          "section": "Copying and Pasting Clips in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 954
+        },
+        {
+          "source": "manual",
+          "page": 956
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Tắt thay vì xóa",
+      "term_en": "Enable, Disable",
+      "explanation": "Bấm D để tắt clip: mờ đi, không phát, không xuất, nhưng vẫn còn đó. Tắt cả track để xuất bản không có chữ. Nhiều cảnh thử chồng lên nhau thì dọn bằng Timeline > Video > Clean Up Video Tracks.",
+      "example": "Khách bảo bỏ cảnh chèn: bấm D. Tuần sau khách đổi ý: bấm D.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 951,
+          "section": "Enabling and Disabling Clips and Tracks"
+        },
+        {
+          "source": "manual",
+          "page": 952
+        },
+        {
+          "source": "manual",
+          "page": 964
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Khớp nhiều clip bằng tiếng",
+      "term_en": "Auto Align Clips",
+      "explanation": "Đặt mỗi clip một track, chọn hết, right-click > Auto Align Clips > Based on Waveform. Mọi clip trượt về khớp với clip ở track thấp nhất. Phải cùng thu một âm thanh thật, tiếng thu lại sau không khớp được.",
+      "example": "Ba điện thoại quay một bài hát: khớp trong mười giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 955,
+          "section": "Auto Align Clips"
+        },
+        {
+          "source": "manual",
+          "page": 956
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Chỉnh nhiều clip",
+      "action": "Chọn ba clip, gõ Zoom 1.05 trong Inspector.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 919
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Lưu preset",
+      "action": "Bấm biểu tượng preset cạnh Transform, đặt tên, thử kéo từ Effects > User Presets vào clip khác.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 939
+        },
+        {
+          "source": "manual",
+          "page": 940
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đổi chỗ clip",
+      "action": "Bật Snapping, giữ Ctrl-Shift và kéo một clip qua chỗ cắt bên cạnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 948
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Dán sang track khác",
+      "action": "Ctrl-C, Alt-bấm Auto Select của track đích, Ctrl-V.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 953
+        },
+        {
+          "source": "manual",
+          "page": 954
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Đặt độ dài chính xác",
+      "action": "Ctrl-D, gõ thời lượng, Change.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 942
+        },
+        {
+          "source": "manual",
+          "page": 946
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Khớp bằng tiếng",
+      "action": "Chọn hai clip quay cùng lúc, Auto Align Clips > Based on Waveform.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 956
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bấm đúp clip trên timeline để mở trong Source Viewer và xem phần còn dư hai đầu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 947
+        }
+      ]
+    },
+    {
+      "text": "Kéo dọc qua các biểu tượng khóa hoặc mắt trên tiêu đề track để đổi nhiều track một lượt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 952
+        }
+      ]
+    },
+    {
+      "text": "Làm bản sao timeline trước khi đảo thứ tự lớn. Mất hai giây, đỡ cả buổi hối hận.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Dán clip vào sai track.",
+      "why": "Auto Select của nhiều track đang bật nên nó về track cũ.",
+      "fix": "Alt-bấm Auto Select của track đích để chỉ bật nó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 954
+        }
+      ]
+    },
+    {
+      "mistake": "Nhích clip thì clip bên cạnh bị ngắn đi.",
+      "why": "Đang ở Selection Mode, dời là đè.",
+      "fix": "Ctrl-Z, dùng Ctrl-Shift kéo để đổi chỗ, hoặc Trim Mode.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 945
+        },
+        {
+          "source": "manual",
+          "page": 948
+        }
+      ]
+    },
+    {
+      "mistake": "Tắt track hình rồi quên bật, phim xuất ra thiếu cảnh.",
+      "why": "Clip và track đang tắt sẽ không được xuất.",
+      "fix": "Kiểm nút bật của mọi track trước khi sang Deliver.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 952
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bốn cách dời clip",
+      "brief": "Timeline năm clip chữ cái. Chọn clip C rồi chọn lệnh: nhích đè, đổi chỗ, dán đè, dán chèn. Hiện trước và sau, tổng thời lượng, và clip nào bị mất phần.",
+      "alt": "Thấy lệnh nào an toàn, lệnh nào ăn mất footage.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 945
+        },
+        {
+          "source": "manual",
+          "page": 948
+        },
+        {
+          "source": "manual",
+          "page": 953
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Khớp bằng dạng sóng",
+      "brief": "Ba track điện thoại lệch nhau, có sóng tiếng thật. Nút Auto Align và nút nghe trước sau. Một clip không cùng âm thanh nên không khớp được.",
+      "alt": "Hiểu Auto Align.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 955
+        },
+        {
+          "source": "manual",
+          "page": 956
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Nhích một frame",
+      "mac": "Comma / Period",
+      "windows": "Dấu phẩy / dấu chấm",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 942
+        }
+      ]
+    },
+    {
+      "action": "Nhích năm frame",
+      "mac": "Shift-Comma / Period",
+      "windows": "Shift-phẩy / chấm",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 942
+        }
+      ]
+    },
+    {
+      "action": "Đổi chỗ clip",
+      "mac": "Command-Shift-kéo",
+      "windows": "Ctrl-Shift-kéo",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 942
+        }
+      ]
+    },
+    {
+      "action": "Dán chèn",
+      "mac": "Command-Shift-V",
+      "windows": "Ctrl-Shift-V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 943
+        }
+      ]
+    },
+    {
+      "action": "Tắt bật clip",
+      "mac": "D",
+      "windows": "D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 942
+        }
+      ]
+    },
+    {
+      "action": "Đổi độ dài",
+      "mac": "Command-D",
+      "windows": "Ctrl-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 942
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy timeline 10 clip. Đảo thành thứ tự khác hẳn mà không để lại khoảng trống và không mất frame nào. Sau đó phóng đều cả 10 clip lên 1.1.",
+    "hint": "Ctrl-Shift và kéo.",
+    "self_check": [
+      "Tổng thời lượng không đổi",
+      "Không có khoảng đen",
+      "Mọi clip cùng Zoom 1.1"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Đổi chỗ hai clip không để lại lỗ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ctrl-Shift và kéo"
+        },
+        {
+          "id": "b",
+          "text": "Kéo thường"
+        },
+        {
+          "id": "c",
+          "text": "Bấm D"
+        },
+        {
+          "id": "d",
+          "text": "Ctrl-X"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Các clip khác tự nhường chỗ.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 948
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn dán vào track V4?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Khóa V4"
+        },
+        {
+          "id": "b",
+          "text": "Kéo playhead lên V4"
+        },
+        {
+          "id": "c",
+          "text": "Đổi màu V4"
+        },
+        {
+          "id": "d",
+          "text": "Alt-bấm Auto Select của V4"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Lệnh dán đi theo track đang bật Auto Select.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 954
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Đường chấm ở chỗ cắt là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transition"
+        },
+        {
+          "id": "b",
+          "text": "Through edit"
+        },
+        {
+          "id": "c",
+          "text": "Marker"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Hai bên vẫn liền nhau trong clip gốc, xóa được.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 951
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Clip bị tắt bằng D có được xuất không?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có, nhưng mờ"
+        },
+        {
+          "id": "b",
+          "text": "Có, chỉ phần tiếng"
+        },
+        {
+          "id": "c",
+          "text": "Không"
+        },
+        {
+          "id": "d",
+          "text": "Tùy codec"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Clip tắt không phát và không render.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 952
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m04-04",
+    "m04-07",
+    "m05-03",
+    "m04-12",
+    "m12-05"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "skip: Từng thông số Video, học ở m05-03 và m05-04",
+    "H03": "skip: Bảng Audio, học ở m04-08",
+    "H04": "c1",
+    "H05": "skip: Bảng Transition, học ở m05-01",
+    "H06": "skip: Bảng RAW, học ở m07-02",
+    "H07": "skip: Bảng File, học ở m02-03 và m02-04",
+    "H08": "c2,s2",
+    "H09": "c2",
+    "H10": "skip: Bảng phím tắt, đã chọn phím chính vào shortcuts",
+    "H11": "c3",
+    "H12": "skip: Trim khoảng trống, học ở m04-07",
+    "H13": "skip: Đổi độ dài bằng số, làm ở bước s5",
+    "H14": "skip: Đã đưa vào pro_tips",
+    "H15": "skip: Trim trong Source Viewer, học ở m04-07",
+    "H16": "skip: Trim trong Source Viewer, học ở m04-07",
+    "H17": "skip: Slip, học ở m04-07",
+    "H18": "c4,s3",
+    "H19": "c5",
+    "H20": "c5",
+    "H21": "c7",
+    "H22": "c6",
+    "H23": "c6",
+    "H24": "skip: Copy một phần clip bằng In Out, tự thấy khi dùng",
+    "H25": "c6,s4",
+    "H26": "skip: Số kênh tiếng khi dán, học ở m04-08",
+    "H27": "c8,s6",
+    "H28": "c6",
+    "H29": "skip: Smart Reframe, học ở m05-03",
+    "H30": "skip: Tách lớp Photoshop, học ở m14-02",
+    "H31": "skip: File Affinity, học ở m14-02",
+    "H32": "skip: Chỉ có trên macOS",
+    "H33": "skip: Chỉ có trên macOS",
+    "H34": "skip: Scene Cut Detection, học ở m12-05",
+    "H35": "c7"
+  },
+  "review_status": "draft"
+}

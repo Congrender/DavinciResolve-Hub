@@ -1,0 +1,635 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-02",
+  "module_id": "m10",
+  "title_vi": "Track, Bus và đường đi tín hiệu",
+  "title_en": "Tracks, Busses, and Patching",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3800,
+      "end": 3821
+    },
+    {
+      "source": "manual",
+      "start": 4062,
+      "end": 4063
+    }
+  ],
+  "summary": "Bus là chỗ gom tiếng từ nhiều track để chỉnh cùng lúc. Hiểu đường đi track, bus, đầu ra là hiểu một nửa công việc mix. Bài này dạy tạo bus, gán track và nối thiết bị thu.",
+  "objectives": [
+    "Chọn đúng kiểu track cho clip mono, stereo và surround",
+    "Tạo submix cho thoại, nhạc và tiếng động",
+    "Phân biệt Bus Output với Bus Send",
+    "Nối micro vào một track bằng Patch Input/Output"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Kiểu track quyết định số kênh",
+      "term_en": "Track type",
+      "explanation": "Khi tạo track, bạn chọn Mono, Stereo, 5.1, 7.1 hoặc Adaptive. Chọn theo nội dung: một micro thì Mono, nhạc thì Stereo. Adaptive chứa tối đa 24 kênh rời. Chọn nhầm cũng không sao: right-click vào track header, chọn Change Track Type To. Nếu đổi sang kiểu ít kênh hơn hoặc đặt clip nhiều kênh vào track ít kênh, các kênh dư sẽ không nghe thấy.",
+      "example": "Thoại quay bằng một mic cài áo mà nằm trên track Stereo và chỉ kêu ở loa trái: đổi track sang Mono, tiếng về giữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3804,
+          "section": "Defining Audio Track Types"
+        },
+        {
+          "source": "manual",
+          "page": 3805
+        },
+        {
+          "source": "manual",
+          "page": 3807
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Bus là gì?",
+      "term_en": "Bus",
+      "explanation": "Bus là điểm gom tín hiệu. Nhiều track đổ vào một bus, được trộn thành một tín hiệu, rồi chỉnh bằng một cột duy nhất trong Mixer. Mọi Timeline mới đã có sẵn Bus 1: tất cả track chảy vào đó và ra loa. Nghĩa là bạn đã dùng bus từ video đầu tiên.",
+      "analogy": "Track là các con suối, bus là con sông. Đắp đập trên sông là chỉnh được mọi con suối cùng lúc.",
+      "example": "Kéo fader Bus 1 xuống 3 dB, cả bộ phim nhỏ đi 3 dB mà tương quan giữa thoại và nhạc giữ nguyên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3802,
+          "section": "What Is a Bus?"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Submix: gom theo nhóm",
+      "term_en": "Submix bus",
+      "explanation": "Thay vì đổ thẳng mọi track vào Bus 1, hãy cho năm track thoại vào bus Thoại, nhạc vào bus Nhạc, tiếng động vào bus Tiếng động. Ba bus này đổ tiếp vào bus chính. Giờ bạn có ba fader lớn để cân phim, và gắn được một bộ nén chung cho toàn bộ thoại.",
+      "example": "Khách nói nhạc to quá. Có tám track nhạc nhưng bạn chỉ kéo một fader bus Nhạc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3802,
+          "section": "What Is a Bus?"
+        },
+        {
+          "source": "manual",
+          "page": 3804
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "FlexBus: nối gần như tùy ý",
+      "term_en": "FlexBus",
+      "explanation": "FlexBus là hệ thống bus mặc định từ Resolve 17. Nó cho nối track tới bus, bus tới bus và bus tới track. Mỗi track ra được tối đa mười bus, thêm mười đường send; bus nối tiếp nhau sâu tối đa sáu tầng. Project cũ có thể dùng kiểu Fixed Bus. Chuyển sang FlexBus trong Project Settings > Fairlight, nhưng không chuyển ngược lại được.",
+      "example": "Cùng một bản mix cần hai mức âm lượng: cho bus chính đổ vào hai bus, mỗi bus một limiter khác nhau, và xuất cả hai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3802,
+          "section": "Bus to Bus Routing and Mixing"
+        },
+        {
+          "source": "manual",
+          "page": 3803
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Output khác Send",
+      "term_en": "Bus Output, Bus Send",
+      "explanation": "Bus Output là đường ra chính của track, đi sau fader. Bus Send là đường rẽ thêm có mức riêng: tín hiệu gốc vẫn đi đường chính, một phần được gửi tới nơi khác. Dùng Output để gom nhóm, dùng Send để chia sẻ hiệu ứng như reverb.",
+      "analogy": "Output là đường về nhà. Send là gửi bản sao lá thư cho người khác, bản gốc vẫn về nhà.",
+      "example": "Ba giọng cùng ở trong một căn phòng: mỗi track send một ít tới bus Reverb. Một reverb dùng chung, chỉnh một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3812,
+          "section": "Bus Assignment Using the Mixer"
+        },
+        {
+          "source": "manual",
+          "page": 3813
+        },
+        {
+          "source": "manual",
+          "page": 3802
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Tạo bus",
+      "term_en": "Bus Format",
+      "explanation": "Mở Fairlight > Bus Format, bấm Add Bus, rồi đặt tên, kiểu kênh và màu. Kiểu bus nên theo đầu ra bạn cần: video web thường là Stereo. Đặt tên rõ ngay từ đầu, vì tên này sẽ xuất hiện trong mọi menu, kể cả lúc chọn bus để render.",
+      "example": "Tạo bốn bus Stereo: Bus 1 đổi tên thành Master, thêm Thoại, Nhạc và Tiếng động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3810,
+          "section": "Creating Busses"
+        },
+        {
+          "source": "manual",
+          "page": 3811
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Gán track vào bus",
+      "term_en": "Bus Assign",
+      "explanation": "Ít track thì bấm dấu cộng ở mục Bus Outputs trên từng cột Mixer. Nhiều track thì mở Fairlight > Bus Assign: chọn bus ở trên, quét qua các track ở dưới. Nhớ gỡ đường ra cũ. Nếu track Thoại vừa vào bus Thoại vừa vẫn vào Master, tiếng của nó tới Master hai lần.",
+      "example": "Sau khi gán, tiếng thoại to hẳn lên một cách lạ lùng. Kiểm lại thì track vẫn còn đường thẳng tới Master.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3812,
+          "section": "Assigning Busses"
+        },
+        {
+          "source": "manual",
+          "page": 3813
+        },
+        {
+          "source": "manual",
+          "page": 3814
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Nối thiết bị",
+      "term_en": "Patch Input/Output",
+      "explanation": "Patch là nối nguồn với đích. Mở Fairlight > Patch Input/Output, bên trái chọn Audio Inputs và cổng cắm micro, bên phải chọn Track Input và track cần thu, rồi bấm Patch. Chưa nối thì bấm R trên track cũng không thu được gì.",
+      "example": "Micro USB cắm vào máy, muốn thu thuyết minh lên track VO: chọn Audio 1 bên trái, VO bên phải, bấm Patch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3814,
+          "section": "Using the Patch Input/Output Window"
+        },
+        {
+          "source": "manual",
+          "page": 3815
+        },
+        {
+          "source": "manual",
+          "page": 3816
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Mức vào và mức phát",
+      "term_en": "Path Settings",
+      "explanation": "Mở từ menu Input ở đầu cột Mixer. Record Level đổi mức ghi vào đĩa; nên để 0 và chỉnh mức ngay trên thiết bị thu. Trim Level đổi mức lúc phát, trước các hiệu ứng, không động vào file gốc. Thru cho nghe tín hiệu vào mà không thu. Polarity đảo cực, có ích khi hai mic cùng thu một nguồn làm tiếng mỏng đi.",
+      "example": "Clip thu quá nhỏ khiến compressor không ăn: tăng Trim để tín hiệu vào hiệu ứng đủ mạnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3818,
+          "section": "Path Settings"
+        },
+        {
+          "source": "manual",
+          "page": 3819
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Đường đi trong một cột Mixer",
+      "term_en": "Signal flow",
+      "explanation": "Mặc định tín hiệu đi theo thứ tự: file trên đĩa, Track FX, Trim, Effects, Dynamics, EQ, fader, pan và mute, rồi ra bus. Ba khối Effects, Dynamics, EQ đổi chỗ được cho nhau. Biết thứ tự này giúp tìm lỗi: đi từ đầu tới cuối, chỗ nào mất tiếng thì lỗi ở đó.",
+      "example": "Kéo fader về âm vô cùng nhưng compressor vẫn nhảy. Đúng thôi, vì Dynamics nằm trước fader.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4063,
+          "section": "Signal Flow Overview"
+        },
+        {
+          "source": "manual",
+          "page": 4063,
+          "section": "Audio Processing Path"
+        },
+        {
+          "source": "manual",
+          "page": 3819
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo ba bus nhóm",
+      "action": "Fairlight > Bus Format, bấm Add Bus ba lần. Đặt tên Thoại, Nhạc, Tiếng động, kiểu Stereo, mỗi bus một màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3810
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Gán track vào bus nhóm",
+      "action": "Fairlight > Bus Assign, chọn Out của bus Thoại rồi quét các track thoại. Làm tiếp cho Nhạc và Tiếng động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3813
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Nối bus nhóm vào Bus 1",
+      "action": "Gán Out của ba bus nhóm tới Bus 1, và bỏ gán trực tiếp từ các track tới Bus 1.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3812
+        },
+        {
+          "source": "manual",
+          "page": 3813
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm bằng Mute",
+      "action": "Phát Timeline và Mute từng bus nhóm. Khi bus Thoại tắt, không còn nghe câu thoại nào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3802
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Nối micro",
+      "action": "Fairlight > Patch Input/Output, chọn cổng micro và track cần thu, bấm Patch. Nói thử và xem đồng hồ sau khi bấm R.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3815
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Lưu lại để dùng lần sau",
+      "action": "Fairlight > Presets Library, lọc Global Track Presets, chọn track nguồn và bấm Save New.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3820
+        },
+        {
+          "source": "manual",
+          "page": 3821
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Giữ Option (Windows: Alt) khi gán bus để áp dụng cho mọi track đang chọn. Giữ Command-Option (Windows: Ctrl-Alt) để áp dụng cho tất cả cột Mixer.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3812
+        }
+      ]
+    },
+    {
+      "text": "Có hai file .L và .R rời: đặt lên hai track Mono, mở Fairlight > Link Group và nối thành Stereo. Từ đó chỉ còn một fader.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3807
+        },
+        {
+          "source": "manual",
+          "page": 3808
+        }
+      ]
+    },
+    {
+      "text": "Làm một project mẫu có sẵn các bus Thoại, Nhạc, Tiếng động. Phim ngắn hay phim dài đều dùng lại được, đỡ phải nối từ đầu.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Tiếng to và hơi mờ sau khi tạo submix.",
+      "why": "Track đi vào Bus 1 bằng hai đường: đường thẳng và đường qua bus nhóm.",
+      "fix": "Trong Mixer, xóa Bus 1 khỏi Bus Outputs của track, chỉ giữ bus nhóm.",
+      "basis": "practice"
+    },
+    {
+      "mistake": "Đổi track 5.1 sang Stereo rồi mất vài tiếng.",
+      "why": "Track ít kênh hơn chỉ chứa được một phần kênh của clip.",
+      "fix": "Đổi lại kiểu track, hoặc vào Clip Attributes > Audio để chọn kênh muốn nghe.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3807
+        },
+        {
+          "source": "manual",
+          "page": 3805
+        }
+      ]
+    },
+    {
+      "mistake": "Xóa track trống mà mất luôn clip ở đoạn sau.",
+      "why": "Track không trống. Delete Track xóa cả clip khỏi Timeline.",
+      "fix": "Dùng Delete Empty Tracks. Clip đã xóa vẫn còn trong Media Pool.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3806
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Tiếng đi đường nào?",
+      "brief": "Sơ đồ track bên trái, bus nhóm ở giữa, bus chính bên phải. Nguồn: Thoại Việt, Thoại Anh, Nhạc, Tiếng động. Hai bus chính: Bản Việt và Bản Anh. Nút chọn đầu ra đang nghe và nút Mute từng bus nhóm. Đường có tiếng thì sáng, đường không thì mờ.",
+      "alt": "Sơ đồ định tuyến từ track qua bus nhóm tới hai bản phim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3802
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Bên trong một cột Mixer",
+      "brief": "Chuỗi khối theo thứ tự: File, Track FX, Trim, Effects, Dynamics, EQ, Fader, Pan, Bus. Bấm vào một khối để xem nó làm gì và khi nào nên kiểm.",
+      "alt": "Chuỗi xử lý của một cột Mixer theo đúng thứ tự.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4063
+        },
+        {
+          "source": "manual",
+          "page": 3819
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Gán cho mọi track đang chọn",
+      "mac": "Giữ Option khi gán",
+      "windows": "Giữ Alt khi gán",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3812
+        }
+      ]
+    },
+    {
+      "action": "Gán cho tất cả cột Mixer",
+      "mac": "Giữ Command-Option khi gán",
+      "windows": "Giữ Ctrl-Alt khi gán",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3812
+        }
+      ]
+    },
+    {
+      "action": "Bật Thru trên track",
+      "mac": "Command-click nút Arm",
+      "windows": "Ctrl-click nút Arm",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3818
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một Timeline có thoại, nhạc và tiếng động. Dựng ba bus nhóm đổ về Bus 1. Sau đó tạo thêm một bus tên Không thoại chỉ nhận Nhạc và Tiếng động.",
+    "hint": "Bus Nhạc và bus Tiếng động đổ ra được cả hai nơi: Bus 1 và Không thoại.",
+    "self_check": [
+      "Mute bus Thoại thì mọi câu thoại im",
+      "Nghe bus Không thoại chỉ có nhạc và tiếng động",
+      "Không track nào vào Bus 1 bằng hai đường"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn chưa từng tạo bus nào. Tiếng từ các track đi đâu trước khi ra loa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thẳng ra loa"
+        },
+        {
+          "id": "b",
+          "text": "Vào Sound Library"
+        },
+        {
+          "id": "c",
+          "text": "Vào Track 1"
+        },
+        {
+          "id": "d",
+          "text": "Vào Bus 1"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Mỗi Timeline có sẵn một bus tên Bus 1 gom mọi track.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3802
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn ba giọng dùng chung một reverb nhưng tiếng khô vẫn ra bình thường, dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bus Output"
+        },
+        {
+          "id": "b",
+          "text": "Bus Send"
+        },
+        {
+          "id": "c",
+          "text": "Link Group"
+        },
+        {
+          "id": "d",
+          "text": "Trim"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Send gửi thêm một phần tín hiệu tới bus reverb, đường chính không đổi.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3802
+        },
+        {
+          "source": "manual",
+          "page": 3812
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bấm R trên track, nói vào micro mà đồng hồ đứng im. Kiểm gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Micro đã được patch vào Track Input chưa"
+        },
+        {
+          "id": "b",
+          "text": "EQ có bật không"
+        },
+        {
+          "id": "c",
+          "text": "Track có đúng màu không"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Không có patch thì track không nhận tín hiệu từ thiết bị.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3814
+        },
+        {
+          "source": "manual",
+          "page": 3815
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Thu hơi nhỏ, bạn muốn mức vào hiệu ứng lớn hơn mà không đổi file gốc. Chỉnh gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Record Level"
+        },
+        {
+          "id": "b",
+          "text": "Polarity"
+        },
+        {
+          "id": "c",
+          "text": "Trim Level"
+        },
+        {
+          "id": "d",
+          "text": "Bus Format"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Trim chỉ đổi mức lúc phát, trước các hiệu ứng khác.",
+      "concept_ids": [
+        "c9",
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3819
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m10-01",
+    "m10-04",
+    "m10-05",
+    "m10-07",
+    "m10-09",
+    "m11-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,c3,s4",
+    "H03": "skip: Pan surround thuộc bài m10-09",
+    "H04": "c4",
+    "H05": "c4",
+    "H06": "skip: Bus trong nested timeline là việc của dự án nhiều người dựng",
+    "H07": "skip: Cần để automate bus, thuộc bài m10-06",
+    "H08": "c3,c10",
+    "H09": "c1",
+    "H10": "skip: Sắp và nhân đôi track giống Edit Page, đã có ở m04-02",
+    "H11": "skip: Sắp và nhân đôi track giống Edit Page, đã có ở m04-02",
+    "H12": "skip: Đã đưa vào common_pitfalls",
+    "H13": "skip: Tắt track giống Edit Page",
+    "H14": "c1",
+    "H15": "skip: Đã đưa vào pro_tips",
+    "H16": "skip: Sửa thứ tự kênh surround, thuộc bài m10-09",
+    "H17": "c6,s1",
+    "H18": "c7,s3",
+    "H19": "c7,s3",
+    "H20": "c7,s2",
+    "H21": "c8,s5",
+    "H22": "c8,s5",
+    "H23": "c9",
+    "H24": "skip: Giao diện Fixed Bus cũ, manual khuyên dùng FlexBus",
+    "H25": "s6",
+    "H26": "s6",
+    "H27": "c10",
+    "H28": "c10"
+  },
+  "review_status": "draft"
+}

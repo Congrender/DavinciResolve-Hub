@@ -1,0 +1,556 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m02-03",
+  "module_id": "m02",
+  "title_vi": "Metadata, từ khóa và phân tích bằng AI",
+  "title_en": "Using Clip Metadata",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 405,
+      "end": 426
+    }
+  ],
+  "summary": "Metadata là những ghi chú gắn vào clip: cảnh, take, ai trong hình, từ khóa. Ghi 20 phút trước khi dựng sẽ đỡ hàng giờ đi tìm. Bài này dạy ghi nhanh theo nhóm và để AI làm phần nặng.",
+  "objectives": [
+    "Ghi metadata cho nhiều clip một lúc",
+    "Đặt từ khóa nhất quán",
+    "Đặt tên clip tự động bằng biến",
+    "Dùng AI để nhận mặt và phân loại âm thanh"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Ghi chú để làm gì?",
+      "term_en": "Clip metadata",
+      "explanation": "Ghi chú không làm phim đẹp hơn, nó giúp tìm nhanh. Có metadata thì Smart Bin trả lời được câu: mọi cảnh cận của Lan trong quán phở. Nhiều thông tin máy quay đã ghi sẵn: ngày giờ, ống kính, ISO.",
+      "analogy": "Như dán nhãn lên hộp khi chuyển nhà.",
+      "example": "Phỏng vấn 40 clip: gõ Lan, cận là còn 6 clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 406,
+          "section": "Editing Clip Metadata"
+        },
+        {
+          "source": "manual",
+          "page": 423
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Metadata Editor",
+      "term_en": "Metadata Editor",
+      "explanation": "Chọn clip, bảng metadata hiện ra. Góc trên phải có hai menu: một chọn bộ trường tự tạo, một chọn nhóm như Shot & Scene hoặc Audio. Chỉ mở nhóm bạn cần, đừng nhìn cả trăm ô một lúc.",
+      "example": "Phim truyện mở Shot & Scene. Phim tài liệu mở Description và Keywords.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 406,
+          "section": "Using the Metadata Editor"
+        },
+        {
+          "source": "manual",
+          "page": 407
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Ghi theo nhóm trước, từng clip sau",
+      "term_en": "Batch editing",
+      "explanation": "Chọn 20 clip cùng cảnh, gõ một lần, bấm Save. Làm xong nhóm lớn mới ghi thứ riêng của từng clip như take và nhận xét. Bản File của Inspector có ô Auto Select Next Unsorted Clip: gõ xong bấm Enter là nhảy sang clip kế, con trỏ vẫn ở ô đó.",
+      "example": "200 clip: 10 lần chọn nhóm rồi một lượt Enter, khoảng 15 phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 407,
+          "section": "Using the Metadata Editor"
+        },
+        {
+          "source": "manual",
+          "page": 412
+        },
+        {
+          "source": "manual",
+          "page": 413
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Từ khóa phải nhất quán",
+      "term_en": "Keywords",
+      "explanation": "Ô Keywords gợi ý từ đã có khi bạn gõ, chọn bằng phím mũi tên và Enter. Hãy dùng gợi ý thay vì gõ mới. Một nửa ghi quán ăn, nửa kia ghi nhà hàng thì tìm sẽ thiếu một nửa. Viết trước danh sách khoảng 15 từ cho mỗi phim.",
+      "example": "Danh sách: nội, ngoại, cận, trung, toàn, Lan, Minh, B-roll.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 408,
+          "section": "Editing Keywords"
+        },
+        {
+          "source": "manual",
+          "page": 409
+        },
+        {
+          "source": "manual",
+          "page": 413
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chấm sao và trường tự tạo",
+      "term_en": "Star rating, Custom metadata",
+      "explanation": "Chấm sao để lọc cảnh hay. Cần ghi thứ Resolve không có, ví dụ đã xin phép hay chưa, thì tạo trường riêng dạng chữ, số, timecode hoặc ô tích. Trường này dùng được cho Smart Bin và Data Burn-In. Bật Show in all projects để dùng cho mọi phim.",
+      "example": "Trường ô tích DA_XIN_PHEP cho phim tài liệu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 407,
+          "section": "Editing Star Ratings For Clips"
+        },
+        {
+          "source": "manual",
+          "page": 409
+        },
+        {
+          "source": "manual",
+          "page": 410
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "AI làm phần nặng",
+      "term_en": "AI Clip Analysis",
+      "explanation": "Nút AI Clip Analysis ở đầu Media Pool chạy nhiều việc một lượt: tìm nội dung, tìm bảng clapper, chép lời, phân loại âm thanh. Nhận mặt xong phải gõ tên thì mới thành từ khóa People. Clapper và phân loại âm thanh cần bản Studio.",
+      "example": "Chạy qua đêm: sáng ra có sẵn bin Lan, bin Nhạc, bin Tiếng chó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 411,
+          "section": "AI Clip Analysis"
+        },
+        {
+          "source": "manual",
+          "page": 412
+        },
+        {
+          "source": "manual",
+          "page": 414
+        },
+        {
+          "source": "manual",
+          "page": 416
+        },
+        {
+          "source": "manual",
+          "page": 418
+        },
+        {
+          "source": "manual",
+          "page": 420
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Tên clip khác tên file",
+      "term_en": "Clip Name, File Name",
+      "explanation": "Tên file như A003_C017 rất cần để nối lại media, đừng đổi trên ổ. Đổi Clip Name trong Resolve cho dễ đọc. Khi làm hậu kỳ cần tên gốc thì bật View > Show File Names.",
+      "example": "A003_C017 hiện thành Lan khóc, cận.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 424,
+          "section": "Renaming Clips Using Clip Names"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Đặt tên hàng loạt bằng biến",
+      "term_en": "Metadata variables",
+      "explanation": "Chọn mọi clip, mở Clip Attributes > Name, gõ dấu % để hiện danh sách biến. Ghép Scene, Shot, Take với dấu gạch dưới. Clip nào có metadata gì thì tên ra như vậy. Ô trống thì để trống. Cần mang metadata sang project khác thì xuất ra .csv.",
+      "example": "Biến Scene_Shot_Take cho ra 12_A_3.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 425,
+          "section": "Using Metadata to Define Clip Names"
+        },
+        {
+          "source": "manual",
+          "page": 421
+        },
+        {
+          "source": "manual",
+          "page": 422
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Viết danh sách từ khóa",
+      "action": "Ghi ra giấy khoảng 15 từ sẽ dùng cho phim này.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 413
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Ghi theo nhóm",
+      "action": "Chọn mọi clip cùng cảnh, gõ Scene và Keywords, bấm Save.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 407
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Ghi từng clip",
+      "action": "Mở Inspector > File, tích Auto Select Next Unsorted Clip, gõ Take rồi Enter liên tục.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 412
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chạy AI",
+      "action": "Bấm AI Clip Analysis, bật các mục cần, bấm Analyze.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 411
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Đặt tên người",
+      "action": "Mở Workspace > People, gõ tên dưới từng khuôn mặt, sửa ảnh nhận nhầm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 418
+        },
+        {
+          "source": "manual",
+          "page": 419
+        },
+        {
+          "source": "manual",
+          "page": 420
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Đặt tên hàng loạt",
+      "action": "Chọn hết clip > Clip Attributes > Name, ghép các biến bằng %.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 424
+        },
+        {
+          "source": "manual",
+          "page": 425
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Automatic Smart Bins for People Metadata để mỗi người có một bin riêng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 420
+        }
+      ]
+    },
+    {
+      "text": "Sửa metadata ngay trong List View của Media Pool, dùng Tab và Enter để đi giữa các ô.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 410
+        }
+      ]
+    },
+    {
+      "text": "Ghi cảm xúc, đừng chỉ ghi nội dung. Từ khóa cười, im lặng, ngập ngừng cứu bạn nhiều hơn từ trung cảnh.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Gõ metadata cho 20 clip rồi chọn clip khác thì hỏi có lưu không.",
+      "why": "Sửa nhiều clip cần bấm Save.",
+      "fix": "Bấm Save trước khi đổi vùng chọn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 407
+        }
+      ]
+    },
+    {
+      "mistake": "Tên clip có chỗ trống giữa hai gạch dưới.",
+      "why": "Clip đó chưa có Shot hoặc Take.",
+      "fix": "Điền trường còn thiếu, tên tự cập nhật.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 425
+        }
+      ]
+    },
+    {
+      "mistake": "Nhập .csv xong mất metadata cũ.",
+      "why": "Đã chọn kiểu ghi đè và xóa trường khác.",
+      "fix": "Dùng kiểu mặc định, chỉ cập nhật ô có dữ liệu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 423
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Tìm trong 24 clip",
+      "brief": "Lưới clip nhỏ. Bật nhãn người, cỡ cảnh, nơi chốn để lọc. Có công tắc nhất quán và không nhất quán để thấy tìm sót bao nhiêu clip.",
+      "alt": "Thấy lợi ích của từ khóa thống nhất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 406
+        },
+        {
+          "source": "manual",
+          "page": 413
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đặt tên bằng biến",
+      "brief": "Bấm để thêm biến Scene, Shot, Take, Camera và dấu gạch. Bảng năm clip hiện tên mới, có clip thiếu dữ liệu.",
+      "alt": "Hiểu biến trong Clip Name.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 425
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy 30 clip bất kỳ. Trong 15 phút ghi người, cỡ cảnh, nơi chốn và chấm sao. Tạo ba Smart Bin trả lời ba câu hỏi của bạn.",
+    "hint": "Ghi theo nhóm trước.",
+    "self_check": [
+      "Không có hai từ khóa cùng nghĩa",
+      "Tìm một clip mất dưới 10 giây",
+      "Tên clip đọc là hiểu"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Cách ghi nhanh nhất cho 200 clip?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Từng clip một"
+        },
+        {
+          "id": "b",
+          "text": "Chọn nhóm cùng cảnh ghi trước"
+        },
+        {
+          "id": "c",
+          "text": "Đổi tên file trên ổ"
+        },
+        {
+          "id": "d",
+          "text": "Chờ dựng xong mới ghi"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Thông tin chung chỉ gõ một lần.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 413
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vì sao không nên đổi tên file gốc?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Làm giảm chất lượng"
+        },
+        {
+          "id": "b",
+          "text": "Mất âm thanh"
+        },
+        {
+          "id": "c",
+          "text": "Resolve cấm"
+        },
+        {
+          "id": "d",
+          "text": "Khó nối lại media"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Tên file dùng để tìm lại media, hãy đổi Clip Name.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 424
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Nhận mặt xong mà không thấy từ khóa People. Thiếu gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chưa gõ tên người"
+        },
+        {
+          "id": "b",
+          "text": "Chưa render"
+        },
+        {
+          "id": "c",
+          "text": "Chưa đồng bộ tiếng"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Không đặt tên thì không có từ khóa.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 418
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Biến cho kết quả 12_A_3 là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ngày, giờ, phút"
+        },
+        {
+          "id": "b",
+          "text": "Bin, clip, fps"
+        },
+        {
+          "id": "c",
+          "text": "Scene, Shot, Take cách nhau bằng gạch dưới"
+        },
+        {
+          "id": "d",
+          "text": "Reel, codec, take"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Biến và ký tự thường trộn được với nhau.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 425
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-02",
+    "m02-04",
+    "m14-01",
+    "m12-06",
+    "m04-09"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c2,c3,s2",
+    "H04": "c5",
+    "H05": "c4",
+    "H06": "c5",
+    "H07": "skip: Đã đưa vào pro_tips",
+    "H08": "c6,s4",
+    "H09": "c3,s3",
+    "H10": "c6",
+    "H11": "skip: Slate ID đọc bảng clapper, học ở m14-01",
+    "H12": "c6",
+    "H13": "c6,s5",
+    "H14": "c2",
+    "H15": "c8",
+    "H16": "c1",
+    "H17": "c7",
+    "H18": "c7",
+    "H19": "c8,s6"
+  },
+  "review_status": "draft"
+}

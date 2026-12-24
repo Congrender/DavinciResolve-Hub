@@ -1,0 +1,37 @@
+{
+  "ghi_chu": "9 nhóm ở mục Tra nhanh. chapters là tên chương cấp 1 trong Reference Manual, modules là id module trong curriculum.json.",
+  "groups": [
+    {"id": "start", "icon": "rocket", "title_vi": "Bắt đầu và thiết lập", "title_en": "Getting started", "desc_vi": "Giao diện, project, thiết lập", "desc_en": "Interface, projects, settings", "modules": ["m01"], "chapters": ["DaVinci Resolve Interface", "Setup and Workflows"]},
+    {"id": "media", "icon": "folder-open", "title_vi": "Nhập và quản lý media", "title_en": "Media", "desc_vi": "Import, bin, metadata, sync", "desc_en": "Import, bins, metadata, sync", "modules": ["m02"], "chapters": ["Ingest and Organize Media"]},
+    {"id": "cut", "icon": "scissors", "title_vi": "Dựng nhanh (Cut)", "title_en": "Cut", "desc_vi": "Cut Page, Quick Export", "desc_en": "Cut Page, Quick Export", "modules": ["m03"], "chapters": ["Cut"]},
+    {"id": "edit", "icon": "film", "title_vi": "Dựng chi tiết (Edit)", "title_en": "Edit", "desc_vi": "Timeline, trim, hiệu ứng, tiêu đề", "desc_en": "Timeline, trimming, effects, titles", "modules": ["m04", "m05"], "chapters": ["Edit", "Editing Effects and Transitions"]},
+    {"id": "fusion", "icon": "workflow", "title_vi": "VFX (Fusion)", "title_en": "Fusion", "desc_vi": "Node, ghép lớp, 3D, particle", "desc_en": "Nodes, compositing, 3D, particles", "modules": ["m08", "m09"], "chapters": ["Fusion Fundamentals", "Fusion Page Effects"]},
+    {"id": "color", "icon": "palette", "title_vi": "Chỉnh màu (Color)", "title_en": "Color", "desc_vi": "Primaries, node, qualifier, Resolve FX", "desc_en": "Primaries, nodes, qualifiers, Resolve FX", "modules": ["m06", "m07"], "chapters": ["Color", "Color Page Effects", "Resolve FX Overview"]},
+    {"id": "fairlight", "icon": "audio-lines", "title_vi": "Âm thanh (Fairlight)", "title_en": "Fairlight", "desc_vi": "Track, bus, mix, thu âm", "desc_en": "Tracks, busses, mixing, recording", "modules": ["m10"], "chapters": ["Fairlight"]},
+    {"id": "photo", "icon": "image", "title_vi": "Ảnh tĩnh (Photo)", "title_en": "Photo", "desc_vi": "Album, chỉnh ảnh, tethering", "desc_en": "Albums, photo edits, tethering", "modules": ["m13"], "chapters": ["Photo"]},
+    {"id": "deliver", "icon": "package-check", "title_vi": "Xuất và cộng tác", "title_en": "Deliver and collaborate", "desc_vi": "Render, cloud, project library", "desc_en": "Rendering, cloud, project libraries", "modules": ["m11", "m12"], "chapters": ["Deliver", "Blackmagic Cloud", "Project Libraries, Collaborative, and Remote Workflows", "Immersive and VR", "Advanced Workflows", "Menu Descriptions"]}
+  ],
+  "stages_en": {"1": "Foundations", "2": "Page by page", "3": "Going deeper"},
+  "tracks_en": {"editor": "Editing", "colorist": "Color grading", "vfx": "VFX and motion", "audio": "Audio", "photo": "Stills"},
+  "module_summaries_en": {
+    "m01": "Learn what each page does, create a safe project, and get the settings right before you edit.",
+    "m02": "Bring footage into a project, organize it, add metadata, and sync sound.",
+    "m03": "Finish a first video, from importing footage to exporting a file.",
+    "m04": "Edit precisely with the timeline, three-point editing, and trimming.",
+    "m05": "Add transitions, titles, speed effects, keyframes, and subtitles.",
+    "m06": "Read scopes, balance a shot, isolate areas, and manage grades.",
+    "m07": "Color management, HDR, mattes, and film looks.",
+    "m08": "Think in nodes: compositing, masks, and animation.",
+    "m09": "Tracking, paint, 3D, particles, and reusable templates.",
+    "m10": "Edit, record, mix, and check audio before delivery.",
+    "m11": "Render to spec and hand a project over to other people.",
+    "m12": "Speed up your system, conform, and work as a team.",
+    "m13": "Manage, adjust, and export still images in Resolve.",
+    "m14": "What version 21 adds, based on the New Features Guide."
+  },
+  "tips": [
+    {"vi": "Bấm Shift và số 2 đến 8 để chuyển nhanh giữa các page.", "en": "Press Shift with 2 to 8 to jump between pages.", "source": "manual", "page": 21},
+    {"vi": "Đặt In bằng I, Out bằng O. Muốn nhảy về đúng điểm đó, giữ thêm Shift.", "en": "Set In with I and Out with O. Hold Shift as well to jump back to that point.", "source": "manual", "page": 864},
+    {"vi": "Trên Color Page, Option-S (Alt-S trên Windows) thêm một Serial Node sau node đang chọn.", "en": "On the Color page, Option-S (Alt-S on Windows) adds a serial node after the selected one.", "source": "manual", "page": 3395}
+  ]
+}

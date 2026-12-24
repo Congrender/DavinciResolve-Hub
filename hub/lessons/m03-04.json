@@ -1,0 +1,649 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m03-04",
+  "module_id": "m03",
+  "title_vi": "Hiệu ứng, tiêu đề và âm thanh trong Cut Page",
+  "title_en": "Inspector & Effects in the Cut Page",
+  "level": "co_ban",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 733,
+      "end": 787
+    }
+  ],
+  "summary": "Cut Page không chỉ để cắt. Ngay tại đây bạn thêm được chuyển cảnh, tiêu đề, thu phóng, và chỉnh âm thanh đủ sạch để đăng. Bài này chọn những công cụ đáng dùng nhất và nói rõ cái nào chỉ có ở bản Studio.",
+  "objectives": [
+    "Thêm chuyển cảnh và Smooth Cut đúng chỗ",
+    "Dùng Clip Tools ngay dưới Viewer",
+    "Làm lời nói rõ và nhạc tự nhỏ lại",
+    "Biết công cụ AI nào cần Studio"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Chuyển cảnh trong một cú bấm",
+      "term_en": "Cut, Dissolve, Smooth Cut buttons",
+      "explanation": "Đặt playhead gần chỗ cắt, bấm nút Dissolve là có chồng mờ một giây. Nút Cut để bỏ. Kiểu khác thì mở tab Transitions, rê chuột lên hình nhỏ để xem trước. Clip phải còn dư footage ở hai đầu thì mới thêm được.",
+      "example": "Đổi từ sáng sang tối: dissolve 1 giây. Đổi góc máy: cắt thẳng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 758,
+          "section": "Adding Transitions"
+        },
+        {
+          "source": "manual",
+          "page": 759
+        },
+        {
+          "source": "manual",
+          "page": 760
+        },
+        {
+          "source": "manual",
+          "page": 761
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Smooth Cut giấu chỗ nhảy",
+      "term_en": "Smooth Cut",
+      "explanation": "Cắt bỏ tiếng ừm trong phỏng vấn thì hình nhảy nhẹ. Smooth Cut biến khuôn mặt từ vị trí này sang vị trí kia cho liền. Chỉ hợp cảnh cận, nền đứng yên, người ít đổi tư thế. Rút còn 2 tới 6 frame thì đẹp nhất, mặc định một giây là quá dài.",
+      "example": "Bỏ chữ ừm giữa câu, Smooth Cut 4 frame, người xem không nhận ra.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 759,
+          "section": "Adding Smooth Cuts"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Tiêu đề và hiệu ứng",
+      "term_en": "Titles, Effects, Generators",
+      "explanation": "Mở tab Titles, rê chuột để xem trước, kéo xuống track trên. Nhóm Titles thì đơn giản, nhóm Fusion Titles có chuyển động sẵn. Bấm đúp vào chữ trong Viewer để sửa. Hiệu ứng hình thì kéo thẳng vào clip, chỉnh ở tab Effects.",
+      "example": "Tên người phỏng vấn: một Fusion Title, đổi chữ, xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 762,
+          "section": "Titles"
+        },
+        {
+          "source": "manual",
+          "page": 763
+        },
+        {
+          "source": "manual",
+          "page": 764
+        },
+        {
+          "source": "manual",
+          "page": 765
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Clip Tools dưới Viewer",
+      "term_en": "Clip Tools",
+      "explanation": "Bấm nút Tools: hiện Transform, Crop, Dynamic Zoom, Composite, Speed, Stabilization, Lens Correction, Color, Audio. Chỉnh ngay trên hình. Mỗi nhóm có công tắc ở bên trái và nút trả về ở bên phải. Dynamic Zoom có khung xanh là điểm đầu, khung đỏ là điểm cuối.",
+      "example": "Ảnh tĩnh 5 giây: Dynamic Zoom, khung đỏ nhỏ hơn khung xanh một chút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 766,
+          "section": "Clip Tools"
+        },
+        {
+          "source": "manual",
+          "page": 767
+        },
+        {
+          "source": "manual",
+          "page": 768
+        },
+        {
+          "source": "manual",
+          "page": 769
+        },
+        {
+          "source": "manual",
+          "page": 770
+        },
+        {
+          "source": "manual",
+          "page": 771
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Làm lời nói rõ",
+      "term_en": "Voice Isolation, Dialogue Leveler",
+      "explanation": "Voice Isolation bỏ tiếng ồn quanh giọng nói, đặt 70 tới 80 cho tự nhiên, để 100 thì giọng dễ như robot. Dialogue Leveler nâng chỗ nói nhỏ, hạ chỗ nói to. Voice Isolation cần Studio, Dialogue Leveler thì tài liệu không ghi cần Studio.",
+      "example": "Phỏng vấn cạnh quạt trần: Voice Isolation 75, rồi Dialogue Leveler.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 774,
+          "section": "Voice Isolation (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 775
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Nhạc tự nhường lời",
+      "term_en": "Ducker Track FX",
+      "explanation": "Bật Ducker trên track nhạc, chọn Source là track lời. Có người nói thì nhạc hạ xuống, nói xong thì lên lại. Duck Amount thường từ 2 tới 5 dB, Recovery Time quyết định nhạc lên lại nhanh hay chậm. Thêm nhiều nguồn được nếu có nhiều người nói.",
+      "analogy": "Như người chỉnh nhạc ở đám cưới: MC cầm micro là vặn nhỏ.",
+      "example": "Vlog: nhạc nền luôn thấp hơn khi bạn nói, không cần keyframe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 778,
+          "section": "Ducker Track FX"
+        },
+        {
+          "source": "manual",
+          "page": 779
+        },
+        {
+          "source": "manual",
+          "page": 780
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Nhạc vừa với phim",
+      "term_en": "Music Editor, Beat Detector, Music Remixer",
+      "explanation": "Music Editor rút hoặc nối bài nhạc theo thời lượng bạn gõ, cho bốn phương án. Beat Detector vẽ vạch nhịp để clip hút vào. Music Remixer tách giọng hát ra để hạ nhỏ. Cả ba cần Studio và hợp nhạc có nhịp rõ.",
+      "example": "Nhạc 3 phút, phim 58 giây: nhập 58 giây, chọn phương án có đoạn kết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 776,
+          "section": "Music Editor (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 777
+        },
+        {
+          "source": "manual",
+          "page": 780
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Cắt khoảng lặng và lưu preset",
+      "term_en": "Ripple Delete Silence, Inspector Presets",
+      "explanation": "Ripple Delete Silence tìm chỗ im rồi cắt và khép lại. Chỉnh Threshold, Pre Head và Post Tail để không cắt cụt chữ. Bộ chỉnh hay dùng thì lưu thành Inspector Preset, lần sau kéo vào clip như hiệu ứng.",
+      "example": "Quay bài giảng 20 phút còn 14 phút sau một lệnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 773,
+          "section": "Ripple Delete Silence for Selected Clip"
+        },
+        {
+          "source": "manual",
+          "page": 753
+        },
+        {
+          "source": "manual",
+          "page": 754
+        },
+        {
+          "source": "manual",
+          "page": 755
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Thêm một dissolve",
+      "action": "Đặt playhead gần chỗ cắt, bấm Dissolve, kéo mép cho còn 12 frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 758
+        },
+        {
+          "source": "manual",
+          "page": 761
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Giấu một chỗ nhảy",
+      "action": "Cắt bỏ tiếng ừm, bấm Smooth Cut, rút còn 4 frame, xem lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 759
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thêm tên người",
+      "action": "Mở Titles, kéo một mẫu lower third lên track trên, bấm đúp vào chữ để sửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 762
+        },
+        {
+          "source": "manual",
+          "page": 763
+        },
+        {
+          "source": "manual",
+          "page": 764
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Làm rõ lời",
+      "action": "Chọn clip lời, mở Inspector > Audio, bật Voice Isolation 75 và Dialogue Leveler.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 743
+        },
+        {
+          "source": "manual",
+          "page": 774
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Hạ nhạc",
+      "action": "Chọn track nhạc, bật Ducker, Source là track lời, Duck Amount 4 dB.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 779
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Lưu preset",
+      "action": "Bấm biểu tượng tạo preset cạnh tiêu đề Transform, đặt tên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 754
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Chọn nhiều Fusion Title cùng mẫu rồi đổi phông hoặc màu một lần trong Inspector.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 755
+        }
+      ]
+    },
+    {
+      "text": "Audio Assistant mix cả timeline trong một lệnh (Studio). Dùng làm bản nháp rồi chỉnh lại bằng tai.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 781
+        }
+      ]
+    },
+    {
+      "text": "Đếm số transition khác nhau trong phim. Quá hai kiểu là thường thừa.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Không thêm được transition.",
+      "why": "Clip đã dùng hết footage, không còn phần dư để chồng.",
+      "fix": "Rút ngắn đầu hoặc đuôi clip vài frame rồi thêm lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 760
+        }
+      ]
+    },
+    {
+      "mistake": "Smooth Cut làm mặt méo như sáp.",
+      "why": "Hai bên chỗ cắt quá khác nhau hoặc transition quá dài.",
+      "fix": "Rút còn 2 tới 6 frame, hoặc che bằng B-roll.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 759
+        }
+      ]
+    },
+    {
+      "mistake": "Nhạc phập phồng khi người nói ngắt nghỉ.",
+      "why": "Recovery Time quá ngắn.",
+      "fix": "Tăng Hold và Recovery Time.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 779
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Chọn công cụ theo vấn đề",
+      "brief": "Bấm một vấn đề: hình nhảy, ảnh tĩnh đơ, máy rung, nền ồn, nhạc át lời, nhạc dài quá. Hiện công cụ, nơi bấm, trị số khởi đầu, có cần Studio không, và hình minh họa trước sau.",
+      "alt": "Biết ngay cần mở cái gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 759
+        },
+        {
+          "source": "manual",
+          "page": 766
+        },
+        {
+          "source": "manual",
+          "page": 774
+        },
+        {
+          "source": "manual",
+          "page": 779
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Ducker hoạt động ra sao",
+      "brief": "Hai track: lời ngắt quãng và nhạc. Thanh Duck Amount, Lookahead, Hold và Recovery Time. Đường vàng cho thấy nhạc hạ và lên. Có nút nghe.",
+      "alt": "Hiểu bốn thông số của Ducker.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 779
+        },
+        {
+          "source": "manual",
+          "page": 780
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Thêm transition mặc định",
+      "mac": "Command-T",
+      "windows": "Ctrl-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 758
+        }
+      ]
+    },
+    {
+      "action": "Chọn chỗ cắt gần nhất",
+      "mac": "V",
+      "windows": "V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 758
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Dựng một vlog 60 giây trong Cut Page, không mở page khác: một tiêu đề, một ảnh tĩnh có Dynamic Zoom, lời rõ, nhạc tự hạ.",
+    "hint": "Làm phần tiếng trước phần chữ.",
+    "self_check": [
+      "Nghe rõ từng chữ ở loa điện thoại",
+      "Không quá hai kiểu chuyển cảnh",
+      "Smooth Cut không bị phát hiện khi người khác xem"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Smooth Cut hợp với cảnh nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đuổi bắt"
+        },
+        {
+          "id": "b",
+          "text": "Phỏng vấn cận, nền đứng yên"
+        },
+        {
+          "id": "c",
+          "text": "Đám đông"
+        },
+        {
+          "id": "d",
+          "text": "Lia máy nhanh"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Hai bên chỗ cắt phải gần giống nhau.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 759
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Ducker đặt ở track nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Track nhạc, nguồn là track lời"
+        },
+        {
+          "id": "b",
+          "text": "Track lời, nguồn là nhạc"
+        },
+        {
+          "id": "c",
+          "text": "Bus chính"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Track bị hạ là track gắn Ducker.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 779
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Voice Isolation nghe như robot. Làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng lên 100"
+        },
+        {
+          "id": "b",
+          "text": "Thêm lần nữa"
+        },
+        {
+          "id": "c",
+          "text": "Giảm còn 70 tới 80"
+        },
+        {
+          "id": "d",
+          "text": "Đổi fps"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Mức này vẫn sạch mà giọng tự nhiên hơn.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 774
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Trong Dynamic Zoom, khung đỏ là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vùng an toàn"
+        },
+        {
+          "id": "b",
+          "text": "Khung đầu"
+        },
+        {
+          "id": "c",
+          "text": "Khung bị cắt"
+        },
+        {
+          "id": "d",
+          "text": "Khung cuối"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Xanh là đầu, đỏ là cuối.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 768
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-03",
+    "m05-01",
+    "m05-02",
+    "m10-07",
+    "m14-01",
+    "m05-03"
+  ],
+  "coverage": {
+    "H01": "skip: Cách bật tắt nhóm trong Inspector, học ở m04-05",
+    "H02": "skip: Từng thông số Video, học ở m05-03",
+    "H03": "c5",
+    "H04": "c3",
+    "H05": "skip: Thông số transition, học ở m05-01",
+    "H06": "skip: Bảng RAW, học ở m07-02",
+    "H07": "skip: Bảng File, học ở m02-03 và m02-04",
+    "H08": "c8,s6",
+    "H09": "skip: Đã đưa vào pro_tips",
+    "H10": "c1",
+    "H11": "c1,s1",
+    "H12": "skip: Phím tắt thêm transition, có ở shortcuts",
+    "H13": "c1",
+    "H14": "c2,s2",
+    "H15": "c1",
+    "H16": "skip: Đánh dấu yêu thích, tự thấy khi dùng",
+    "H17": "c1",
+    "H18": "skip: Đổi transition mặc định, học ở m05-01",
+    "H19": "c3",
+    "H20": "c3,s3",
+    "H21": "c3",
+    "H22": "c3",
+    "H23": "c3",
+    "H24": "skip: Hiệu ứng tiếng, học ở m10-07",
+    "H25": "skip: Generator, học ở m05-02",
+    "H26": "skip: Điều khiển hiệu ứng trên hình, học ở m05-01",
+    "H27": "c4",
+    "H28": "c4",
+    "H29": "c4",
+    "H30": "c4",
+    "H31": "c4",
+    "H32": "c4",
+    "H33": "c4",
+    "H34": "c4",
+    "H35": "c4",
+    "H36": "c4",
+    "H37": "c4",
+    "H38": "skip: Lớp điều khiển hiệu ứng, học ở m05-01",
+    "H39": "skip: Smart Reframe, học ở m05-03",
+    "H40": "c8",
+    "H41": "c5,s4",
+    "H42": "c5",
+    "H43": "c7",
+    "H44": "c7",
+    "H45": "skip: Tách lời và tiếng vang, học ở m10-07",
+    "H46": "c6,s5",
+    "H47": "c7",
+    "H48": "skip: Khớp màu giọng giữa hai lần thu, bấm Capture rồi Apply",
+    "H49": "skip: Đã đưa vào pro_tips",
+    "H50": "skip: Đổi giọng bằng AI, ít dùng và phải xin phép chủ giọng",
+    "H51": "skip: Xem mục Voice Convert ở trên",
+    "H52": "skip: Xem mục Voice Convert ở trên",
+    "H53": "skip: Tạo mô hình giọng, nâng cao",
+    "H54": "skip: Speech Generator, học ở m14-01",
+    "H55": "skip: Speech Generator, học ở m14-01",
+    "H56": "skip: So sánh hai công cụ giọng, học ở m14-01"
+  },
+  "review_status": "draft"
+}

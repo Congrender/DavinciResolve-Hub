@@ -1,0 +1,630 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m14-02",
+  "module_id": "m14",
+  "title_vi": "Điểm mới trong Cut, Edit và Media",
+  "title_en": "New in Cut, Edit & Media",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "new_features",
+      "start": 60,
+      "end": 87
+    }
+  ],
+  "summary": "Hơn bốn mươi điểm mới trong Cut, Edit và Media, nhưng chỉ khoảng tám điểm đổi cách làm hằng ngày. Bài này chọn ra tám điểm đó, còn lại nằm trong danh sách tra cứu.",
+  "objectives": [
+    "Dùng kiểu keyframe mới: Step, Loop, Ping Pong",
+    "Chỉnh keyframe cho nhiều clip cùng lúc",
+    "Dùng tab, sao và Smart Bin offline trong Media Pool",
+    "So timeline với bản sao lưu"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Step, Loop, Ping Pong, Reverse",
+      "term_en": "New keyframing ease options",
+      "explanation": "Step đổi giá trị ngay, không trượt: Step In giữ giá trị cũ rồi nhảy, Step Out nhảy ngay rồi giữ. Loop lặp lại đoạn đã chọn tới hết clip. Ping Pong chạy tới rồi chạy lùi. Reverse đảo ngược. Tìm ở Loop Type trong menu của Keyframe Editor.",
+      "example": "Kim giây nhảy từng nấc: Step. Quả bóng nảy: Ping Pong hai keyframe.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 63,
+          "section": "New Keyframing Ease Options"
+        },
+        {
+          "source": "new_features",
+          "page": 64
+        },
+        {
+          "source": "new_features",
+          "page": 65
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Keyframe nhiều clip một lúc",
+      "term_en": "Keyframe for selected clips, Shape Box",
+      "explanation": "Chọn nhiều clip, mở Keyframe Editor là thấy keyframe của tất cả. Shape Box vẽ khung quanh nhóm keyframe rồi kéo mép để co giãn cả nhóm. Tốc độ clip cũng dùng được đường cong mềm như các thông số khác.",
+      "example": "Mười logo bay vào cùng nhịp: co cả nhóm từ 20 xuống 12 frame trong một lần kéo.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 63,
+          "section": "Keyframe and Add Curves for Selected Clips"
+        },
+        {
+          "source": "new_features",
+          "page": 62
+        },
+        {
+          "source": "new_features",
+          "page": 65
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Keyframe cho tiêu đề Fusion ngay trong Edit",
+      "term_en": "Fusion parameters in Keyframe Editor",
+      "explanation": "Tiêu đề và hiệu ứng Fusion giờ có keyframe trong Keyframe Editor của Edit và Cut. Có rất nhiều thông số, nên chọn Display Selected Parameters để chỉ hiện vài cái cần.",
+      "example": "Cho Text+ to dần 5% trong 3 giây mà không mở trang Fusion.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 66,
+          "section": "Keyframe Fusion Effects, Generators and Text Tools in the Keyframe Editor"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chữ đẹp và đúng hơn",
+      "term_en": "Font Browser, Spell Checking, emoji",
+      "explanation": "Font Browser hiện phông thật, lọc theo kiểu, gõ câu tiếng Việt của bạn để xem có đủ dấu không, đánh sao phông hay dùng. Có kiểm tra chính tả nhiều ngôn ngữ và emoji trong Text+. Trên Windows bấm phím Windows và dấu chấm để chọn emoji.",
+      "example": "Đặt chữ thử là 'Đặng Thùy Trâm' để loại phông thiếu dấu.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 68,
+          "section": "Font Browser for Choosing Text and Subtitle Elements"
+        },
+        {
+          "source": "new_features",
+          "page": 69
+        },
+        {
+          "source": "new_features",
+          "page": 70
+        },
+        {
+          "source": "new_features",
+          "page": 71
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Media Pool có tab và sao",
+      "term_en": "Tabbed layouts, star ratings",
+      "explanation": "Right-click bin > Open as New Tab để giữ vài bin luôn trong tầm tay. Mỗi bin nhớ kiểu xem riêng: bin tiếng mở dạng danh sách, bin hình mở dạng ảnh. Chấm sao từ 1 tới 5 rồi lọc bằng Smart Bin.",
+      "example": "Ba tab: PHONG VAN, B-ROLL, NHAC.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 82,
+          "section": "Media Pool Tabbed Layouts"
+        },
+        {
+          "source": "new_features",
+          "page": 83
+        },
+        {
+          "source": "new_features",
+          "page": 84
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Gom hết clip offline về một chỗ",
+      "term_en": "Automatic Smart Bin for offline clips",
+      "explanation": "Bật trong Preferences > User > Editing > Automatic Smart Bins. Có một bin tự chứa mọi clip mất file của cả project. Mở ra, chọn hết, Relink. Không phải đi tìm từng bin.",
+      "example": "Chuyển ổ cứng: 64 clip đỏ nằm sẵn trong một bin.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 86,
+          "section": "Automatic Smart Bin and Clip Filter for Offline Clips"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "So với bản sao lưu",
+      "term_en": "Compare with Timeline Backup",
+      "explanation": "Right-click timeline > Compare with Timeline Backup. Hai bản xếp chồng, chỗ khác nhau được tô. Chọn bản sao lưu theo giờ. Rất tiện khi hôm qua lỡ xóa gì đó mà không nhớ.",
+      "example": "Khách hỏi cảnh ở phút 3 đâu: so với bản tối qua, thấy ngay.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 76,
+          "section": "Compare Timelines with Timeline Backup Snapshots"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Vài thay đổi dễ gây bất ngờ",
+      "term_en": "Behavior changes",
+      "explanation": "Tiếng mono đặt vào track stereo giờ phát cả hai bên, trước đây chỉ bên trái. File .af của Affinity nhập thẳng và tách lớp được. Multicam lấy được mọi track tiếng của từng góc. Khi nhập .drt có thêm hộp thoại chọn nối với clip có sẵn.",
+      "example": "Mở project cũ thấy lời to hơn bên phải: do cách phát mono mới.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 74,
+          "section": "Mono Audio Appears on Both Left and Right Channels When Added to Stereo Tracks"
+        },
+        {
+          "source": "new_features",
+          "page": 60
+        },
+        {
+          "source": "new_features",
+          "page": 61
+        },
+        {
+          "source": "new_features",
+          "page": 72
+        },
+        {
+          "source": "new_features",
+          "page": 76
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Thử Ping Pong",
+      "action": "Đặt hai keyframe Position cho một clip, chọn cả hai, menu ba chấm > Loop Type > Ping Pong.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 64
+        },
+        {
+          "source": "new_features",
+          "page": 65
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chọn nhiều clip",
+      "action": "Chọn ba clip có keyframe, mở Keyframe Editor, dùng Shape Box co lại.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 63
+        },
+        {
+          "source": "new_features",
+          "page": 65
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Mở Font Browser",
+      "action": "Trong Text+ bấm biểu tượng cạnh ô phông, đặt chữ thử có đủ dấu tiếng Việt.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 68
+        },
+        {
+          "source": "new_features",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tạo tab",
+      "action": "Right-click hai bin hay dùng > Open as New Tab.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 82
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Bật Smart Bin offline",
+      "action": "Preferences > User > Editing > Automatic Smart Bins, tích Automatic smart bin for offline clips.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 86
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "So sánh timeline",
+      "action": "Right-click timeline > Compare with Timeline Backup.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 76
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Xuất ảnh nhỏ của một bin ra PDF để gửi đạo diễn chọn cảnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 85
+        }
+      ]
+    },
+    {
+      "text": "Đặt Poster Frame cho project để nhận ra ngay trong Project Manager.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 86
+        }
+      ]
+    },
+    {
+      "text": "Mỗi tuần thử một điểm mới trong việc thật. Học cả bốn mươi điểm một lúc thì tuần sau quên hết.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Loop làm hình giật ở chỗ nối.",
+      "why": "Giá trị cuối khác giá trị đầu.",
+      "fix": "Cho keyframe cuối bằng keyframe đầu, hoặc dùng Ping Pong.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 64
+        },
+        {
+          "source": "new_features",
+          "page": 65
+        }
+      ]
+    },
+    {
+      "mistake": "Phông trong Font Browser đẹp nhưng gõ tiếng Việt thì lỗi.",
+      "why": "Phông thiếu chữ có dấu.",
+      "fix": "Đổi chữ thử sang tiếng Việt bằng Display User Custom Text.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "mistake": "Tách lớp file Affinity xong, sửa ở Affinity thì sai lớp.",
+      "why": "Cấu trúc nhóm lớp đã đổi.",
+      "fix": "Nhập lại file .af vào Media Pool.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 62
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bốn kiểu lặp",
+      "brief": "Đồ thị và một quả bóng chuyển động thật. Chọn: thường, Step In, Step Out, Loop, Ping Pong, Reverse. Nút phát.",
+      "alt": "Thấy từng kiểu chạy ra sao.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 63
+        },
+        {
+          "source": "new_features",
+          "page": 64
+        },
+        {
+          "source": "new_features",
+          "page": 65
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Chọn điểm mới theo việc của bạn",
+      "brief": "Chọn bạn hay làm gì: YouTube, phim tài liệu, quảng cáo, làm nhóm. Hiện 4 điểm mới đáng thử trước và nơi tìm.",
+      "alt": "Lọc tính năng theo nhu cầu.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 60
+        },
+        {
+          "source": "new_features",
+          "page": 68
+        },
+        {
+          "source": "new_features",
+          "page": 76
+        },
+        {
+          "source": "new_features",
+          "page": 82
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Tab mới trong Media Pool",
+      "mac": "Command-T",
+      "windows": "Ctrl-T",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 82
+        }
+      ]
+    },
+    {
+      "action": "Đóng tab",
+      "mac": "Command-W",
+      "windows": "Ctrl-W",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 82
+        }
+      ]
+    },
+    {
+      "action": "Chọn emoji",
+      "mac": "Control-Command-Space",
+      "windows": "Windows + dấu chấm",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 71
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Làm một biểu tượng nhỏ nhún nhảy suốt clip chỉ bằng hai keyframe. Sau đó sắp Media Pool của project hiện tại thành ba tab và bật Smart Bin offline.",
+    "hint": "Ping Pong với Position Y.",
+    "self_check": [
+      "Chuyển động liền mạch không giật",
+      "Chuyển bin bằng một cú bấm",
+      "Smart Bin offline trống, nghĩa là mọi clip đều nối"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Quả bóng nảy lên xuống mãi. Dùng kiểu nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Step In"
+        },
+        {
+          "id": "b",
+          "text": "Reverse"
+        },
+        {
+          "id": "c",
+          "text": "Shape Box"
+        },
+        {
+          "id": "d",
+          "text": "Ping Pong"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chạy tới rồi lùi lại, lặp tới hết clip.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 64
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Tiếng mono trên track stereo ở bản 21 phát thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cả hai bên"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ bên trái"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ bên phải"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Trước đây chỉ ra bên trái.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 74
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn biết timeline khác gì với tối qua?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Undo nhiều lần"
+        },
+        {
+          "id": "b",
+          "text": "Compare with Timeline Backup"
+        },
+        {
+          "id": "c",
+          "text": "Scene Cut Detection"
+        },
+        {
+          "id": "d",
+          "text": "Media Management"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Hai bản xếp chồng và tô chỗ khác.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Chọn phông có đủ dấu tiếng Việt bằng cách nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhìn tên phông"
+        },
+        {
+          "id": "b",
+          "text": "Cài lại Windows"
+        },
+        {
+          "id": "c",
+          "text": "Đặt chữ thử tiếng Việt trong Font Browser"
+        },
+        {
+          "id": "d",
+          "text": "Dùng emoji"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Thiếu dấu là thấy ngay.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 69
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m05-02",
+    "m02-02",
+    "m04-07",
+    "m08-03",
+    "m14-01"
+  ],
+  "coverage": {
+    "H01": "skip: Mục gom",
+    "H02": "c8",
+    "H03": "c2",
+    "H04": "c2",
+    "H05": "c1,c2",
+    "H06": "c3",
+    "H07": "skip: Keyframe tiếng dưới một frame, học ở m04-08",
+    "H08": "skip: Hoạt họa OGraf và Lottie, nhập như video",
+    "H09": "c4",
+    "H10": "skip: Tắt xem trước phông trong Preferences",
+    "H11": "c4",
+    "H12": "c4",
+    "H13": "c8",
+    "H14": "skip: Multicam dùng hết độ dài clip, học ở m04-11",
+    "H15": "skip: Match Frame với multicam, tự thấy khi dùng",
+    "H16": "skip: Replay, dành cho ghi hình thể thao trực tiếp",
+    "H17": "skip: Replay, dành cho ghi hình thể thao trực tiếp",
+    "H18": "skip: Replay, dành cho ghi hình thể thao trực tiếp",
+    "H19": "skip: Replay, dành cho ghi hình thể thao trực tiếp",
+    "H20": "c8",
+    "H21": "skip: Track nhỏ hiện rõ hơn, tự thấy khi dùng",
+    "H22": "skip: Chọn track đích ở timeline nguồn",
+    "H23": "c8",
+    "H24": "c7",
+    "H25": "skip: Tìm và thay phụ đề, học ở m05-06",
+    "H26": "skip: Ẩn hiện track ở Index",
+    "H27": "skip: Sửa tên EDL, ít dùng",
+    "H28": "skip: Canh thời gian từng chữ, học ở m05-06",
+    "H29": "skip: Nhập kịch bản Final Draft, học ở m04-10",
+    "H30": "skip: Hiện timecode dạng frame hoặc sample",
+    "H31": "skip: Chỉ dành cho macOS",
+    "H32": "skip: Chọn mọi transition, có trong menu Timeline",
+    "H33": "skip: Thêm mục trong Paste Attributes, học ở m04-05",
+    "H34": "skip: Đổi kênh tiếng nhiều clip, học ở m04-08",
+    "H35": "skip: Source Tape hỗ trợ thêm loại clip",
+    "H36": "skip: Fade phụ đề, học ở m05-06",
+    "H37": "skip: Mục gom",
+    "H38": "c5",
+    "H39": "c5",
+    "H40": "c5",
+    "H41": "skip: Smart Bin ở Cut Page, dùng như ở Edit",
+    "H42": "skip: Đã đưa vào pro_tips",
+    "H43": "c6",
+    "H44": "skip: Metadata tự tạo dùng trong Smart Bin, học ở m02-03",
+    "H45": "skip: Đã đưa vào pro_tips",
+    "H46": "skip: Cột Transcription trong danh sách",
+    "H47": "skip: Phím đổi kiểu xem, tự gán khi cần",
+    "H48": "skip: Nút trả lại Clip Attributes tiếng"
+  },
+  "review_status": "draft"
+}

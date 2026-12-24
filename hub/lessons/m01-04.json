@@ -1,0 +1,647 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m01-04",
+  "module_id": "m01",
+  "title_vi": "Project Settings cần đặt trước khi dựng",
+  "title_en": "Project Settings",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 136,
+      "end": 164
+    }
+  ],
+  "summary": "Vài thiết lập trong Project Settings sẽ bị khóa sau khi bạn nhập media hoặc tạo timeline, nên cần đặt đúng từ đầu. Bài này tập trung vào frame rate, độ phân giải, cách xử lý clip lệch cỡ, nơi lưu cache và màu. Những mục chuyên biệt được chỉ đường sang bài sau.",
+  "objectives": [
+    "Đặt đúng những thiết lập sẽ bị khóa về sau",
+    "Chọn độ phân giải và cách xử lý clip lệch khung hình",
+    "Lưu thiết lập thành preset để dùng lại",
+    "Biết mục nào chưa cần đụng tới khi mới học"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Project Settings và cách áp dụng",
+      "term_en": "Project Settings",
+      "explanation": "Project Settings lưu cùng project và mở bằng nút bánh răng ở góc dưới bên phải. Danh sách nhóm nằm bên trái, ô tìm kiếm giúp nhảy thẳng tới một mục theo tên. Bấm Save để áp dụng và đóng cửa sổ; Option-click vào Save để áp dụng mà vẫn giữ cửa sổ mở. Theo mặc định mọi timeline dùng thiết lập này, nhưng từng timeline có thể có định dạng riêng.",
+      "example": "Bạn thử vài kiểu xử lý clip lệch cỡ. Giữ cửa sổ mở bằng Option-click Save để nhìn Viewer thay đổi sau mỗi lần thử.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 137,
+          "section": "What Are the Project Settings?"
+        },
+        {
+          "source": "manual",
+          "page": 138
+        },
+        {
+          "source": "manual",
+          "page": 140
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Những thứ sẽ bị khóa",
+      "term_en": "Timeline Frame Rate",
+      "explanation": "Đây là phần quan trọng nhất của bài. Timeline frame rate không đổi được nữa khi Media Pool đã có file. Audio Sample Rate và tùy chọn thu 32-bit float bị khóa khi đã có timeline đầu tiên. Use Timelines Bin và Mixed frame rate format cũng chỉ chọn được trước khi nhập media. Lần đầu nhập clip vào Media Pool trống, nếu frame rate không khớp, Resolve sẽ hỏi bạn có muốn đổi theo clip không.",
+      "analogy": "Như đổ móng nhà: sơn tường lúc nào cũng được, nhưng kích thước móng phải chốt trước khi xây.",
+      "example": "Bạn quay 25 fps nhưng project đang là 24 fps. Khi hộp thoại hiện ra lúc nhập clip đầu tiên, hãy đổi theo clip, vì bỏ qua thì sau này không sửa được thiết lập chung của project, chỉ còn cách đặt frame rate riêng cho từng timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 141,
+          "section": "Timeline Format"
+        },
+        {
+          "source": "manual",
+          "page": 155
+        },
+        {
+          "source": "manual",
+          "page": 157
+        },
+        {
+          "source": "manual",
+          "page": 161
+        },
+        {
+          "source": "manual",
+          "page": 162
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Độ phân giải đổi được bất cứ lúc nào",
+      "term_en": "Timeline Resolution",
+      "explanation": "Khác với frame rate, Timeline resolution đổi được khi nào cũng được: window, tracking, sizing và keyframe tự tính lại theo cỡ mới. Vì vậy bạn có thể dựng ở HD cho nhẹ rồi xuất 4K. Với video dọc, chỉ cần bật Use vertical resolution để đổi chiều ngang và chiều dọc.",
+      "example": "Máy yếu nên bạn dựng ở 1920 x 1080, đến lúc xuất thì đổi sang 3840 x 2160. Các title và zoom giữ đúng vị trí.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 140,
+          "section": "Timeline Format"
+        },
+        {
+          "source": "manual",
+          "page": 141
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Clip không khớp khung hình",
+      "term_en": "Mismatched Resolution Files",
+      "explanation": "Trong Image Scaling, mục Input Scaling quyết định cách đặt clip khác cỡ vào khung. Scale entire image to fit là mặc định: thấy trọn hình, có viền đen. Scale full frame with crop: lấp đầy khung, mất phần rìa. Center crop with no resizing: giữ nguyên cỡ pixel. Stretch frame to all corners: kéo giãn, dành cho footage anamorphic. Output Scaling có lựa chọn tương tự khi bạn xuất ở cỡ khác timeline.",
+      "example": "Trộn footage 16:9 vào video dọc 9:16. Chọn Scale full frame with crop để hình lấp đầy màn hình điện thoại, sau đó chỉnh lại vị trí từng clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 147,
+          "section": "Image Scaling"
+        },
+        {
+          "source": "manual",
+          "page": 148,
+          "section": "Input Scaling"
+        },
+        {
+          "source": "manual",
+          "page": 149
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Nơi lưu cache và file sinh ra",
+      "term_en": "Working Folders",
+      "explanation": "Working Folders cho biết Resolve ghi file ở đâu: Project media location chứa media do Resolve tạo; Proxy generation location chứa proxy; Cache files location chứa render cache; Gallery stills location chứa still. Cache mặc định nằm ở ổ đầu tiên trong Media Storage của Preferences. Cùng nhóm Master Settings, bạn chọn độ phân giải và định dạng cho proxy, optimized media và render cache.",
+      "example": "Ổ hệ thống báo đầy sau vài ngày dựng. Bạn chuyển Cache files location sang ổ SSD riêng còn trống nhiều.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 143,
+          "section": "Optimized Media and Render Cache"
+        },
+        {
+          "source": "manual",
+          "page": 144,
+          "section": "Working Folders"
+        },
+        {
+          "source": "manual",
+          "page": 145
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Xử lý chuyển động khi lệch tốc độ",
+      "term_en": "Retime Process",
+      "explanation": "Frame Interpolation quyết định cách Resolve bù khung khi clip khác frame rate hoặc bị làm chậm. Nearest nhanh nhất nhưng có thể giật vì lặp khung. Frame Blend hòa các khung cạnh nhau nên mượt hơn. Optical Flow tạo khung mới, mượt nhất nhưng nặng và có thể méo hình ở chuyển động phức tạp. Đây chỉ là mặc định; bạn vẫn đổi được cho từng clip.",
+      "example": "Timeline 24 fps có vài clip 30 fps. Bạn để mặc định Nearest cho nhẹ, chỉ bật Optical Flow cho đúng clip cần quay chậm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 145,
+          "section": "Frame Interpolation"
+        },
+        {
+          "source": "manual",
+          "page": 146
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Màu: khi mới học, giữ mặc định",
+      "term_en": "Color Science",
+      "explanation": "Nhóm Color Management chọn cách Resolve chuyển đổi màu. DaVinci YRGB nghĩa là bạn tự chuyển đổi bằng tay hoặc LUT. DaVinci YRGB Color Managed và ACES tự động hóa việc đó giữa nguồn, timeline và đầu ra. LUT đặt ở đây tác động lên mọi timeline trong project. Các phần Dolby Vision, HDR10+ và HDR Vivid chỉ cần khi giao bản HDR. Bài m07-01 sẽ giải thích kỹ.",
+      "example": "Bạn dựng video quay bằng điện thoại, màu đã chuẩn sẵn. Giữ DaVinci YRGB và chưa cần đụng tới phần còn lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 149,
+          "section": "Color Management"
+        },
+        {
+          "source": "manual",
+          "page": 150
+        },
+        {
+          "source": "manual",
+          "page": 151
+        },
+        {
+          "source": "manual",
+          "page": 152
+        },
+        {
+          "source": "manual",
+          "page": 153
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Preset: đặt một lần, dùng nhiều lần",
+      "term_en": "Project Settings Presets",
+      "explanation": "Menu ba chấm ở góc trên bên phải cho phép lưu toàn bộ thiết lập thành preset, đặt làm mặc định cho project mới, và xuất hoặc nhập file .preset. Load, Update và Delete preset đều không Undo được, nên hãy xem lại tên trước khi bấm.",
+      "example": "Bạn thường làm video dọc 1080 x 1920, 30 fps. Lưu preset tên Dọc 30, project sau chỉ cần nạp lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 138,
+          "section": "Presets"
+        },
+        {
+          "source": "manual",
+          "page": 139
+        },
+        {
+          "source": "manual",
+          "page": 140
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Chia sẻ media giữa nhiều máy",
+      "term_en": "Path Mapping",
+      "explanation": "Cùng một thư mục đồng bộ nhưng mỗi máy có đường dẫn khác nhau thì clip sẽ mất liên kết. Path Mapping cho mỗi người khai báo đường dẫn của mình tới thư mục chung, và Resolve tự đổi khi mở project. Nhóm Blackmagic Cloud trong cùng cửa sổ quản lý cộng tác và chọn đồng bộ proxy hay cả file gốc.",
+      "example": "Bạn dựng trên Windows, colorist dùng Mac, cả hai chung một thư mục cloud. Mỗi người map thư mục một lần rồi không phải relink nữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 146,
+          "section": "Blackmagic Cloud"
+        },
+        {
+          "source": "manual",
+          "page": 147
+        },
+        {
+          "source": "manual",
+          "page": 163,
+          "section": "Path Mapping"
+        },
+        {
+          "source": "manual",
+          "page": 164
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mở cửa sổ trước khi nhập media",
+      "action": "Tạo project mới, chưa kéo clip nào vào. Bấm nút bánh răng ở góc dưới bên phải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 137
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt Master Settings",
+      "action": "Chọn Timeline resolution và Timeline frame rate theo yêu cầu giao bản hoặc theo footage chính. Bật Use vertical resolution nếu làm video dọc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 140
+        },
+        {
+          "source": "manual",
+          "page": 141
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Kiểm tra nơi lưu",
+      "action": "Kéo xuống Working Folders. Đặt Cache files location và Proxy generation location ở ổ nhanh, còn trống nhiều.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 144
+        },
+        {
+          "source": "manual",
+          "page": 145
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chọn cách xử lý clip lệch cỡ",
+      "action": "Mở Image Scaling, tìm Mismatched resolution files trong Input Scaling và chọn kiểu phù hợp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 148
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Kiểm tra âm thanh và phụ đề",
+      "action": "Mở Fairlight, giữ Audio Sample Rate ở 48000 trừ khi có yêu cầu khác. Nếu sẽ tạo phụ đề tự động, mở Subtitles and Transcription và chọn ngôn ngữ, hoặc để Auto.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 161
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Lưu thành preset",
+      "action": "Bấm menu ba chấm ở góc trên bên phải, chọn Save Current Settings as Preset, đặt tên và bấm OK. Sau đó bấm Save để áp dụng cho project.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 138
+        },
+        {
+          "source": "manual",
+          "page": 139
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Gõ tên thiết lập vào ô tìm kiếm của Project Settings để nhảy thẳng tới mục đó thay vì mở từng nhóm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 138
+        }
+      ]
+    },
+    {
+      "text": "Nếu dùng monitor ngoài qua thiết bị I/O, Data Levels phải khớp với monitor. Nó chỉ ảnh hưởng tín hiệu ra màn hình, không ảnh hưởng file render.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 143
+        }
+      ]
+    },
+    {
+      "text": "Hỏi khách ba thứ trước khi tạo project: độ phân giải, frame rate và nơi phát hành. Ba câu này quyết định gần hết Project Settings.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Nhập footage xong mới thấy sai frame rate và ô Timeline frame rate không bấm được.",
+      "why": "Thiết lập này bị khóa khi Media Pool đã có file.",
+      "fix": "Tạo timeline mới, bỏ chọn Use Project Settings trong hộp thoại New Timeline và đặt đúng frame rate cho timeline đó. Nếu project còn trống việc, tạo project mới sẽ gọn hơn. Cách tạo timeline riêng nằm ở bài m04-02.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 140
+        },
+        {
+          "source": "manual",
+          "page": 141
+        }
+      ]
+    },
+    {
+      "mistake": "Nạp nhầm preset vào project đang làm và bấm Undo không có tác dụng.",
+      "why": "Load Preset thay toàn bộ thiết lập ngay lập tức và không có Undo.",
+      "fix": "Lưu thiết lập hiện tại thành preset trước khi thử preset khác.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 139
+        }
+      ]
+    },
+    {
+      "mistake": "Bật Enable interlace processing vì nghĩ hình sẽ nét hơn.",
+      "why": "Tùy chọn này chỉ dành cho footage interlaced; với footage progressive nó làm tăng thời gian xử lý vô ích.",
+      "fix": "Giữ tắt, trừ khi bạn làm bản giao interlaced.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 141
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "svg_diagram",
+      "title": "Đặt trước hay đổi sau",
+      "brief": "Trục thời gian ba mốc: tạo project, nhập media, tạo timeline. Trước mốc nhập media: Timeline frame rate, Use Timelines Bin, Mixed frame rate format có biểu tượng khóa. Trước mốc tạo timeline: Audio Sample Rate, 32-bit float. Phía dưới, một dải chạy suốt ghi Timeline resolution, Working Folders, Image Scaling: đổi lúc nào cũng được.",
+      "alt": "Frame rate khóa khi nhập media, sample rate khóa khi tạo timeline, độ phân giải luôn đổi được.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 140
+        },
+        {
+          "source": "manual",
+          "page": 141
+        },
+        {
+          "source": "manual",
+          "page": 155
+        },
+        {
+          "source": "manual",
+          "page": 157
+        },
+        {
+          "source": "manual",
+          "page": 161
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Bốn cách đặt clip lệch cỡ",
+      "brief": "Khung timeline 9:16 và một clip 16:9 có hình tròn ở giữa. Người học chọn một trong bốn kiểu và thấy clip thay đổi: có viền đen, bị cắt rìa, giữ nguyên cỡ, hoặc bị kéo giãn làm hình tròn thành elip. Có nút đổi khung sang 16:9 và clip sang 4:3.",
+      "alt": "Cùng một clip hiện khác nhau với bốn lựa chọn Mismatched resolution files.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 148
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Áp dụng thiết lập và giữ cửa sổ mở",
+      "mac": "Option-click Save",
+      "windows": "Alt-click Save",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 138
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tạo project cho video dọc 1080 x 1920, 30 fps. Đặt đủ thiết lập trước khi nhập media, lưu thành preset, rồi nhập một clip ngang và thử hai kiểu Mismatched resolution files. Cuối cùng tạo project thứ hai và nạp preset vừa lưu.",
+    "hint": "Chọn preset độ phân giải 1920 x 1080 rồi bật Use vertical resolution.",
+    "self_check": [
+      "Khung hình trong Viewer là khung dọc",
+      "Bạn mô tả được khác biệt giữa kiểu có viền đen và kiểu bị cắt rìa",
+      "Project thứ hai có đúng độ phân giải và frame rate sau khi nạp preset"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Thiết lập nào phải chốt trước khi nhập media?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Timeline frame rate"
+        },
+        {
+          "id": "b",
+          "text": "Timeline resolution"
+        },
+        {
+          "id": "c",
+          "text": "Cache files location"
+        },
+        {
+          "id": "d",
+          "text": "Resize Filter"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Timeline frame rate bị khóa khi Media Pool đã có file; ba mục còn lại đổi được sau.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 141
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bạn muốn clip ngang lấp đầy khung dọc và chấp nhận mất phần rìa. Chọn gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scale entire image to fit"
+        },
+        {
+          "id": "b",
+          "text": "Stretch frame to all corners"
+        },
+        {
+          "id": "c",
+          "text": "Scale full frame with crop"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Kiểu này phóng clip theo cạnh ngắn cho kín khung rồi cắt phần thừa, không làm méo hình.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 148
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Đang dựng ở HD, khách đổi ý muốn bản 4K. Bạn nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Làm lại project từ đầu ở 4K"
+        },
+        {
+          "id": "b",
+          "text": "Đổi độ phân giải, các sizing và keyframe tự tính lại"
+        },
+        {
+          "id": "c",
+          "text": "Xuất HD rồi phóng to bằng phần mềm khác"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Resolve độc lập với độ phân giải nên bạn đổi được bất cứ lúc nào.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 140
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Phần lớn clip ổn, chỉ một clip cần quay chậm thật mượt. Cách hợp lý là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đặt Optical Flow cho cả project"
+        },
+        {
+          "id": "b",
+          "text": "Giảm Timeline frame rate"
+        },
+        {
+          "id": "c",
+          "text": "Giữ Nearest và không đổi gì"
+        },
+        {
+          "id": "d",
+          "text": "Giữ mặc định nhẹ, chỉ đổi Optical Flow cho clip đó"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Optical Flow rất nặng; thiết lập project chỉ là mặc định và từng clip có thể chọn khác.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 145
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m01-03",
+    "m01-05",
+    "m07-01",
+    "m12-01",
+    "m12-02",
+    "m04-02"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "c1,s1",
+    "H03": "c1",
+    "H04": "c8,s6",
+    "H05": "c1,s2",
+    "H06": "c2,c3,s2",
+    "H07": "skip: Thiết lập monitor ngoài cho người có thiết bị I/O, phần Data Levels đã đưa vào pro_tips",
+    "H08": "c5",
+    "H09": "c5,s3",
+    "H10": "c6",
+    "H11": "c9",
+    "H12": "c9",
+    "H13": "c9",
+    "H14": "c9",
+    "H15": "skip: Quyền tải lên của Blackmagic Camera, thuộc bài m12-08",
+    "H16": "c9",
+    "H17": "c4,s4",
+    "H18": "c4,s4",
+    "H19": "c4,s4",
+    "H20": "c4",
+    "H21": "c7",
+    "H22": "c7",
+    "H23": "c7",
+    "H24": "c7",
+    "H25": "c7",
+    "H26": "c7",
+    "H27": "skip: Vị trí file AMF của ACES, thuộc bài m07-01",
+    "H28": "skip: Giới hạn tín hiệu phát sóng, quá chuyên sâu cho bài cơ bản",
+    "H29": "c2",
+    "H30": "c2",
+    "H31": "skip: Tùy chọn của Color Page, học khi vào module m06",
+    "H32": "skip: Tùy chọn của Color Page, học khi vào module m06",
+    "H33": "skip: Tùy chọn của Color Page, học khi vào module m06",
+    "H34": "skip: Có bài riêng m07-02 về Camera Raw",
+    "H35": "skip: Chỉ dùng khi thu và phát qua băng",
+    "H36": "skip: Chỉ dùng khi thu và phát qua băng",
+    "H37": "skip: Chỉ dùng khi thu và phát qua băng",
+    "H38": "skip: Chỉ dùng khi thu và phát qua băng",
+    "H39": "s5",
+    "H40": "skip: Frame bắt đầu của Fusion, học trong module m08",
+    "H41": "c2,s5",
+    "H42": "c2,s5",
+    "H43": "skip: Thiết lập đồng hồ âm thanh, thuộc bài m10-08",
+    "H44": "c9",
+    "H45": "c9",
+    "H46": "skip: Chỉ dùng khi làm nội dung Apple Immersive",
+    "H47": "skip: Chỉ dùng khi làm nội dung Apple Immersive"
+  },
+  "review_status": "draft"
+}

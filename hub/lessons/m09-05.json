@@ -1,0 +1,653 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m09-05",
+  "module_id": "m09",
+  "title_vi": "Dựng cảnh 3D",
+  "title_en": "3D Compositing Basics",
+  "level": "nang_cao",
+  "estimated_minutes": 45,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1819,
+      "end": 1871
+    }
+  ],
+  "summary": "Cảnh 3D trong Fusion chỉ cần bốn thứ: vật, đèn, máy quay và chỗ gom chúng lại. Bài này dựng một cảnh chữ 3D từ đầu tới lúc thành hình 2D, rồi thêm vật liệu, bóng đổ và độ sâu trường ảnh.",
+  "objectives": [
+    "Dựng cây node 3D tối thiểu và biết vì sao cần Renderer3D",
+    "Đặt máy quay và ba loại đèn",
+    "Gom vật theo nhóm để chuyển động cùng nhau",
+    "Chọn renderer theo thứ bạn cần: bóng mềm hay mờ hậu cảnh"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Năm node của mọi cảnh 3D",
+      "term_en": "Geometry, Camera3D, Light, Merge3D, Renderer3D",
+      "explanation": "Vật như Text3D hay ImagePlane3D, một Camera3D và một đèn cùng nối vào Merge3D. Merge3D nối vào Renderer3D để thành hình 2D. Trước Renderer3D là dữ liệu 3D nên không nối vào Blur hay Merge thường được. Các nút này nằm sẵn bên phải thanh công cụ, bấm từ trái sang phải là đúng thứ tự.",
+      "analogy": "Merge3D là sân khấu, Renderer3D là người bấm máy chụp sân khấu đó.",
+      "example": "Text3D + SpotLight + Camera3D > Merge3D > Renderer3D > Merge với clip nền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1821,
+          "section": "Creating a Minimal 3D Scene"
+        },
+        {
+          "source": "manual",
+          "page": 1822
+        },
+        {
+          "source": "manual",
+          "page": 1828
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Merge3D không có trước sau",
+      "term_en": "Merge3D, depth",
+      "explanation": "Merge thường có nền và trước. Merge3D thì cổng nào cũng như nhau, nhận bao nhiêu vật cũng được. Vật nào che vật nào là do vị trí Z thật trong không gian. Muốn chữ đi sau tòa nhà thì đẩy chữ ra xa, không phải đổi dây.",
+      "example": "Ba tấm hình đặt ở Z 0, -2, -5: máy quay lướt ngang là có thị sai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1825,
+          "section": "The Merge3D Node"
+        },
+        {
+          "source": "manual",
+          "page": 1826
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Ảnh phẳng trong không gian 3D",
+      "term_en": "ImagePlane3D, parallax",
+      "explanation": "ImagePlane3D biến một clip thành tấm bìa đặt trong không gian. Cắt ảnh thành nhiều lớp, đặt xa gần khác nhau, cho máy quay trôi nhẹ là ảnh tĩnh có chiều sâu. Lớp xa phải phóng to để bù cho phần nhỏ đi.",
+      "example": "Ảnh cũ của ông bà: tách người khỏi nền, đẩy nền ra sau, máy quay tiến chậm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1859,
+          "section": "Geometry"
+        },
+        {
+          "source": "manual",
+          "page": 1823
+        },
+        {
+          "source": "manual",
+          "page": 1820
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Nhìn quanh và dời vật",
+      "term_en": "3D Viewer, transform",
+      "explanation": "Đưa node 3D lên Viewer thì Viewer chuyển sang 3D. Giữ Option và nút giữa chuột để xoay góc nhìn. Phím Q dời, W xoay, E co giãn. Đỏ là X, xanh lá là Y, xanh dương là Z. Right-click nhãn trục ở góc dưới để nhìn qua Camera3D. Khi nhìn qua máy quay, dời góc nhìn là dời luôn máy quay.",
+      "example": "Viewer trái nhìn từ trên xuống, Viewer phải nhìn qua máy quay: vừa đặt vừa thấy khung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1831,
+          "section": "Loading 3D Nodes into the Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 1832
+        },
+        {
+          "source": "manual",
+          "page": 1833
+        },
+        {
+          "source": "manual",
+          "page": 1836
+        },
+        {
+          "source": "manual",
+          "page": 1839
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Gom nhóm bằng Merge3D lồng nhau",
+      "term_en": "Parenting",
+      "explanation": "Tab Transform của Merge3D dời mọi thứ nối vào nó. Vật nối vào Merge3D thứ nhất đi theo nhóm. Merge3D đó nối vào Merge3D thứ hai, nơi đặt đèn và máy quay chung. Dời nhóm trên không ảnh hưởng nhóm dưới.",
+      "example": "Mặt trăng quay quanh trái đất, cả hai quay quanh mặt trời: hai Merge3D lồng nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1838,
+          "section": "Parenting"
+        },
+        {
+          "source": "manual",
+          "page": 1826
+        },
+        {
+          "source": "manual",
+          "page": 1827
+        },
+        {
+          "source": "manual",
+          "page": 1828
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Đèn và bóng phải bật ở hai chỗ",
+      "term_en": "Lighting, shadows",
+      "explanation": "Có bốn loại đèn: Ambient đều khắp, Directional như mặt trời, Point như bóng đèn, Spotlight như đèn sân khấu. Thêm đèn mà không thấy gì đổi là vì chưa bật. Trong Viewer bật Lighting và Shadows ở 3D Options. Trong Renderer3D phải tích thêm Enable Lighting và Shadows.",
+      "example": "Viewer có bóng mà xuất ra không có: quên tích trong Renderer3D.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1841,
+          "section": "Lighting and Shadows"
+        },
+        {
+          "source": "manual",
+          "page": 1842
+        },
+        {
+          "source": "manual",
+          "page": 1843
+        },
+        {
+          "source": "manual",
+          "page": 1844
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Vật liệu quyết định vật bằng gì",
+      "term_en": "Diffuse, Specular, ReplaceMaterial3D",
+      "explanation": "Diffuse là màu gốc, Specular là đốm sáng. Nhựa có đốm trắng, kim loại có đốm cùng màu với nó. Exponent cao thì đốm nhỏ và sắc, trông cứng và bóng. Nối ảnh vào cổng vật liệu để dán hoa văn. Chữ Text3D thì dùng ReplaceMaterial3D đặt sau.",
+      "example": "Chữ vàng: Diffuse vàng sẫm, Specular vàng sáng, thêm Reflect với cường độ khoảng 0.2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1847,
+          "section": "Materials and Textures"
+        },
+        {
+          "source": "manual",
+          "page": 1848
+        },
+        {
+          "source": "manual",
+          "page": 1824
+        },
+        {
+          "source": "manual",
+          "page": 1851
+        },
+        {
+          "source": "manual",
+          "page": 1854
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Software hay OpenGL Renderer?",
+      "term_en": "Renderer type",
+      "explanation": "Software Renderer làm được bóng mềm và bóng có màu, nhưng chậm. OpenGL Renderer nhanh hơn nhiều và làm được mờ hậu cảnh, bật ở Accumulation Effects, nhưng bóng luôn cứng. Cần cả hai thì render hai lượt rồi ghép trong 2D.",
+      "example": "Tiêu đề có hậu cảnh mờ đẹp: OpenGL. Sản phẩm trên bàn có bóng mềm: Software.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1829,
+          "section": "Software vs. GPU Rendering"
+        },
+        {
+          "source": "manual",
+          "page": 1830
+        },
+        {
+          "source": "manual",
+          "page": 1840
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo cảnh",
+      "action": "Với comp trống, bấm lần lượt Text3D, Merge3D, Camera3D, SpotLight3D, Renderer3D trên thanh công cụ. Kiểm dây nối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1822
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Gõ chữ và cho dày",
+      "action": "Chọn Text3D, gõ chữ, mở Extrusion và tăng Extrusion Depth.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1862
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đặt máy quay",
+      "action": "Đưa Merge3D lên Viewer trái, Renderer3D lên Viewer phải. Kéo Camera3D ra trước chữ theo trục xanh dương.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1833
+        },
+        {
+          "source": "manual",
+          "page": 1836
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Bật ánh sáng",
+      "action": "Trong Renderer3D tích Enable Lighting và Shadows. Trong Viewer bật Lighting ở 3D Options.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1841
+        },
+        {
+          "source": "manual",
+          "page": 1842
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thêm sàn và ghép nền",
+      "action": "Thêm Shape3D dạng Plane làm sàn cho bóng rơi xuống. Merge kết quả Renderer3D lên clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1823
+        },
+        {
+          "source": "manual",
+          "page": 1828
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Animate máy quay",
+      "action": "Đặt keyframe Translation của Camera3D ở đầu và cuối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1839
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Use Target cho Camera3D hoặc đèn để nó luôn nhìn vào một điểm dù di chuyển đi đâu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1837
+        },
+        {
+          "source": "manual",
+          "page": 1838
+        }
+      ]
+    },
+    {
+      "text": "Shift-F để thu cả cảnh vào Viewer khi lạc mất vật, F để thu vào vật đang chọn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1833
+        }
+      ]
+    },
+    {
+      "text": "Dựng với hình thô và bóng cứng trước, bật bóng mềm và chất lượng cao ở lượt cuối.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Không nối được node 3D vào Merge.",
+      "why": "Dữ liệu 3D chưa thành hình 2D.",
+      "fix": "Đặt Renderer3D ở giữa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1828
+        }
+      ]
+    },
+    {
+      "mistake": "Thêm đèn rồi mà vật vẫn sáng đều.",
+      "why": "Chưa bật Lighting trong Viewer hoặc Renderer3D.",
+      "fix": "Bật ở cả hai nơi.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1841
+        },
+        {
+          "source": "manual",
+          "page": 1842
+        }
+      ]
+    },
+    {
+      "mistake": "Mô hình FBX nhập vào to khổng lồ hoặc không thấy đâu.",
+      "why": "Phần mềm kia dùng đơn vị khác.",
+      "fix": "Giảm Size trong FBXMesh3D, bấm F để tìm vật.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1861
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Ba tấm bìa và một máy quay",
+      "brief": "Nhìn từ trên xuống và nhìn qua máy quay. Ba lớp hình ở độ sâu khác nhau. Thanh kéo máy quay ngang, máy quay tiến, và khoảng cách giữa các lớp. Thấy lớp gần trượt nhanh hơn.",
+      "alt": "Cho thấy thị sai và thứ tự che do vị trí Z.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1825
+        },
+        {
+          "source": "manual",
+          "page": 1859
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đốm sáng nói lên chất liệu",
+      "brief": "Quả cầu có đèn. Thanh kéo Specular, Exponent, góc đèn. Nút chọn nhanh: phấn, nhựa, kim loại, cao su. Quả cầu tính sáng thật.",
+      "alt": "Thử các thông số vật liệu cơ bản.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1848
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Dời / xoay / co giãn",
+      "mac": "Q / W / E",
+      "windows": "Q / W / E",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1836
+        }
+      ]
+    },
+    {
+      "action": "Thu cả cảnh vào Viewer",
+      "mac": "Shift-F",
+      "windows": "Shift-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1833
+        }
+      ]
+    },
+    {
+      "action": "Xoay góc nhìn",
+      "mac": "Option + nút giữa",
+      "windows": "Alt + nút giữa",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1833
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một ảnh tĩnh có người và hậu cảnh. Tách thành hai hoặc ba lớp, dựng trong 3D, cho máy quay trôi chậm 5 giây. Thêm một dòng chữ 3D nằm giữa hai lớp.",
+    "hint": "Vá phần nền phía sau người trước khi tách, nếu không sẽ thấy lỗ.",
+    "self_check": [
+      "Người che chữ, chữ che nền mà không dùng mask",
+      "Lớp gần trượt nhanh hơn lớp xa",
+      "Kết quả ra đúng cỡ Timeline"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao cần Renderer3D?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Để thêm đèn"
+        },
+        {
+          "id": "b",
+          "text": "Để tăng tốc"
+        },
+        {
+          "id": "c",
+          "text": "Để biến cảnh 3D thành hình 2D"
+        },
+        {
+          "id": "d",
+          "text": "Để nhập FBX"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Các node 2D chỉ nhận hình, không nhận dữ liệu 3D.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1828
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Trong Merge3D, vật nào nằm trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vật gần máy quay hơn"
+        },
+        {
+          "id": "b",
+          "text": "Vật nối sau cùng"
+        },
+        {
+          "id": "c",
+          "text": "Vật nối vào cổng xanh"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Thứ tự do vị trí thật trong không gian.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1825
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Cần hậu cảnh mờ theo độ sâu, chọn renderer nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Software"
+        },
+        {
+          "id": "b",
+          "text": "Cả hai đều được"
+        },
+        {
+          "id": "c",
+          "text": "Không làm được"
+        },
+        {
+          "id": "d",
+          "text": "OpenGL"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Depth of Field nằm trong Accumulation Effects của OpenGL.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1829
+        },
+        {
+          "source": "manual",
+          "page": 1840
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Viewer có bóng đổ mà hình xuất không có. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thiếu máy quay"
+        },
+        {
+          "id": "b",
+          "text": "Chưa tích Shadows trong Renderer3D"
+        },
+        {
+          "id": "c",
+          "text": "Vật quá xa"
+        },
+        {
+          "id": "d",
+          "text": "Phải dùng Ambient"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Viewer và Renderer3D bật bóng riêng.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1842
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-02",
+    "m09-03",
+    "m09-06",
+    "m09-07",
+    "m08-07"
+  ],
+  "coverage": {
+    "H01": "c3",
+    "H02": "c1",
+    "H03": "c1,s1",
+    "H04": "c1",
+    "H05": "c3,c7",
+    "H06": "c2,c5",
+    "H07": "c1",
+    "H08": "c8",
+    "H09": "c8",
+    "H10": "c8",
+    "H11": "skip: Render ra bản trải phẳng để sửa hoa văn, nâng cao",
+    "H12": "c4",
+    "H13": "c4",
+    "H14": "c4,s3",
+    "H15": "skip: Sắp xếp vật trong suốt, đổi khi thấy lỗi che",
+    "H16": "skip: Xem thử vật liệu, tự thấy khi dùng",
+    "H17": "c4",
+    "H18": "c4",
+    "H19": "skip: Đổi tâm xoay, tự thấy khi dùng",
+    "H20": "skip: Đã đưa vào pro_tips",
+    "H21": "c5",
+    "H22": "c4,s6",
+    "H23": "c4",
+    "H24": "c8",
+    "H25": "skip: Nhập máy quay từ phần mềm 3D khác",
+    "H26": "c6",
+    "H27": "c6",
+    "H28": "c6,s4",
+    "H29": "c6",
+    "H30": "c6",
+    "H31": "c7",
+    "H32": "c7",
+    "H33": "skip: Độ đậm bóng theo alpha, chi tiết của Software Renderer",
+    "H34": "c7",
+    "H35": "c7",
+    "H36": "c7",
+    "H37": "skip: Bump map, nâng cao",
+    "H38": "skip: Chiếu ảnh lên hình khối, nâng cao",
+    "H39": "c3",
+    "H40": "skip: Ẩn hiện vật, tự thấy khi dùng",
+    "H41": "skip: Đã đưa vào common_pitfalls",
+    "H42": "s2",
+    "H43": "skip: Sương 3D và mờ khi quá gần máy quay",
+    "H44": "skip: Object ID đã học ở m09-03",
+    "H45": "skip: World Position Pass, nâng cao",
+    "H46": "skip: Point Cloud, học ở m09-06"
+  },
+  "review_status": "draft"
+}

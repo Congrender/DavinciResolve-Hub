@@ -1,0 +1,2030 @@
+{
+  "course": "DaVinci Resolve 21.1 Interactive Hub",
+  "schema_version": "1.0",
+  "sources": {
+    "manual": {
+      "pdf": "DaVinci_Resolve_21.1_Reference_Manual.pdf",
+      "version": "21.1"
+    },
+    "new_features": {
+      "pdf": "DaVinci_Resolve_21_New_Features_Guide.pdf",
+      "version": "21"
+    }
+  },
+  "stages": [
+    {
+      "id": 1,
+      "title_vi": "Nền tảng"
+    },
+    {
+      "id": 2,
+      "title_vi": "Thực hành theo từng page"
+    },
+    {
+      "id": 3,
+      "title_vi": "Chuyên sâu"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "editor",
+      "title_vi": "Dựng phim"
+    },
+    {
+      "id": "colorist",
+      "title_vi": "Chỉnh màu"
+    },
+    {
+      "id": "vfx",
+      "title_vi": "VFX và motion"
+    },
+    {
+      "id": "audio",
+      "title_vi": "Âm thanh"
+    },
+    {
+      "id": "photo",
+      "title_vi": "Ảnh tĩnh"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m01",
+      "title_vi": "Bắt đầu với DaVinci Resolve",
+      "title_en": "Getting Started",
+      "stage": 1,
+      "level": "co_ban",
+      "tracks": [
+        "editor",
+        "colorist",
+        "vfx",
+        "audio",
+        "photo"
+      ],
+      "summary": "Hiểu các page, tạo project an toàn và đặt đúng thiết lập trước khi dựng.",
+      "lessons": [
+        {
+          "id": "m01-01",
+          "title_vi": "Bản đồ các page trong DaVinci Resolve",
+          "title_en": "Introduction to DaVinci Resolve",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 13,
+              "end": 52
+            }
+          ]
+        },
+        {
+          "id": "m01-02",
+          "title_vi": "Giao diện, bố cục và thao tác chung",
+          "title_en": "Using the User Interface",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 53,
+              "end": 70
+            }
+          ]
+        },
+        {
+          "id": "m01-03",
+          "title_vi": "Project Manager, lưu và sao lưu",
+          "title_en": "Managing Projects",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 72,
+              "end": 93
+            }
+          ]
+        },
+        {
+          "id": "m01-04",
+          "title_vi": "Project Settings cần đặt trước khi dựng",
+          "title_en": "Project Settings",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 136,
+              "end": 164
+            }
+          ]
+        },
+        {
+          "id": "m01-05",
+          "title_vi": "Preferences và tùy biến phím tắt",
+          "title_en": "Preferences & Keyboard Customization",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 94,
+              "end": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "title_vi": "Nhập và tổ chức media",
+      "title_en": "Media Page",
+      "stage": 1,
+      "level": "co_ban",
+      "tracks": [
+        "editor",
+        "colorist",
+        "vfx",
+        "audio"
+      ],
+      "summary": "Đưa footage vào project, sắp xếp, gắn metadata và sync âm thanh.",
+      "lessons": [
+        {
+          "id": "m02-01",
+          "title_vi": "Media Page và cách nhập footage",
+          "title_en": "Using the Media Page",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 342,
+              "end": 379
+            }
+          ]
+        },
+        {
+          "id": "m02-02",
+          "title_vi": "Bins, Smart Bins và Power Bins",
+          "title_en": "Organizing the Media Pool",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 380,
+              "end": 404
+            }
+          ]
+        },
+        {
+          "id": "m02-03",
+          "title_vi": "Metadata, từ khóa và phân tích bằng AI",
+          "title_en": "Using Clip Metadata",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 405,
+              "end": 426
+            }
+          ]
+        },
+        {
+          "id": "m02-04",
+          "title_vi": "Sync âm thanh và Clip Attributes",
+          "title_en": "Syncing Audio & Clip Attributes",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 427,
+              "end": 462
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "title_vi": "Dựng nhanh với Cut Page",
+      "title_en": "Cut Page",
+      "stage": 1,
+      "level": "co_ban",
+      "tracks": [
+        "editor"
+      ],
+      "summary": "Hoàn thành video đầu tiên từ nhập footage đến xuất file.",
+      "lessons": [
+        {
+          "id": "m03-01",
+          "title_vi": "Làm quen Cut Page",
+          "title_en": "Using the Cut Page",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 635,
+              "end": 675
+            }
+          ]
+        },
+        {
+          "id": "m03-02",
+          "title_vi": "Các lệnh dựng nhanh",
+          "title_en": "Fast Editing in the Cut Page",
+          "level": "co_ban",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 676,
+              "end": 714
+            }
+          ]
+        },
+        {
+          "id": "m03-03",
+          "title_vi": "Trim trong Cut Page",
+          "title_en": "Trimming in the Cut Page",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 715,
+              "end": 732
+            }
+          ]
+        },
+        {
+          "id": "m03-04",
+          "title_vi": "Hiệu ứng, tiêu đề và âm thanh trong Cut Page",
+          "title_en": "Inspector & Effects in the Cut Page",
+          "level": "co_ban",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 733,
+              "end": 787
+            }
+          ]
+        },
+        {
+          "id": "m03-05",
+          "title_vi": "Mini project: xuất video đầu tiên bằng Quick Export",
+          "title_en": "Quick Export",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 788,
+              "end": 790
+            },
+            {
+              "source": "manual",
+              "start": 4094,
+              "end": 4096
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "title_vi": "Dựng phim với Edit Page",
+      "title_en": "Edit Page",
+      "stage": 2,
+      "level": "trung_binh",
+      "tracks": [
+        "editor"
+      ],
+      "summary": "Dựng chính xác bằng timeline, three-point editing và trim.",
+      "lessons": [
+        {
+          "id": "m04-01",
+          "title_vi": "Giao diện Edit Page",
+          "title_en": "Using the Edit Page",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 792,
+              "end": 835
+            }
+          ]
+        },
+        {
+          "id": "m04-02",
+          "title_vi": "Tạo và quản lý Timeline",
+          "title_en": "Creating and Working with Timelines",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 836,
+              "end": 861
+            }
+          ]
+        },
+        {
+          "id": "m04-03",
+          "title_vi": "Xem và đánh dấu clip trước khi dựng",
+          "title_en": "Preparing Clips for Editing",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 862,
+              "end": 886
+            }
+          ]
+        },
+        {
+          "id": "m04-04",
+          "title_vi": "Các thao tác dựng cơ bản",
+          "title_en": "Editing Basics",
+          "level": "co_ban",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 887,
+              "end": 917
+            }
+          ]
+        },
+        {
+          "id": "m04-05",
+          "title_vi": "Inspector và chỉnh clip trên Timeline",
+          "title_en": "Inspector & Modifying Clips",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 918,
+              "end": 965
+            }
+          ]
+        },
+        {
+          "id": "m04-06",
+          "title_vi": "Three-Point và Four-Point Editing",
+          "title_en": "Three- and Four-Point Editing",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 966,
+              "end": 993
+            }
+          ]
+        },
+        {
+          "id": "m04-07",
+          "title_vi": "Trim: Ripple, Roll, Slip, Slide",
+          "title_en": "Trimming",
+          "level": "trung_binh",
+          "estimated_minutes": 35,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1060,
+              "end": 1090
+            }
+          ]
+        },
+        {
+          "id": "m04-08",
+          "title_vi": "Âm thanh trong Edit Page",
+          "title_en": "Working with Audio in the Edit Page",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1091,
+              "end": 1134
+            }
+          ]
+        },
+        {
+          "id": "m04-09",
+          "title_vi": "Marker, Flag và tìm clip",
+          "title_en": "Marking and Finding Clips",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1010,
+              "end": 1034
+            }
+          ]
+        },
+        {
+          "id": "m04-10",
+          "title_vi": "Dựng dựa trên lời thoại",
+          "title_en": "Text Based Editing",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 994,
+              "end": 1009
+            }
+          ]
+        },
+        {
+          "id": "m04-11",
+          "title_vi": "Dựng Multicam",
+          "title_en": "Multicam Editing",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1035,
+              "end": 1048
+            }
+          ]
+        },
+        {
+          "id": "m04-12",
+          "title_vi": "Compound Clip, Nested Timeline và Take Selector",
+          "title_en": "Compound Clips & Nested Timelines",
+          "level": "nang_cao",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1049,
+              "end": 1059
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "title_vi": "Hiệu ứng, tiêu đề và chuyển động",
+      "title_en": "Editing Effects & Transitions",
+      "stage": 2,
+      "level": "trung_binh",
+      "tracks": [
+        "editor",
+        "vfx"
+      ],
+      "summary": "Thêm transition, title, speed effect, keyframe và phụ đề.",
+      "lessons": [
+        {
+          "id": "m05-01",
+          "title_vi": "Effects Library và Transition",
+          "title_en": "Effects & Transitions",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1143,
+              "end": 1174
+            }
+          ]
+        },
+        {
+          "id": "m05-02",
+          "title_vi": "Title, Text+ và Generator",
+          "title_en": "Titles, Generators, and Stills",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1175,
+              "end": 1197
+            }
+          ]
+        },
+        {
+          "id": "m05-03",
+          "title_vi": "Composite Mode, Transform và Crop",
+          "title_en": "Compositing and Transforms",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1198,
+              "end": 1214
+            }
+          ]
+        },
+        {
+          "id": "m05-04",
+          "title_vi": "Speed Ramp và Retime",
+          "title_en": "Speed Effects",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1215,
+              "end": 1226
+            }
+          ]
+        },
+        {
+          "id": "m05-05",
+          "title_vi": "Keyframe và Curve Editor",
+          "title_en": "Keyframing Effects",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1249,
+              "end": 1269
+            }
+          ]
+        },
+        {
+          "id": "m05-06",
+          "title_vi": "Phụ đề và Closed Caption",
+          "title_en": "Subtitles and Closed Captioning",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1227,
+              "end": 1248
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "title_vi": "Chỉnh màu nền tảng",
+      "title_en": "Color Page Essentials",
+      "stage": 2,
+      "level": "trung_binh",
+      "tracks": [
+        "colorist",
+        "editor",
+        "photo"
+      ],
+      "summary": "Đọc scope, cân bằng hình, tách vùng chỉnh màu và quản lý grade.",
+      "lessons": [
+        {
+          "id": "m06-01",
+          "title_vi": "Mục tiêu của chỉnh màu",
+          "title_en": "Introduction to Color Grading",
+          "level": "co_ban",
+          "estimated_minutes": 15,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3033,
+              "end": 3044
+            }
+          ]
+        },
+        {
+          "id": "m06-02",
+          "title_vi": "Giao diện Color Page và Lightbox",
+          "title_en": "Using the Color Page",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3045,
+              "end": 3062
+            },
+            {
+              "source": "manual",
+              "start": 3105,
+              "end": 3120
+            }
+          ]
+        },
+        {
+          "id": "m06-03",
+          "title_vi": "Viewer và Video Scopes",
+          "title_en": "Viewers, Monitoring, and Video Scopes",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3063,
+              "end": 3104
+            }
+          ]
+        },
+        {
+          "id": "m06-04",
+          "title_vi": "Node Editor cơ bản",
+          "title_en": "Node Editing Basics",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3384,
+              "end": 3408
+            }
+          ]
+        },
+        {
+          "id": "m06-05",
+          "title_vi": "Primaries: Color Wheels, Bars và Log",
+          "title_en": "Primaries Palette",
+          "level": "co_ban",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3141,
+              "end": 3159
+            }
+          ]
+        },
+        {
+          "id": "m06-06",
+          "title_vi": "Curves",
+          "title_en": "Curves",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3189,
+              "end": 3208
+            }
+          ]
+        },
+        {
+          "id": "m06-07",
+          "title_vi": "Qualifier: tách vùng theo màu",
+          "title_en": "Secondary Qualifiers",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3238,
+              "end": 3264
+            }
+          ]
+        },
+        {
+          "id": "m06-08",
+          "title_vi": "Power Window và Tracking",
+          "title_en": "Power Windows & Motion Tracking",
+          "level": "trung_binh",
+          "estimated_minutes": 35,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3265,
+              "end": 3279
+            },
+            {
+              "source": "manual",
+              "start": 3307,
+              "end": 3331
+            }
+          ]
+        },
+        {
+          "id": "m06-09",
+          "title_vi": "Serial, Parallel và Layer Node",
+          "title_en": "Serial, Parallel, and Layer Nodes",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3409,
+              "end": 3415
+            }
+          ]
+        },
+        {
+          "id": "m06-10",
+          "title_vi": "Gallery, Still và quản lý grade",
+          "title_en": "Gallery & Grade Management",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3332,
+              "end": 3383
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "title_vi": "Chỉnh màu chuyên sâu",
+      "title_en": "Advanced Color",
+      "stage": 3,
+      "level": "nang_cao",
+      "tracks": [
+        "colorist"
+      ],
+      "summary": "Color management, HDR, matte và look điện ảnh.",
+      "lessons": [
+        {
+          "id": "m07-01",
+          "title_vi": "Color Management: RCM và ACES",
+          "title_en": "Data Levels, Color Management, and ACES",
+          "level": "nang_cao",
+          "estimated_minutes": 40,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 219,
+              "end": 251
+            }
+          ]
+        },
+        {
+          "id": "m07-02",
+          "title_vi": "Camera Raw",
+          "title_en": "Camera Raw",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 165,
+              "end": 190
+            },
+            {
+              "source": "manual",
+              "start": 3135,
+              "end": 3140
+            }
+          ]
+        },
+        {
+          "id": "m07-03",
+          "title_vi": "HDR Palette",
+          "title_en": "HDR Palette",
+          "level": "nang_cao",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3160,
+              "end": 3182
+            }
+          ]
+        },
+        {
+          "id": "m07-04",
+          "title_vi": "RGB Mixer, ColorSlice và Color Warper",
+          "title_en": "RGB Mixer, ColorSlice & Color Warper",
+          "level": "nang_cao",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3183,
+              "end": 3188
+            },
+            {
+              "source": "manual",
+              "start": 3209,
+              "end": 3237
+            }
+          ]
+        },
+        {
+          "id": "m07-05",
+          "title_vi": "Magic Mask",
+          "title_en": "Magic Mask",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3280,
+              "end": 3306
+            }
+          ]
+        },
+        {
+          "id": "m07-06",
+          "title_vi": "Khớp màu giữa các shot và ColorTrace",
+          "title_en": "Shot Matching & ColorTrace",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3121,
+              "end": 3134
+            },
+            {
+              "source": "manual",
+              "start": 3466,
+              "end": 3475
+            }
+          ]
+        },
+        {
+          "id": "m07-07",
+          "title_vi": "LUT và DCTL",
+          "title_en": "Using LUTs & DCTL",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3476,
+              "end": 3484
+            },
+            {
+              "source": "manual",
+              "start": 4327,
+              "end": 4332
+            }
+          ]
+        },
+        {
+          "id": "m07-08",
+          "title_vi": "Key, Matte và tách kênh",
+          "title_en": "Combining Keys, Mattes & Channels",
+          "level": "nang_cao",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3416,
+              "end": 3451
+            }
+          ]
+        },
+        {
+          "id": "m07-09",
+          "title_vi": "Keyframe trong Color Page",
+          "title_en": "Keyframing in the Color Page",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3452,
+              "end": 3465
+            }
+          ]
+        },
+        {
+          "id": "m07-10",
+          "title_vi": "Stabilization, Noise Reduction và Blur",
+          "title_en": "Sizing, Motion Effects and Blur",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3497,
+              "end": 3523
+            }
+          ]
+        },
+        {
+          "id": "m07-11",
+          "title_vi": "Resolve FX và look giả phim",
+          "title_en": "Resolve FX & Film Emulation",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3486,
+              "end": 3496
+            },
+            {
+              "source": "manual",
+              "start": 3525,
+              "end": 3527
+            },
+            {
+              "source": "manual",
+              "start": 3553,
+              "end": 3568
+            }
+          ]
+        },
+        {
+          "id": "m07-12",
+          "title_vi": "Quy trình HDR và Dolby Vision",
+          "title_en": "HDR Setup and Grading",
+          "level": "nang_cao",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 252,
+              "end": 282
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "title_vi": "Fusion nền tảng",
+      "title_en": "Fusion Fundamentals",
+      "stage": 2,
+      "level": "trung_binh",
+      "tracks": [
+        "vfx",
+        "editor"
+      ],
+      "summary": "Tư duy node, ghép lớp, mask và animation.",
+      "lessons": [
+        {
+          "id": "m08-01",
+          "title_vi": "Fusion là gì và giao diện",
+          "title_en": "Introduction & Fusion Interface",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1278,
+              "end": 1330
+            }
+          ]
+        },
+        {
+          "id": "m08-02",
+          "title_vi": "Làm việc trong Node Editor",
+          "title_en": "Working in the Node Editor",
+          "level": "trung_binh",
+          "estimated_minutes": 35,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1379,
+              "end": 1425
+            }
+          ]
+        },
+        {
+          "id": "m08-03",
+          "title_vi": "Đưa clip vào Fusion",
+          "title_en": "Getting Clips into Fusion",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1331,
+              "end": 1356
+            }
+          ]
+        },
+        {
+          "id": "m08-04",
+          "title_vi": "Viewer và Inspector trong Fusion",
+          "title_en": "Viewers & Inspector",
+          "level": "trung_binh",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1450,
+              "end": 1517
+            }
+          ]
+        },
+        {
+          "id": "m08-05",
+          "title_vi": "Ghép lớp, chữ và green screen",
+          "title_en": "Compositing Layers in Fusion",
+          "level": "trung_binh",
+          "estimated_minutes": 40,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1700,
+              "end": 1723
+            }
+          ]
+        },
+        {
+          "id": "m08-06",
+          "title_vi": "Mask và Rotoscoping",
+          "title_en": "Rotoscoping with Masks",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1724,
+              "end": 1745
+            }
+          ]
+        },
+        {
+          "id": "m08-07",
+          "title_vi": "Keyframes Editor và Spline Editor",
+          "title_en": "Keyframes & Spline Editors",
+          "level": "trung_binh",
+          "estimated_minutes": 35,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1518,
+              "end": 1562
+            }
+          ]
+        },
+        {
+          "id": "m08-08",
+          "title_vi": "Motion Path, Modifier và Expression",
+          "title_en": "Motion Paths, Modifiers & Expressions",
+          "level": "nang_cao",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1563,
+              "end": 1592
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09",
+      "title_vi": "Fusion nâng cao",
+      "title_en": "Advanced Fusion",
+      "stage": 3,
+      "level": "nang_cao",
+      "tracks": [
+        "vfx"
+      ],
+      "summary": "Tracking, paint, 3D, particle và template tái sử dụng.",
+      "lessons": [
+        {
+          "id": "m09-01",
+          "title_vi": "Tracker và Planar Tracker",
+          "title_en": "Tracker & Planar Tracking",
+          "level": "nang_cao",
+          "estimated_minutes": 40,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1773,
+              "end": 1813
+            }
+          ]
+        },
+        {
+          "id": "m09-02",
+          "title_vi": "Paint và Clean Plate",
+          "title_en": "Paint",
+          "level": "nang_cao",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1746,
+              "end": 1772
+            }
+          ]
+        },
+        {
+          "id": "m09-03",
+          "title_vi": "Kênh hình ảnh và Premultiply",
+          "title_en": "Understanding Image Channels",
+          "level": "nang_cao",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1664,
+              "end": 1699
+            }
+          ]
+        },
+        {
+          "id": "m09-04",
+          "title_vi": "Độ phân giải, bit depth và màu trong Fusion",
+          "title_en": "Image Processing & Color for VFX",
+          "level": "nang_cao",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1640,
+              "end": 1663
+            }
+          ]
+        },
+        {
+          "id": "m09-05",
+          "title_vi": "Dựng cảnh 3D",
+          "title_en": "3D Compositing Basics",
+          "level": "nang_cao",
+          "estimated_minutes": 45,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1819,
+              "end": 1871
+            }
+          ]
+        },
+        {
+          "id": "m09-06",
+          "title_vi": "3D Camera Tracking",
+          "title_en": "3D Camera Tracking",
+          "level": "nang_cao",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1872,
+              "end": 1889
+            }
+          ]
+        },
+        {
+          "id": "m09-07",
+          "title_vi": "Particle",
+          "title_en": "Particle Systems",
+          "level": "nang_cao",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1890,
+              "end": 1898
+            }
+          ]
+        },
+        {
+          "id": "m09-08",
+          "title_vi": "Macro và Fusion Template",
+          "title_en": "Groups, Macros, and Fusion Templates",
+          "level": "nang_cao",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1426,
+              "end": 1449
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "title_vi": "Âm thanh với Fairlight",
+      "title_en": "Fairlight",
+      "stage": 2,
+      "level": "trung_binh",
+      "tracks": [
+        "audio",
+        "editor"
+      ],
+      "summary": "Dựng, thu, mix và kiểm tra âm thanh trước khi xuất.",
+      "lessons": [
+        {
+          "id": "m10-01",
+          "title_vi": "Giao diện Fairlight Page",
+          "title_en": "Using the Fairlight Page",
+          "level": "co_ban",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3746,
+              "end": 3799
+            }
+          ]
+        },
+        {
+          "id": "m10-02",
+          "title_vi": "Track, Bus và đường đi tín hiệu",
+          "title_en": "Tracks, Busses, and Patching",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3800,
+              "end": 3821
+            },
+            {
+              "source": "manual",
+              "start": 4062,
+              "end": 4063
+            }
+          ]
+        },
+        {
+          "id": "m10-03",
+          "title_vi": "Dựng âm thanh trên Timeline",
+          "title_en": "Transport & Editing Basics",
+          "level": "trung_binh",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3822,
+              "end": 3830
+            },
+            {
+              "source": "manual",
+              "start": 3851,
+              "end": 3906
+            }
+          ]
+        },
+        {
+          "id": "m10-04",
+          "title_vi": "Thu âm và ADR",
+          "title_en": "Recording & ADR",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3831,
+              "end": 3850
+            }
+          ]
+        },
+        {
+          "id": "m10-05",
+          "title_vi": "Mix: EQ, Dynamics và Pan",
+          "title_en": "Inspector & Mixing",
+          "level": "trung_binh",
+          "estimated_minutes": 40,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3907,
+              "end": 3971
+            }
+          ]
+        },
+        {
+          "id": "m10-06",
+          "title_vi": "Automation và Track Group",
+          "title_en": "Mix Automation & Track Groups",
+          "level": "nang_cao",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 3972,
+              "end": 3999
+            }
+          ]
+        },
+        {
+          "id": "m10-07",
+          "title_vi": "Fairlight FX và plugin",
+          "title_en": "Audio Effects & Fairlight FX",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4000,
+              "end": 4048
+            }
+          ]
+        },
+        {
+          "id": "m10-08",
+          "title_vi": "Metering và Loudness",
+          "title_en": "Audio Meters and Monitoring",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4049,
+              "end": 4061
+            }
+          ]
+        },
+        {
+          "id": "m10-09",
+          "title_vi": "Âm thanh immersive và Dolby Atmos",
+          "title_en": "Immersive Audio Workflows",
+          "level": "nang_cao",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4064,
+              "end": 4087
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "title_vi": "Xuất và bàn giao",
+      "title_en": "Deliver",
+      "stage": 2,
+      "level": "trung_binh",
+      "tracks": [
+        "editor",
+        "colorist",
+        "vfx",
+        "audio",
+        "photo"
+      ],
+      "summary": "Render đúng chuẩn và bàn giao project cho người khác.",
+      "lessons": [
+        {
+          "id": "m11-01",
+          "title_vi": "Deliver Page",
+          "title_en": "Using the Deliver Page",
+          "level": "co_ban",
+          "estimated_minutes": 20,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4089,
+              "end": 4102
+            }
+          ]
+        },
+        {
+          "id": "m11-02",
+          "title_vi": "Render Settings và Render Queue",
+          "title_en": "Rendering Media",
+          "level": "trung_binh",
+          "estimated_minutes": 35,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4103,
+              "end": 4135
+            }
+          ]
+        },
+        {
+          "id": "m11-03",
+          "title_vi": "Media Management",
+          "title_en": "Media Management",
+          "level": "trung_binh",
+          "estimated_minutes": 15,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 1135,
+              "end": 1141
+            }
+          ]
+        },
+        {
+          "id": "m11-04",
+          "title_vi": "Xuất XML, AAF, EDL và OTIO",
+          "title_en": "Exporting Timelines",
+          "level": "nang_cao",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4159,
+              "end": 4169
+            }
+          ]
+        },
+        {
+          "id": "m11-05",
+          "title_vi": "DCP và IMF",
+          "title_en": "Delivering DCP and IMF",
+          "level": "nang_cao",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4136,
+              "end": 4150
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "title_vi": "Quy trình chuyên nghiệp",
+      "title_en": "Professional Workflows",
+      "stage": 3,
+      "level": "nang_cao",
+      "tracks": [
+        "editor",
+        "colorist",
+        "vfx"
+      ],
+      "summary": "Tăng tốc máy, conform và cộng tác nhiều người.",
+      "lessons": [
+        {
+          "id": "m12-01",
+          "title_vi": "Proxy, Optimized Media và Render Cache",
+          "title_en": "Improving Performance",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": true,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 191,
+              "end": 218
+            }
+          ]
+        },
+        {
+          "id": "m12-02",
+          "title_vi": "Resolution Independence và Sizing",
+          "title_en": "Image Sizing",
+          "level": "nang_cao",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 283,
+              "end": 297
+            }
+          ]
+        },
+        {
+          "id": "m12-03",
+          "title_vi": "Conform: relink và khớp media",
+          "title_en": "Conforming and Relinking Media",
+          "level": "nang_cao",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 463,
+              "end": 499
+            }
+          ]
+        },
+        {
+          "id": "m12-04",
+          "title_vi": "Round trip bằng XML, AAF, EDL và OTIO",
+          "title_en": "XML, AAF, EDL & OTIO Round Trips",
+          "level": "nang_cao",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 500,
+              "end": 531
+            }
+          ]
+        },
+        {
+          "id": "m12-05",
+          "title_vi": "Scene Cut Detection",
+          "title_en": "Using Scene Detection",
+          "level": "trung_binh",
+          "estimated_minutes": 15,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 532,
+              "end": 540
+            }
+          ]
+        },
+        {
+          "id": "m12-06",
+          "title_vi": "Data Burn-In, Variables và Keywords",
+          "title_en": "Data Burn-In, Variables & Keywords",
+          "level": "trung_binh",
+          "estimated_minutes": 20,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 298,
+              "end": 302
+            },
+            {
+              "source": "manual",
+              "start": 334,
+              "end": 340
+            }
+          ]
+        },
+        {
+          "id": "m12-07",
+          "title_vi": "Project Library và Project Server",
+          "title_en": "Project Libraries and Servers",
+          "level": "nang_cao",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4222,
+              "end": 4241
+            }
+          ]
+        },
+        {
+          "id": "m12-08",
+          "title_vi": "Blackmagic Cloud và cộng tác",
+          "title_en": "Blackmagic Cloud & Collaboration",
+          "level": "nang_cao",
+          "estimated_minutes": 40,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 4171,
+              "end": 4220
+            },
+            {
+              "source": "manual",
+              "start": 4242,
+              "end": 4255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m13",
+      "title_vi": "Chỉnh ảnh với Photo Page",
+      "title_en": "Photo Page",
+      "stage": 2,
+      "level": "co_ban",
+      "tracks": [
+        "photo",
+        "colorist"
+      ],
+      "summary": "Quản lý, chỉnh và xuất ảnh tĩnh trong Resolve.",
+      "lessons": [
+        {
+          "id": "m13-01",
+          "title_vi": "Photo Page và Photo Album",
+          "title_en": "Photo Page & Albums",
+          "level": "co_ban",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 571,
+              "end": 594
+            }
+          ]
+        },
+        {
+          "id": "m13-02",
+          "title_vi": "Chỉnh ảnh và thêm hiệu ứng",
+          "title_en": "Editing Images & Effects",
+          "level": "trung_binh",
+          "estimated_minutes": 30,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 595,
+              "end": 623
+            }
+          ]
+        },
+        {
+          "id": "m13-03",
+          "title_vi": "Chụp tethering và xuất ảnh",
+          "title_en": "Tethering & Exporting Images",
+          "level": "trung_binh",
+          "estimated_minutes": 15,
+          "core": false,
+          "sources": [
+            {
+              "source": "manual",
+              "start": 624,
+              "end": 633
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m14",
+      "title_vi": "Có gì mới trong DaVinci Resolve 21",
+      "title_en": "New in DaVinci Resolve 21",
+      "stage": 3,
+      "level": "trung_binh",
+      "tracks": [
+        "editor",
+        "colorist",
+        "vfx",
+        "audio",
+        "photo"
+      ],
+      "summary": "Các tính năng mới của bản 21, theo New Features Guide tháng 4/2026.",
+      "lessons": [
+        {
+          "id": "m14-01",
+          "title_vi": "Công cụ AI mới",
+          "title_en": "New AI Tools",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "new_features",
+              "start": 38,
+              "end": 59
+            }
+          ]
+        },
+        {
+          "id": "m14-02",
+          "title_vi": "Điểm mới trong Cut, Edit và Media",
+          "title_en": "New in Cut, Edit & Media",
+          "level": "trung_binh",
+          "estimated_minutes": 25,
+          "core": false,
+          "sources": [
+            {
+              "source": "new_features",
+              "start": 60,
+              "end": 87
+            }
+          ]
+        },
+        {
+          "id": "m14-03",
+          "title_vi": "Điểm mới trong Color, Fairlight và Fusion",
+          "title_en": "New in Color, Fairlight & Fusion",
+          "level": "nang_cao",
+          "estimated_minutes": 35,
+          "core": false,
+          "sources": [
+            {
+              "source": "new_features",
+              "start": 88,
+              "end": 150
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "navigation",
+      "title_vi": "Bìa, mục lục và trang phân phần",
+      "treatment": "skip",
+      "sources": [
+        {
+          "source": "manual",
+          "start": 1,
+          "end": 12
+        },
+        {
+          "source": "manual",
+          "start": 71,
+          "end": 71
+        },
+        {
+          "source": "manual",
+          "start": 341,
+          "end": 341
+        },
+        {
+          "source": "manual",
+          "start": 570,
+          "end": 570
+        },
+        {
+          "source": "manual",
+          "start": 634,
+          "end": 634
+        },
+        {
+          "source": "manual",
+          "start": 791,
+          "end": 791
+        },
+        {
+          "source": "manual",
+          "start": 1142,
+          "end": 1142
+        },
+        {
+          "source": "manual",
+          "start": 1277,
+          "end": 1277
+        },
+        {
+          "source": "manual",
+          "start": 1911,
+          "end": 1911
+        },
+        {
+          "source": "manual",
+          "start": 3032,
+          "end": 3032
+        },
+        {
+          "source": "manual",
+          "start": 3485,
+          "end": 3485
+        },
+        {
+          "source": "manual",
+          "start": 3524,
+          "end": 3524
+        },
+        {
+          "source": "manual",
+          "start": 3745,
+          "end": 3745
+        },
+        {
+          "source": "manual",
+          "start": 4088,
+          "end": 4088
+        },
+        {
+          "source": "manual",
+          "start": 4170,
+          "end": 4170
+        },
+        {
+          "source": "manual",
+          "start": 4221,
+          "end": 4221
+        },
+        {
+          "source": "manual",
+          "start": 4263,
+          "end": 4263
+        },
+        {
+          "source": "manual",
+          "start": 4316,
+          "end": 4316
+        }
+      ]
+    },
+    {
+      "id": "fusion_nodes",
+      "title_vi": "Thư viện node Fusion",
+      "treatment": "reference_cards",
+      "sources": [
+        {
+          "source": "manual",
+          "start": 1912,
+          "end": 3031
+        }
+      ]
+    },
+    {
+      "id": "resolve_fx",
+      "title_vi": "Thư viện Resolve FX",
+      "treatment": "reference_cards",
+      "sources": [
+        {
+          "source": "manual",
+          "start": 3528,
+          "end": 3552
+        },
+        {
+          "source": "manual",
+          "start": 3569,
+          "end": 3744
+        }
+      ]
+    },
+    {
+      "id": "menus",
+      "title_vi": "Tra cứu menu",
+      "treatment": "reference_cards",
+      "sources": [
+        {
+          "source": "manual",
+          "start": 4336,
+          "end": 4351
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "title_vi": "Control panel, tape, film scanner, Resolve Live",
+      "treatment": "optional_topic",
+      "sources": [
+        {
+          "source": "manual",
+          "start": 129,
+          "end": 135
+        },
+        {
+          "source": "manual",
+          "start": 303,
+          "end": 310
+        },
+        {
+          "source": "manual",
+          "start": 541,
+          "end": 569
+        },
+        {
+          "source": "manual",
+          "start": 4151,
+          "end": 4158
+        }
+      ]
+    },
+    {
+      "id": "immersive_stereo",
+      "title_vi": "Stereoscopic, VR và Apple Immersive",
+      "treatment": "optional_topic",
+      "sources": [
+        {
+          "source": "manual",
+          "start": 311,
+          "end": 333
+        },
+        {
+          "source": "manual",
+          "start": 1899,
+          "end": 1910
+        },
+        {
+          "source": "manual",
+          "start": 4264,
+          "end": 4315
+        }
+      ]
+    },
+    {
+      "id": "fusion_setup",
+      "title_vi": "Fusion Preferences, network render, OFX, VFX Connect",
+      "treatment": "optional_topic",
+      "sources": [
+        {
+          "source": "manual",
+          "start": 1270,
+          "end": 1276
+        },
+        {
+          "source": "manual",
+          "start": 1357,
+          "end": 1378
+        },
+        {
+          "source": "manual",
+          "start": 1593,
+          "end": 1639
+        },
+        {
+          "source": "manual",
+          "start": 1814,
+          "end": 1818
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "title_vi": "Remote grading, AI assistants, plugin, TCP",
+      "treatment": "optional_topic",
+      "sources": [
+        {
+          "source": "manual",
+          "start": 4256,
+          "end": 4262
+        },
+        {
+          "source": "manual",
+          "start": 4317,
+          "end": 4326
+        },
+        {
+          "source": "manual",
+          "start": 4333,
+          "end": 4335
+        }
+      ]
+    }
+  ]
+}

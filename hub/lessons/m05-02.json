@@ -1,0 +1,612 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m05-02",
+  "module_id": "m05",
+  "title_vi": "Title, Text+ và Generator",
+  "title_en": "Titles, Generators, and Stills",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1175,
+      "end": 1197
+    }
+  ],
+  "summary": "Chữ, nền màu và ảnh tĩnh đều là clip bình thường trên Timeline: đặt lên, kéo dài, rồi chỉnh trong Inspector. Bài này giúp bạn chọn đúng loại title, giữ chữ nằm trong vùng an toàn cho mọi khung hình và lưu mẫu để dùng lại.",
+  "objectives": [
+    "Đặt một title lên cảnh và sửa chữ ngay trong Viewer",
+    "Chọn đúng giữa Text, Text+, MultiText và Fusion Titles",
+    "Kiểm tra chữ bằng Safe Area khi xuất nhiều tỉ lệ khung",
+    "Lưu title làm mẫu và dùng Generator, ảnh tĩnh"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Title là một clip",
+      "term_en": "Titles",
+      "explanation": "Kéo title từ Effects Library > Toolbox > Titles xuống track nằm trên cảnh nền. Mặc định nó dài 5 giây. Bạn cắt, dời, trim, thêm transition cho nó như mọi clip khác. Rê chuột trên thumbnail để xem thử chuyển động trước khi chọn.",
+      "example": "Tên người nói hiện trong 4 giây: kéo title lên V2, canh đầu với lúc họ bắt đầu nói, trim còn 4 giây, thêm dissolve ngắn hai đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1176,
+          "section": "Adding Titles"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Sửa ngay trong Viewer",
+      "term_en": "Timeline Viewer",
+      "explanation": "Chọn title, bấm một lần vào chữ trong Viewer để hiện khung, rồi kéo để dời, kéo góc để đổi cỡ, dùng tay xoay để xoay. Double-click vào chữ để gõ nội dung. Khi dời, chữ tự hít vào giữa khung; giữ Option để tắt hít, giữ Shift để chỉ đi ngang hoặc dọc. Với Text+, chọn Fusion Overlay trong menu overlay của Viewer thì mới thao tác được trực tiếp.",
+      "example": "Double-click vào chữ mẫu, gõ tên nhân vật, bấm ra ngoài rồi kéo xuống góc trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1182,
+          "section": "Editing Titles Within the Timeline Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 1176
+        },
+        {
+          "source": "manual",
+          "page": 1183
+        },
+        {
+          "source": "manual",
+          "page": 1188
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Chọn loại title nào",
+      "term_en": "Text, Text+, MultiText, Fusion Titles",
+      "explanation": "Text đơn giản, tô kiểu riêng cho từng chữ được. Lower 3rd có sẵn hai dòng ở góc dưới. Scroll chạy chữ từ dưới lên, clip càng ngắn chạy càng nhanh. Text+ mạnh về kiểu dáng và chuyển động, mặc định dùng một kiểu chung cho cả khối; muốn tô riêng một từ thì thêm modifier Character Level Styling. MultiText chứa nhiều lớp chữ trong một clip. Fusion Titles là mẫu có chuyển động sẵn, chỉ việc thay chữ.",
+      "example": "Danh sách ê-kíp cuối phim: Scroll. Tên người nói kiểu động: Fusion Titles. Trích dẫn có một từ nhấn màu: Text.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1178,
+          "section": "Types of Title Generators"
+        },
+        {
+          "source": "manual",
+          "page": 1186
+        },
+        {
+          "source": "manual",
+          "page": 1189
+        },
+        {
+          "source": "manual",
+          "page": 1190
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chỉnh chữ trong Inspector",
+      "term_en": "Rich Text, Stroke, Background",
+      "explanation": "Tab Title có font, màu, cỡ, Tracking là khoảng cách chữ, Line Spacing là khoảng cách dòng. Bên dưới là Drop Shadow, Stroke tạo viền và Background tạo khung nền bo góc. Tab Settings có Transform, Crop và Composite như mọi clip, dùng để làm chuyển động. Biểu tượng cạnh ô font mở Font Browser để xem và đánh dấu font hay dùng.",
+      "example": "Chữ trắng chìm vào trời sáng: bật Background màu đen, Opacity khoảng 60 phần trăm, tăng Corner Radius cho mềm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1183,
+          "section": "Title Generator Panels"
+        },
+        {
+          "source": "manual",
+          "page": 1184
+        },
+        {
+          "source": "manual",
+          "page": 1185
+        },
+        {
+          "source": "manual",
+          "page": 1179
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Giữ chữ trong vùng an toàn",
+      "term_en": "Safe Area",
+      "explanation": "Bật biểu tượng Safe Area trong Viewer và chọn khung cần kiểm tra. Title là vùng nên đặt chữ, Action là vùng nên đặt hành động chính. Nhóm Social Media vẽ khung 1:1, 4:5, 9:16 lên cảnh ngang để bạn thấy phần nào bị cắt nếu xuất dọc. Các đường này chỉ để xem, không có trong file xuất.",
+      "example": "Video 16:9 sẽ cắt thành 9:16 để đăng dọc. Bật khung 9:16 và thấy tên người nói ở góc trái nằm ngoài khung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1177,
+          "section": "Using Safe Area Overlays"
+        },
+        {
+          "source": "manual",
+          "page": 1178
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Text+ cho chữ có chuyển động",
+      "term_en": "Text+",
+      "explanation": "Text+ là công cụ chữ của Fusion đưa sang Edit Page. Các tab Text, Layout, Transform, Shading cho bạn chỉnh từng ký tự, từng từ, từng dòng, đặt chữ theo vòng tròn hoặc đường cong, và hiện dần chữ bằng Write On. Mọi thông số đều đặt keyframe được. Cần thêm nữa thì mở title đó ở Fusion Page.",
+      "example": "Tiêu đề hiện dần từng chữ: đặt keyframe cho End của Write On từ 0 lên 1 trong một giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1186,
+          "section": "The Text+ Title Generator"
+        },
+        {
+          "source": "manual",
+          "page": 1187
+        },
+        {
+          "source": "manual",
+          "page": 1188
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "MultiText: nhiều lớp chữ trong một clip",
+      "term_en": "MultiText",
+      "explanation": "MultiText có danh sách các lớp chữ, mỗi lớp một kiểu và một vị trí. Point là chữ tự do, Text Box tự xuống dòng khi chạm mép khung, Circle đặt chữ theo cung tròn. Bạn còn nhập được bảng CSV: mỗi cột thành một lớp chữ thẳng hàng.",
+      "example": "Bảng giá ba cột cho video bán hàng: lưu bảng tính thành CSV, nhập vào MultiText rồi chỉnh màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1189,
+          "section": "MultiText Titles"
+        },
+        {
+          "source": "manual",
+          "page": 1190
+        },
+        {
+          "source": "manual",
+          "page": 1191
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Lưu title làm mẫu",
+      "term_en": "Saving Titles in the Media Pool",
+      "explanation": "Kéo title đã chỉnh từ Timeline vào Media Pool, nó thành một clip lưu riêng, giữ cả keyframe. Mỗi lần cần, kéo bản này xuống và đổi chữ. Cách này giữ mọi tên người trong phim giống hệt nhau. Để mẫu trong Power Bin thì project khác cũng dùng được.",
+      "example": "Làm xong một lower third đúng màu thương hiệu, kéo vào Power Bin tên Mẫu chữ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1191,
+          "section": "Saving Titles in the Media Pool for Future Use"
+        },
+        {
+          "source": "manual",
+          "page": 1192
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Generator: nền và tín hiệu thử",
+      "term_en": "Generators",
+      "explanation": "Generator là clip do Resolve tạo ra, không cần file. Solid Color là nền một màu, Four Color Gradient là nền chuyển màu, các loại Color Bar dùng để kiểm tra thiết bị. Bạn dùng chúng làm nền cho title hoặc làm mảng màu phủ lên cảnh.",
+      "example": "Màn hình mở đầu: Solid Color xanh đậm ở V1, Text+ ở V2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1192,
+          "section": "Using Generators"
+        },
+        {
+          "source": "manual",
+          "page": 1194
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Ảnh tĩnh và file Photoshop",
+      "term_en": "Stills",
+      "explanation": "Ảnh import vào có độ dài mặc định 10 giây và kéo dài thoải mái. Logo nền trong suốt nên dùng PNG, TIFF, EXR hoặc TGA; JPG không giữ được phần trong suốt. Sửa ảnh trong phần mềm khác rồi lưu, Viewer tự cập nhật. File PSD hiện thành một clip; right-click và chọn Split PSD Layers in Place để tách mỗi layer thành một track.",
+      "example": "Khách gửi logo JPG nền trắng. Bạn xin lại bản PNG để đặt lên cảnh mà không có ô trắng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1194,
+          "section": "Using Stills"
+        },
+        {
+          "source": "manual",
+          "page": 1195
+        },
+        {
+          "source": "manual",
+          "page": 1196
+        },
+        {
+          "source": "manual",
+          "page": 1197
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đặt title đầu tiên",
+      "action": "Kéo Text từ Toolbox > Titles lên track trống phía trên một cảnh. Đưa playhead vào giữa title.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1176
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Gõ và dời chữ trong Viewer",
+      "action": "Double-click vào chữ, gõ một câu có dấu tiếng Việt. Bấm ra ngoài, bấm vào chữ một lần rồi kéo xuống góc dưới bên trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1182
+        },
+        {
+          "source": "manual",
+          "page": 1183
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Làm chữ dễ đọc",
+      "action": "Trong Inspector, tab Title, đổi font và cỡ, rồi bật Background và giảm Opacity.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1184
+        },
+        {
+          "source": "manual",
+          "page": 1185
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm tra bằng Safe Area",
+      "action": "Bật Safe Area trong Viewer, chọn Title, sau đó chọn 9:16 và xem chữ có còn nằm trong khung không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1177
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử một Fusion Title",
+      "action": "Kéo một Fusion Title có chuyển động xuống, đổi chữ trong Inspector và phát lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1189
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Lưu làm mẫu",
+      "action": "Kéo title vừa làm vào một bin trong Media Pool, đặt tên, rồi kéo ngược xuống chỗ khác và đổi chữ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1191
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Kiểm tra font bằng câu có đủ dấu, ví dụ Đặng Thị Ngọc Quyết Thắng. Nhiều font đẹp thiếu chữ tiếng Việt và sẽ hiện lẫn một font khác.",
+      "basis": "practice"
+    },
+    {
+      "text": "Muốn đổi độ dài mặc định của title và generator, vào mục Editing trong User Preferences.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1176
+        }
+      ]
+    },
+    {
+      "text": "Kiểm lỗi chính tả gạch đỏ mọi chữ tiếng Việt. Ẩn trong Viewer bằng View > Show Spelling Errors on Viewer, hoặc tắt hẳn ở User Preferences, mục Language and Spelling.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1182
+        }
+      ]
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Đặt title xuống và cảnh nền biến mất.",
+      "why": "Title nằm cùng track nên đè lên cảnh nền.",
+      "fix": "Undo và đặt title lên track phía trên cảnh.",
+      "basis": "practice"
+    },
+    {
+      "mistake": "Máy khác mở project và chữ sai font.",
+      "why": "Máy đó chưa cài font bạn dùng. Với Text+, Resolve hiện cảnh báo trên Viewer.",
+      "fix": "Cài font đó, hoặc gửi kèm file font nếu giấy phép cho phép.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1188
+        }
+      ]
+    },
+    {
+      "mistake": "Logo hiện kèm ô trắng.",
+      "why": "File JPG không có phần trong suốt.",
+      "fix": "Dùng PNG, TIFF, TGA hoặc EXR có alpha.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1194
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "svg_diagram",
+      "title": "Chọn loại title theo việc cần làm",
+      "brief": "Bốn cột: Text cho dòng chữ tĩnh, Text+ cho chữ có chuyển động tự làm, MultiText cho nhiều khối chữ, Fusion Titles cho mẫu động có sẵn. Mỗi cột có hai ví dụ dùng và một giới hạn.",
+      "alt": "So sánh Text, Text+, MultiText và Fusion Titles.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1178
+        },
+        {
+          "source": "manual",
+          "page": 1186
+        },
+        {
+          "source": "manual",
+          "page": 1189
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Chữ có còn nằm trong khung không",
+      "brief": "Khung hình 16:9 có người ở giữa. Chọn khung xuất 16:9, 4:5, 1:1 hoặc 9:16 và chọn chỗ đặt chữ: góc trái dưới hoặc giữa dưới. Phần ngoài khung mờ đi, vùng Title an toàn là đường nét đứt; dòng kết quả báo chữ nằm trọn, sát mép hay bị cắt.",
+      "alt": "Mô phỏng vị trí chữ khi cắt cảnh ngang sang các tỉ lệ khác.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1177
+        },
+        {
+          "source": "manual",
+          "page": 1178
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Chèn emoji vào Text+ hoặc MultiText",
+      "mac": "Control-Command-Space",
+      "windows": "Windows-dấu chấm",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1182
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Làm bộ chữ cho một video phỏng vấn: tiêu đề mở đầu trên nền Solid Color, tên hai người nói cùng một mẫu, và phần ghi công chạy cuối bằng Scroll. Mọi chữ phải còn nguyên nếu cắt video sang 4:5.",
+    "hint": "Làm xong tên người thứ nhất thì kéo vào Media Pool, dùng bản đó cho người thứ hai.",
+    "self_check": [
+      "Tên hai người có cùng font, cỡ và vị trí",
+      "Bật khung 4:5 và không chữ nào bị cắt",
+      "Mọi dấu tiếng Việt hiện đúng font"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Một câu trích dẫn cần một từ màu vàng, các từ còn lại màu trắng. Loại nào đơn giản nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scroll"
+        },
+        {
+          "id": "b",
+          "text": "Solid Color"
+        },
+        {
+          "id": "c",
+          "text": "Text+"
+        },
+        {
+          "id": "d",
+          "text": "Text"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Text cho phép chọn riêng một phần chữ và đổi kiểu ngay. Text+ cũng làm được nhưng phải thêm modifier.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1178
+        },
+        {
+          "source": "manual",
+          "page": 1184
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Phần chữ Scroll chạy quá nhanh. Làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kéo dài clip Scroll trên Timeline"
+        },
+        {
+          "id": "b",
+          "text": "Giảm cỡ chữ"
+        },
+        {
+          "id": "c",
+          "text": "Tăng Tracking"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Tốc độ chạy phụ thuộc vào độ dài của clip Scroll.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1178
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Đường Safe Area có xuất hiện trong file xuất không?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có, luôn luôn"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ khi xuất H.264"
+        },
+        {
+          "id": "c",
+          "text": "Không, chỉ để canh trong Viewer"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Safe Area là lớp phủ hướng dẫn trên Viewer.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1177
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Mười người nói cần cùng một kiểu bảng tên. Cách làm chắc nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chỉnh từng cái cho giống"
+        },
+        {
+          "id": "b",
+          "text": "Lưu một title mẫu vào Media Pool rồi đổi chữ"
+        },
+        {
+          "id": "c",
+          "text": "Dùng mười Fusion Title khác nhau"
+        },
+        {
+          "id": "d",
+          "text": "Xuất ảnh từ Photoshop"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Title trong Media Pool giữ nguyên kiểu và keyframe, chỉ cần thay nội dung.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1191
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-04",
+    "m05-01",
+    "m05-03",
+    "m05-05",
+    "m05-06"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "c5,s4",
+    "H03": "skip: Tùy chỉnh phần trăm vùng an toàn, ít cần khi mới học",
+    "H04": "skip: Tùy chỉnh phần trăm vùng an toàn, ít cần khi mới học",
+    "H05": "c3",
+    "H06": "c4",
+    "H07": "skip: Tùy chọn xem trước font, mặc định đã bật",
+    "H08": "skip: Đã đưa vào pro_tips",
+    "H09": "skip: Đã đưa vào bảng phím tắt",
+    "H10": "c2,s2",
+    "H11": "c2,s2",
+    "H12": "c4,s3",
+    "H13": "c4,s3",
+    "H14": "c4,s3",
+    "H15": "c6",
+    "H16": "c2",
+    "H17": "c3,s5",
+    "H18": "c7",
+    "H19": "c8,s6",
+    "H20": "c9",
+    "H21": "skip: Color bar HDR để cân chỉnh thiết bị, thuộc bài m07-12",
+    "H22": "c9",
+    "H23": "c10",
+    "H24": "c10",
+    "H25": "c10"
+  },
+  "review_status": "draft"
+}

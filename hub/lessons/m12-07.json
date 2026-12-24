@@ -1,0 +1,572 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m12-07",
+  "module_id": "m12",
+  "title_vi": "Project Library và Project Server",
+  "title_en": "Project Libraries and Servers",
+  "level": "nang_cao",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4222,
+      "end": 4241
+    }
+  ],
+  "summary": "Project của bạn không nằm trong một file mà nằm trong một thư viện. Bài này giải thích ba loại thư viện, cách sao lưu để không mất phim, và khi nào nên dựng Project Server cho một nhóm nhỏ trong cùng văn phòng.",
+  "objectives": [
+    "Biết project đang nằm ở đâu",
+    "Sao lưu và khôi phục cả thư viện",
+    "Nâng cấp phiên bản mà không mất đường về",
+    "Dựng Project Server cho một nhóm"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Thư viện chứa gì?",
+      "term_en": "Project Library",
+      "explanation": "Một Project Library chứa nhiều project, mỗi project gồm timeline, màu, metadata, mix. Nó không chứa footage. Vì vậy thư viện nhẹ và phải sao lưu riêng, còn footage sao lưu theo cách khác.",
+      "analogy": "Thư viện là sổ công thức, footage là kho nguyên liệu. Mất sổ thì kho còn đó cũng không nấu lại được.",
+      "example": "Phim 2 TB footage, thư viện chỉ vài chục MB. Mất thư viện là mất toàn bộ công dựng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4224,
+          "section": "What is a Project Library?"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ba loại: Local, Network, Cloud",
+      "term_en": "Local, network, cloud libraries",
+      "explanation": "Local nằm trên máy bạn, dành cho một người. Network nằm trên một máy chủ trong văn phòng, dành cho nhóm cùng mạng. Cloud nằm trên máy chủ của Blackmagic, dành cho nhóm ở xa nhau. Mỗi lúc chỉ mở được một thư viện.",
+      "example": "Làm một mình: Local. Ba người một phòng: Network. Hà Nội và Sài Gòn: Cloud.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4224,
+          "section": "Using Project Libraries"
+        },
+        {
+          "source": "manual",
+          "page": 4225
+        },
+        {
+          "source": "manual",
+          "page": 4228
+        },
+        {
+          "source": "manual",
+          "page": 4241
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Chia thư viện theo khách",
+      "term_en": "Organizing libraries",
+      "explanation": "Mỗi khách lớn hoặc mỗi loạt phim một thư viện. Mở nhanh hơn, khó lẫn, và xong việc thì sao lưu rồi cất cả thư viện đi. Đừng dồn 200 project vào thư viện mặc định.",
+      "example": "Thư viện ACME_2026, KENH_YOUTUBE, CA_NHAN.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4224,
+          "section": "Using Project Libraries"
+        },
+        {
+          "source": "manual",
+          "page": 4225
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Sao lưu thư viện",
+      "term_en": "Back Up, Restore",
+      "explanation": "Mở thanh Project Libraries, bấm chữ i cạnh tên thư viện, chọn Back Up. File sao lưu chứa mọi project trong đó. Khôi phục bằng nút Restore, nó tạo thư viện mới nên không đè lên bản đang có. Cất file ở một ổ khác.",
+      "example": "Mỗi thứ Sáu, sao lưu và chép lên Google Drive.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4227,
+          "section": "Backing up a Local Project Library"
+        },
+        {
+          "source": "manual",
+          "page": 4231
+        },
+        {
+          "source": "manual",
+          "page": 4232
+        },
+        {
+          "source": "manual",
+          "page": 4236
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Nâng cấp là đường một chiều",
+      "term_en": "Upgrade Project Library",
+      "explanation": "Bản Resolve mới có thể đòi nâng cấp thư viện. Nâng xong thì bản cũ không mở được nữa. Luôn sao lưu trước. Đang làm phim gấp thì đừng nâng cấp giữa chừng.",
+      "example": "Sao lưu ở bản 20, nâng lên 21, có lỗi thì cài lại 20 và Restore.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4228,
+          "section": "Upgrading a Local Project Library"
+        },
+        {
+          "source": "manual",
+          "page": 4236
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Project Server",
+      "term_en": "DaVinci Resolve Project Server",
+      "explanation": "Đó là ứng dụng riêng, cài trên một máy luôn bật trong văn phòng. Máy này không cần card đồ họa mạnh. Tạo thư viện, bật chia sẻ, xuất Access Key rồi gửi cho mọi người. Họ kéo file key thả vào Project Manager là xong.",
+      "example": "Một máy mini PC cũ, cắm dây mạng Gigabit, chạy cả ngày.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4233,
+          "section": "Using the DaVinci Resolve Project Server Application"
+        },
+        {
+          "source": "manual",
+          "page": 4240
+        },
+        {
+          "source": "manual",
+          "page": 4229
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Mở cùng một project",
+      "term_en": "Read-only, collaboration",
+      "explanation": "Người thứ hai mở project đang có người dùng thì chỉ được xem, muốn sửa phải Save As. Muốn cả hai cùng sửa thì bật Multiple User Collaboration. Mọi máy phải thấy cùng footage, qua NAS hoặc bản chép giống nhau.",
+      "example": "Trợ lý gắn từ khóa trong khi người dựng đang cắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4229,
+          "section": "Multiple Users Sharing Projects"
+        },
+        {
+          "source": "manual",
+          "page": 4224
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chia quyền cho thành viên",
+      "term_en": "Members, access keys",
+      "explanation": "Mặc định ai cũng vào bằng một tài khoản chung công khai trong sách hướng dẫn, nên hãy tạo thành viên riêng cho từng người và chỉ thêm họ vào thư viện cần thiết. Vai trò có Administrator và Collaborator.",
+      "example": "Nhóm quảng cáo không nhìn thấy thư viện phim truyện.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4237,
+          "section": "Member Management in the DaVinci Resolve Project Server"
+        },
+        {
+          "source": "manual",
+          "page": 4238
+        },
+        {
+          "source": "manual",
+          "page": 4239
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xem thư viện",
+      "action": "Mở Project Manager, bấm nút ở góc trên trái để hiện thanh Project Libraries.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4225
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Sao lưu ngay",
+      "action": "Bấm chữ i cạnh thư viện đang dùng > Back Up, chọn một ổ khác.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4227
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo thư viện mới",
+      "action": "Bấm Add Project Library > Create, đặt tên theo khách và chọn chỗ lưu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4225
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thử khôi phục",
+      "action": "Bấm Restore, chọn file vừa sao lưu, đặt tên THU_KHOI_PHUC. Mở một project xem có chạy không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4227
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Dựng server",
+      "action": "Nếu có nhóm: cài Project Server trên một máy, chọn đúng Network Interface, tạo thư viện, bật chia sẻ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4233
+        },
+        {
+          "source": "manual",
+          "page": 4240
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Gửi key",
+      "action": "Xuất Access Key, chép sang máy khác, kéo thả vào Project Manager.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4229
+        },
+        {
+          "source": "manual",
+          "page": 4240
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Thư viện chậm dần thì bấm Optimize. Nó cũng chữa được vài lỗi không mở được project.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4232
+        },
+        {
+          "source": "manual",
+          "page": 4237
+        }
+      ]
+    },
+    {
+      "text": "Disconnect chỉ bỏ thư viện khỏi danh sách, dữ liệu vẫn còn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4226
+        }
+      ]
+    },
+    {
+      "text": "Bản sao lưu chưa từng mở thử thì chưa phải là bản sao lưu. Thử khôi phục ít nhất một lần.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Mở Resolve thấy trống trơn, mất hết project.",
+      "why": "Đang ở thư viện khác, thường gặp sau khi cài lại.",
+      "fix": "Mở thanh Project Libraries, Connect lại thư mục cũ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4226
+        }
+      ]
+    },
+    {
+      "mistake": "Máy khác không kết nối được server.",
+      "why": "Chọn sai Network Interface khi tạo key, hoặc máy chủ đổi mạng.",
+      "fix": "Chọn đúng IP, tắt rồi bật lại chia sẻ, xuất key mới.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4240
+        },
+        {
+          "source": "manual",
+          "page": 4241
+        }
+      ]
+    },
+    {
+      "mistake": "Nâng cấp xong, đồng nghiệp không mở được.",
+      "why": "Họ còn dùng bản Resolve cũ.",
+      "fix": "Cả nhóm nâng cấp cùng lúc, giữ bản sao lưu trước nâng cấp.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4228
+        },
+        {
+          "source": "manual",
+          "page": 4236
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Nhóm của bạn nên dùng loại nào?",
+      "brief": "Chọn số người, ở đâu, có làm cùng lúc không. Sơ đồ hiện máy, thư viện, footage nằm đâu và loại nên dùng, kèm thứ cần chuẩn bị.",
+      "alt": "Chọn loại Project Library.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4224
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Hôm nay hỏng ổ cứng",
+      "brief": "Dòng thời gian 30 ngày. Chọn nhịp sao lưu: không, hằng tuần, hằng ngày. Kéo ngày xảy ra sự cố và chọn loại sự cố. Hiện mất bao nhiêu ngày công.",
+      "alt": "Thấy giá trị của nhịp sao lưu và sao lưu trước nâng cấp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4227
+        },
+        {
+          "source": "manual",
+          "page": 4228
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Sao lưu thư viện đang dùng, khôi phục nó dưới tên khác, mở một project để kiểm. Sau đó đặt lịch nhắc sao lưu mỗi tuần.",
+    "hint": "Lưu file sao lưu lên một ổ khác hoặc đám mây.",
+    "self_check": [
+      "Biết thư viện nằm ở thư mục nào",
+      "Bản khôi phục mở được project",
+      "File sao lưu có ngày trong tên"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Project Library không chứa gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Timeline"
+        },
+        {
+          "id": "b",
+          "text": "Footage"
+        },
+        {
+          "id": "c",
+          "text": "Màu"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Nó chỉ chứa cách dùng footage.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4224
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Nhóm bốn người cùng văn phòng nên dùng loại nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Local"
+        },
+        {
+          "id": "b",
+          "text": "Cloud"
+        },
+        {
+          "id": "c",
+          "text": "USB"
+        },
+        {
+          "id": "d",
+          "text": "Network"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Một máy trong mạng chạy Project Server.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4224
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Trước khi nâng cấp thư viện phải làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sao lưu"
+        },
+        {
+          "id": "b",
+          "text": "Xóa project cũ"
+        },
+        {
+          "id": "c",
+          "text": "Tắt mạng"
+        },
+        {
+          "id": "d",
+          "text": "Đổi tên"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Bản cũ không mở được thư viện đã nâng.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4228
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Restore một thư viện sẽ thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đè lên bản đang có"
+        },
+        {
+          "id": "b",
+          "text": "Xóa footage"
+        },
+        {
+          "id": "c",
+          "text": "Tạo thư viện mới"
+        },
+        {
+          "id": "d",
+          "text": "Tự nâng cấp"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Bạn đặt tên và chỗ lưu cho bản khôi phục.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4227
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m01-04",
+    "m12-08",
+    "m01-05",
+    "m11-03"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,c3",
+    "H03": "c2",
+    "H04": "c3,s3",
+    "H05": "skip: Nối lại thư viện cũ, có ở common_pitfalls",
+    "H06": "skip: Đã đưa vào pro_tips",
+    "H07": "skip: Nhân đôi thư viện, tương tự sao lưu",
+    "H08": "c4,s2",
+    "H09": "c4,s4",
+    "H10": "c5",
+    "H11": "c2",
+    "H12": "c7",
+    "H13": "c7",
+    "H14": "c6,s6",
+    "H15": "skip: Tạo và nối thư viện mạng, giống thư viện Local",
+    "H16": "skip: Tạo và nối thư viện mạng, giống thư viện Local",
+    "H17": "skip: Tạo và nối thư viện mạng, giống thư viện Local",
+    "H18": "c4",
+    "H19": "c4",
+    "H20": "c4",
+    "H21": "skip: Đã đưa vào pro_tips",
+    "H22": "c6",
+    "H23": "c6",
+    "H24": "c6,s5",
+    "H25": "skip: Giao diện Project Server, tự thấy khi dùng",
+    "H26": "skip: Giao diện Project Server, tự thấy khi dùng",
+    "H27": "c4",
+    "H28": "c5",
+    "H29": "skip: Xem và tối ưu thư viện, đã nhắc ở pro_tips",
+    "H30": "skip: Xem và tối ưu thư viện, đã nhắc ở pro_tips",
+    "H31": "c8",
+    "H32": "c6,s5,s6",
+    "H33": "c2"
+  },
+  "review_status": "draft"
+}

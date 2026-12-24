@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-09",
+  "module_id": "m07",
+  "title_vi": "Keyframe trong Color Page",
+  "title_en": "Keyframing in the Color Page",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3452,
+      "end": 3465
+    }
+  ],
+  "summary": "Ánh sáng trong cảnh đổi thì grade cũng phải đổi theo. Bài này dạy hai loại keyframe của Color Page, cách chỉ keyframe đúng thứ cần, và vì sao đứng giữa hai keyframe mà chỉnh thì kết quả hay làm người mới bối rối.",
+  "objectives": [
+    "Phân biệt keyframe Dynamic và Static",
+    "Keyframe riêng một nhóm thông số",
+    "Biết keyframe nào đổi khi bạn chỉnh",
+    "Làm chuyển động mềm và dọn keyframe thừa"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Dynamic hình thoi, Static hình tròn",
+      "term_en": "Dynamic, Static keyframe",
+      "explanation": "Dynamic chuyển dần từ giá trị này sang giá trị kia, dùng khi sáng thay đổi từ từ. Static đổi ngay trong một frame, dùng khi một clip chứa nhiều shot dính liền, hay khi làm tia chớp. Right-click keyframe để đổi loại này sang loại kia.",
+      "analogy": "Dynamic là chiết áp xoay, Static là công tắc.",
+      "example": "Mây che nắng trong 2 giây: hai keyframe Dynamic. File tư liệu gồm 6 shot liền: 5 keyframe Static.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3456,
+          "section": "Dynamic Keyframes (Dynamics)"
+        },
+        {
+          "source": "manual",
+          "page": 3453
+        },
+        {
+          "source": "manual",
+          "page": 3454
+        },
+        {
+          "source": "manual",
+          "page": 3457
+        },
+        {
+          "source": "manual",
+          "page": 3458
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Chọn phạm vi: All, Color hay Sizing",
+      "term_en": "Keyframe Timeline mode",
+      "explanation": "Menu ở góc Keyframe Editor quyết định lệnh Add Keyframe đặt vào đâu. All đặt vào mọi node và cả Sizing. Color chỉ đặt vào node đang chọn. Sizing chỉ đặt vào khung hình. Để All rất tiện nhưng sinh nhiều keyframe thừa, sau này chỉnh node khác sẽ vướng. Menu này còn quyết định chép gì khi chép grade.",
+      "example": "Chỉ cần đổi sáng ở node 2: chọn Color trước khi đặt keyframe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3455,
+          "section": "All/Color/Sizing"
+        },
+        {
+          "source": "manual",
+          "page": 3456
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Chỉ keyframe đúng nhóm thông số",
+      "term_en": "Keyframe tracks",
+      "explanation": "Bấm mũi tên cạnh số node để mở các track con: Color Corrector, Qualifier, Circ Win và các loại khác. Đặt keyframe ở track Color Corrector thì màu chuyển động mà cửa sổ vẫn chỉnh tự do. Nút Auto Keyframe hình thoi ở mỗi track tự đặt keyframe khi bạn chỉnh.",
+      "example": "Pan qua cửa sổ sổ sáng: keyframe Color Corrector, còn Circ Win để Tracker lo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3458,
+          "section": "Using Specific Keyframing Tracks"
+        },
+        {
+          "source": "manual",
+          "page": 3454
+        },
+        {
+          "source": "manual",
+          "page": 3459
+        },
+        {
+          "source": "manual",
+          "page": 3460
+        },
+        {
+          "source": "manual",
+          "page": 3461
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chỉnh ở giữa thì keyframe nào đổi?",
+      "term_en": "Changing keyframe values",
+      "explanation": "Khác nhiều phần mềm, Resolve không tạo keyframe mới khi bạn chỉnh ở giữa, trừ khi bật Auto Keyframe. Nó sửa keyframe bên trái playhead. Đứng trước keyframe đầu thì sửa keyframe đầu. Muốn chắc, nhảy tới đúng keyframe bằng phím ngoặc vuông rồi mới chỉnh.",
+      "example": "Đứng giữa hai điểm kéo Gain lên: điểm trái sáng lên, điểm phải không đổi, chỗ đang đứng chỉ sáng thêm một nửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3462,
+          "section": "Changing Keyframe Values"
+        },
+        {
+          "source": "manual",
+          "page": 3461
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Bánh xe không quay theo",
+      "term_en": "UI does not animate",
+      "explanation": "Khi phát, hình đổi dần nhưng bánh xe và curve trên giao diện đứng yên, rồi nhảy sang giá trị mới khi tới keyframe kế. Đó không phải lỗi. Tin vào hình và scope, đừng tin vị trí của nút.",
+      "example": "Giữa hai keyframe Saturation 50 và 0, thanh vẫn ghi 50 trong khi hình đã nhạt một nửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3456,
+          "section": "Dynamic Keyframes (Dynamics)"
+        },
+        {
+          "source": "manual",
+          "page": 3464
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Làm chuyển động mềm",
+      "term_en": "Change Dynamic Attributes",
+      "explanation": "Mặc định chuyển đều từ đầu tới cuối, nên thấy rõ lúc bắt đầu và lúc dừng. Right-click keyframe > Change Dynamic Attributes, chỉnh Start và End để vào ra êm hơn. Với thay đổi sáng tự nhiên, bản mềm gần như không ai nhận ra.",
+      "example": "Đèn phòng tắt dần: hai đầu mềm trông như thật, tuyến tính trông như kéo nút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3462,
+          "section": "Changing Dynamic Attributes"
+        },
+        {
+          "source": "manual",
+          "page": 3463
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Để keyframe ở node riêng",
+      "term_en": "Separate node",
+      "explanation": "Cân bằng ở node 1, look ở node 2, còn node chạy keyframe để riêng. Rối thì xóa node đó là xong, phần còn lại không sao. Node có keyframe hiện dấu nhỏ trong Node Editor. Có thể tạo keyframe Static ở mọi điểm cắt của Timeline bằng Add EDL Marks on Tracks khi chỉnh ở chế độ Timeline.",
+      "example": "Node tên BU SANG chứa đúng hai keyframe Gain.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3458,
+          "section": "Mixing and Converting Dynamic and Static Keyframes"
+        },
+        {
+          "source": "manual",
+          "page": 3465
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chép grade có keyframe",
+      "term_en": "Copying keyframes, stills",
+      "explanation": "Áp grade có keyframe sang clip khác thì keyframe bám theo timecode gốc, nên clip khác timecode có thể không thấy gì chuyển động. Lưu still mặc định không giữ keyframe, chỉ giữ giá trị của keyframe bên trái. Muốn giữ thì right-click Gallery > Apply Grades Using và chọn kiểu Keyframes Aligning.",
+      "example": "Cùng một take cắt làm ba: chép grade sang, keyframe rơi đúng chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3464,
+          "section": "Copying Keyframes"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo node riêng",
+      "action": "Thêm serial node cuối, đặt tên. Đổi Keyframe mode sang Color.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3455
+        },
+        {
+          "source": "manual",
+          "page": 3458
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Keyframe đầu",
+      "action": "Đưa playhead tới frame trước khi sáng đổi. Mở track Color Corrector, right-click > Add Dynamic Keyframe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3459
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Keyframe cuối",
+      "action": "Đưa playhead tới frame sáng đã đổi xong, thêm keyframe, rồi chỉnh Gain cho khớp với lúc đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3456
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm giữa đường",
+      "action": "Phát lại, nhìn Waveform có giữ ngang không. Lệch ở giữa thì thêm một keyframe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3456
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Làm mềm",
+      "action": "Right-click từng keyframe, Change Dynamic Attributes, tăng Start và End.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3462
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Dọn",
+      "action": "Tắt Auto Keyframe. Xóa keyframe thừa bằng Option-].",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3456
+        },
+        {
+          "source": "manual",
+          "page": 3463
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Vẽ khung quanh nhiều keyframe rồi kéo để dời cả nhóm. Kéo ở track trên cùng của node thì mọi keyframe cùng frame đi theo.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3462
+        }
+      ]
+    },
+    {
+      "text": "Static đứng trước Dynamic thì không có chuyển dần. Muốn chuyển dần, điểm đầu phải là Dynamic.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3457
+        }
+      ]
+    },
+    {
+      "text": "Trước khi đặt keyframe, thử Color Stabilizer hoặc Deflicker nếu sáng nhấp nháy đều. Keyframe hợp với thay đổi chậm và ít lần.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Chỉnh ở cuối clip mà đầu clip đổi theo.",
+      "why": "Chưa có keyframe thứ hai, hoặc playhead nằm bên trái điểm đó.",
+      "fix": "Thêm keyframe tại chỗ cần đổi rồi mới chỉnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3462
+        }
+      ]
+    },
+    {
+      "mistake": "Keyframe mọc khắp nơi.",
+      "why": "Quên tắt Auto Keyframe, hoặc mode đang là All.",
+      "fix": "Tắt Auto Keyframe, đổi sang Color, xóa điểm thừa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3455
+        },
+        {
+          "source": "manual",
+          "page": 3456
+        }
+      ]
+    },
+    {
+      "mistake": "Lưu still xong áp lại không còn chuyển động.",
+      "why": "Still mặc định không giữ keyframe.",
+      "fix": "Đổi Apply Grades Using sang kiểu Keyframes Aligning trước khi lưu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3464
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Mây che nắng: giữ cho sáng đều",
+      "brief": "Cảnh có ánh sáng tụt ở giữa clip. Thanh kéo thời gian. Ba nút: không keyframe, hai Static, hai Dynamic. Đồ thị độ sáng gốc, độ bù và kết quả.",
+      "alt": "So sánh Static và Dynamic khi bù sáng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3456
+        },
+        {
+          "source": "manual",
+          "page": 3457
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Chỉnh ở đây thì điểm nào đổi?",
+      "brief": "Track có hai keyframe và playhead kéo được. Nút tăng sáng. Nút bật Auto Keyframe. Khi bấm, keyframe bị đổi sáng lên và đường cong đổi theo, kèm lời giải thích.",
+      "alt": "Cho thấy keyframe nào bị sửa theo vị trí playhead.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3461
+        },
+        {
+          "source": "manual",
+          "page": 3462
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Add Dynamic Keyframe",
+      "mac": "Command-[",
+      "windows": "Ctrl-[",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3456
+        }
+      ]
+    },
+    {
+      "action": "Add Static Keyframe",
+      "mac": "Command-]",
+      "windows": "Ctrl-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3457
+        }
+      ]
+    },
+    {
+      "action": "Delete Keyframe",
+      "mac": "Option-]",
+      "windows": "Alt-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3463
+        }
+      ]
+    },
+    {
+      "action": "Keyframe kế / trước",
+      "mac": "] / [",
+      "windows": "] / [",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3462
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tìm một clip có sáng thay đổi, ví dụ máy quay tự chỉnh sáng khi lia. Bù sáng để người xem không nhận ra, dùng nhiều nhất ba keyframe.",
+    "hint": "Nhìn một vật cố định như bức tường trên Waveform, giữ nó nằm ngang.",
+    "self_check": [
+      "Waveform của bức tường gần như phẳng",
+      "Keyframe chỉ nằm ở một node",
+      "Auto Keyframe đã tắt"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Sáu shot dính liền trong một clip cần chỉnh khác nhau. Dùng loại nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dynamic"
+        },
+        {
+          "id": "b",
+          "text": "Static"
+        },
+        {
+          "id": "c",
+          "text": "Không dùng được keyframe"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Static đổi ngay tại điểm cắt, không chuyển dần.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3453
+        },
+        {
+          "source": "manual",
+          "page": 3457
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Auto Keyframe tắt, playhead ở giữa hai Dynamic, bạn kéo Gain. Điều gì xảy ra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tạo keyframe mới"
+        },
+        {
+          "id": "b",
+          "text": "Cả hai điểm đổi"
+        },
+        {
+          "id": "c",
+          "text": "Điểm bên phải đổi"
+        },
+        {
+          "id": "d",
+          "text": "Điểm bên trái đổi"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Resolve sửa điểm bên trái playhead.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3462
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Chỉ muốn node 2 có keyframe, đặt mode nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Color"
+        },
+        {
+          "id": "b",
+          "text": "All"
+        },
+        {
+          "id": "c",
+          "text": "Sizing"
+        },
+        {
+          "id": "d",
+          "text": "EXT MATTE"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Color chỉ đặt vào node đang chọn.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3455
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Khi phát, bánh xe màu đứng yên dù hình đổi dần. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lỗi phần mềm"
+        },
+        {
+          "id": "b",
+          "text": "Keyframe hỏng"
+        },
+        {
+          "id": "c",
+          "text": "Giao diện chỉ cập nhật khi tới keyframe"
+        },
+        {
+          "id": "d",
+          "text": "Phải bật Live"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Giá trị thật vẫn chạy, chỉ nút không quay theo.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3456
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-04",
+    "m06-08",
+    "m05-05",
+    "m07-08",
+    "m07-10"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,c3",
+    "H03": "c2,s1",
+    "H04": "c1",
+    "H05": "c1,c5,s3",
+    "H06": "c1",
+    "H07": "c1,c7",
+    "H08": "c7",
+    "H09": "c3,s2",
+    "H10": "c3",
+    "H11": "c3",
+    "H12": "skip: Các track khung hình và 3D, tên tự giải thích",
+    "H13": "skip: Track riêng của EXT MATTE",
+    "H14": "c3,c4",
+    "H15": "c4",
+    "H16": "c4",
+    "H17": "skip: Đã đưa vào pro_tips",
+    "H18": "c4",
+    "H19": "c6,s5",
+    "H20": "s6",
+    "H21": "c8",
+    "H22": "c8",
+    "H23": "c7"
+  },
+  "review_status": "draft"
+}

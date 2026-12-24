@@ -1,0 +1,551 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m11-05",
+  "module_id": "m11",
+  "title_vi": "DCP và IMF",
+  "title_en": "Delivering DCP and IMF",
+  "level": "nang_cao",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4136,
+      "end": 4150
+    }
+  ],
+  "summary": "DCP là định dạng để chiếu ở rạp. IMF là bản master giao cho đài và nền tảng phát hành. Cả hai không phải một file mà là một thư mục nhiều file. Bài này giúp bạn xuất đúng, đặt tên đúng, và biết lúc nào cần mã hóa.",
+  "objectives": [
+    "Phân biệt DCP và IMF",
+    "Chọn khung Flat hay Scope, SMPTE hay Interop",
+    "Đặt tên DCP theo chuẩn",
+    "Sửa một đoạn mà không phải xuất lại cả phim"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "DCP cho rạp, IMF cho nhà phát hành",
+      "term_en": "DCP, IMF",
+      "explanation": "DCP là gói để máy chiếu rạp đọc. IMF là gói master cho đài và nền tảng như Netflix, trong đó có nhiều bản tiếng, nhiều phụ đề, nhiều phiên bản dùng chung một phần hình. Cả hai dùng JPEG 2000, mỗi frame là một ảnh riêng. Xuất cần bản Studio.",
+      "analogy": "DCP là cuộn phim giao cho rạp. IMF là hộp linh kiện để lắp ra nhiều bản phim.",
+      "example": "Liên hoan phim xin DCP. Nền tảng chiếu trực tuyến xin IMF.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4137,
+          "section": "Native IMF Encoding and Decoding (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 4139
+        },
+        {
+          "source": "manual",
+          "page": 4136
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Nó là một thư mục",
+      "term_en": "Asset Map, CPL, packing list",
+      "explanation": "Mở gói ra có file hình, file tiếng, danh sách phát (Composition Playlist), bản đồ file (Asset Map) và danh sách đóng gói. Thiếu một file là rạp không nhận. Đừng đổi tên file bên trong và chép nguyên cả thư mục.",
+      "example": "Chép thiếu file ASSETMAP: máy chiếu không thấy phim đâu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4138,
+          "section": "Native IMF Encoding and Decoding (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 4140
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Khung hình ở rạp",
+      "term_en": "Flat, Scope",
+      "explanation": "Chọn 2K hoặc 4K, rồi Flat, Scope hoặc native. Flat gần với 16:9, hợp phim 1.85. Scope rất rộng, hợp phim 2.39. Phim 16:9 đặt vào Flat 2K sẽ có viền đen mảnh hai bên. Hỏi rạp trước, vì màn hình của họ được kéo rèm theo đúng khung.",
+      "example": "Phim dựng 1920x1080 đặt trong khung 1998x1080: mỗi bên đen 39 pixel.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4148,
+          "section": "EasyDCP Output in the Deliver Page"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "SMPTE hay Interop?",
+      "term_en": "Use interop packaging",
+      "explanation": "Interop là chuẩn cũ, mọi rạp đọc được, nhưng chỉ chạy 24 hoặc 48 fps. SMPTE là chuẩn mới, nhận thêm 25, 30, 50, 60. Phim nên dựng 24 fps ngay từ đầu nếu định ra rạp.",
+      "example": "Phim quay 25 fps: phải dùng SMPTE, và gọi rạp hỏi máy có đọc không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4149,
+          "section": "EasyDCP Output in the Deliver Page"
+        },
+        {
+          "source": "manual",
+          "page": 4139
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Màu khi ra rạp",
+      "term_en": "XYZ conversion",
+      "explanation": "Máy chiếu rạp dùng không gian màu XYZ, Resolve tự đổi. Việc của bạn là khai đúng Timeline Color Space trong Project Settings. Bạn chỉnh trên màn Rec.709 thì khai Rec.709 Gamma 2.4. Khai sai thì phim ra rạp ngả màu hoặc tối.",
+      "example": "Chỉnh màu xong trên màn 709: đặt Timeline Color Space là Rec.709 Gamma 2.4 rồi xuất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4148,
+          "section": "EasyDCP Color Management"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Tên dài và khó đọc, nhưng có nghĩa",
+      "term_en": "Composition Name Generator",
+      "explanation": "Tên DCP ghi tên phim, loại nội dung, khung hình, tiếng nói, phụ đề, kênh âm thanh, độ phân giải, ngày. Người chiếu chỉ nhìn tên là biết. Bấm Edit cạnh ô Composition name rồi điền, Resolve tự ghép.",
+      "example": "Tên có FTR là phim dài, TLR là trailer, SHR là phim ngắn. Cần kiểm lại mã theo yêu cầu của rạp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4140,
+          "section": "Native DCP Encoding Parameters"
+        },
+        {
+          "source": "manual",
+          "page": 4148
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Mã hóa và chìa khóa",
+      "term_en": "EasyDCP, KDM",
+      "explanation": "Không mã hóa thì rạp nào cũng chiếu được, hợp với phim ngắn và liên hoan. Phim thương mại thì mã hóa bằng EasyDCP có mua giấy phép. Mỗi máy chiếu cần một chìa KDM, chỉ mở trong khoảng ngày ghi sẵn. Sai ngày là không chiếu được.",
+      "analogy": "Phim là két sắt giao cho mọi rạp, KDM là chìa chỉ mở được két của một rạp trong một tuần.",
+      "example": "KDM cho Rạp A, phòng 3, từ 18 giờ ngày 20 tới 23 giờ ngày 27.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4149,
+          "section": "KDM Generation and Management"
+        },
+        {
+          "source": "manual",
+          "page": 4147
+        },
+        {
+          "source": "manual",
+          "page": 4150
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Sửa một đoạn, giao một đoạn",
+      "term_en": "Reels, Supplemental Package",
+      "explanation": "Có thể chia DCP thành nhiều reel theo phút hoặc theo clip. Có lỗi thì nhập DCP cũ vào, tạo timeline từ Composition Playlist, đè đoạn sửa, xuất Supplemental Package: gói chỉ chứa phần thay đổi. Gói IMF thì kiểm bằng Photon của Netflix trước khi nộp.",
+      "example": "Sai chính tả ở credit: gói bổ sung 40 giây thay vì xuất lại 95 phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4141,
+          "section": "Rendering IMF Segments and DCP Reels"
+        },
+        {
+          "source": "manual",
+          "page": 4142
+        },
+        {
+          "source": "manual",
+          "page": 4143
+        },
+        {
+          "source": "manual",
+          "page": 4144
+        },
+        {
+          "source": "manual",
+          "page": 4145
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Chuẩn bị timeline",
+      "action": "Kiểm timeline 24 fps, âm thanh 5.1 hoặc stereo, Timeline Color Space đúng với màn bạn đã chỉnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4148
+        },
+        {
+          "source": "manual",
+          "page": 4149
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chọn định dạng",
+      "action": "Trong Deliver chọn Format DCP, chọn Codec là Kakadu, chọn 2K hoặc 4K và Flat hoặc Scope.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4139
+        },
+        {
+          "source": "manual",
+          "page": 4148
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đặt tên",
+      "action": "Mở Composition Settings, bấm Edit cạnh Composition name, điền các ô.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4140
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Xuất thử 2 phút",
+      "action": "Đặt In Out quanh một đoạn có cả lời, nhạc và cảnh tối. Render.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4149
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Tự kiểm",
+      "action": "Thêm gói DCP vừa xuất vào Media Pool và phát thử.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4150
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thử ở rạp",
+      "action": "Chép cả thư mục sang ổ, xin rạp chiếu thử. Nghe độ to và xem viền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4149
+        },
+        {
+          "source": "manual",
+          "page": 4150
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bản demo EasyDCP đóng dấu logo lên hình. Dùng Kakadu có sẵn trong Studio nếu không cần mã hóa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4148
+        },
+        {
+          "source": "manual",
+          "page": 4139
+        }
+      ]
+    },
+    {
+      "text": "Máy yếu khi phát DCP: giảm độ phân giải giải mã xuống Half hoặc Quarter.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4150
+        }
+      ]
+    },
+    {
+      "text": "Gửi sớm ít nhất một tuần. Lỗi DCP gần như luôn chỉ lộ ra ở phòng chiếu.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Rạp báo không nhận ra gói DCP.",
+      "why": "Chép thiếu file, đổi tên file, hoặc máy cũ không đọc SMPTE.",
+      "fix": "Chép lại nguyên thư mục, thử bản Interop 24 fps.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4149
+        }
+      ]
+    },
+    {
+      "mistake": "Phim ra rạp bị ngả màu.",
+      "why": "Timeline Color Space khai sai nên phép đổi sang XYZ sai.",
+      "fix": "Khai đúng không gian đã chỉnh màu rồi xuất lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4148
+        }
+      ]
+    },
+    {
+      "mistake": "Gói bổ sung không chứa đoạn đã sửa.",
+      "why": "Đoạn đó chưa được đánh dấu.",
+      "fix": "Right-click đoạn sửa và chọn Include in Supplemental Package.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4143
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Mở một gói DCP ra xem",
+      "brief": "Cây thư mục DCP, bấm từng file để biết nó là gì. Có nút xóa thử một file để xem rạp báo gì. Dưới là bộ ghép tên theo lựa chọn.",
+      "alt": "Hiểu DCP là một thư mục và cách đặt tên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4138
+        },
+        {
+          "source": "manual",
+          "page": 4140
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Phim của bạn nằm thế nào trong khung rạp?",
+      "brief": "Chọn cỡ phim: 1.78, 1.85, 2.39, dọc 9:16. Chọn khung Flat hoặc Scope. Hình đặt vừa khung, viền đen tô rõ, có số pixel.",
+      "alt": "Chọn đúng Flat hay Scope và thấy viền đen.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4148
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Xuất một phim ngắn 2 phút của bạn thành DCP 2K Flat, không mã hóa. Nhập lại vào Resolve và so với bản gốc.",
+    "hint": "Có thể xuất phần đầu bằng In Out để thử nhanh.",
+    "self_check": [
+      "Màu khớp với bản gốc khi nhập lại",
+      "Nói được viền đen bao nhiêu pixel",
+      "Tên gói đúng chuẩn, không tự gõ"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Phim 25 fps muốn làm DCP thì phải thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dùng Interop"
+        },
+        {
+          "id": "b",
+          "text": "Tắt SMPTE"
+        },
+        {
+          "id": "c",
+          "text": "Dùng SMPTE, bỏ chọn Interop"
+        },
+        {
+          "id": "d",
+          "text": "Không thể làm"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Interop chỉ nhận 24 và 48 fps.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4149
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "KDM dùng để làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mở DCP mã hóa ở một máy trong một khoảng thời gian"
+        },
+        {
+          "id": "b",
+          "text": "Nén hình"
+        },
+        {
+          "id": "c",
+          "text": "Đặt tên phim"
+        },
+        {
+          "id": "d",
+          "text": "Ghép phụ đề"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Mỗi máy chiếu một chìa.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4149
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bạn chỉnh màu trên màn Rec.709. Khai Timeline Color Space là gì khi làm DCP?",
+      "options": [
+        {
+          "id": "a",
+          "text": "XYZ"
+        },
+        {
+          "id": "b",
+          "text": "P3"
+        },
+        {
+          "id": "c",
+          "text": "Rec.2020"
+        },
+        {
+          "id": "d",
+          "text": "Rec.709 Gamma 2.4"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Resolve tự đổi từ đó sang XYZ.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4148
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Sửa 40 giây credit trong DCP đã giao. Nhanh nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Xuất lại toàn bộ"
+        },
+        {
+          "id": "b",
+          "text": "Supplemental Package"
+        },
+        {
+          "id": "c",
+          "text": "Gửi file MP4"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Chỉ giao phần thay đổi.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4142
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m11-01",
+    "m11-02",
+    "m12-02",
+    "m10-09",
+    "m11-04"
+  ],
+  "coverage": {
+    "H01": "c1,c2",
+    "H02": "c1",
+    "H03": "c2,c4,c6,s2,s3",
+    "H04": "c8",
+    "H05": "c8",
+    "H06": "c8",
+    "H07": "c8",
+    "H08": "skip: Dolby Vision, dùng khi giao bản HDR",
+    "H09": "c8",
+    "H10": "c8",
+    "H11": "c8",
+    "H12": "c8",
+    "H13": "c7",
+    "H14": "skip: Xin và nhập giấy chứng nhận EasyDCP, làm khi đã mua",
+    "H15": "skip: Xin và nhập giấy chứng nhận EasyDCP, làm khi đã mua",
+    "H16": "skip: Đã đưa vào pro_tips",
+    "H17": "c5,s1",
+    "H18": "c3,c4,c6",
+    "H19": "c7",
+    "H20": "c7",
+    "H21": "s5",
+    "H22": "skip: Chiếu DCP mã hóa của bên khác, tra khi cần"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m08-08",
+  "module_id": "m08",
+  "title_vi": "Motion Path, Modifier và Expression",
+  "title_en": "Motion Paths, Modifiers & Expressions",
+  "level": "nang_cao",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1563,
+      "end": 1592
+    }
+  ],
+  "summary": "Bốn cách làm chuyển động mà không phải đặt hàng chục keyframe: vẽ đường bay, gắn Modifier, nối thông số với nhau và viết một dòng công thức. Bài này cho bạn vài công thức dùng được ngay và cách đọc chúng.",
+  "objectives": [
+    "Tạo đường bay và chỉnh tốc độ riêng với hình dáng",
+    "Dùng Perturb và Shake cho chuyển động ngẫu nhiên",
+    "Nối hai thông số bằng pick whip",
+    "Đọc và viết công thức ngắn với time"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Đường bay có hai phần tách rời",
+      "term_en": "Path, Displacement",
+      "explanation": "Keyframe Center của một Transform là Fusion tự vẽ đường bay. Hình dáng đường chỉnh trong Viewer. Tốc độ nằm ở đường Displacement trong Spline Editor: 0 là đầu đường, 1 là cuối đường. Nhờ tách riêng, bạn uốn đường mà không đổi nhịp, hoặc đổi nhịp mà không méo đường.",
+      "analogy": "Đường ray và người lái tàu: ray chỉ hướng, người lái quyết định nhanh chậm.",
+      "example": "Ong bay lượn: uốn đường cho mềm, rồi kéo Displacement để ong chậm ở đỉnh, nhanh lúc lao xuống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1565,
+          "section": "Polyline Path"
+        },
+        {
+          "source": "manual",
+          "page": 1566
+        },
+        {
+          "source": "manual",
+          "page": 1567
+        },
+        {
+          "source": "manual",
+          "page": 1569
+        },
+        {
+          "source": "manual",
+          "page": 1570
+        },
+        {
+          "source": "manual",
+          "page": 1571
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Điểm khóa và điểm không khóa",
+      "term_en": "Locked, unlocked points",
+      "explanation": "Điểm to và rỗng là điểm khóa: vật phải ở đó đúng frame đó. Điểm nhỏ và đặc chỉ để uốn hình đường, không ảnh hưởng thời gian. Option-click lên đường để thêm điểm không khóa. Xóa một điểm khóa thì nhịp cả đường đổi theo.",
+      "example": "Đã canh nhịp theo nhạc: chỉ thêm điểm nhỏ để uốn, đừng đụng vào điểm to.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1574,
+          "section": "Types of Control Points"
+        },
+        {
+          "source": "manual",
+          "page": 1575
+        },
+        {
+          "source": "manual",
+          "page": 1576
+        },
+        {
+          "source": "manual",
+          "page": 1577
+        },
+        {
+          "source": "manual",
+          "page": 1578
+        },
+        {
+          "source": "manual",
+          "page": 1571
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Cho vật quay theo hướng bay",
+      "term_en": "Heading",
+      "explanation": "Mũi tên hay máy bay phải chúi theo đường. Right-click thông số Angle của Transform, chọn Connect To > Path1 > Heading. Góc tự tính theo hướng đường ở từng frame. Hình gốc không quay sang phải thì bù bằng Heading Offset.",
+      "example": "Máy bay giấy lượn vòng: nối Heading, không cần keyframe góc nào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1571,
+          "section": "Controlling Speed and Orientation along a Path"
+        },
+        {
+          "source": "manual",
+          "page": 1569
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Modifier: gắn máy vào thông số",
+      "term_en": "Modify With",
+      "explanation": "Right-click một thông số > Modify With để gắn một bộ tạo giá trị. Perturb và Shake làm giá trị rung ngẫu nhiên nhưng mượt. Chỉnh chúng ở tab Modifiers. Gắn thêm vào thông số đã có keyframe thì chuyển động chính vẫn còn, cộng thêm rung nhẹ.",
+      "example": "Tàu vũ trụ bay theo đường đã keyframe, thêm Perturb cường độ nhỏ cho đỡ cứng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1582,
+          "section": "Using Modifiers"
+        },
+        {
+          "source": "manual",
+          "page": 1583
+        },
+        {
+          "source": "manual",
+          "page": 1584
+        },
+        {
+          "source": "manual",
+          "page": 1585
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Nối hai thông số",
+      "term_en": "Publish, Connect To, pick whip",
+      "explanation": "Có hai cách. Publish rồi Connect To: hai chiều, sửa bên nào bên kia cũng đổi. Gõ dấu = vào ô số rồi kéo nút + sang thông số khác, gọi là pick whip: một chiều, và sửa thêm công thức được. Pick whip hay dùng hơn vì linh hoạt.",
+      "example": "Bóng đổ luôn lệch logo một khoảng: Center của bóng bằng Center của logo trừ đi một đoạn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1583,
+          "section": "Publishing a Parameter"
+        },
+        {
+          "source": "manual",
+          "page": 1584
+        },
+        {
+          "source": "manual",
+          "page": 1586
+        },
+        {
+          "source": "manual",
+          "page": 1588
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Công thức với time",
+      "term_en": "SimpleExpression, time",
+      "explanation": "Gõ = vào ô số, bấm Return, hiện ô công thức. Chữ time là số frame hiện tại. Gõ time*2 vào Angle: mỗi frame quay 2 độ, đều mãi mãi, không cần keyframe. Chia time cho số lớn thì chậm lại. Xóa bằng right-click > Remove Expression.",
+      "example": "Bánh răng quay đều cho video dài bao nhiêu cũng được: -time*3.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1586,
+          "section": "Using SimpleExpressions"
+        },
+        {
+          "source": "manual",
+          "page": 1587
+        },
+        {
+          "source": "manual",
+          "page": 1588
+        },
+        {
+          "source": "manual",
+          "page": 1589
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Nhịp thở bằng sin",
+      "term_en": "sin(time/20)",
+      "explanation": "Hàm sin lên xuống giữa -1 và 1. Nhân để đổi biên độ, cộng để đổi mức giữa, chia time để đổi nhịp. Công thức sin(time/20)/2+.5 cho giá trị mượt từ 0 tới 1. Mở Spline Editor để thấy đường sóng của công thức.",
+      "example": "Nút bấm phập phồng: Size là 1+sin(time/8)*0.05.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1586,
+          "section": "Using SimpleExpressions"
+        },
+        {
+          "source": "manual",
+          "page": 1588
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Đọc giá trị ở quá khứ và điều kiện",
+      "term_en": "GetValue, iif",
+      "explanation": "Transform1:GetValue(\"Angle\", time-5) lấy góc của node kia 5 frame trước, dùng để làm vật bám theo trễ. iif(điều kiện, a, b) chọn a nếu đúng, b nếu sai. Text1.Center - Point(0,.1) đặt một thứ ngay dưới chữ. Chép ba mẫu này là đủ cho nhiều việc.",
+      "example": "Ba dòng chữ lần lượt trượt vào: dòng 2 lấy giá trị dòng 1 trễ 4 frame, dòng 3 trễ 8 frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1586,
+          "section": "Using SimpleExpressions"
+        },
+        {
+          "source": "manual",
+          "page": 1587
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo đường bay",
+      "action": "Thêm Transform sau logo. Ở frame 0 bấm nút keyframe cạnh Center, đặt logo ngoài khung. Sang frame 45, kéo logo vào giữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1565
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Uốn đường",
+      "action": "Option-click giữa đường trong Viewer để thêm điểm, bấm Shift-S cho mềm rồi kéo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1571
+        },
+        {
+          "source": "manual",
+          "page": 1567
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chỉnh nhịp",
+      "action": "Mở Spline, tích Displacement, làm mềm điểm cuối để logo hãm dần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1570
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Quay theo đường",
+      "action": "Right-click Angle > Connect To > Path1 > Heading.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1571
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thêm rung",
+      "action": "Right-click một thông số chưa có gì, ví dụ Size, chọn Modify With > Perturb. Vào tab Modifiers hạ Strength.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1582
+        },
+        {
+          "source": "manual",
+          "page": 1583
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Viết công thức",
+      "action": "Thêm một Transform khác, gõ = vào Angle, Return, gõ time*2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1586
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Ô số nào cũng tính được: gõ 1920/3 rồi Return thay vì mở máy tính.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1586
+        }
+      ]
+    },
+    {
+      "text": "Vẽ đường bay bằng Polygon mask rồi Publish, sau đó nối vào Path. Hợp với đường phức tạp như viền logo.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1567
+        },
+        {
+          "source": "manual",
+          "page": 1568
+        }
+      ]
+    },
+    {
+      "text": "Công thức viết sai thì ô số đứng im chứ không báo to. Bắt đầu bằng time, chạy được rồi mới thêm từng phần.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Uốn đường xong nhịp chuyển động đổi theo.",
+      "why": "Bạn thêm điểm bằng cách kéo vật ở frame khác, nên tạo điểm khóa.",
+      "fix": "Undo, thêm điểm bằng Option-click trên đường.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1571
+        },
+        {
+          "source": "manual",
+          "page": 1577
+        }
+      ]
+    },
+    {
+      "mistake": "Vật bay ngược hoặc quay ngang.",
+      "why": "Hình gốc hướng khác hướng đường.",
+      "fix": "Chỉnh Heading Offset trong tab Modifiers.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1569
+        }
+      ]
+    },
+    {
+      "mistake": "Perturb làm vật rung quá mạnh như lỗi.",
+      "why": "Strength hoặc Speed quá lớn.",
+      "fix": "Hạ Strength xuống rất nhỏ rồi tăng dần.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1583
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đường bay và nhịp bay",
+      "brief": "Máy bay giấy trên một đường cong. Chọn nhịp: đều, hãm cuối, dừng giữa đường. Công tắc Heading. Nút phát. Bên dưới là đường Displacement và các chấm cách đều thời gian trên đường bay.",
+      "alt": "Cho thấy hình dáng đường và Displacement tách rời nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1569
+        },
+        {
+          "source": "manual",
+          "page": 1570
+        },
+        {
+          "source": "manual",
+          "page": 1571
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Thử một dòng công thức",
+      "brief": "Chọn công thức: time*2, sin(time/20), sin có biên độ, Perturb, GetValue trễ. Hình vuông và đồ thị chạy theo. Hai thanh kéo đổi số trong công thức và công thức hiện ra cập nhật.",
+      "alt": "Xem công thức biến thành chuyển động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1586
+        },
+        {
+          "source": "manual",
+          "page": 1588
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Thêm điểm uốn không đổi nhịp",
+      "mac": "Option-click",
+      "windows": "Alt-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1571
+        }
+      ]
+    },
+    {
+      "action": "Làm mềm / làm thẳng điểm",
+      "mac": "Shift-S / Shift-L",
+      "windows": "Shift-S / Shift-L",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1567
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Làm một cảnh có ba vật: một vật bay theo đường và quay theo hướng, một vật quay đều bằng công thức, một vật bám theo vật đầu nhưng trễ 6 frame. Tổng cộng không quá 4 keyframe.",
+    "hint": "Vật bám theo dùng GetValue với time-6.",
+    "self_check": [
+      "Đổi hình đường bay mà nhịp không đổi",
+      "Kéo dài comp thì vật quay vẫn quay",
+      "Đếm keyframe trong Spline Editor không quá 4"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Muốn đổi tốc độ mà giữ nguyên đường bay, chỉnh gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Displacement trong Spline Editor"
+        },
+        {
+          "id": "b",
+          "text": "Điểm trong Viewer"
+        },
+        {
+          "id": "c",
+          "text": "Heading Offset"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Displacement là vị trí trên đường theo thời gian.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1569
+        },
+        {
+          "source": "manual",
+          "page": 1570
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vật cần quay đều mãi mãi. Cách gọn nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keyframe mỗi vòng"
+        },
+        {
+          "id": "b",
+          "text": "Perturb"
+        },
+        {
+          "id": "c",
+          "text": "Gõ time*2 vào Angle"
+        },
+        {
+          "id": "d",
+          "text": "Path"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "time tăng 1 mỗi frame nên góc tăng đều.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1586
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "sin(time/20) đổi thành sin(time/40) thì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mạnh gấp đôi"
+        },
+        {
+          "id": "b",
+          "text": "Chậm đi một nửa"
+        },
+        {
+          "id": "c",
+          "text": "Nhanh gấp đôi"
+        },
+        {
+          "id": "d",
+          "text": "Lệch lên trên"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Chia cho số lớn hơn thì sóng dài ra.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1586
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Pick whip khác Publish ở điểm nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chỉ dùng cho 3D"
+        },
+        {
+          "id": "b",
+          "text": "Không cập nhật theo thời gian"
+        },
+        {
+          "id": "c",
+          "text": "Phải có keyframe"
+        },
+        {
+          "id": "d",
+          "text": "Một chiều và sửa thêm công thức được"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Publish và Connect To thì sửa bên nào bên kia cũng đổi.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1584
+        },
+        {
+          "source": "manual",
+          "page": 1588
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-07",
+    "m08-04",
+    "m08-02",
+    "m09-01",
+    "m09-08",
+    "m05-05"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c1,s1",
+    "H04": "c1",
+    "H05": "c1,c3,s3,s4",
+    "H06": "skip: XY Path là kiểu đường khác, chỉ cần khi phải nhập tọa độ đúng từng frame",
+    "H07": "c2",
+    "H08": "c2",
+    "H09": "c2,s2",
+    "H10": "c2",
+    "H11": "skip: Tiêu đề nhóm",
+    "H12": "skip: Lồng hai đường bay, nâng cao",
+    "H13": "skip: Chép và xóa đường bay bằng menu chuột phải",
+    "H14": "skip: Chép và xóa đường bay bằng menu chuột phải",
+    "H15": "skip: Ghi đường bay bằng tay kéo, ít dùng",
+    "H16": "skip: Lưu và nạp đường vẽ",
+    "H17": "skip: Lưu và nạp đường vẽ",
+    "H18": "c4",
+    "H19": "c4,s5",
+    "H20": "c4",
+    "H21": "c4",
+    "H22": "c4",
+    "H23": "c5",
+    "H24": "c5",
+    "H25": "c4",
+    "H26": "skip: Đã đưa vào pro_tips",
+    "H27": "c6,c7,c8,s6",
+    "H28": "c5",
+    "H29": "c6",
+    "H30": "skip: Tự làm thông số riêng, học ở m09-08",
+    "H31": "skip: Lập trình FusionScript, ngoài phạm vi"
+  },
+  "review_status": "draft"
+}

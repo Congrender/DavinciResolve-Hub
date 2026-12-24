@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m11-01",
+  "module_id": "m11",
+  "title_vi": "Deliver Page",
+  "title_en": "Using the Deliver Page",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4089,
+      "end": 4102
+    }
+  ],
+  "summary": "Deliver là chặng cuối: biến Timeline thành file để gửi đi. Bài này giúp bạn quen giao diện, biết khi nào Quick Export là đủ, và hiểu hai cách xuất khác hẳn nhau là Single Clip và Individual Clips.",
+  "objectives": [
+    "Chọn giữa Quick Export và Deliver Page",
+    "Chỉ ra năm vùng của Deliver Page",
+    "Chọn đúng Single Clip hoặc Individual Clips",
+    "Tạo preset riêng dùng được ở mọi page"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Quick Export hay Deliver?",
+      "term_en": "Quick Export",
+      "explanation": "Quick Export nằm trong menu File, mở được từ mọi page: chọn preset, đặt tên, xuất. Nó xuất cả Timeline hoặc đoạn giữa In và Out. Qua Deliver khi bạn cần chọn codec, xuất nhiều bản, thêm phụ đề hay xếp hàng nhiều việc.",
+      "example": "Gửi bản nháp cho sếp xem: Quick Export, H.264 Master. Giao bản cuối gồm một master và một bản web: Deliver.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4095,
+          "section": "Using Quick Export"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Năm vùng của Deliver Page",
+      "term_en": "The Deliver Page",
+      "explanation": "Bên trái là Render Settings, nơi quyết định file ra sao. Giữa là Viewer, cho xem đúng hình sẽ xuất. Bên phải là Render Queue, danh sách việc chờ. Dưới là dãy thumbnail và Timeline, để chọn phần nào được xuất. Đi từ trái sang phải là đi đúng thứ tự làm việc.",
+      "analogy": "Render Settings là phiếu đặt món, Render Queue là bếp với các phiếu treo sẵn.",
+      "example": "Lần đầu mở Deliver, chỉ cần ba chỗ: chọn preset bên trái, bấm Add to Render Queue, rồi bấm Start Render ở bên phải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4097,
+          "section": "The Deliver Page"
+        },
+        {
+          "source": "manual",
+          "page": 4098
+        },
+        {
+          "source": "manual",
+          "page": 4100
+        },
+        {
+          "source": "manual",
+          "page": 4101
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Render Settings có gì?",
+      "term_en": "Render Settings",
+      "explanation": "Trên cùng là hàng preset; Custom mở hết mọi tùy chọn. Tiếp theo là tên file và nơi lưu, rồi lựa chọn Single Clip hoặc Individual Clips. Phần còn lại chia thành ba tab Video, Audio, File. Bỏ dấu Export Video nếu chỉ cần tiếng, bỏ Export Audio nếu chỉ cần hình.",
+      "example": "Người làm nhạc xin file tiếng của phim: bỏ Export Video, giữ Export Audio.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4098,
+          "section": "The Render Settings"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Single Clip: một file thành phẩm",
+      "term_en": "Single Clip",
+      "explanation": "Cả Timeline thành một file. Màu, chữ, transition, tốc độ và zoom đều được ghi chết vào hình. Đây là lựa chọn cho video đưa lên mạng, bản duyệt và master. Clip có frame rate khác nhau sẽ được đổi về frame rate của Timeline.",
+      "example": "Video YouTube 8 phút có 90 lát cắt: xuất ra đúng một file MP4.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4090,
+          "section": "When Rendering a Single Clip or When Outputting to Tape"
+        },
+        {
+          "source": "manual",
+          "page": 4092
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Individual Clips: mỗi clip một file",
+      "term_en": "Individual Clips",
+      "explanation": "Mỗi clip trên Timeline thành một file riêng, đã chỉnh màu. Transition, opacity và tốc độ không bị ghi vào hình; chúng nằm trong file XML hoặc AAF để phần mềm bên kia dựng lại. Dùng khi trả footage đã chỉnh màu về Premiere, Avid hay Final Cut, hoặc giao từng shot cho VFX.",
+      "analogy": "Single là đĩa cơm đã trộn. Individual là từng món để riêng trong hộp.",
+      "example": "Bạn chỉ làm màu, người khác dựng tiếp trong Premiere: xuất Individual Clips kèm XML, họ mở ra vẫn sửa được từng lát cắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4090,
+          "section": "When Rendering Individual Source Clips for Round-Trip Workflows"
+        },
+        {
+          "source": "manual",
+          "page": 4091
+        },
+        {
+          "source": "manual",
+          "page": 4092
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Zoom và khung đen có bị ghi vào không?",
+      "term_en": "Disable sizing and blanking output",
+      "explanation": "Tùy chọn này nằm trong Advanced Settings. Tắt nó, tức là mặc định, thì zoom, dời khung, chống rung và khung đen đều được ghi vào hình. Bật nó thì Resolve bỏ qua những thứ đó và giữ khung gốc; phần chỉnh khung đi theo XML hoặc AAF. Transform trong Fusion hay từ plugin vẫn luôn được ghi.",
+      "example": "Người dựng muốn tự chỉnh lại khung sau khi nhận màu: bật Disable sizing and blanking output.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4092,
+          "section": "Rendering Edit and Input Sizing Adjustments"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Độ phân giải và frame rate lẫn lộn",
+      "term_en": "Render at source resolution",
+      "explanation": "Ở Single Clip, mọi clip được đưa về cùng độ phân giải và frame rate. Ở Individual Clips, clip giữ frame rate gốc, và nếu bật Render at source resolution thì giữ luôn độ phân giải gốc. Clip đổi tốc độ khi xuất Single Clip dùng Retime Process của project hoặc của chính clip.",
+      "example": "Dailies có clip 4K và clip HD: bật Render at source resolution để file ra khớp với file gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4091,
+          "section": "Determining the Rendered Output Resolution of Clips in Mixed Timelines"
+        },
+        {
+          "source": "manual",
+          "page": 4092
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Xuất nền trong suốt",
+      "term_en": "Export Alpha",
+      "explanation": "Muốn giữ nền trong suốt cần codec có alpha như ProRes 4444 hoặc DNxHR 444. Chọn đúng codec thì ô Export Alpha mới hiện ra. H.264 không có alpha nên nền sẽ thành đen. Alpha Mode mặc định là Premultiplied; hỏi bên nhận nếu họ thấy viền tối quanh chữ.",
+      "example": "Làm bảng tên động để người khác đặt lên video: QuickTime, ProRes 4444, bật Export Alpha.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4093,
+          "section": "Export Alpha Channels in Single Clip Mode"
+        },
+        {
+          "source": "manual",
+          "page": 4093,
+          "section": "Export Alpha Channels in Individual Clips Mode"
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Chỉ xuất phần cần",
+      "term_en": "Thumbnail timeline filter",
+      "explanation": "Nút Clips hiện dãy thumbnail. Menu lọc bên cạnh cho chỉ hiện clip đã sửa hoặc clip chưa render. Khi đang lọc, dưới nút Clips có gạch cam và bạn chỉ xuất được kiểu Individual Clips. Muốn trở lại Single Clip thì chọn All Clips.",
+      "example": "Khách sửa màu 5 shot trong 200 shot: lọc Modified Clips và chỉ xuất 5 file đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4099,
+          "section": "Filtering the Thumbnail Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 4100
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Render Queue và preset riêng",
+      "term_en": "Render Queue, Custom Preset",
+      "explanation": "Queue giữ mọi việc đã đặt, kể cả việc đã xong, để bạn render lại. Kéo để đổi thứ tự. Mỗi việc có phần Timeline và thông số riêng. Bộ thông số hay dùng thì lưu bằng Save as New Preset trong menu ba chấm; tích Add to quick export để nó xuất hiện ở mọi page. Quick Export chỉ nhận preset kiểu Single Clip.",
+      "example": "Lưu preset Web 1080p và tích Add to quick export. Lần sau đang ở Edit cũng xuất được bằng preset đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4101,
+          "section": "The Render Queue"
+        },
+        {
+          "source": "manual",
+          "page": 4102
+        },
+        {
+          "source": "manual",
+          "page": 4095
+        },
+        {
+          "source": "manual",
+          "page": 4096
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xuất nhanh một đoạn",
+      "action": "Ở Edit, đặt In và Out quanh 10 giây. Chọn File > Quick Export, chọn H.264 Master, bấm Export.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4095
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Làm quen Deliver",
+      "action": "Mở Deliver, bấm lần lượt Render Settings, Clips và Render Queue ở thanh trên để xem vùng nào bật tắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4097
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Xuất một file",
+      "action": "Chọn Custom, để Single Clip, chọn nơi lưu, bấm Add to Render Queue rồi bấm Start Render.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4098
+        },
+        {
+          "source": "manual",
+          "page": 4101
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Xuất từng clip",
+      "action": "Đổi sang Individual Clips, chọn một thư mục trống, thêm vào queue và render. Mở thư mục, đếm số file so với số clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4090
+        },
+        {
+          "source": "manual",
+          "page": 4098
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Tạo preset của bạn",
+      "action": "Mở menu ba chấm của Render Settings, chọn Save as New Preset, đặt tên, chọn biểu tượng, tích Add to quick export.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4095
+        },
+        {
+          "source": "manual",
+          "page": 4096
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Máy yếu thì tắt cập nhật Viewer khi render: menu của Viewer, mục Updates During Renders.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4101
+        }
+      ]
+    },
+    {
+      "text": "Bật Show Job Details trong menu của Render Queue để thấy kích thước, frame rate và codec của từng việc trước khi bấm Start Render.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4102
+        }
+      ]
+    },
+    {
+      "text": "Đừng gửi file ngay. Mở file vừa xuất bằng một trình phát khác, xem đoạn đầu, đoạn giữa và đoạn cuối, có bật tiếng.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Không chọn được Single Clip.",
+      "why": "Dãy thumbnail đang bị lọc, dưới nút Clips có gạch cam.",
+      "fix": "Mở menu lọc và chọn All Clips.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4100
+        },
+        {
+          "source": "manual",
+          "page": 4099
+        }
+      ]
+    },
+    {
+      "mistake": "Xuất ra hàng chục file nhỏ thay vì một video.",
+      "why": "Đang để Individual Clips.",
+      "fix": "Chọn Single Clip trong Render Settings.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4098
+        },
+        {
+          "source": "manual",
+          "page": 4090
+        }
+      ]
+    },
+    {
+      "mistake": "Logo xuất ra có nền đen.",
+      "why": "Codec không hỗ trợ alpha, hoặc chưa bật Export Alpha.",
+      "fix": "Dùng ProRes 4444 hoặc DNxHR 444 và bật Export Alpha.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4093
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bản đồ Deliver Page",
+      "brief": "Sơ đồ các vùng: thanh nút, Render Settings, Viewer, Render Queue, dãy thumbnail, Timeline. Bấm vào một vùng thì hiện công dụng.",
+      "alt": "Sơ đồ bấm được các vùng của Deliver Page.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4097
+        },
+        {
+          "source": "manual",
+          "page": 4098
+        },
+        {
+          "source": "manual",
+          "page": 4099
+        },
+        {
+          "source": "manual",
+          "page": 4101
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Một file hay nhiều file?",
+      "brief": "Timeline ba clip có một transition, một clip quay 50 fps, một clip zoom. Nút chọn Single Clip hoặc Individual Clips. Kết quả hiện danh sách file xuất ra và bảng cho biết màu, transition, tốc độ, frame rate, timecode được xử lý thế nào.",
+      "alt": "So sánh kết quả xuất của Single Clip và Individual Clips.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4090
+        },
+        {
+          "source": "manual",
+          "page": 4092
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Deliver Page",
+      "mac": "Shift-8",
+      "windows": "Shift-8",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4097
+        }
+      ]
+    },
+    {
+      "action": "Thu cả Timeline vừa màn hình",
+      "mac": "Shift-Z",
+      "windows": "Shift-Z",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4099
+        }
+      ]
+    },
+    {
+      "action": "Đánh dấu đoạn cần xuất",
+      "mac": "I, O",
+      "windows": "I, O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4095
+        }
+      ]
+    },
+    {
+      "action": "Viewer toàn màn hình",
+      "mac": "P",
+      "windows": "P",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4100
+        }
+      ]
+    },
+    {
+      "action": "Lướt hình trong Viewer",
+      "mac": "Giữ C và rê chuột",
+      "windows": "Giữ C và rê chuột",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4101
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Từ một Timeline có ít nhất 5 clip, xuất ba thứ: một file H.264 của cả video, một bộ Individual Clips, và một title nền trong suốt bằng ProRes 4444. Đặt cả ba vào queue rồi render một lần.",
+    "hint": "Mỗi lần đổi thông số hoặc In/Out thì bấm Add to Render Queue một lần.",
+    "self_check": [
+      "Số file của bộ Individual Clips bằng số clip trên Timeline",
+      "Đặt title lên V2 của Timeline khác thấy hình bên dưới",
+      "Queue có ba việc và cả ba báo hoàn tất"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn trả footage đã chỉnh màu cho người dựng tiếp trong Premiere. Chọn gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single Clip"
+        },
+        {
+          "id": "b",
+          "text": "Quick Export"
+        },
+        {
+          "id": "c",
+          "text": "Individual Clips kèm XML"
+        },
+        {
+          "id": "d",
+          "text": "Audio Only"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Họ cần từng clip riêng để tiếp tục sửa lát cắt.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4090
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vì sao ô Export Alpha không hiện?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chưa đặt In và Out"
+        },
+        {
+          "id": "b",
+          "text": "Codec đang chọn không có alpha"
+        },
+        {
+          "id": "c",
+          "text": "Timeline quá dài"
+        },
+        {
+          "id": "d",
+          "text": "Chưa bật Audio"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Resolve chỉ hiện ô này khi codec hỗ trợ, ví dụ ProRes 4444.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4093
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Gạch cam dưới nút Clips báo điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dãy clip đang được lọc"
+        },
+        {
+          "id": "b",
+          "text": "Đang render"
+        },
+        {
+          "id": "c",
+          "text": "Có clip offline"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Khi đang lọc, chỉ xuất được Individual Clips.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4100
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Xuất Single Clip thì transition ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trong file XML"
+        },
+        {
+          "id": "b",
+          "text": "Bị bỏ"
+        },
+        {
+          "id": "c",
+          "text": "Trong một file riêng"
+        },
+        {
+          "id": "d",
+          "text": "Đã nằm trong hình"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Single Clip ghi mọi hiệu ứng được hỗ trợ vào hình.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4090
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-05",
+    "m11-02",
+    "m11-03",
+    "m11-04",
+    "m11-05",
+    "m05-05"
+  ],
+  "coverage": {
+    "H01": "c4,c5",
+    "H02": "c4",
+    "H03": "c5,s4",
+    "H04": "c7",
+    "H05": "c7",
+    "H06": "c6",
+    "H07": "c7,c4",
+    "H08": "c8",
+    "H09": "c8",
+    "H10": "c1,c10,s1,s5",
+    "H11": "c10,s5",
+    "H12": "c2,s2",
+    "H13": "c2,s2",
+    "H14": "c3,s3",
+    "H15": "skip: Xuất ra băng cần đầu băng, không còn phổ biến",
+    "H16": "c2",
+    "H17": "c9",
+    "H18": "c2",
+    "H19": "skip: Đã đưa vào shortcuts",
+    "H20": "skip: Đã đưa vào pro_tips",
+    "H21": "c10,s3",
+    "H22": "c10,s3"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-09",
+  "module_id": "m06",
+  "title_vi": "Serial, Parallel và Layer Node",
+  "title_en": "Serial, Parallel, and Layer Nodes",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3409,
+      "end": 3415
+    }
+  ],
+  "summary": "Cách nối node quyết định các chỉnh sửa ảnh hưởng lẫn nhau thế nào. Serial Node xử lý lần lượt, Parallel Mixer trộn đều nhiều chỉnh sửa, còn Layer Mixer cho chỉnh sửa này đè lên chỉnh sửa kia. Chọn đúng cấu trúc giúp key sạch hơn và grade dễ sửa hơn.",
+  "objectives": [
+    "Giải thích vì sao thứ tự Serial Node làm thay đổi kết quả",
+    "Chọn đúng giữa Parallel Mixer và Layer Mixer",
+    "Giảm cường độ một nhánh bằng Key Output Gain"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Serial Node: xử lý lần lượt",
+      "term_en": "Serial Node",
+      "explanation": "Serial là cấu trúc đơn giản và phổ biến nhất: các node nối thành một hàng, hình ra của node trước là hình vào của node sau. Phần lớn grade chỉ cần cấu trúc này. Nó giống cách xếp chồng layer trong nhiều phần mềm chỉnh màu và compositing khác.",
+      "analogy": "Như dây chuyền sơn xe: trạm sau chỉ nhận được chiếc xe mà trạm trước vừa làm xong.",
+      "example": "Một clip quay log: Node 1 tăng contrast và saturation, Node 2 làm bầu trời đậm màu hơn, Node 3 giảm bão hòa và làm ấm toàn hình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3410,
+          "section": "Serial Node Structures"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Thứ tự node quyết định chất lượng key",
+      "term_en": "RGB Input",
+      "explanation": "Vì mỗi node chỉ nhìn thấy hình do node trước đưa sang, đổi thứ tự là đổi dữ liệu mà Qualifier có để làm việc. Nếu lấy key sau khi hình đã bị giảm bão hòa, HSL Qualifier có ít thông tin màu hơn và key dễ kém sạch. Hãy lấy key ở vị trí mà màu còn đầy đủ, rồi mới làm nhạt hình ở node phía sau.",
+      "example": "Bạn cần tách bầu trời xanh nhưng muốn cả phim ngả màu nhạt. Đặt node tách trời trước node giảm bão hòa, viền key quanh tán cây sẽ sạch hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3410,
+          "section": "Controlling What Feeds a Node’s RGB Input"
+        },
+        {
+          "source": "manual",
+          "page": 3411
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Parallel Mixer: trộn đều các nhánh",
+      "term_en": "Parallel Mixer",
+      "explanation": "Parallel cho nhiều Corrector node cùng nhận một hình đầu vào, rồi Parallel Mixer trộn kết quả thành một hình. Nhờ chung nguồn, sửa nhánh này không làm hỏng key của nhánh kia. Các nhánh được trộn ngang nhau, không phụ thuộc nhánh nào nằm trên. Khi bạn thêm Parallel Node, Resolve tự tạo thêm Corrector node và Parallel Mixer; thêm nhánh nữa thì Mixer tự có thêm input.",
+      "analogy": "Như ba đèn màu cùng chiếu vào một bức tường: chỗ giao nhau là màu pha của cả ba.",
+      "example": "Một cảnh cần chỉnh riêng da mặt, áo và nền. Đặt ba chỉnh sửa song song để cả ba đều lấy key từ cùng một hình đã cân bằng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3411,
+          "section": "Parallel Node Structures"
+        },
+        {
+          "source": "manual",
+          "page": 3412
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Layer Mixer: input dưới cùng được ưu tiên",
+      "term_en": "Layer Mixer",
+      "explanation": "Layer Mixer trông gần giống Parallel Mixer nhưng khác ở hai điểm. Thứ nhất, ở vùng chồng nhau, chỉnh sửa nối vào input thấp hơn che hoàn toàn chỉnh sửa phía trên thay vì trộn với nó. Thứ hai, bạn được chọn Composite Mode để kết hợp các nhánh. Đổi input mà node nối vào là đổi thứ tự ưu tiên.",
+      "example": "Node 2 tạo look lạnh, contrast mạnh cho cả cảnh nhưng làm da xấu đi. Node 3 tách da và chỉnh tự nhiên, nối vào input thấp hơn, nên da giữ màu đẹp còn nền vẫn lạnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3413,
+          "section": "Layer Mixer Node Structures"
+        },
+        {
+          "source": "manual",
+          "page": 3414
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Composite Mode trong Layer Mixer",
+      "term_en": "Composite Modes",
+      "explanation": "Layer Mixer dùng cùng các Composite Mode như khi ghép clip trên Timeline. Mode được chọn áp dụng cho mọi node nối vào Mixer đó. Đây là cách tạo hiệu ứng sáng tạo hoặc sửa hình bằng phép cộng, nhân giữa các phiên bản của cùng một hình.",
+      "example": "Tạo glow: một nhánh để nguyên, nhánh kia dùng curve contrast rất mạnh kèm blur để chỉ còn vùng sáng mềm. Đặt Layer Mixer ở mode Add, vùng highlight sẽ tỏa sáng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3414,
+          "section": "Using Composite Modes With the Layer Mixer"
+        },
+        {
+          "source": "manual",
+          "page": 3415
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Key Output Gain: chỉnh lực của một nhánh",
+      "term_en": "Key Output Gain",
+      "explanation": "Mỗi node có tham số Key Output Gain trong Key Palette, mặc định là 1.00. Giảm số này làm nhánh đó đóng góp ít hơn vào Mixer mà không cần sửa lại từng thông số màu. Cách này dùng được cho cả Layer Mixer lẫn Parallel Mixer.",
+      "analogy": "Như fader âm lượng của một kênh trên bàn mixer.",
+      "example": "Hiệu ứng glow quá gắt: chọn node tạo glow, mở Key Palette và hạ Key Output Gain xuống 0.50, hiệu ứng còn một nửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3415,
+          "section": "Adjusting Layer Node Strength Using Key Output Gain"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Thêm input cho Parallel Mixer",
+      "action": "Right-click vào Parallel Mixer và chọn Add One Input. Cách khác: kéo từ output của node khác thả vào Parallel Mixer, input mới sẽ tự được thêm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3411
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đổi Parallel Mixer thành Layer Mixer",
+      "action": "Right-click vào Parallel Mixer và chọn Morph Into Layer Mixer Node khi bạn cần nhánh này đè lên nhánh kia hoặc cần Composite Mode.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3413
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đổi Layer Mixer về Parallel Mixer",
+      "action": "Right-click vào Layer Mixer và chọn Morph Into Parallel Node khi bạn muốn các nhánh trộn đều. Sau khi đổi, bạn không còn dùng được Composite Mode. (Cần kiểm lại: trang 3415 ghi right-click vào Parallel Mixer, nhiều khả năng là in nhầm.)",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3415,
+          "section": "Converting Layer Mixers to Parallel Mixers"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Giảm lực của một nhánh",
+      "action": "Chọn node của nhánh đó, mở Key Palette và giảm Key Output Gain từ 1.00 xuống mức vừa mắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3415
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Muốn tạo một loạt Parallel Node nhận hình từ node đang chọn, hãy thêm một Serial Node trước, rồi mới tạo Parallel Node đầu tiên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3411
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên từng nhánh theo việc nó làm, ví dụ Da, Trời, Nền. Khi quay lại grade sau vài tuần, bạn không phải bật tắt từng node để đoán.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Lấy key bằng Qualifier sau node đã giảm bão hòa, key bị nhiễu và rách viền.",
+      "why": "Qualifier lấy mẫu từ hình đã mất bớt thông tin màu.",
+      "fix": "Chuyển node lấy key lên trước node giảm bão hòa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3411
+        }
+      ]
+    },
+    {
+      "mistake": "Dùng Parallel Mixer để sửa da nhưng màu look của nền vẫn lẫn vào da.",
+      "why": "Parallel Mixer trộn đều các nhánh nên không nhánh nào che được nhánh kia.",
+      "fix": "Đổi sang Layer Mixer và nối node chỉnh da vào input thấp hơn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3413
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "svg_diagram",
+      "title": "Hai thứ tự Serial cho hai chất lượng key",
+      "brief": "Hai hàng node chạy từ trái sang phải. Hàng trên: Contrast, Tách trời, Giảm bão hòa; dưới node Tách trời là ô matte sạch. Hàng dưới: Contrast, Giảm bão hòa, Tách trời; ô matte lốm đốm. Tô nổi node Tách trời ở cả hai hàng.",
+      "alt": "Tách trời trước khi giảm bão hòa cho matte sạch, tách sau cho matte nhiễu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3410
+        },
+        {
+          "source": "manual",
+          "page": 3411
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Parallel hay Layer?",
+      "brief": "Ba vòng tròn màu cam, xanh lá, xanh dương chồng nhau, nối vào một Mixer. Nút gạt Parallel/Layer: Parallel thì vùng giao nhau pha đều; Layer thì vòng ở input thấp nhất che các vòng trên. Người học kéo để đổi thứ tự input và thấy kết quả đổi ngay ở chế độ Layer, không đổi ở chế độ Parallel.",
+      "alt": "Ba vùng màu chồng nhau, trộn đều với Parallel và che nhau theo thứ tự với Layer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3412
+        },
+        {
+          "source": "manual",
+          "page": 3413
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Chọn một cảnh có người. Tạo hai nhánh song song: nhánh 1 làm toàn cảnh lạnh và tăng contrast, nhánh 2 tách da bằng Qualifier rồi chỉnh ấm lại. So sánh kết quả khi dùng Parallel Mixer và khi đổi sang Layer Mixer.",
+    "hint": "Với Layer Mixer, node chỉnh da phải nối vào input thấp hơn node tạo look.",
+    "self_check": [
+      "Với Parallel Mixer, da vẫn bị pha một phần màu lạnh",
+      "Với Layer Mixer, da ấm rõ còn nền vẫn lạnh",
+      "Hạ Key Output Gain của nhánh da thì da lạnh dần trở lại"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn muốn tách bầu trời bằng HSL Qualifier và cũng muốn giảm bão hòa cả hình. Nên xếp thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giảm bão hòa trước, tách trời sau"
+        },
+        {
+          "id": "b",
+          "text": "Tách trời trước, giảm bão hòa sau"
+        },
+        {
+          "id": "c",
+          "text": "Thứ tự nào cũng cho key như nhau"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Qualifier cần nhiều thông tin màu. Tách trước khi giảm bão hòa cho key sạch hơn.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3411
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Ba vùng màu chồng nhau, bạn muốn chúng pha đều. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layer Mixer ở mặc định"
+        },
+        {
+          "id": "b",
+          "text": "Ba Serial Node nối tiếp"
+        },
+        {
+          "id": "c",
+          "text": "Parallel Mixer"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Parallel Mixer trộn các nhánh ngang nhau, không phụ thuộc nhánh nào nằm trên.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3412
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Trong Layer Mixer, chỉnh sửa nào thắng ở vùng chồng nhau?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Node nối vào input thấp nhất"
+        },
+        {
+          "id": "b",
+          "text": "Node nối vào input cao nhất"
+        },
+        {
+          "id": "c",
+          "text": "Node được tạo ra đầu tiên"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Layer Mixer ưu tiên input thấp hơn; đổi chỗ kết nối là đổi thứ tự ưu tiên.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3413
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Hiệu ứng glow trong Layer Mixer quá mạnh. Cách giảm một nửa nhanh nhất là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đổi Layer Mixer thành Parallel Mixer"
+        },
+        {
+          "id": "b",
+          "text": "Hạ Key Output Gain của node glow xuống 0.50"
+        },
+        {
+          "id": "c",
+          "text": "Thêm một Serial Node sau Mixer"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Key Output Gain mặc định 1.00; hạ xuống 0.50 giảm nửa phần đóng góp của node đó.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3415
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-04",
+    "m06-07",
+    "m07-08"
+  ],
+  "coverage": {
+    "H01": "c1,c3,c4",
+    "H02": "c1",
+    "H03": "c2",
+    "H04": "c3,s1",
+    "H05": "c4,s2",
+    "H06": "c4",
+    "H07": "c5",
+    "H08": "c6,s4",
+    "H09": "s3"
+  },
+  "review_status": "draft"
+}

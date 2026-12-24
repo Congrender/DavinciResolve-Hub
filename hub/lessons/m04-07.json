@@ -1,0 +1,795 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-07",
+  "module_id": "m04",
+  "title_vi": "Trim: Ripple, Roll, Slip, Slide",
+  "title_en": "Trimming",
+  "level": "trung_binh",
+  "estimated_minutes": 35,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1060,
+      "end": 1090
+    }
+  ],
+  "summary": "Trim là chỉnh lại điểm cắt sau khi đã ráp, và thường chiếm một nửa công việc dựng. Bài này giúp bạn phân biệt năm kiểu trim bằng một câu hỏi duy nhất: phần nào đứng yên. Sau đó bạn sẽ trim bằng phím, trim khi đang phát và giữ các track khớp nhau.",
+  "objectives": [
+    "Phân biệt Resize, Ripple, Roll, Slip và Slide",
+    "Chọn đúng giữa Selection mode và Trim mode",
+    "Trim từng khung bằng dấu phẩy và dấu chấm",
+    "Dùng Sync Lock để không làm lệch track khác"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Năm kiểu trim, một câu hỏi",
+      "term_en": "Resize, Ripple, Roll, Slip, Slide",
+      "explanation": "Hãy hỏi: cái gì thay đổi, cái gì đứng yên. Resize đổi độ dài một clip và để hở hoặc đè lên clip bên cạnh. Ripple đổi độ dài một clip và dồn phần sau theo. Roll dời điểm cắt giữa hai clip, tổng độ dài không đổi. Slip giữ clip đúng chỗ, đổi đoạn footage bên trong. Slide giữ nội dung clip, dời clip và cho hai clip bên cạnh bù vào.",
+      "analogy": "Slip như dời tấm ảnh sau khung kính: khung đứng yên, phần nhìn thấy thay đổi. Slide như dời cả khung trên tường.",
+      "example": "Cảnh minh họa đúng chỗ, đúng độ dài, nhưng hành động bắt đầu hơi muộn: Slip để chọn đoạn sớm hơn mà không đụng gì khác.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1061,
+          "section": "Summarizing Trim Operations"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Selection mode và Trim mode",
+      "term_en": "Selection Mode, Trim Edit Mode",
+      "explanation": "Cùng một thao tác kéo mép clip: ở Selection mode (phím A) nó là Resize, có thể để hở; ở Trim mode (phím T) nó là Ripple, tự dồn. Kéo thân clip ở Selection mode là dời, ở Trim mode là Slip hoặc Slide. Nhiều lệnh khác như Extend Edit và Trim Start cũng theo quy tắc này. Vì vậy hãy nhìn chế độ đang bật trước khi kéo.",
+      "example": "Bạn rút ngắn đuôi clip và thấy một khoảng đen: bạn đang ở Selection mode. Undo, bấm T rồi kéo lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1061,
+          "section": "Selection-Based Trimming Using the Trim Tool"
+        },
+        {
+          "source": "manual",
+          "page": 1062
+        },
+        {
+          "source": "manual",
+          "page": 1063
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Roll và Ripple bằng chuột",
+      "term_en": "Roll, Ripple",
+      "explanation": "Ở Trim mode, bấm chính giữa điểm cắt và kéo để Roll; bấm lệch sang một phía và kéo để Ripple phía đó. Khi kéo, Viewer hiện hai khung hình cạnh nhau: khung cuối của clip trước và khung đầu của clip sau, để bạn so động tác. Roll không đổi tổng độ dài. Ripple đổi tổng độ dài nên có thể làm lệch nhạc hoặc lời ở track khác.",
+      "example": "Hai cảnh nối đúng nhưng cắt hơi sớm: Roll điểm cắt sang phải vài khung. Câu nói có hơi thở thừa ở cuối: Ripple phía trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1065,
+          "section": "Using the Trim Tool With the Mouse"
+        },
+        {
+          "source": "manual",
+          "page": 1066
+        },
+        {
+          "source": "manual",
+          "page": 1071
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Slip và Slide bằng chuột",
+      "term_en": "Slip, Slide",
+      "explanation": "Vẫn ở Trim mode. Kéo phần giữa phía trên của clip để Slip; một khung nét đứt cho thấy toàn bộ footage còn dùng được. Kéo thanh tên ở phía dưới clip để Slide. Viewer hiện bốn khung hình để bạn canh cả đầu lẫn đuôi. Cả hai kiểu cần clip còn dư footage ngoài phần đang dùng, gọi là handle.",
+      "example": "Cảnh cái cốc phải xuất hiện đúng lúc nhân vật nhắc tới cà phê: Slide cảnh đó sang trái, hai cảnh bên cạnh tự bù.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1063,
+          "section": "Using the Trim Tool With the Mouse"
+        },
+        {
+          "source": "manual",
+          "page": 1064
+        },
+        {
+          "source": "manual",
+          "page": 1065
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Trim Editor: nhìn sát điểm cắt",
+      "term_en": "Trim Editor",
+      "explanation": "Double-click vào một điểm cắt để mở. Viewer chuyển thành hai hình lớn: bên trái là Out của clip trước, bên phải là In của clip sau. Kéo từng bên để trim bên đó, kéo ở đường giữa để Roll. Các nút phía dưới trim 1 hoặc 5 khung và thêm transition. Double-click vào một clip trên Timeline thì mở nó ở Source Viewer để kéo lại In, Out.",
+      "example": "Cắt theo động tác ngồi xuống: trong Trim Editor, bạn khớp độ cao của vai ở hai hình rồi đóng lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1067,
+          "section": "The Trim Editor"
+        },
+        {
+          "source": "manual",
+          "page": 1068
+        },
+        {
+          "source": "manual",
+          "page": 1073
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Trim từng khung bằng phím",
+      "term_en": "Nudge",
+      "explanation": "Trình tự cố định: T để vào Trim mode, V để chọn điểm cắt, U để chọn phía, rồi dấu phẩy để lùi một khung, dấu chấm để tiến một khung. Thêm Shift thì đi 5 khung. Với clip: Shift-V để chọn, S để đổi giữa Slip và Slide. Bạn cũng có thể gõ số có dấu cộng hoặc trừ rồi Enter. Slip đổi đoạn footage bên trong clip, Slide dời clip giữa hai clip lân cận. Nhìn biểu tượng trên nút Dynamic Trim để biết đang ở chế độ nào.",
+      "example": "Câu nói bị cụt chữ cuối: V, U cho tới khi phía trái sáng, bấm dấu chấm năm lần để trả lại 5 khung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1068,
+          "section": "Trim Tool Operations With the Keyboard"
+        },
+        {
+          "source": "manual",
+          "page": 1069
+        },
+        {
+          "source": "manual",
+          "page": 1070
+        },
+        {
+          "source": "manual",
+          "page": 1071
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Trim tới playhead",
+      "term_en": "Trim Start, Trim End, Extend Edit",
+      "explanation": "Đặt playhead đúng chỗ muốn clip bắt đầu hoặc kết thúc rồi bấm một phím. Shift-[ cắt đầu tới playhead, Shift-] cắt đuôi tới playhead. Thêm Command thì luôn dồn, dù đang ở chế độ nào. Phím E kéo điểm cắt đang chọn tới playhead, kể cả khi playhead không nằm trên clip đó. Lệnh tác động lên mọi clip dưới playhead ở các track đang bật track selector.",
+      "example": "Dọn phỏng vấn thô: phát, dừng ngay trước câu nói, Command-Shift-[ để bỏ phần thừa đầu và dồn lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1086,
+          "section": "Trim Start and Trim End"
+        },
+        {
+          "source": "manual",
+          "page": 1087
+        },
+        {
+          "source": "manual",
+          "page": 1088
+        },
+        {
+          "source": "manual",
+          "page": 1089
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Sync Lock khi dồn",
+      "term_en": "Sync Lock",
+      "explanation": "Ripple là kiểu trim duy nhất đổi tổng độ dài, nên có thể làm các track lệch nhau. Mặc định mọi track bật Sync Lock: khi bạn dồn, các track khác cũng bị cắt đúng bấy nhiêu tại điểm đó để giữ khớp. Vì vậy nhạc nền có thể bị nhảy một đoạn. Tắt Sync Lock của track nhạc thì nhạc nguyên vẹn, nhưng từ đó về sau hình không còn khớp với nhạc như trước.",
+      "example": "Phim cắt theo nhịp nhạc: giữ Sync Lock ở mọi track rồi vá lại nhạc. Nhạc chỉ làm nền: tắt Sync Lock của track nhạc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1074,
+          "section": "Ripple Editing Rules"
+        },
+        {
+          "source": "manual",
+          "page": 1075
+        },
+        {
+          "source": "manual",
+          "page": 1076
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Trim khi đang nghe",
+      "term_en": "Dynamic Trim, Play Around",
+      "explanation": "Bật lặp bằng Command-/, bấm / để phát quanh điểm cắt, rồi bấm dấu phẩy hoặc dấu chấm trong khi nghe: vòng lặp phát lại ngay với điểm cắt mới. Cách khác: chọn điểm cắt, giữ Command và bấm J hoặc L để trim theo tốc độ phát. Phím W bật Dynamic Trim, khi đó J, K, L trim thay vì phát. Nhớ bấm W lần nữa để tắt.",
+      "example": "Tìm nhịp cho câu đùa: phát lặp quanh điểm cắt, thêm từng khung im lặng cho tới khi thấy buồn cười nhất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1083,
+          "section": "Keyboard Trimming During Looped Playback"
+        },
+        {
+          "source": "manual",
+          "page": 1084
+        },
+        {
+          "source": "manual",
+          "page": 1085
+        },
+        {
+          "source": "manual",
+          "page": 1086
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Trim nhiều điểm và cắt lệch hình tiếng",
+      "term_en": "Asymmetric Trimming",
+      "explanation": "Command-click để chọn nhiều điểm cắt hay nhiều clip rồi trim chung. Chọn phía ngược nhau trên hai track sẽ cho kết quả đi hai hướng: giữ Option bấm vào đuôi phần hình của clip trước, Command-click vào đầu phần tiếng của clip sau, rồi kéo. Kết quả là tiếng và hình đổi ở hai thời điểm khác nhau, gọi là split edit, giúp lời thoại nối mượt hơn.",
+      "example": "Hai người đối đáp: cho tiếng người thứ hai vang lên khi hình còn ở người thứ nhất, cảnh nối tự nhiên hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1078,
+          "section": "Trimming Multiple Edits or Clips at Once"
+        },
+        {
+          "source": "manual",
+          "page": 1079
+        },
+        {
+          "source": "manual",
+          "page": 1080
+        },
+        {
+          "source": "manual",
+          "page": 1081
+        },
+        {
+          "source": "manual",
+          "page": 1082
+        },
+        {
+          "source": "manual",
+          "page": 1083
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "So Resize với Ripple",
+      "action": "Bấm A, kéo ngắn đuôi một clip và nhìn khoảng trống. Undo, bấm T và làm lại đúng thao tác đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1061
+        },
+        {
+          "source": "manual",
+          "page": 1062
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Roll một điểm cắt",
+      "action": "Ở Trim mode, bấm chính giữa một điểm cắt và kéo qua lại. Kiểm tra tổng độ dài Timeline không đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1065
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Slip một cảnh minh họa",
+      "action": "Vẫn ở Trim mode, kéo phần giữa phía trên của clip. Nhìn bốn khung hình trong Viewer để chọn đoạn đẹp nhất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1063
+        },
+        {
+          "source": "manual",
+          "page": 1064
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Trim bằng phím",
+      "action": "Bấm V, bấm U để chọn một phía, rồi dùng dấu phẩy và dấu chấm. Thử thêm Shift.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1069
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Trim khi đang lặp",
+      "action": "Chọn một điểm cắt, bấm Command-/ để bật lặp, bấm /, rồi trim bằng dấu phẩy và dấu chấm trong khi phát. Bấm Spacebar để dừng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1083
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Dọn đầu đuôi bằng playhead",
+      "action": "Đặt playhead ngay trước câu nói và bấm Command-Shift-[. Đặt playhead ngay sau câu và bấm Command-Shift-].",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        },
+        {
+          "source": "manual",
+          "page": 1088
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Giữ Shift khi kéo trim để tạm tắt màn hình nhiều khung và chỉ nhìn khung ở playhead.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1063
+        },
+        {
+          "source": "manual",
+          "page": 1067
+        }
+      ]
+    },
+    {
+      "text": "Trim xong bấm / để nghe lại quanh điểm cắt trong ngữ cảnh, thay vì tua ngược bằng tay.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        },
+        {
+          "source": "manual",
+          "page": 1085
+        }
+      ]
+    },
+    {
+      "text": "Muốn hai cảnh nối mượt, hãy cắt khi có chuyển động: người ngồi xuống, tay cầm cốc, cửa mở. Mắt theo động tác nên ít để ý điểm cắt.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Slip, Slide hoặc Roll chỉ đi được vài khung rồi dừng.",
+      "why": "Clip không còn dư footage ngoài phần đang dùng.",
+      "fix": "Rút ngắn clip trước, hoặc chọn take dài hơn. Khi quay, luôn bấm máy sớm và dừng muộn vài giây.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1063
+        },
+        {
+          "source": "manual",
+          "page": 1082
+        }
+      ]
+    },
+    {
+      "mistake": "Bấm J, K, L để phát nhưng clip bị cắt lung tung.",
+      "why": "Dynamic Trim vẫn đang bật; playhead và nút công cụ có màu vàng.",
+      "fix": "Undo, bấm W để tắt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1085
+        },
+        {
+          "source": "manual",
+          "page": 1086
+        }
+      ]
+    },
+    {
+      "mistake": "Ripple một câu nói xong, nhạc nền bị nhảy đoạn.",
+      "why": "Track nhạc đang bật Sync Lock nên cũng bị cắt cùng điểm.",
+      "fix": "Tắt Sync Lock của track nhạc nếu nhạc không cần khớp từng nhịp, hoặc vá lại nhạc sau khi trim xong.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1074
+        },
+        {
+          "source": "manual",
+          "page": 1075
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Năm kiểu trim trên cùng một Timeline",
+      "brief": "Ba clip A, B, C nối nhau, mỗi clip ghi dải khung footage đang dùng. Người học chọn Resize, Ripple, Roll, Slip hoặc Slide và kéo thanh trượt từ âm đến dương. Timeline cập nhật vị trí, độ dài và dải khung; dòng dưới cho biết cái gì đổi, cái gì đứng yên và tổng độ dài.",
+      "alt": "Mô phỏng năm kiểu trim áp dụng lên clip B.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1061
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Sync Lock và track nhạc",
+      "brief": "Ba Timeline xếp dọc. Trước: V1 có A, B, C, track nhạc là một clip dài. Bật Sync Lock ở track nhạc: bỏ B, nhạc bị cắt mất đúng đoạn đó và nối lại. Tắt Sync Lock ở track nhạc: bỏ B, nhạc còn nguyên và dài hơn hình.",
+      "alt": "So sánh kết quả Ripple khi track nhạc bật và tắt Sync Lock.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1074
+        },
+        {
+          "source": "manual",
+          "page": 1075
+        },
+        {
+          "source": "manual",
+          "page": 1076
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Trim mode, Selection mode",
+      "mac": "T, A",
+      "windows": "T, A",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1069
+        }
+      ]
+    },
+    {
+      "action": "Chọn điểm cắt, đổi phía",
+      "mac": "V, U",
+      "windows": "V, U",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1069
+        }
+      ]
+    },
+    {
+      "action": "Trim 1 khung về trái, về phải",
+      "mac": "Dấu phẩy, dấu chấm",
+      "windows": "Dấu phẩy, dấu chấm",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        }
+      ]
+    },
+    {
+      "action": "Trim 5 khung",
+      "mac": "Shift-dấu phẩy, Shift-dấu chấm",
+      "windows": "Shift-dấu phẩy, Shift-dấu chấm",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        }
+      ]
+    },
+    {
+      "action": "Đổi giữa Slip và Slide",
+      "mac": "S",
+      "windows": "S",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1069
+        }
+      ]
+    },
+    {
+      "action": "Phát quanh điểm cắt",
+      "mac": "/",
+      "windows": "/",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt phát lặp",
+      "mac": "Command-/",
+      "windows": "Ctrl-/",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        }
+      ]
+    },
+    {
+      "action": "Extend Edit tới playhead",
+      "mac": "E",
+      "windows": "E",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        }
+      ]
+    },
+    {
+      "action": "Trim Start, Trim End",
+      "mac": "Shift-[, Shift-]",
+      "windows": "Shift-[, Shift-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        }
+      ]
+    },
+    {
+      "action": "Ripple Trim Start, Ripple Trim End",
+      "mac": "Shift-Command-[, Shift-Command-]",
+      "windows": "Ctrl-Shift-[, Ctrl-Shift-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1070
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Dynamic Trim",
+      "mac": "W",
+      "windows": "W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1069
+        }
+      ]
+    },
+    {
+      "action": "Trim nhanh theo tốc độ phát",
+      "mac": "Command-J, Command-L",
+      "windows": "Ctrl-J, Ctrl-L",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1069
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một đoạn hội thoại hoặc phỏng vấn ráp thô khoảng một phút. Dùng Ripple để bỏ khoảng lặng thừa ở mỗi điểm cắt, Roll một điểm cắt cho khớp động tác, Slip một cảnh minh họa, và tạo một split edit để tiếng vào trước hình.",
+    "hint": "Làm Ripple trước, vì nó đổi độ dài. Roll, Slip và Slide để sau khi nhịp chung đã ổn.",
+    "self_check": [
+      "Không còn khoảng đen nào",
+      "Đoạn dựng ngắn hơn bản thô mà không mất chữ nào",
+      "Ở một điểm cắt, tiếng đổi trước hình",
+      "Nút Dynamic Trim đã tắt khi bạn làm xong"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Cảnh minh họa đúng chỗ, đúng độ dài, nhưng bạn muốn dùng đoạn footage sớm hơn. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slide"
+        },
+        {
+          "id": "b",
+          "text": "Slip"
+        },
+        {
+          "id": "c",
+          "text": "Ripple"
+        },
+        {
+          "id": "d",
+          "text": "Roll"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Slip giữ vị trí và độ dài, chỉ đổi đoạn footage bên trong.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1061
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Kiểu trim nào làm thay đổi tổng độ dài Timeline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roll"
+        },
+        {
+          "id": "b",
+          "text": "Slide"
+        },
+        {
+          "id": "c",
+          "text": "Slip"
+        },
+        {
+          "id": "d",
+          "text": "Ripple"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Ripple dồn hoặc đẩy phần sau nên tổng độ dài thay đổi; ba kiểu kia thì không.",
+      "concept_ids": [
+        "c1",
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1061
+        },
+        {
+          "source": "manual",
+          "page": 1074
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bạn rút ngắn đuôi clip và thấy khoảng trống. Muốn tự dồn thì làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bấm T để vào Trim mode rồi kéo lại"
+        },
+        {
+          "id": "b",
+          "text": "Bật Snapping"
+        },
+        {
+          "id": "c",
+          "text": "Tắt Linked Selection"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Kéo mép clip ở Selection mode là Resize; ở Trim mode là Ripple.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1062
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Nhạc nền không cần khớp từng nhịp và bạn không muốn nó bị cắt khi Ripple. Nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mute track nhạc"
+        },
+        {
+          "id": "b",
+          "text": "Bật Position Lock"
+        },
+        {
+          "id": "c",
+          "text": "Tắt Sync Lock của track nhạc"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Tắt Sync Lock thì track đó không bị cắt hay dồn theo các track khác.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1075
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-03",
+    "m04-04",
+    "m04-06",
+    "m04-08"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,s1",
+    "H03": "c2,s1",
+    "H04": "c3,c4,s2,s3",
+    "H05": "skip: Đã đưa vào pro_tips",
+    "H06": "c5",
+    "H07": "c5",
+    "H08": "c6,s4",
+    "H09": "c6,s4",
+    "H10": "c6",
+    "H11": "c6",
+    "H12": "skip: Lệnh chọn và trim kết hợp, mặc định chưa có phím tắt",
+    "H13": "c5",
+    "H14": "c8",
+    "H15": "c8",
+    "H16": "skip: Track selector và lựa chọn thủ công đã có ở bài m04-04",
+    "H17": "skip: Track selector và lựa chọn thủ công đã có ở bài m04-04",
+    "H18": "skip: Track selector và lựa chọn thủ công đã có ở bài m04-04",
+    "H19": "c10",
+    "H20": "c10",
+    "H21": "c10",
+    "H22": "c10",
+    "H23": "c10",
+    "H24": "c10",
+    "H25": "c9,s5",
+    "H26": "c9",
+    "H27": "c9",
+    "H28": "c9",
+    "H29": "c7,s6",
+    "H30": "c7,s6",
+    "H31": "c7,s6",
+    "H32": "skip: Biến thể của Extend Edit, mặc định chưa có phím tắt",
+    "H33": "c7"
+  },
+  "review_status": "draft"
+}

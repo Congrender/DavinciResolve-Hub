@@ -1,0 +1,554 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-07",
+  "module_id": "m07",
+  "title_vi": "LUT và DCTL",
+  "title_en": "Using LUTs & DCTL",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3476,
+      "end": 3484
+    },
+    {
+      "source": "manual",
+      "start": 4327,
+      "end": 4332
+    }
+  ],
+  "summary": "LUT là một bảng đổi màu đóng gói sẵn. Bài này cho biết LUT làm được gì, đặt ở node nào để không cháy sáng, cài thêm LUT ra sao và xuất grade của bạn thành LUT. Có thêm phần đọc hiểu DCTL cho người muốn tự viết.",
+  "objectives": [
+    "Phân biệt LUT kỹ thuật và LUT tạo look",
+    "Đặt LUT đúng chỗ và chỉnh trước nó",
+    "Cài, tìm và xem thử LUT",
+    "Xuất grade thành LUT và biết phần nào không được mang theo"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "LUT là một bảng tra",
+      "term_en": "Lookup Table, .cube",
+      "explanation": "Vào màu này thì ra màu kia, tra bảng là xong. Bảng 1D đổi từng kênh riêng. Bảng 3D đổi theo cả ba kênh nên làm được những thay đổi như chỉ da ngả cam. LUT không biết cảnh của bạn sáng hay tối, nên cùng một LUT có clip đẹp, có clip hỏng.",
+      "analogy": "Như công thức pha sơn: đúng màu nền thì đúng, sai màu nền thì lệch.",
+      "example": "LUT teal orange đẹp trên trang bán hàng, áp vào cảnh quay tối thì mặt người xám đen.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3477,
+          "section": "What is a LUT?"
+        },
+        {
+          "source": "manual",
+          "page": 3478
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Hai loại việc: đổi chuẩn và tạo look",
+      "term_en": "Technical LUT, creative LUT",
+      "explanation": "LUT kỹ thuật đổi từ log của máy quay sang Rec.709, phải đúng loại log. LUT tạo look thì thêm phong cách và thường đòi hình vào đã là Rec.709. Dùng nhầm loại là lỗi hay gặp nhất. Việc đổi chuẩn giờ thường để RCM làm, gọn hơn LUT.",
+      "example": "Footage S-Log3: LUT S-Log3 sang Rec.709 trước, rồi mới tới LUT look ở node sau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3477,
+          "section": "What is a LUT?"
+        },
+        {
+          "source": "manual",
+          "page": 3481
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "LUT chạy cuối cùng trong node",
+      "term_en": "Order inside node",
+      "explanation": "Trong một node, mọi chỉnh sửa khác chạy trước, LUT chạy sau cùng. Nghĩa là chỉnh sáng ở chính node chứa LUT là chỉnh trước khi vào bảng. LUT làm cháy trời thì hạ Gain ngay ở node đó, chi tiết trời còn nguyên. Hạ ở node phía sau thì trời đã cháy rồi, chỉ thành xám.",
+      "analogy": "Như lọc nước trước khi rót vào chai nhỏ. Tràn rồi thì không lấy lại được.",
+      "example": "Trời cháy sau khi áp LUT: chọn node có LUT, hạ Gain, mây hiện lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3483,
+          "section": "LUTs Are the Last Operation Within a Node"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Áp LUT vào node, giảm bớt bằng Key Output",
+      "term_en": "Apply LUT, Key Output Gain",
+      "explanation": "Kéo LUT từ LUT Browser thả lên node, hoặc right-click node > LUT. Để LUT ở node riêng thì tắt bật và giảm bớt dễ hơn. LUT quá tay thì mở palette Key, hạ Key Output Gain xuống 0.5. Tránh gắn LUT vào clip nguồn, vì ColorTrace không chép theo được.",
+      "example": "Look phim ở mức 100% quá gắt: Key Output Gain 0.4, vừa đủ có không khí.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3482,
+          "section": "Applying a LUT Within a Node"
+        },
+        {
+          "source": "manual",
+          "page": 3480
+        },
+        {
+          "source": "manual",
+          "page": 3483
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "LUT Browser: xem thử trước khi áp",
+      "term_en": "LUT Browser, Live Preview",
+      "explanation": "Mở LUT Browser ở Color Page, bật Live Preview trong menu, rồi rê chuột qua từng LUT. Viewer hiện ngay clip của bạn với LUT đó. Bấm ngôi sao để đưa vào Favorites, sau này right-click node là thấy ngay.",
+      "example": "Lọc 60 LUT còn 5 cái hay dùng, đánh sao cả 5.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3481,
+          "section": "Using the Color Page LUT Browser"
+        },
+        {
+          "source": "manual",
+          "page": 3482
+        },
+        {
+          "source": "manual",
+          "page": 3483
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Cài LUT mới và khi thiếu LUT",
+      "term_en": "LUT folder, Missing LUTs",
+      "explanation": "Vào Project Settings > Color Management, bấm Open LUT Folder, chép file .cube vào rồi bấm Update Lists. Mở project trên máy khác mà không có LUT thì Viewer báo tên LUT thiếu ở góc dưới phải, và LUT Browser có thêm tab Missing LUTs để nối lại.",
+      "example": "Gửi project cho đồng nghiệp: gửi kèm thư mục LUT, nếu không hình bên kia sẽ xám.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3479,
+          "section": "Adding Lookup Tables of Your Own"
+        },
+        {
+          "source": "manual",
+          "page": 3480
+        },
+        {
+          "source": "manual",
+          "page": 3484
+        },
+        {
+          "source": "manual",
+          "page": 4328
+        },
+        {
+          "source": "manual",
+          "page": 4329
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Xuất grade của bạn thành LUT",
+      "term_en": "Generate LUT",
+      "explanation": "Right-click thumbnail > Generate LUT > 33 Point Cube. LUT chỉ mang theo Primaries, Custom Curves và vài hiệu ứng đổi chuẩn màu. Qualifier, Power Window, blur, làm nét đều bị bỏ, và mọi chỉnh khác trong node đó cũng bỏ theo. Bản 17 điểm chỉ nên dùng cho màn hình ở phim trường.",
+      "example": "Xuất look cho đạo diễn hình ảnh nạp vào màn hình: để look ở node chỉ có Primaries và curve.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3484,
+          "section": "Exporting LUTs"
+        },
+        {
+          "source": "manual",
+          "page": 3478
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "DCTL: LUT viết bằng mã",
+      "term_en": "DCTL",
+      "explanation": "DCTL là file chữ chứa công thức, chạy trên card đồ họa. Khác LUT ở chỗ tính thẳng nên không có sai số do tra bảng, và biết vị trí điểm ảnh nên làm được cả hiệu ứng gương. Mỗi file có một hàm transform nhận r, g, b và trả về ba số. Số thập phân phải có chữ f ở cuối.",
+      "example": "Ví dụ trong manual: nhân r với 1.2f, g với 1.1f, b với 1.2f là hình ngả hồng tím.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4328,
+          "section": "About DCTL"
+        },
+        {
+          "source": "manual",
+          "page": 4329
+        },
+        {
+          "source": "manual",
+          "page": 4330
+        },
+        {
+          "source": "manual",
+          "page": 4331
+        },
+        {
+          "source": "manual",
+          "page": 4332
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xem thử bằng Live Preview",
+      "action": "Ở Color Page thêm một node, mở LUT Browser, bật Live Preview, rê qua các LUT trong nhóm Film Looks.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3482
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Áp một LUT",
+      "action": "Kéo LUT thả vào node vừa thêm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3482
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chỉnh trước LUT",
+      "action": "Ở chính node đó hạ Gain, xem vùng sáng trên Waveform. Undo, rồi hạ Gain ở node sau và so.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3483
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Giảm bớt",
+      "action": "Mở palette Key, hạ Key Output Gain còn 0.5.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3482
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Xuất LUT",
+      "action": "Right-click thumbnail, chọn Generate LUT > 33 Point Cube, đặt tên và lưu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3484
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Giữ Option khi rê qua danh sách LUT trong menu của node, Viewer hiện thử ngay.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3483
+        }
+      ]
+    },
+    {
+      "text": "Đổi hình thu nhỏ của LUT bằng chính clip của bạn: right-click LUT > Update Thumbnail With Timeline Frame.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3482
+        }
+      ]
+    },
+    {
+      "text": "Cân bằng sáng và màu ở node trước, đặt LUT look ở node sau. Các clip vào LUT giống nhau thì ra cũng giống nhau.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Áp LUT xong hình gắt, đen bết, da cam rực.",
+      "why": "LUT look dành cho Rec.709 mà áp lên hình đã đổi chuẩn hai lần, hoặc LUT log áp lên hình thường.",
+      "fix": "Xem lại LUT cần đầu vào gì, chỉ đổi chuẩn một lần.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3477
+        }
+      ]
+    },
+    {
+      "mistake": "Trời cháy mà hạ sáng ở node sau không cứu được.",
+      "why": "LUT đã cắt phần vượt trần.",
+      "fix": "Hạ Gain ở chính node có LUT, hoặc ở node trước nó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3478
+        },
+        {
+          "source": "manual",
+          "page": 3483
+        }
+      ]
+    },
+    {
+      "mistake": "LUT xuất ra không giống grade gốc.",
+      "why": "Grade có Qualifier, cửa sổ hoặc blur.",
+      "fix": "Tách look sang node chỉ dùng Primaries và Custom Curves.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3484
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Hạ sáng trước hay sau LUT?",
+      "brief": "Cảnh hoàng hôn đi qua một LUT tương phản có trần 1.0. Hai thanh kéo: Gain trước LUT và Gain sau LUT. Hiện số điểm ảnh bị cắt và đồ thị.",
+      "alt": "Cho thấy chi tiết mất khi chỉnh sau LUT.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3483
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Cùng LUT, khác đầu vào",
+      "brief": "Ba ô: hình log, hình Rec.709, hình thiếu sáng. Chọn LUT: log sang 709, look teal orange. Thanh kéo Key Output Gain. Nhận xét từng ô.",
+      "alt": "Cho thấy LUT chỉ đúng khi đầu vào đúng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3477
+        },
+        {
+          "source": "manual",
+          "page": 3482
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Xem thử LUT trong menu của node",
+      "mac": "Option khi rê chuột",
+      "windows": "Alt khi rê chuột",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3483
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tự làm một look bằng Primaries và Custom Curves, xuất thành LUT 33 điểm. Áp LUT đó vào clip ở một cảnh khác và chỉnh trước LUT cho hợp.",
+    "hint": "Cân bằng clip mới trước rồi mới áp LUT.",
+    "self_check": [
+      "LUT cho ra đúng look trên clip gốc",
+      "Không có vùng cháy mới",
+      "LUT xuất hiện trong LUT Browser"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Trong một node, LUT chạy lúc nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sau mọi chỉnh sửa khác"
+        },
+        {
+          "id": "b",
+          "text": "Trước tiên"
+        },
+        {
+          "id": "c",
+          "text": "Song song"
+        },
+        {
+          "id": "d",
+          "text": "Chỉ khi render"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Vì vậy chỉnh ở chính node đó là chỉnh trước LUT.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3483
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Cái gì không đi theo khi xuất LUT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lift Gamma Gain"
+        },
+        {
+          "id": "b",
+          "text": "Custom Curves"
+        },
+        {
+          "id": "c",
+          "text": "Power Window"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "LUT không biết vị trí trong khung hình.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3484
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "LUT quá mạnh, cách giảm gọn nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Áp LUT hai lần"
+        },
+        {
+          "id": "b",
+          "text": "Hạ Key Output Gain của node"
+        },
+        {
+          "id": "c",
+          "text": "Đổi sang LUT 17 điểm"
+        },
+        {
+          "id": "d",
+          "text": "Giảm opacity của clip"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Key Output Gain chỉnh mức góp của cả node.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3482
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Mở project trên máy khác thấy hình xám và có tên LUT ở góc Viewer. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Card đồ họa yếu"
+        },
+        {
+          "id": "b",
+          "text": "Project hỏng"
+        },
+        {
+          "id": "c",
+          "text": "Clip offline"
+        },
+        {
+          "id": "d",
+          "text": "Máy đó thiếu file LUT"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chép LUT vào LUT Folder hoặc nối lại ở tab Missing LUTs.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3484
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-01",
+    "m06-03",
+    "m06-09",
+    "m07-01",
+    "m07-06",
+    "m07-11"
+  ],
+  "coverage": {
+    "H01": "c1,c2",
+    "H02": "c1,c7",
+    "H03": "skip: LUT trong ACES, chỉ cần khi làm ACES",
+    "H04": "c6",
+    "H05": "skip: Thêm thư mục LUT dùng chung cho phòng máy",
+    "H06": "skip: Riêng bản App Store trên Mac",
+    "H07": "skip: LUT cho cả Timeline, nên dùng Color Management thay thế",
+    "H08": "c4",
+    "H09": "c5,s1",
+    "H10": "c4,s2",
+    "H11": "c3,s3",
+    "H12": "c5",
+    "H13": "c6",
+    "H14": "c7,s5",
+    "H15": "c8",
+    "H16": "c6",
+    "H17": "c8",
+    "H18": "c8",
+    "H19": "c8",
+    "H20": "c8"
+  },
+  "review_status": "draft"
+}

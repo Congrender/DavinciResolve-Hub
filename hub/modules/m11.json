@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m11",
+  "title_vi": "Xuất và bàn giao",
+  "title_en": "Deliver",
+  "stage": 2,
+  "level": "trung_binh",
+  "tracks": [
+    "editor",
+    "colorist",
+    "vfx",
+    "audio",
+    "photo"
+  ],
+  "summary": "Render đúng chuẩn và bàn giao project cho người khác.",
+  "lesson_ids": [
+    "m11-01",
+    "m11-02",
+    "m11-03",
+    "m11-04",
+    "m11-05"
+  ]
+}

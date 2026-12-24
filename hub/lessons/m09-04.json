@@ -1,0 +1,553 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m09-04",
+  "module_id": "m09",
+  "title_vi": "Độ phân giải, bit depth và màu trong Fusion",
+  "title_en": "Image Processing & Color for VFX",
+  "level": "nang_cao",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1640,
+      "end": 1663
+    }
+  ],
+  "summary": "Ba câu hỏi hay làm người mới rối: hình trong Fusion to bao nhiêu, vì sao màu xám đi khi làm mờ, và vì sao người ta nói phải ghép ở linear. Bài này trả lời cả ba bằng ví dụ nhìn thấy được.",
+  "objectives": [
+    "Đoán đúng cỡ hình ra của mọi Merge",
+    "Giải thích lợi ích của số thực so với số nguyên",
+    "Dựng quy trình linear bằng tay hoặc bằng Color Management",
+    "Biết chỉnh sửa ở Edit có hiện trong Fusion không"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Fusion đứng ở đâu trong đường xử lý?",
+      "term_en": "Image pipeline",
+      "explanation": "Thứ tự là: giải mã raw, Clip Attributes, Fusion, rồi tới Inspector của Edit và hiệu ứng ở Edit, cuối cùng là Color. Vì vậy Zoom hay Stabilizer đặt ở Edit không hiện trong Fusion, trừ Lens Correction. Muốn đưa chúng vào thì gói compound clip, đổi lại hình về cỡ Timeline.",
+      "example": "Đã phóng 120% ở Edit, vào Fusion thấy hình gốc 100%: đúng, không phải lỗi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1641,
+          "section": "Fusion’s Place in the DaVinci Resolve Image-Processing Pipeline"
+        },
+        {
+          "source": "manual",
+          "page": 1642
+        },
+        {
+          "source": "manual",
+          "page": 1645
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Hình nền quyết định cỡ ra",
+      "term_en": "Merge resolution",
+      "explanation": "Comp không có cỡ cố định. Ở mỗi Merge, hình nối vào cổng nền quyết định cỡ ra. Hình trước to hơn thì bị cắt phần thừa, nhưng vẫn dời được. Muốn chắc cỡ ra, đặt một node Background đúng cỡ làm nền cho Merge đầu tiên.",
+      "example": "Nền 1280x720, người 4K: ra 720p. Đổi chỗ hai hình thì ra 4K.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1643,
+          "section": "Managing Resolution In Fusion"
+        },
+        {
+          "source": "manual",
+          "page": 1644
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Transform khác Resize và Crop",
+      "term_en": "Transform, Resize, Scale, Crop",
+      "explanation": "Transform dời và phóng hình mà không đổi số điểm ảnh của khung. Các Transform liền nhau được gộp lại nên không mờ dần. Resize và Scale đổi số điểm ảnh thật. Crop cắt bỏ hẳn phần thừa, sau đó dời lại cũng không còn. Khi chưa chắc, dùng Transform.",
+      "example": "Crop để cắt viền rồi mới muốn lệch sang trái: phần bên trái đã mất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1643,
+          "section": "Changing the Resolution of a Clip"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Số nguyên làm tròn, số thực thì không",
+      "term_en": "Integer, float, bit depth",
+      "explanation": "Hình 8-bit chỉ có 256 bậc. Chia đôi rồi nhân đôi là lệch, làm nhiều lần thì bầu trời thành sọc. Phần sáng hơn trắng bị cắt luôn. Fusion trong Resolve luôn tính bằng 32-bit float: không làm tròn, và giữ được giá trị trên 1.0.",
+      "analogy": "Số nguyên như trả tiền chỉ có tờ chẵn, lẻ là làm tròn. Số thực trả đúng tới từng xu.",
+      "example": "Gain nhân 2 rồi chia 2: ở 8-bit 200 thành 127, ở float vẫn là 200.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1646,
+          "section": "Color Bit Depths"
+        },
+        {
+          "source": "manual",
+          "page": 1648
+        },
+        {
+          "source": "manual",
+          "page": 1649
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Vì sao phải ghép ở linear?",
+      "term_en": "Linear gamma",
+      "explanation": "Hình Rec.709 hay log đã bị bẻ cong để hợp với mắt và màn hình. Phép cộng, làm mờ, glow lại giả định số gấp đôi là sáng gấp đôi. Đổi về linear trước, tính xong đổi lại thì glow rực, nhòe có đốm sáng thật và viền ghép sạch hơn.",
+      "example": "Làm mờ đèn đêm ở Rec.709 ra vệt xám. Ở linear ra đốm sáng tròn rực.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1653,
+          "section": "All Compositing Is Math"
+        },
+        {
+          "source": "manual",
+          "page": 1652
+        },
+        {
+          "source": "manual",
+          "page": 1654
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Đổi sang linear bằng tay",
+      "term_en": "Gamut, CineonLog, Remove Curve",
+      "explanation": "Trong Inspector của MediaIn, chọn Curve Type đúng loại rồi tích Remove Curve. Hoặc đặt node Gamut hay CineonLog sau MediaIn. Trước MediaOut đặt một node nữa để trả về Rec.709. Ở giữa hình trông tối và gắt là đúng. Bật Viewer LUT để nhìn bình thường.",
+      "example": "MediaIn > CineonLog sang Lin > ghép > Gamut thêm gamma Rec.709 > MediaOut.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1654,
+          "section": "Converting to Linear Gamma"
+        },
+        {
+          "source": "manual",
+          "page": 1655
+        },
+        {
+          "source": "manual",
+          "page": 1656
+        },
+        {
+          "source": "manual",
+          "page": 1657
+        },
+        {
+          "source": "manual",
+          "page": 1658
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Để Color Management lo hộ",
+      "term_en": "RCM in Fusion",
+      "explanation": "Project bật DaVinci YRGB Color Managed thì MediaIn tự đổi sang linear, MediaOut tự đổi lại, Viewer tự bật LUT Managed. Bạn không thêm node nào. Nếu lại thêm Gamut hay CineonLog nữa thì đổi hai lần, hình sẽ sai.",
+      "example": "Bật RCM ở đầu dự án, vào Fusion ghép luôn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1658,
+          "section": "Using Resolve Color Management"
+        },
+        {
+          "source": "manual",
+          "page": 1659
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Máy yếu thì giảm cỡ tính",
+      "term_en": "Downscale Timeline Resolution",
+      "explanation": "Nguồn 4K trên Timeline HD vẫn được tính ở 4K trong Fusion. Vào Project Settings > Fusion và bật Downscale Timeline Resolution for Timeline Clip Compositions thì Fusion tính ở cỡ Timeline, nhẹ đi khoảng bốn lần. Cần phóng to trong comp thì đừng bật.",
+      "example": "20 cảnh thay màn hình điện thoại cho phim HD: bật để làm nhanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1644,
+          "section": "Downscale Clip Compositions to Timeline Resolution"
+        },
+        {
+          "source": "manual",
+          "page": 1645
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đọc cỡ và bit depth",
+      "action": "Rê chuột lên một node và đọc dòng thông tin ở đáy cửa sổ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1648
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đổi chỗ hai hình ở Merge",
+      "action": "Merge một hình 4K với một Background 1280x720. Đổi chỗ hai dây nối rồi đọc lại cỡ ra.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1644
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Xem phần sáng hơn trắng",
+      "action": "Đưa clip raw hoặc log đã đổi sang linear lên Viewer, right-click > Options > Normalized Color Range.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1649
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "So glow ở hai không gian",
+      "action": "Thêm Glow sau MediaIn. Sau đó bọc Glow bằng hai node Gamut, một bỏ gamma, một thêm gamma. So hai kết quả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1655
+        },
+        {
+          "source": "manual",
+          "page": 1656
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Kiểm project có RCM không",
+      "action": "Mở Project Settings > Color Management, xem Color Science trước khi thêm node đổi gamma.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1659
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Clip Black và Clip White chỉ cho kênh Alpha trong Brightness Contrast khi alpha có giá trị ngoài 0 tới 1.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1650
+        }
+      ]
+    },
+    {
+      "text": "File EXR từ phần mềm 3D thường đã là linear. Đừng bỏ gamma thêm lần nữa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1654
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên các node đổi không gian màu: VAO LINEAR và RA 709. Ai mở comp sau cũng hiểu đoạn giữa là linear.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Hình trong Fusion tối và gắt.",
+      "why": "Hình đang ở linear mà Viewer không có LUT.",
+      "fix": "Bật nút LUT trên Viewer, chọn Gamut View LUT hoặc Managed.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1657
+        },
+        {
+          "source": "manual",
+          "page": 1659
+        }
+      ]
+    },
+    {
+      "mistake": "Màu ra khỏi Fusion bị nhạt hoặc gắt.",
+      "why": "Đổi gamma hai lần, thường vì vừa bật RCM vừa đặt node Gamut.",
+      "fix": "Chọn một cách: hoặc RCM, hoặc node.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1659
+        }
+      ]
+    },
+    {
+      "mistake": "Phim xuất ra nhỏ hơn hoặc bị cắt.",
+      "why": "Hình nhỏ đang nằm ở cổng nền của Merge.",
+      "fix": "Đổi cổng, hoặc đặt Background đúng cỡ làm nền.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1644
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cổng nền quyết định khung",
+      "brief": "Hai hình cỡ khác nhau, chọn cỡ và chọn hình nào ở cổng nền. Khung ra vẽ theo tỷ lệ, phần bị cắt gạch chéo.",
+      "alt": "Cho thấy cỡ ra của Merge theo hình nền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1644
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Chia rồi nhân lại: 8-bit và float",
+      "brief": "Một dải chuyển màu. Thanh kéo số lần chỉnh và mức Gain. Dải trên tính ở 8-bit có sọc và mất vùng sáng, dải dưới tính ở float.",
+      "alt": "So sánh sai số làm tròn và cắt trắng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1648
+        },
+        {
+          "source": "manual",
+          "page": 1649
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Làm mờ đèn ở Rec.709 và ở linear",
+      "brief": "Đèn đêm nhỏ và sáng. Hai hình cùng mức mờ, một tính thẳng trên Rec.709, một đổi sang linear rồi đổi lại. Thanh kéo mức mờ.",
+      "alt": "Thấy vì sao nên làm mờ và glow ở linear.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1653
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy một cảnh đêm có đèn. Làm glow hai lần: một lần thẳng trên hình, một lần ở linear. Xuất hai ảnh và so vùng quanh đèn.",
+    "hint": "Kiểm Project Settings trước để không đổi gamma hai lần.",
+    "self_check": [
+      "Hai nhánh có cùng thông số Glow",
+      "Hình cuối của nhánh linear không bị nhạt hay gắt",
+      "Cỡ ra đúng bằng cỡ bạn định"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Nền 720p, foreground 4K. Merge ra cỡ nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "720p"
+        },
+        {
+          "id": "b",
+          "text": "4K"
+        },
+        {
+          "id": "c",
+          "text": "1080p"
+        },
+        {
+          "id": "d",
+          "text": "Trung bình"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Cổng nền quyết định cỡ.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1644
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Fusion trong Resolve tính ở bit depth nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8-bit"
+        },
+        {
+          "id": "b",
+          "text": "16-bit integer"
+        },
+        {
+          "id": "c",
+          "text": "Tùy clip"
+        },
+        {
+          "id": "d",
+          "text": "32-bit float"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Luôn là 32-bit float, bất kể clip.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1646
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Đã bật Color Management, có cần node Gamut sau MediaIn không?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có, luôn luôn"
+        },
+        {
+          "id": "b",
+          "text": "Không, MediaIn đã tự đổi sang linear"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ với clip log"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Thêm nữa là đổi hai lần.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1659
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Phóng 120% ở Inspector của Edit, vào Fusion thấy gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hình 120%"
+        },
+        {
+          "id": "b",
+          "text": "Hình bị cắt"
+        },
+        {
+          "id": "c",
+          "text": "Hình gốc"
+        },
+        {
+          "id": "d",
+          "text": "Màn hình đen"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Inspector của Edit chạy sau Fusion.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1641
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m07-01",
+    "m09-03",
+    "m08-02",
+    "m08-03",
+    "m06-01",
+    "m12-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c1",
+    "H04": "c1",
+    "H05": "skip: Viewer mỗi trang hiện gì, ý chính ở c1",
+    "H06": "c2",
+    "H07": "c3",
+    "H08": "c2,s2",
+    "H09": "c8",
+    "H10": "c1",
+    "H11": "c4",
+    "H12": "c4",
+    "H13": "skip: Dành cho Fusion Studio",
+    "H14": "skip: Trong Resolve luôn là 32-bit float",
+    "H15": "c4,s3",
+    "H16": "c5",
+    "H17": "c5",
+    "H18": "c6",
+    "H19": "c6,s4",
+    "H20": "c6",
+    "H21": "c7,s5",
+    "H22": "skip: ACES, dùng khi dự án yêu cầu",
+    "H23": "skip: OCIO, dùng khi xưởng yêu cầu",
+    "H24": "skip: OCIO, dùng khi xưởng yêu cầu"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,744 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-01",
+  "module_id": "m04",
+  "title_vi": "Giao diện Edit Page",
+  "title_en": "Using the Edit Page",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 792,
+      "end": 835
+    }
+  ],
+  "summary": "Edit Page nhiều nút hơn Cut Page nhưng chỉ có ba vùng: nguồn ở bên trái, hai Viewer ở trên, Timeline ở dưới. Bài này chỉ cho bạn từng vùng, ý nghĩa các nút trên đầu track và những phím giúp di chuyển không cần chuột.",
+  "objectives": [
+    "Chỉ ra ba vùng của Edit Page và mở đúng panel cần dùng",
+    "Phân biệt Source Viewer với Timeline Viewer",
+    "Đọc được các nút trên đầu mỗi track",
+    "Đổi giữa các panel bằng phím tắt"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Ba vùng, một dòng chảy",
+      "term_en": "Edit Page",
+      "explanation": "Bạn lấy clip từ vùng bên trái (Media Pool, Effects Library), xem và đánh dấu ở Viewer phía trên, rồi đặt xuống Timeline phía dưới. Kiểu làm việc này gọi là source-record: một Viewer cho nguồn, một Viewer cho kết quả. So với Cut Page, bạn điều khiển được từng track hình và tiếng riêng, đổi lại phải quản lý nhiều thứ hơn.",
+      "analogy": "Như bếp nhà hàng: tủ nguyên liệu bên trái, thớt ở giữa, đĩa thành phẩm phía trước.",
+      "example": "Bạn ráp thô ở Cut Page rồi sang đây để tách tiếng khỏi hình, thêm nhạc và chỉnh từng điểm cắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 794,
+          "section": "The Edit Page User Interface"
+        },
+        {
+          "source": "manual",
+          "page": 810
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Thanh nút trên cùng",
+      "term_en": "Interface Toolbar",
+      "explanation": "Thanh trên cùng bật tắt từng panel: Media Pool, Effects Library, Index và Sound Library ở bên trái; Quick Export, Mixer, Metadata và Inspector ở bên phải. Nút đầu tiên đổi vùng bên trái giữa nửa và toàn chiều cao. Khi để nửa chiều cao, Timeline chiếm hết chiều ngang màn hình. Có hai màn hình thì dùng Workspace > Dual Screen; muốn về mặc định thì chọn Workspace > Reset UI Layout.",
+      "example": "Lúc chọn cảnh, bạn mở Media Pool toàn chiều cao để thấy nhiều thumbnail. Lúc cắt, bạn thu nó lại để Timeline rộng ra.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 794,
+          "section": "The Interface Toolbar"
+        },
+        {
+          "source": "manual",
+          "page": 795
+        },
+        {
+          "source": "manual",
+          "page": 831
+        },
+        {
+          "source": "manual",
+          "page": 833
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Media Pool và Effects Library",
+      "term_en": "Effects Library",
+      "explanation": "Media Pool chứa clip và timeline, giống ở mọi page khác. Effects Library chứa thứ bạn thêm vào timeline: transition, title, generator, filter và hiệu ứng âm thanh. Toolbox là phần đi kèm Resolve; OpenFX gồm Resolve FX và plugin cài thêm; Audio FX dành cho âm thanh. Bấm ngôi sao bên phải một hiệu ứng để đưa nó vào Favorites.",
+      "example": "Bạn dùng Cross Dissolve và một kiểu title trong mọi video. Đánh dấu sao cả hai để khỏi tìm lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 796,
+          "section": "The Media Pool"
+        },
+        {
+          "source": "manual",
+          "page": 802,
+          "section": "Using the Effects Library"
+        },
+        {
+          "source": "manual",
+          "page": 803
+        },
+        {
+          "source": "manual",
+          "page": 804
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Source Viewer và Timeline Viewer",
+      "term_en": "Source Viewer, Timeline Viewer",
+      "explanation": "Source Viewer hiện clip gốc để bạn chọn đoạn. Timeline Viewer hiện chương trình tại playhead, kèm cả grade và hiệu ứng Fusion. Vì vậy cùng một clip có thể khác màu giữa hai bên; đó không phải lỗi. Double-click vào clip trong Media Pool để mở nó ở Source Viewer. Match Frame đưa bạn từ khung hình trên Timeline về đúng khung đó trong clip gốc. Màn hình nhỏ thì bật Workspace > Single Viewer Mode để chỉ dùng một Viewer.",
+      "example": "Footage quay log trông xám ở Source Viewer nhưng đã có màu ở Timeline Viewer, vì clip trên Timeline đã được chỉnh ở Color Page.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 810,
+          "section": "Source and Timeline Viewers"
+        },
+        {
+          "source": "manual",
+          "page": 811,
+          "section": "How Each Clip’s Grade Looks in Each Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 812
+        },
+        {
+          "source": "manual",
+          "page": 816
+        },
+        {
+          "source": "manual",
+          "page": 819
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Đọc các nút trên đầu track",
+      "term_en": "Track Header",
+      "explanation": "Mỗi track có một cụm nút ở bên trái. Hai ô V1, A1: ô xanh bên trái là track của clip nguồn, ô đỏ bên phải là track đích trên Timeline. Lock chặn mọi thay đổi trên track, nhưng clip vẫn chỉnh màu được. Sync Lock cho track đi theo khi track khác bị dồn. Nút hình phim tắt hiển thị track hình; S và M là Solo và Mute của track tiếng. Track hình đã tắt thì không xuất ra file.",
+      "example": "Bạn khóa track nhạc trước khi cắt lời nói để không lỡ tay kéo lệch bản nhạc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 823,
+          "section": "Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 824
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Công cụ phía trên Timeline",
+      "term_en": "Toolbar",
+      "explanation": "Từ trái sang phải là Timeline View Options, các chế độ chuột, các lệnh dựng, các nút trợ giúp và phần zoom. Bốn chế độ chuột cần nhớ: Selection để chọn và dời, Trim để cắt mà không để hở, Dynamic Trim để cắt khi đang phát, Blade để chẻ clip. Tiếp theo là Insert, Overwrite, Replace; rồi Snapping, Linked Selection, Position Lock. Trỏ chuột vào nút để xem tên.",
+      "example": "Con trỏ bỗng cắt đôi clip mỗi lần bạn bấm: bạn đang ở Blade. Bấm A để về Selection.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 826,
+          "section": "Toolbar"
+        },
+        {
+          "source": "manual",
+          "page": 827
+        },
+        {
+          "source": "manual",
+          "page": 828
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Inspector: chỉnh thứ đang chọn",
+      "term_en": "Inspector",
+      "explanation": "Inspector hiện thông số của clip, transition, title hoặc generator bạn đang chọn. Clip có cả hình và tiếng thì trên cùng có nút Video và Audio để đổi qua lại. Double-click vào transition sẽ tự mở Inspector. Trên màn hình nhỏ, mở Inspector có thể làm Source Viewer bị ẩn.",
+      "example": "Chọn clip, mở Inspector, tăng Zoom để che cái micro lọt vào mép khung hình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 822,
+          "section": "Inspector"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Index: Timeline dưới dạng danh sách",
+      "term_en": "Edit Index, Tracks Index, Marker Index",
+      "explanation": "Index có ba tab. Edit Index liệt kê từng clip và transition; menu ba chấm lọc nhanh, ví dụ chỉ hiện clip offline hoặc clip có đổi tốc độ. Tracks liệt kê mọi track kèm nút khóa và tắt tiếng. Markers gom mọi marker; double-click vào một dòng để nhảy playhead tới đó.",
+      "example": "Trước khi giao bản cuối, bạn lọc Edit Index theo Show Offline Clips để chắc không sót clip mất liên kết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 804,
+          "section": "Index"
+        },
+        {
+          "source": "manual",
+          "page": 807
+        },
+        {
+          "source": "manual",
+          "page": 808
+        },
+        {
+          "source": "manual",
+          "page": 809
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Di chuyển bằng bàn phím",
+      "term_en": "Active Panel Selection",
+      "explanation": "Phím Q đổi qua lại giữa Source Viewer và Timeline Viewer; đây là phím dùng nhiều nhất ở Edit Page. Command kèm số chuyển focus tới từng panel: 1 và 2 cho Media Pool, 3 cho Source Viewer, 4 cho Timeline, 9 cho Inspector. Phím tắt luôn tác động lên panel đang có focus. Shift-Z thu cả Timeline vừa màn hình.",
+      "example": "Đánh dấu xong ở Source Viewer, bấm Q để sang Timeline, tua tới chỗ cần đặt rồi bấm lệnh dựng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 795,
+          "section": "Navigating the Edit Page"
+        },
+        {
+          "source": "manual",
+          "page": 796
+        },
+        {
+          "source": "manual",
+          "page": 810
+        },
+        {
+          "source": "manual",
+          "page": 828
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Kiểm tra tiếng và hình",
+      "term_en": "Mixer, Video Scopes",
+      "explanation": "Nút Mixer mở bảng trộn, mỗi track một channel strip; menu ba chấm đổi nó thành Meters nếu bạn chỉ cần xem mức. Góc phải thanh công cụ có nút tắt tiếng, thanh âm lượng nghe và nút DIM để giảm tạm thời. Video Scopes mở được ngay ở Edit Page bằng menu Workspace khi bạn cần xem mức sáng và màu chính xác.",
+      "example": "Khách gọi điện khi bạn đang phát thử: bấm DIM để nhỏ tiếng mà không đụng vào mix.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 829,
+          "section": "The Mixer and Meters"
+        },
+        {
+          "source": "manual",
+          "page": 830
+        },
+        {
+          "source": "manual",
+          "page": 831
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mở Edit Page và nhận diện ba vùng",
+      "action": "Mở một project có sẵn timeline, sang Edit Page. Chỉ ra Media Pool, hai Viewer và Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 794
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Thử thanh nút trên cùng",
+      "action": "Bật tắt Effects Library, Mixer và Inspector. Bấm nút đầu tiên bên trái để đổi Media Pool giữa nửa và toàn chiều cao.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 794
+        },
+        {
+          "source": "manual",
+          "page": 795
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "So hai Viewer",
+      "action": "Double-click vào một clip trong Media Pool. Bấm Q vài lần và nhìn tên Viewer đang có focus chuyển màu cam.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 810
+        },
+        {
+          "source": "manual",
+          "page": 819
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thử nút trên đầu track",
+      "action": "Khóa track V1 rồi thử dời một clip, sau đó mở khóa. Tắt track V1 bằng nút hình phim và xem Timeline Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 824
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Đổi giữa bốn chế độ chuột",
+      "action": "Bấm A cho Selection và T cho Trim, rồi bấm nút Blade và Dynamic Trim trên thanh công cụ. Kết thúc bằng A.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 827
+        },
+        {
+          "source": "manual",
+          "page": 828
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Lọc Edit Index",
+      "action": "Mở Index, chọn tab Edit Index, mở menu ba chấm và thử Show Video Track Items, rồi chọn Show All để trở lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 804
+        },
+        {
+          "source": "manual",
+          "page": 807
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Show Full Clip Audio Waveform trong menu ba chấm của Source Viewer để tìm câu nói bằng mắt trong clip phỏng vấn dài.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 814
+        },
+        {
+          "source": "manual",
+          "page": 816
+        }
+      ]
+    },
+    {
+      "text": "Đổi tên track thành Lời thoại, Nhạc, Hiệu ứng. Tên này hiện luôn ở Mixer và ở Fairlight Page.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 824
+        }
+      ]
+    },
+    {
+      "text": "Trong tuần đầu, chỉ cần nhớ năm phím: A, T, Q, Shift-Z và Spacebar. Thêm phím mới khi bạn thấy mình lặp lại một thao tác chuột.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Không dời hay cắt được clip nào trên một track.",
+      "why": "Track đang bị khóa; trên Timeline nó có họa tiết lưới xám.",
+      "fix": "Bấm biểu tượng khóa trên đầu track để mở.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 824
+        }
+      ]
+    },
+    {
+      "mistake": "Clip có trên Timeline nhưng Viewer hiện màu đen hoặc hiện clip bên dưới.",
+      "why": "Track chứa clip đó đang bị tắt.",
+      "fix": "Bấm lại nút hình phim trên đầu track.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 824
+        }
+      ]
+    },
+    {
+      "mistake": "Chọn clip hình mà clip tiếng không đi theo.",
+      "why": "Linked Selection đang tắt.",
+      "fix": "Bật lại nút hình mắt xích trên thanh công cụ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 828
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bản đồ Edit Page",
+      "brief": "Khung bố cục Edit Page thu nhỏ: thanh nút trên cùng, Media Pool, Source Viewer, Timeline Viewer, Inspector, thanh công cụ, Timeline. Bấm vào một vùng thì vùng đó sáng lên, bên dưới hiện tên, công dụng và phím tắt nếu có.",
+      "alt": "Sơ đồ các vùng của Edit Page, bấm từng vùng để xem công dụng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 794
+        },
+        {
+          "source": "manual",
+          "page": 795
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Thử các nút trên đầu track",
+      "brief": "Bốn track V2, V1, A1, A2 với clip mẫu. Mỗi track hình có Lock và Enable; mỗi track tiếng có Lock, Solo, Mute. Bật tắt thì Timeline mờ đi hoặc hiện lưới, và dòng kết quả cho biết Viewer đang thấy track nào, đang nghe track nào.",
+      "alt": "Bật tắt Lock, Enable, Solo, Mute và xem phần hình, phần tiếng còn lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 823
+        },
+        {
+          "source": "manual",
+          "page": 824
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đổi giữa Source và Timeline Viewer",
+      "mac": "Q",
+      "windows": "Q",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 795
+        }
+      ]
+    },
+    {
+      "action": "Chuyển focus tới Source Viewer",
+      "mac": "Command-3",
+      "windows": "Ctrl-3",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 795
+        }
+      ]
+    },
+    {
+      "action": "Chuyển focus tới Timeline",
+      "mac": "Command-4",
+      "windows": "Ctrl-4",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 795
+        }
+      ]
+    },
+    {
+      "action": "Chuyển focus tới Inspector",
+      "mac": "Command-9",
+      "windows": "Ctrl-9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 795
+        }
+      ]
+    },
+    {
+      "action": "Thu cả Timeline vừa màn hình",
+      "mac": "Shift-Z",
+      "windows": "Shift-Z",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 828
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Audio Scrubbing",
+      "mac": "Shift-S",
+      "windows": "Shift-S",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 826
+        }
+      ]
+    },
+    {
+      "action": "Mở Video Scopes",
+      "mac": "Command-Shift-W",
+      "windows": "Ctrl-Shift-W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 830
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Cinema Viewer (hai phím dùng như nhau)",
+      "mac": "P, Command-F",
+      "windows": "P, Ctrl-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 817
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Mở một timeline có ít nhất hai track hình và hai track tiếng. Đổi tên các track theo nội dung, khóa track nhạc, Solo track lời nói để nghe riêng, rồi dùng Edit Index tìm một clip bất kỳ và nhảy tới nó.",
+    "hint": "Bấm trực tiếp vào chữ Audio 1 trên đầu track để đổi tên. Nếu không thấy tên, kéo cho track cao hơn.",
+    "self_check": [
+      "Tên track mới hiện cả trong Mixer",
+      "Bạn không dời được clip trên track nhạc khi nó bị khóa",
+      "Bạn đã tắt Solo trước khi kết thúc"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Cùng một clip nhưng Source Viewer xám, Timeline Viewer có màu. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Source Viewer đang dùng proxy"
+        },
+        {
+          "id": "b",
+          "text": "Timeline Viewer hiện cả grade và hiệu ứng"
+        },
+        {
+          "id": "c",
+          "text": "Clip bị mất liên kết"
+        },
+        {
+          "id": "d",
+          "text": "Hai Viewer dùng hai file khác nhau"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Source Viewer hiện clip như ở nguồn, Timeline Viewer hiện kết quả sau Fusion và Color.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 811
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bạn muốn cắt lời nói mà chắc chắn không đụng tới track nhạc. Nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mute track nhạc"
+        },
+        {
+          "id": "b",
+          "text": "Solo track lời nói"
+        },
+        {
+          "id": "c",
+          "text": "Khóa track nhạc"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Mute và Solo chỉ ảnh hưởng việc nghe; Lock mới chặn chỉnh sửa.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 824
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Phím nào đổi qua lại giữa Source Viewer và Timeline Viewer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Q"
+        },
+        {
+          "id": "b",
+          "text": "A"
+        },
+        {
+          "id": "c",
+          "text": "T"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Q đổi focus giữa hai Viewer; A là Selection, T là Trim.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 795
+        },
+        {
+          "source": "manual",
+          "page": 810
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Cách nhanh nhất để tìm mọi clip offline trong một timeline dài?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tua từ đầu đến cuối"
+        },
+        {
+          "id": "b",
+          "text": "Mở từng clip ở Source Viewer"
+        },
+        {
+          "id": "c",
+          "text": "Bật Single Viewer Mode"
+        },
+        {
+          "id": "d",
+          "text": "Lọc Edit Index bằng Show Offline Clips"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Edit Index lọc riêng clip offline và cho nhảy tới từng clip.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 807
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-01",
+    "m04-02",
+    "m04-04",
+    "m01-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2",
+    "H03": "c9",
+    "H04": "skip: Đã học về focus ở bài m01-02",
+    "H05": "c3",
+    "H06": "skip: Import Media đã có ở bài m02-01",
+    "H07": "skip: Các loại bin, cửa sổ và color tag đã có ở bài m02-01 và m02-02",
+    "H08": "skip: Các loại bin, cửa sổ và color tag đã có ở bài m02-01 và m02-02",
+    "H09": "skip: Các loại bin, cửa sổ và color tag đã có ở bài m02-01 và m02-02",
+    "H10": "skip: Các loại bin, cửa sổ và color tag đã có ở bài m02-01 và m02-02",
+    "H11": "skip: Local và Remote version của grade, thuộc bài m06-10",
+    "H12": "skip: Local và Remote version của grade, thuộc bài m06-10",
+    "H13": "skip: Master Timeline là tính năng cũ, mặc định không dùng",
+    "H14": "c3",
+    "H15": "c3",
+    "H16": "c3",
+    "H17": "c3",
+    "H18": "c3",
+    "H19": "c8,s6",
+    "H20": "c8,s6",
+    "H21": "c8,s6",
+    "H22": "c8,s6",
+    "H23": "skip: Xuất marker thành PDF, thuộc bài m04-09",
+    "H24": "c4,s3",
+    "H25": "c4,s3",
+    "H26": "skip: Tùy chọn hiển thị timecode, tự khám phá được",
+    "H27": "c4",
+    "H28": "skip: Lệnh phụ trong menu Viewer, tự khám phá được",
+    "H29": "c4",
+    "H30": "skip: Đã đưa vào pro_tips",
+    "H31": "skip: Đã đưa vào bảng phím tắt",
+    "H32": "skip: Ký hiệu trong Viewer, tự nhận ra khi dùng",
+    "H33": "skip: Safe Area đã nói ở bài m03-02",
+    "H34": "skip: Fast Review đã nói ở bài m03-02",
+    "H35": "c4",
+    "H36": "skip: Overlay lệnh dựng, thuộc bài m04-06",
+    "H37": "skip: Copy timecode, ít dùng khi mới học",
+    "H38": "skip: Xuất khung hình đã có ở bài m02-01",
+    "H39": "skip: Metadata Editor, thuộc bài m02-03",
+    "H40": "c7",
+    "H41": "c5,s4",
+    "H42": "skip: Tùy chọn và chuyển timeline, thuộc bài m04-02",
+    "H43": "skip: Tùy chọn và chuyển timeline, thuộc bài m04-02",
+    "H44": "c6,s5",
+    "H45": "c10",
+    "H46": "c10",
+    "H47": "c10",
+    "H48": "c10",
+    "H49": "skip: Floating Timecode Window đã nói ở bài m01-01",
+    "H50": "c2,s2",
+    "H51": "c2,s2",
+    "H52": "skip: Undo đã có trong bài m01-02"
+  },
+  "review_status": "draft"
+}

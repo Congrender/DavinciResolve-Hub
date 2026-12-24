@@ -1,0 +1,771 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m08-07",
+  "module_id": "m08",
+  "title_vi": "Keyframes Editor và Spline Editor",
+  "title_en": "Keyframes & Spline Editors",
+  "level": "trung_binh",
+  "estimated_minutes": 35,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1518,
+      "end": 1562
+    }
+  ],
+  "summary": "Fusion có hai chỗ để chỉnh chuyển động. Keyframes Editor lo khi nào, Spline Editor lo nhanh chậm ra sao. Bài này dạy đặt keyframe, dời và kéo giãn thời gian, uốn đường cong và lặp chuyển động mà không phải làm từng nhịp.",
+  "objectives": [
+    "Đặt và xóa keyframe trong Inspector của Fusion",
+    "Dời, chép và kéo giãn nhóm keyframe",
+    "Uốn đường cong để chuyển động mềm hơn",
+    "Lặp chuyển động bằng Loop, Ping-Pong hoặc Relative"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Đặt keyframe trong Inspector",
+      "term_en": "Keyframe button",
+      "explanation": "Bấm hình thoi xám cạnh thông số để đặt keyframe, nó chuyển cam. Từ đó, đưa playhead sang khung khác và đổi giá trị là có thêm keyframe. Bấm hình thoi cam để xóa keyframe đó. Muốn bỏ hẳn chuyển động, right-click vào hình thoi và chọn Remove kèm tên thông số.",
+      "example": "Blur từ 0 lên 20 trong một giây: khung 0 đặt keyframe 0, khung 25 đổi thành 20.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1519,
+          "section": "Keyframing in the Inspector"
+        },
+        {
+          "source": "manual",
+          "page": 1545
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Hai cửa sổ, hai câu hỏi",
+      "term_en": "Keyframes Editor, Spline Editor",
+      "explanation": "Keyframes Editor trông giống Timeline: mỗi node một thanh, keyframe là vạch trên thanh. Nó trả lời câu hỏi khi nào. Spline Editor là đồ thị: ngang là thời gian, dọc là giá trị. Nó trả lời câu hỏi đi nhanh chậm thế nào. Hai cửa sổ cùng chỉnh một bộ keyframe, sửa bên này bên kia đổi theo.",
+      "analogy": "Keyframes là lịch hẹn, Spline là cách bạn chạy xe tới chỗ hẹn.",
+      "example": "Chữ vào trễ nửa giây: mở Keyframes và kéo cả cụm. Chữ dừng khựng: mở Spline và uốn cong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1520,
+          "section": "Keyframes Editor Overview"
+        },
+        {
+          "source": "manual",
+          "page": 1536,
+          "section": "Spline Editor Overview"
+        },
+        {
+          "source": "manual",
+          "page": 1537
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Trim cả node theo thời gian",
+      "term_en": "Segments",
+      "explanation": "Thanh của MediaIn là đoạn clip được dùng; kéo mép để trim, kéo thân để dời. Thanh của node hiệu ứng là đoạn hiệu ứng có tác dụng; ngoài đoạn đó node coi như tắt. Thứ tự các thanh từ trên xuống không ảnh hưởng thứ tự lớp, chuyện đó do cây node quyết định.",
+      "example": "Defocus chỉ chạy ở khung 80 đến 100: trim thanh bắt đầu từ 80, máy đỡ tính 80 khung thừa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1523,
+          "section": "Working with Segments in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 1524
+        },
+        {
+          "source": "manual",
+          "page": 1520
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Dời, chép, kéo giãn",
+      "term_en": "Time Offset, Time Stretch",
+      "explanation": "Mở mũi tên cạnh tên node để thấy từng thông số. Kéo khung để chọn nhiều keyframe rồi kéo ngang để dời. Command-kéo để chép. Ô ở góc phải dưới cho gõ số: T Offset cộng thêm khung, T Scale nhân khoảng cách tính từ playhead. Time Stretch kéo giãn cả nhóm mà giữ nguyên tỷ lệ giữa các mốc.",
+      "example": "Bốn chữ hiện lần lượt trong 40 khung, khách muốn nhanh gấp đôi: chọn hết, bật Time Stretch, kéo còn 20 khung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1524,
+          "section": "Drag and Drop Keyframe Editing"
+        },
+        {
+          "source": "manual",
+          "page": 1525
+        },
+        {
+          "source": "manual",
+          "page": 1526
+        },
+        {
+          "source": "manual",
+          "page": 1550
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chỉ hiện thứ cần chỉnh",
+      "term_en": "Show Only Selected Tool, Fit",
+      "explanation": "Mở Spline Editor lần đầu thường thấy trống hoặc rối. Ba việc: tích ô cạnh tên thông số ở cột trái để hiện đường cong; vào menu tùy chọn, bật Show Only Selected Tool; bấm nút Fit để đồ thị vừa khung. Ô có dấu tích là sửa được, ô xám đặc là chỉ xem.",
+      "example": "Comp có 30 thông số động. Chọn Transform1, bật Show Only Selected Tool, còn đúng hai đường.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1552,
+          "section": "Filtering the Spline Editor"
+        },
+        {
+          "source": "manual",
+          "page": 1539
+        },
+        {
+          "source": "manual",
+          "page": 1554
+        },
+        {
+          "source": "manual",
+          "page": 1537
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Thẳng, cong, nhảy",
+      "term_en": "Linear, Smooth, Step",
+      "explanation": "Keyframe mới thường nối bằng đường thẳng, chuyển động đều và máy móc. Chọn keyframe rồi bấm Shift-S để làm mềm, Shift-L để thẳng lại. Step giữ giá trị rồi nhảy, không trôi. Cần kiểm lại: lời giải thích Step Out ở trang 1557 và chú thích hình ngay dưới nói ngược nhau. Chọn thử từng kiểu và nhìn đồ thị là chắc nhất.",
+      "example": "Logo rơi xuống dừng như đụng tường: chọn keyframe cuối, bấm Shift-S, nó hãm lại dần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1556,
+          "section": "Interpolation"
+        },
+        {
+          "source": "manual",
+          "page": 1557
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Tay nắm Bezier và Ease",
+      "term_en": "Bezier handles, Ease In/Out",
+      "explanation": "Chọn keyframe trên đồ thị thì hai tay nắm hiện ra. Kéo để đổi độ dốc: dốc là nhanh, nằm ngang là chậm. Hai tay nắm đi cùng nhau; giữ Command để kéo riêng một bên. Bấm T để hiện ô số Ease, gõ cùng một con số cho nhiều keyframe để chuyển động đồng bộ.",
+      "example": "Ba dòng chữ phải vào cùng kiểu: chọn keyframe cuối của cả ba, bấm T và gõ một giá trị.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1551,
+          "section": "Modifying Spline Handles"
+        },
+        {
+          "source": "manual",
+          "page": 1562
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Lặp lại vô tận",
+      "term_en": "Loop, Ping-Pong, Relative",
+      "explanation": "Chọn nhóm keyframe rồi bấm nút trên thanh dưới. Loop lặp lại từ đầu. Ping-Pong chạy tới rồi lùi. Relative lặp nhưng cộng dồn, giá trị cứ tăng mãi. Sửa keyframe gốc thì các vòng lặp đổi theo. Muốn chỉ lặp vài lần, right-click và chọn Duplicate rồi nhập số lần. Gradient Extrapolation kéo dài mãi theo độ dốc cuối.",
+      "example": "Bánh xe quay: hai keyframe từ 0 tới 90 độ, chọn Relative, góc cứ cộng dồn 90, 180, 270 và bánh quay mãi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1557,
+          "section": "Looping Splines"
+        },
+        {
+          "source": "manual",
+          "page": 1558
+        },
+        {
+          "source": "manual",
+          "page": 1559
+        },
+        {
+          "source": "manual",
+          "page": 1560
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Shape Box",
+      "term_en": "Shape Box",
+      "explanation": "Chọn nhóm keyframe rồi bấm Shift-B, một khung bao hiện ra. Kéo cạnh để co giãn thời gian hoặc giá trị, kéo góc để bóp méo, kéo viền để dời cả nhóm. Dùng khi chuyển động đúng kiểu nhưng quá mạnh hoặc quá dài.",
+      "example": "Hiệu ứng rung máy vừa đúng nhịp nhưng quá mạnh: kéo cạnh trên của Shape Box xuống còn một nửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1561,
+          "section": "Shape Box"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Chuyển động theo đường bay",
+      "term_en": "Displacement, locked point",
+      "explanation": "Đặt keyframe cho Center thì Spline hiện một đường Displacement chạy từ 0 tới 1, không phải tọa độ X và Y. 0 là đầu đường bay, 1 là cuối. Uốn đường này để đổi nhanh chậm mà không đổi hình dáng đường bay trong Viewer. Điểm có hình ổ khóa gắn với một điểm trên đường bay, chỉ dời ngang được.",
+      "example": "Máy bay giấy lượn đúng đường nhưng đều quá: uốn Displacement cho nó chậm ở đỉnh vòng cung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1546,
+          "section": "Locked and Unlocked Controls Points"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo chuyển động",
+      "action": "Thêm Transform sau Text. Khung 0 đặt keyframe Size 0, khung 15 đổi Size thành 1.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1519
+        },
+        {
+          "source": "manual",
+          "page": 1545
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Mở Keyframes Editor",
+      "action": "Bấm nút Keyframes ở thanh trên. Mở mũi tên cạnh Transform1, kéo hai keyframe sang phải 10 khung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1520
+        },
+        {
+          "source": "manual",
+          "page": 1524
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Mở Spline Editor",
+      "action": "Bấm nút Spline, tích ô Size, bấm Fit. Nhìn đoạn thẳng nối hai keyframe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1536
+        },
+        {
+          "source": "manual",
+          "page": 1539
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Làm mềm",
+      "action": "Chọn cả hai keyframe, bấm Shift-S và phát lại. Kéo tay nắm cuối nằm ngang dài hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1556
+        },
+        {
+          "source": "manual",
+          "page": 1551
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Kéo giãn",
+      "action": "Bật Time Stretch, kéo vạch trắng bên phải để chuyển động dài gấp đôi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1560
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Cho lặp",
+      "action": "Thêm keyframe Angle từ -5 tới 5 trong 12 khung. Chọn cả hai và bấm Ping-Pong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1558
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Fusion nhận keyframe ở khung lẻ như 10.25. Dùng khi chuyển động nhanh và khung nguyên trông giật.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1532
+        }
+      ]
+    },
+    {
+      "text": "Mở mũi tên cạnh MediaIn trong Keyframes Editor để thấy dạng sóng âm thanh. Rê chậm trên đó để nghe và canh chữ theo nhịp.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1533
+        },
+        {
+          "source": "manual",
+          "page": 1534
+        }
+      ]
+    },
+    {
+      "text": "Hai thông số luôn đi cùng nhau thì nối chung một đường: right-click thông số thứ hai, chọn Connect To rồi chọn thông số đã có chuyển động.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1519
+        },
+        {
+          "source": "manual",
+          "page": 1520
+        }
+      ]
+    },
+    {
+      "text": "Xem chuyển động ở đúng tốc độ thật trước khi uốn thêm. Đường cong đẹp trên đồ thị chưa chắc đẹp trên hình.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Mở Spline Editor mà không thấy đường nào.",
+      "why": "Chưa tích thông số ở cột trái, hoặc đồ thị đang phóng vào chỗ khác.",
+      "fix": "Tích ô cạnh thông số rồi bấm Fit.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1539
+        },
+        {
+          "source": "manual",
+          "page": 1554
+        }
+      ]
+    },
+    {
+      "mistake": "Bánh xe quay 90 độ rồi giật ngược về.",
+      "why": "Đang dùng Loop, nên mỗi vòng lặp bắt đầu lại từ góc 0.",
+      "fix": "Chọn hai keyframe, bấm Shift-L cho thẳng, rồi chọn Relative.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1559
+        },
+        {
+          "source": "manual",
+          "page": 1556
+        }
+      ]
+    },
+    {
+      "mistake": "Xóa hết keyframe mà thông số vẫn bị khóa vào đường cong.",
+      "why": "Xóa keyframe không xóa spline.",
+      "fix": "Right-click thông số trong Inspector và chọn Remove kèm tên thông số.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1547
+        },
+        {
+          "source": "manual",
+          "page": 1543
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Một chuyển động, hai cách nhìn",
+      "brief": "Trên là track Keyframes với hai vạch. Dưới là đồ thị Spline cùng hai điểm. Thanh kéo đổi thời điểm keyframe đầu, cuối, giá trị cuối và độ dài tay nắm. Cả hai hình đổi cùng lúc, bên cạnh là quả bóng chạy với dấu vết cách đều thời gian. Ghi chú thông số nào chỉ chỉnh được ở Spline.",
+      "alt": "Keyframes Editor và Spline Editor cùng hiện một bộ keyframe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1520
+        },
+        {
+          "source": "manual",
+          "page": 1536
+        },
+        {
+          "source": "manual",
+          "page": 1551
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Bốn cách đi tiếp",
+      "brief": "Đồ thị có hai keyframe gốc. Nút chọn Loop, Ping-Pong, Relative, Gradient Extrapolation vẽ phần tiếp theo, và một bánh xe quay theo giá trị khi kéo thời gian. Có gợi ý dùng cho việc gì.",
+      "alt": "So sánh bốn kiểu kéo dài chuyển động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1557
+        },
+        {
+          "source": "manual",
+          "page": 1558
+        },
+        {
+          "source": "manual",
+          "page": 1559
+        },
+        {
+          "source": "manual",
+          "page": 1560
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Keyframes Editor",
+      "mac": "F7",
+      "windows": "F7",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1520
+        }
+      ]
+    },
+    {
+      "action": "Smooth, Linear",
+      "mac": "Shift-S, Shift-L",
+      "windows": "Shift-S, Shift-L",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1556
+        }
+      ]
+    },
+    {
+      "action": "Step In, Step Out",
+      "mac": "I, O",
+      "windows": "I, O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1557
+        }
+      ]
+    },
+    {
+      "action": "Hiện ô Ease",
+      "mac": "T",
+      "windows": "T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1562
+        }
+      ]
+    },
+    {
+      "action": "Shape Box",
+      "mac": "Shift-B",
+      "windows": "Shift-B",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1561
+        }
+      ]
+    },
+    {
+      "action": "Thêm keyframe tại playhead",
+      "mac": "Command-K",
+      "windows": "Ctrl-K",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1545
+        }
+      ]
+    },
+    {
+      "action": "Vừa khung đồ thị",
+      "mac": "Command-F",
+      "windows": "Ctrl-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1540
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Làm một huy hiệu tròn: phóng từ 0 lên 1 rồi dừng mềm, sau đó nhịp nhẹ giữa 1 và 1.05 tới hết clip, và một vòng tròn bên ngoài quay đều không ngừng.",
+    "hint": "Tách phần vào và phần nhịp ra hai node Transform. Vòng quay dùng Linear và Relative.",
+    "self_check": [
+      "Huy hiệu không khựng khi dừng",
+      "Nhịp lặp không giật ở chỗ nối",
+      "Vòng ngoài quay cùng một tốc độ từ đầu tới cuối"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Cần dời cả cụm keyframe trễ 10 khung mà không đổi kiểu chuyển động. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ease In/Out"
+        },
+        {
+          "id": "b",
+          "text": "Shape Box kéo cạnh trên"
+        },
+        {
+          "id": "c",
+          "text": "Reverse"
+        },
+        {
+          "id": "d",
+          "text": "Keyframes Editor, chọn hết rồi kéo ngang"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chỉ đổi thời điểm thì Keyframes Editor là chỗ trực tiếp nhất. T Offset cũng được.",
+      "concept_ids": [
+        "c2",
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1524
+        },
+        {
+          "source": "manual",
+          "page": 1525
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Đường cong gần nằm ngang ở keyframe cuối nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vật tăng tốc"
+        },
+        {
+          "id": "b",
+          "text": "Vật chậm dần rồi dừng"
+        },
+        {
+          "id": "c",
+          "text": "Vật đi ngược"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Độ dốc là tốc độ. Nằm ngang là giá trị gần như không đổi.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1551
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Hai keyframe quay bánh xe từ 0 tới 90 độ. Muốn nó quay mãi cùng chiều, không giật về, chọn gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Relative"
+        },
+        {
+          "id": "b",
+          "text": "Loop"
+        },
+        {
+          "id": "c",
+          "text": "Ping-Pong"
+        },
+        {
+          "id": "d",
+          "text": "Step In"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Relative cộng dồn nên góc cứ tăng: 90, 180, 270. Loop thì quay về 0 sau mỗi vòng.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1559
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Spline của Center hiện giá trị từ 0 tới 1. Đó là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Độ trong suốt"
+        },
+        {
+          "id": "b",
+          "text": "Kích thước"
+        },
+        {
+          "id": "c",
+          "text": "Vị trí dọc theo đường bay"
+        },
+        {
+          "id": "d",
+          "text": "Tọa độ X"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Displacement cho biết vật đã đi được bao nhiêu phần của đường bay.",
+      "concept_ids": [
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1546
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m05-05",
+    "m08-01",
+    "m08-02",
+    "m08-08",
+    "m08-05"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "c1",
+    "H03": "skip: Đã đưa vào pro_tips",
+    "H04": "c2,s2",
+    "H05": "c2,c4",
+    "H06": "skip: Cột tên và playhead, tự thấy khi dùng",
+    "H07": "skip: Cột tên và playhead, tự thấy khi dùng",
+    "H08": "skip: Bảng số Spreadsheet, thay bằng ô T Offset cho người mới",
+    "H09": "skip: Phóng và dời giống các vùng khác",
+    "H10": "c3",
+    "H11": "c3",
+    "H12": "c3",
+    "H13": "skip: Giữ khung đầu cuối chỉ áp dụng cho Loader",
+    "H14": "c4,s2",
+    "H15": "c4,s2",
+    "H16": "c4",
+    "H17": "skip: Bảng số Spreadsheet, để người dùng nâng cao",
+    "H18": "c4",
+    "H19": "c4",
+    "H20": "skip: Tùy chọn hiển thị giá trị",
+    "H21": "c5",
+    "H22": "c5",
+    "H23": "skip: Sắp thứ tự hiển thị track",
+    "H24": "skip: Sắp thứ tự hiển thị track",
+    "H25": "skip: Sắp thứ tự hiển thị track",
+    "H26": "skip: Marker dùng chung với Timeline, đã có ở m04-03",
+    "H27": "skip: Marker dùng chung với Timeline, đã có ở m04-03",
+    "H28": "skip: Marker dùng chung với Timeline, đã có ở m04-03",
+    "H29": "skip: Marker dùng chung với Timeline, đã có ở m04-03",
+    "H30": "skip: Marker dùng chung với Timeline, đã có ở m04-03",
+    "H31": "skip: Tự bám khung hình, mặc định đã phù hợp",
+    "H32": "skip: Tự bám khung hình, mặc định đã phù hợp",
+    "H33": "skip: Tự bám khung hình, mặc định đã phù hợp",
+    "H34": "skip: Bảng số Spreadsheet, để người dùng nâng cao",
+    "H35": "skip: Bảng số Spreadsheet, để người dùng nâng cao",
+    "H36": "skip: Bảng số Spreadsheet, để người dùng nâng cao",
+    "H37": "skip: Bảng số Spreadsheet, để người dùng nâng cao",
+    "H38": "skip: Đổi kích thước và kiểu hiện keyframe",
+    "H39": "skip: Đổi kích thước và kiểu hiện keyframe",
+    "H40": "skip: Đổi kích thước và kiểu hiện keyframe",
+    "H41": "c2,c5,s3",
+    "H42": "c2,c5,s3",
+    "H43": "c2,c5,s3",
+    "H44": "skip: Đổi tên và màu đường cong",
+    "H45": "skip: Đổi tên và màu đường cong",
+    "H46": "c5",
+    "H47": "skip: Marker đã có ở m04-03",
+    "H48": "skip: Tự bám khung hình, mặc định đã phù hợp",
+    "H49": "c1",
+    "H50": "skip: B-Spline và Cubic ít dùng, Bezier là mặc định",
+    "H51": "c1,c6",
+    "H52": "c1,c6",
+    "H53": "c10",
+    "H54": "c4,c7",
+    "H55": "skip: Tùy chọn hiển thị mốc trên thước",
+    "H56": "c4",
+    "H57": "c4",
+    "H58": "c7,s4",
+    "H59": "skip: Giảm bớt điểm, cần sau khi track, thuộc bài m09-01",
+    "H60": "c5",
+    "H61": "skip: Bộ lọc tự tạo cho comp rất lớn",
+    "H62": "c5",
+    "H63": "skip: Lưu nhóm chọn, cho comp rất lớn",
+    "H64": "c6,s4",
+    "H65": "c6,s4",
+    "H66": "skip: Đảo ngược keyframe đã có ở m05-05",
+    "H67": "c8,s6",
+    "H68": "c4,s5",
+    "H69": "c9",
+    "H70": "c7",
+    "H71": "skip: Xuất nhập file spline, để người dùng nâng cao"
+  },
+  "review_status": "draft"
+}

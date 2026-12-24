@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolve Hub</title>
+<meta name="description" content="Tự học DaVinci Resolve 21.1 bằng tiếng Việt: bài học ngắn, mô phỏng tương tác, câu hỏi kiểm tra và công cụ tra cứu, kèm số trang trong Reference Manual.">
+<meta name="theme-color" content="#151517">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script>
+/* Đặt màu và ngôn ngữ trước khi vẽ trang để không bị nháy. Khóa phải trùng storageKey trong js/config.js. */
+try { var s = JSON.parse(localStorage.getItem("resolve-hub:v1") || "{}"), r = document.documentElement;
+  if (s.theme === "light") r.dataset.theme = "light"; if (s.lang === "en") r.lang = "en"; if (s.collapsed) r.classList.add("nav-collapsed"); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Tới nội dung chính</a>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="page" id="page">
+  <header class="topbar" id="topbar"></header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+<div id="layer"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<noscript><p class="noscript">Trang này cần JavaScript để hiển thị bài học.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/icons.js"></script>
+<script src="data/hub-data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/lesson.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/shortcuts.js"></script>
+<script src="js/search.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

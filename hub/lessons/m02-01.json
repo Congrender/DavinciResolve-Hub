@@ -1,0 +1,703 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m02-01",
+  "module_id": "m02",
+  "title_vi": "Media Page và cách nhập footage",
+  "title_en": "Using the Media Page",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 342,
+      "end": 379
+    }
+  ],
+  "summary": "Mọi clip phải có mặt trong Media Pool trước khi bạn dựng. Bài này hướng dẫn tìm và xem thử footage bằng Media Storage, nhập đúng cách để giữ cấu trúc thư mục, và chọn frame rate ở lần nhập đầu tiên. Bạn cũng sẽ biết vì sao không được xóa hay dời file gốc sau khi nhập.",
+  "objectives": [
+    "Xem thử footage trước khi nhập",
+    "Nhập cả thư mục mà vẫn giữ cấu trúc thành bin",
+    "Giải thích vì sao Media Pool chỉ là liên kết tới file gốc",
+    "Dọn clip thừa mà không ảnh hưởng file trên ổ đĩa"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Bố cục Media Page",
+      "term_en": "Media Page",
+      "explanation": "Media Page mặc định chia thành năm vùng. Media Storage ở trên bên trái để duyệt ổ đĩa, Viewer để xem, Audio Panel để theo dõi mức âm thanh, Metadata Editor để đọc và ghi thông tin clip, Media Pool ở dưới chứa những gì đã nhập. Thanh công cụ trên cùng bật tắt từng vùng. Phần lớn lệnh nằm trong menu right-click của Media Storage và Media Pool.",
+      "example": "Bạn cần nhiều chỗ để xem thumbnail: tắt Metadata Editor và cho Media Storage chiếm toàn chiều cao.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 343,
+          "section": "Understanding the Media Page User Interface"
+        },
+        {
+          "source": "manual",
+          "page": 354
+        },
+        {
+          "source": "manual",
+          "page": 355
+        },
+        {
+          "source": "manual",
+          "page": 356
+        },
+        {
+          "source": "manual",
+          "page": 357
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Media Storage: xem trước, nhập sau",
+      "term_en": "Media Storage Browser",
+      "explanation": "Media Storage hiện các ổ đĩa đang kết nối. Bấm vào một clip là xem được ngay trong Viewer mà chưa cần nhập vào project. Thư mục hay dùng có thể thêm vào Favorites. Nếu một ổ không xuất hiện, right-click vào vùng trống của danh sách ổ và chọn Add New Location.",
+      "analogy": "Như lướt sách ở nhà sách: cầm lên xem thoải mái, chỉ mang về cuốn mình cần.",
+      "example": "Thẻ nhớ có 200 clip nhưng chỉ khoảng 40 clip dùng được. Bạn lướt trong Media Storage rồi chỉ nhập 40 clip đó, Media Pool gọn ngay từ đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 344,
+          "section": "The Media Storage Browser"
+        },
+        {
+          "source": "manual",
+          "page": 345
+        },
+        {
+          "source": "manual",
+          "page": 346
+        },
+        {
+          "source": "manual",
+          "page": 347
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Nhập media nghĩa là tạo liên kết",
+      "term_en": "Media Pool",
+      "explanation": "Khi thêm clip vào Media Pool, Resolve không copy, không di chuyển và không chuyển đổi file. Nó chỉ nhớ file nằm ở đâu. Vì vậy hãy chép footage vào ổ nhanh, đúng vị trí cuối cùng, rồi mới nhập. Dời hoặc đổi tên file sau đó sẽ làm clip mất liên kết.",
+      "analogy": "Media Pool giống danh bạ điện thoại: có số để gọi, chứ người đó không ở trong máy bạn.",
+      "example": "Bạn nhập clip thẳng từ thẻ nhớ rồi rút thẻ. Toàn bộ clip chuyển sang offline vì Resolve không còn thấy file.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 364,
+          "section": "Adding Media to the Media Pool"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Hộp thoại frame rate ở lần nhập đầu",
+      "term_en": "Change Project Frame Rate",
+      "explanation": "Nếu clip đầu tiên có frame rate khác project, Resolve hỏi bạn có muốn đổi project theo clip không. Change để đổi, Don't Change để giữ nguyên. Sau khi Media Pool đã có clip thì không đổi frame rate của project được nữa, nên đừng bấm cho qua.",
+      "example": "Project để mặc định, footage chính quay 25 fps. Bạn nhập footage chính trước tiên và bấm Change, thay vì nhập nhạc nền hay clip tải trên mạng trước.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 364,
+          "section": "Basic Methods for Adding Media in the Media Page"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chọn đúng cách nhập",
+      "term_en": "Add Folder and SubFolders into Media Pool",
+      "explanation": "Nhập từng clip: chọn clip rồi kéo vào Media Pool. Nhập cả thư mục thì có ba kiểu. Add Folder into Media Pool chỉ lấy clip ở thư mục đó. Add Folder and SubFolders into Media Pool lấy hết nhưng dồn chung một bin. Thêm Create Bins thì mỗi thư mục thành một bin. Kéo thư mục vào Bin list cho kết quả như kiểu Create Bins. Ở các page khác, right-click vào Media Pool và chọn Import Media. Với clip dài, bạn có thể đặt In, Out trong Viewer rồi kéo vào Media Pool để chỉ lấy một đoạn làm subclip.",
+      "example": "Footage đã xếp theo Ngày 1, Ngày 2, mỗi ngày có Cam A và Cam B. Dùng Create Bins, bạn có ngay đúng cấu trúc đó trong Media Pool.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 364,
+          "section": "Basic Methods for Adding Media in the Media Page"
+        },
+        {
+          "source": "manual",
+          "page": 365
+        },
+        {
+          "source": "manual",
+          "page": 366
+        },
+        {
+          "source": "manual",
+          "page": 372
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Xem clip hiệu quả trong Viewer",
+      "term_en": "Viewer",
+      "explanation": "Kéo jog bar dưới hình để tua; giữ phím C và rê chuột trong Viewer để lướt nhanh. Live Media Preview bật sẵn, nên rê chuột trên thumbnail thì Viewer hiện đúng khung đó. Menu ba chấm của Viewer có tùy chọn hiện waveform. Bạn cũng có thể xuất khung hình đang xem thành ảnh bằng File > Export > Current Frame as Still.",
+      "example": "Khách muốn chọn ảnh bìa. Bạn dừng ở ba khung đẹp và xuất thành ba ảnh tĩnh, không cần chụp màn hình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 348,
+          "section": "Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 349
+        },
+        {
+          "source": "manual",
+          "page": 350
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Bin và ba kiểu xem trong Media Pool",
+      "term_en": "Bins",
+      "explanation": "Mọi thứ nhập vào nằm trong bin Master cho đến khi bạn tạo bin riêng. Có ba loại bin: Bin thường do bạn tự xếp; Power Bin dùng chung cho mọi project trong library; Smart Bin tự gom clip theo điều kiện. Bài m02-02 nói kỹ về hai loại sau. Nội dung bin xem được dạng Thumbnail, List hoặc Metadata. Bin có thể gắn color tag, sắp xếp lại và mở thành cửa sổ riêng.",
+      "example": "Bạn tạo bốn bin: Phỏng vấn, Cảnh minh họa, Nhạc, Đồ họa. Khi dựng, mỗi loại tìm được trong vài giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 350,
+          "section": "Media Pool"
+        },
+        {
+          "source": "manual",
+          "page": 351
+        },
+        {
+          "source": "manual",
+          "page": 352
+        },
+        {
+          "source": "manual",
+          "page": 353
+        },
+        {
+          "source": "manual",
+          "page": 354
+        },
+        {
+          "source": "manual",
+          "page": 377
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Clone Tool: chép thẻ nhớ an toàn",
+      "term_en": "Clone Tool",
+      "explanation": "Clone Tool chép nguyên thẻ nhớ hoặc thư mục sang một hay nhiều nơi cùng lúc, rồi kiểm tra bản sao có giống hệt bản gốc không bằng checksum. Mặc định là MD5. Đây là việc nên làm trước khi nhập vào project, để footage gốc luôn có ít nhất hai bản.",
+      "example": "Vừa quay xong, bạn chép thẻ sang ổ làm việc và ổ dự phòng trong một lượt, có báo cáo checksum ở cả hai nơi rồi mới format thẻ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 362,
+          "section": "Copying Media Using the Clone Tool"
+        },
+        {
+          "source": "manual",
+          "page": 363
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Dọn Media Pool",
+      "term_en": "Remove Unused Clips",
+      "explanation": "Xóa clip khỏi Media Pool chỉ gỡ nó khỏi project, không xóa file trên ổ đĩa. Remove Unused Clips quét mọi timeline, compound clip và Fusion composition rồi gỡ những clip không được dùng. Việc này hữu ích khi chuẩn bị bàn giao, và có thể mất vài phút với project lớn.",
+      "example": "Trước khi gửi project cho colorist, bạn gỡ hơn 300 clip thừa để họ chỉ thấy những gì có trên timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 372,
+          "section": "Removing Media From the Media Pool"
+        },
+        {
+          "source": "manual",
+          "page": 373
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Trao đổi bin, timeline và đồng bộ thư mục",
+      "term_en": "Export Bin (.drb), Timeline (.drt)",
+      "explanation": "File .drb mang một bin, file .drt mang một timeline sang project khác; cả hai không chứa media. Nếu một thư mục trên máy liên tục có file mới, right-click vào bin tương ứng và chọn Automatically Resync Media Files để Resolve tự nhập thêm. Tên bin phải trùng tên thư mục và trong bin phải có sẵn ít nhất một clip.",
+      "example": "Người làm đồ họa lưu từng lower third vào thư mục CG chung. Bin CG của bạn tự có file mới, không phải nhập tay từng lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 370,
+          "section": "Sync Media Pool Bins with File System Folders"
+        },
+        {
+          "source": "manual",
+          "page": 371
+        },
+        {
+          "source": "manual",
+          "page": 378
+        },
+        {
+          "source": "manual",
+          "page": 379
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Chép footage về đúng chỗ",
+      "action": "Mở Clone Tool trên thanh công cụ, bấm Add Job, kéo thẻ nhớ vào ô nguồn và kéo thư mục lưu vào ô đích, rồi bấm Clone.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 362
+        },
+        {
+          "source": "manual",
+          "page": 363
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đánh dấu thư mục hay dùng",
+      "action": "Trong Media Storage, right-click vào thư mục dự án và chọn Add folder to favorites.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 346
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Xem thử",
+      "action": "Bấm từng clip để xem trong Viewer, hoặc rê chuột trên thumbnail để lướt nhanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 344
+        },
+        {
+          "source": "manual",
+          "page": 350
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Nhập kèm cấu trúc thư mục",
+      "action": "Right-click vào thư mục và chọn Add Folder and SubFolders into Media Pool (Create Bins).",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 365
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Trả lời câu hỏi frame rate",
+      "action": "Nếu hộp thoại xuất hiện, so với frame rate bạn dự định giao bản rồi chọn Change hoặc Don't Change.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 364
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Sắp xếp thêm",
+      "action": "Right-click trong Bin list và chọn Add Bin. Chọn nhiều clip, right-click và chọn Create Bin With Selected Clips để gom chúng vào bin mới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 377
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Muốn lấy riêng âm thanh của một video, right-click vào clip trong Media Storage và chọn Extract Audio. Resolve tạo file WAV, bạn cần nhập file đó vào sau.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 376
+        }
+      ]
+    },
+    {
+      "text": "Tạo sẵn một bộ thư mục rỗng theo cấu trúc bạn hay dùng, rồi kéo vào Bin list mỗi khi có project mới để có ngay bộ bin mẫu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 365
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên thư mục theo ngày và máy quay trước khi nhập. Đổi tên sau khi nhập sẽ làm clip mất liên kết.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Nhập thẳng từ thẻ nhớ hoặc thư mục Downloads, vài hôm sau clip bị offline.",
+      "why": "Media Pool chỉ lưu liên kết tới vị trí ban đầu của file.",
+      "fix": "Chép footage vào ổ và thư mục cố định trước, sau đó mới nhập.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 364
+        }
+      ]
+    },
+    {
+      "mistake": "Nhập một bộ ảnh chụp liên tiếp nhưng Resolve gộp thành một clip.",
+      "why": "Các file có số thứ tự liền nhau có thể được hiểu là image sequence.",
+      "fix": "Mở menu ba chấm của Media Storage, chọn Frame Display Mode > Individual rồi nhập lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 366
+        }
+      ]
+    },
+    {
+      "mistake": "Dùng Add Folder into Media Pool và thấy thiếu nhiều clip.",
+      "why": "Lệnh này bỏ qua các thư mục con.",
+      "fix": "Dùng Add Folder and SubFolders into Media Pool, có hoặc không kèm Create Bins.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 365
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "ui_screenshot",
+      "title": "Năm vùng của Media Page",
+      "brief": "Chụp Media Page ở bố cục mặc định với vài clip đã nhập. Đánh số năm vùng: Media Storage, Viewer, Audio Panel, Metadata Editor, Media Pool. Mỗi số có một dòng chú thích ngắn.",
+      "alt": "Media Page với năm vùng được đánh số.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 343
+        }
+      ],
+      "asset": "assets/shots/m02-01-nam-vung.jpg",
+      "callouts": [
+        "Media Storage: duyệt ổ đĩa và thư mục trên máy.",
+        "Viewer: xem clip đang chọn.",
+        "Audio Panel: đồng hồ mức tiếng của clip, có tab Waveform.",
+        "Metadata Editor: thông tin của clip đang chọn.",
+        "Media Pool: các clip đã nhập vào project, xếp theo bin."
+      ]
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Clip và file gốc",
+      "brief": "Bên trái là ổ đĩa có thư mục và ba file, bên phải là Media Pool có ba clip, nối nhau bằng dây. Người học thử kéo file sang thư mục khác hoặc rút ổ: dây đứt và clip chuyển sang Media Offline. Xóa clip ở Media Pool thì file trên ổ vẫn còn.",
+      "alt": "Clip trong Media Pool nối tới file gốc; dời file thì liên kết đứt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 364
+        },
+        {
+          "source": "manual",
+          "page": 373
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "svg_diagram",
+      "title": "Ba kiểu nhập thư mục",
+      "brief": "Bên trái là một cây thư mục: Ngày 1 có clip và hai thư mục con Cam A, Cam B. Bên phải là ba kết quả: Add Folder chỉ có clip của Ngày 1; Add Folder and SubFolders có mọi clip trong một bin; Create Bins có ba bin lồng nhau đúng như cây thư mục.",
+      "alt": "So sánh kết quả của ba lệnh nhập thư mục.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 365
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Bật hoặc tắt Cinema Viewer",
+      "mac": "Command-F",
+      "windows": "Ctrl-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 349
+        }
+      ]
+    },
+    {
+      "action": "Lướt clip trong Viewer",
+      "mac": "Giữ C và rê chuột",
+      "windows": "Giữ C và rê chuột",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 348
+        }
+      ]
+    },
+    {
+      "action": "Export AAF, XML, DRT",
+      "mac": "Shift-Command-O",
+      "windows": "Ctrl-Shift-O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 379
+        }
+      ]
+    },
+    {
+      "action": "Import AAF, XML, DRT",
+      "mac": "Shift-Command-I",
+      "windows": "Ctrl-Shift-I",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 379
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tạo trên máy một thư mục dự án có hai thư mục con, mỗi thư mục vài clip. Xem thử trong Media Storage, nhập bằng lệnh Create Bins, tạo thêm một bin cho nhạc, rồi xóa một clip khỏi Media Pool và kiểm tra file gốc trên ổ đĩa.",
+    "hint": "Nhập footage chính trước nhạc để hộp thoại frame rate hiện đúng lúc.",
+    "self_check": [
+      "Bin trong Media Pool khớp với cấu trúc thư mục",
+      "Bạn nói được project đang chạy ở frame rate nào và vì sao",
+      "File của clip vừa xóa vẫn còn trên ổ đĩa"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn nhập clip vào Media Pool. Điều gì xảy ra với file gốc?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Được copy vào thư mục của project"
+        },
+        {
+          "id": "b",
+          "text": "Vẫn ở chỗ cũ, project chỉ liên kết tới"
+        },
+        {
+          "id": "c",
+          "text": "Được chuyển sang định dạng dễ dựng"
+        },
+        {
+          "id": "d",
+          "text": "Được dời sang ổ cache"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Resolve không copy, dời hay chuyển đổi file khi nhập; nó chỉ tạo liên kết.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 364
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn mỗi thư mục con thành một bin riêng, chọn lệnh nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add Folder into Media Pool"
+        },
+        {
+          "id": "b",
+          "text": "Add Folder and SubFolders into Media Pool"
+        },
+        {
+          "id": "c",
+          "text": "Add Folder and SubFolders into Media Pool (Create Bins)"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Chỉ kiểu Create Bins giữ lại cấu trúc thư mục dưới dạng bin.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 365
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Vì sao nên nhập footage chính trước nhạc và clip phụ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Để hộp thoại frame rate dựa trên footage chính"
+        },
+        {
+          "id": "b",
+          "text": "Vì clip nhập sau có chất lượng thấp hơn"
+        },
+        {
+          "id": "c",
+          "text": "Vì Media Pool chỉ nhận một định dạng"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Frame rate của project bị khóa sau lần nhập đầu, nên hãy để footage chính quyết định.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 364
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Remove Unused Clips làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Xóa file thừa trên ổ đĩa"
+        },
+        {
+          "id": "b",
+          "text": "Chuyển clip thừa sang bin riêng"
+        },
+        {
+          "id": "c",
+          "text": "Tạo proxy cho clip chưa dùng"
+        },
+        {
+          "id": "d",
+          "text": "Gỡ clip không dùng khỏi project, giữ nguyên file"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Lệnh này chỉ dọn Media Pool, không động tới file trên ổ đĩa.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 373
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m01-04",
+    "m02-02",
+    "m02-03",
+    "m02-04",
+    "m03-01"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "skip: Đã học về focus ở bài m01-02",
+    "H04": "c2",
+    "H05": "c2",
+    "H06": "c2",
+    "H07": "c2",
+    "H08": "c2",
+    "H09": "c6",
+    "H10": "c6",
+    "H11": "c6",
+    "H12": "c7",
+    "H13": "c7",
+    "H14": "c7",
+    "H15": "c7",
+    "H16": "c7",
+    "H17": "c7",
+    "H18": "c7",
+    "H19": "c7",
+    "H20": "skip: Đã nói về Timeline Backups ở bài m01-03",
+    "H21": "c1",
+    "H22": "c1",
+    "H23": "c1",
+    "H24": "c1",
+    "H25": "skip: Undo đã có trong bài m01-02",
+    "H26": "c8,s1",
+    "H27": "c3",
+    "H28": "c4,c5,s4",
+    "H29": "c5",
+    "H30": "skip: Đã đưa vào common_pitfalls về image sequence",
+    "H31": "skip: Đồ họa OGraf và Lottie, thuộc bài m05-02",
+    "H32": "skip: Nhập theo EDL, XML và timecode lệch, thuộc các bài conform m12-03 và m12-04",
+    "H33": "skip: Nhập theo EDL, XML và timecode lệch, thuộc các bài conform m12-03 và m12-04",
+    "H34": "skip: Nhập theo EDL, XML và timecode lệch, thuộc các bài conform m12-03 và m12-04",
+    "H35": "skip: Nhập theo EDL, XML và timecode lệch, thuộc các bài conform m12-03 và m12-04",
+    "H36": "skip: Thư mục Blackmagic Cloud, thuộc bài m12-08",
+    "H37": "c10",
+    "H38": "c5",
+    "H39": "c9",
+    "H40": "c9",
+    "H41": "skip: External matte, thuộc bài m07-08",
+    "H42": "skip: External matte, thuộc bài m07-08",
+    "H43": "skip: External matte, thuộc bài m07-08",
+    "H44": "skip: External matte, thuộc bài m07-08",
+    "H45": "skip: Offline Reference Movie, thuộc bài m12-03",
+    "H46": "skip: Đã đưa vào pro_tips",
+    "H47": "c7,s6",
+    "H48": "c7,s6",
+    "H49": "c7,s6",
+    "H50": "c10",
+    "H51": "c10"
+  },
+  "review_status": "draft"
+}

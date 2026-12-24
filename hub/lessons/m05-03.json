@@ -1,0 +1,550 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m05-03",
+  "module_id": "m05",
+  "title_vi": "Composite Mode, Transform và Crop",
+  "title_en": "Compositing and Transforms",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1198,
+      "end": 1214
+    }
+  ],
+  "summary": "Clip ở track trên che clip ở track dưới. Bài này dạy các cách để hai hình cùng hiện: thu nhỏ, cắt viền, làm trong, trộn màu và tách phông xanh, tất cả ngay trong Edit Page.",
+  "objectives": [
+    "Đặt và cắt clip bằng Transform và Crop",
+    "Chọn composite mode theo mục đích",
+    "Tách phông xanh ngay trên timeline",
+    "Dùng Dynamic Zoom và Stabilization đúng mức"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Track trên che track dưới",
+      "term_en": "Compositing, Opacity",
+      "explanation": "Resolve nhìn timeline từ trên xuống. Clip trên cùng che hết trừ khi nó nhỏ hơn, bị cắt, trong bớt, hoặc có vùng trong suốt. Opacity 100 là đặc, 0 là không thấy. Bài này là bốn cách để thấy được lớp dưới.",
+      "analogy": "Như chồng giấy: muốn thấy tờ dưới thì cắt nhỏ, khoét lỗ, hoặc thay bằng giấy bóng.",
+      "example": "Logo ở track 2, Opacity 60: nhìn xuyên qua logo thấy cảnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1199,
+          "section": "Composite Modes and Transparency Effects"
+        },
+        {
+          "source": "manual",
+          "page": 1204
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Transform",
+      "term_en": "Transform",
+      "explanation": "Zoom phóng to, Position dời, Rotation xoay quanh Anchor Point. Pitch và Yaw nghiêng hình như tấm bìa trong không gian. Bật nút Transform dưới Viewer để kéo ngay trên hình. Giữ Shift để dời theo một trục.",
+      "example": "Đặt mặt người vào màn hình laptop: Zoom 0.4, rồi Yaw cho nghiêng theo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1208,
+          "section": "Transform"
+        },
+        {
+          "source": "manual",
+          "page": 1212
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Crop và Softness",
+      "term_en": "Cropping",
+      "explanation": "Crop cắt từng cạnh theo pixel, chỗ cắt thành trong suốt. Softness làm mềm mép, số âm mềm vào trong, số dương mềm ra ngoài. Bật Retain Image Position thì phần cắt đứng yên khi bạn phóng hình.",
+      "example": "Chia đôi màn hình: clip trái cắt phải 960 pixel, clip phải cắt trái 960.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1209,
+          "section": "Cropping"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Composite mode: nhớ ba nhóm",
+      "term_en": "Composite modes",
+      "explanation": "Nhóm làm sáng như Screen và Add: nền đen biến mất, dùng cho lửa, khói, bụi sáng. Nhóm làm tối như Multiply: nền trắng biến mất, dùng cho chữ viết tay, vết bẩn. Nhóm tăng tương phản như Overlay và Soft Light: dùng cho vân giấy, loé sáng nhẹ. Rê chuột trong menu để xem trước.",
+      "example": "Clip lửa nền đen: Screen là xong, không cần tách.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1200,
+          "section": "More About Composite Modes"
+        },
+        {
+          "source": "manual",
+          "page": 1199
+        },
+        {
+          "source": "manual",
+          "page": 1204
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Clip có sẵn nền trong suốt",
+      "term_en": "Alpha channel",
+      "explanation": "File ProRes 4444, PNG, EXR có thể mang theo alpha. Đặt lên track trên là tự trong. Viền đen hoặc trắng quanh hình thì mở Clip Attributes, đổi Alpha Mode giữa Straight và Premultiplied.",
+      "example": "Logo PNG có viền đen mảnh: đổi Alpha Mode là hết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1205,
+          "section": "Alpha Channel Support"
+        },
+        {
+          "source": "manual",
+          "page": 1206
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Tách phông xanh trên timeline",
+      "term_en": "3D Keyer on the Timeline",
+      "explanation": "Đặt nền ở track dưới, người ở track trên. Kéo 3D Keyer vào clip người. Chọn Open FX Overlay dưới Viewer, dùng Pick kéo một nét trên phông. Bật Despill để bỏ ám xanh. Không cần sang Fusion cho cảnh đơn giản.",
+      "example": "MC trước phông xanh sáng đều: ba thao tác là xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1206,
+          "section": "Setting Up a Green Screen (Chroma Key) on the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 1207
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Dynamic Zoom và Smart Reframe",
+      "term_en": "Dynamic Zoom, Smart Reframe",
+      "explanation": "Dynamic Zoom tạo chuyển động từ khung xanh tới khung đỏ, nút Swap đảo chiều. Smart Reframe tự giữ người trong khung khi đổi phim ngang thành dọc, cần bản Studio. Auto sai thì tự khoanh người bằng Reference Point.",
+      "example": "Phim 16:9 thành 9:16 cho TikTok: Smart Reframe rồi sửa vài cảnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1209,
+          "section": "Dynamic Zoom"
+        },
+        {
+          "source": "manual",
+          "page": 1208
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chống rung vừa đủ",
+      "term_en": "Stabilization",
+      "explanation": "Chọn kiểu trước: Perspective mạnh nhất, Similarity ít méo hơn, Translation chỉ giữ ngang dọc. Bấm Stabilize. Cropping Ratio càng thấp thì giữ càng chắc nhưng hình bị phóng càng nhiều. Camera Lock dành cho cảnh muốn đứng yên hẳn. Hình méo thì hạ một bậc kiểu.",
+      "example": "Cầm tay đi bộ: Similarity, Strength 0.7, còn chút nhún cho tự nhiên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1209,
+          "section": "Stabilization"
+        },
+        {
+          "source": "manual",
+          "page": 1210
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đặt hình nhỏ ở góc",
+      "action": "Clip nhỏ ở track 2, Inspector > Transform, Zoom 0.3, kéo tới góc phải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1208
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Cắt và làm mềm mép",
+      "action": "Mở Cropping, cắt hai bên, Softness khoảng 20.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1209
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thử composite mode",
+      "action": "Đặt một clip lửa hoặc bụi nền đen ở trên, mở menu Composite Mode, rê qua từng mục, chọn Screen.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1200
+        },
+        {
+          "source": "manual",
+          "page": 1204
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tách phông",
+      "action": "Kéo 3D Keyer vào clip, bật Open FX Overlay, kéo một nét trên phông, bật Despill.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1206
+        },
+        {
+          "source": "manual",
+          "page": 1207
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Làm ảnh tĩnh sống động",
+      "action": "Bật Dynamic Zoom, kéo khung đỏ nhỏ hơn khung xanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1209
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Chống rung",
+      "action": "Chọn Similarity, bấm Stabilize, chỉnh Strength.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1210
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Shift-dấu ` bật tắt các khung điều khiển trên hình.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1212
+        }
+      ]
+    },
+    {
+      "text": "Kéo tay nắm trắng ở góc trên của clip để mờ dần mà không cần transition.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1204
+        }
+      ]
+    },
+    {
+      "text": "Hình thu nhỏ nên có một chút bóng đổ hoặc viền. Hai cảnh cùng độ sáng dán sát nhau rất rối mắt.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Đổi composite mode mà không thấy khác.",
+      "why": "Bên dưới không có clip nào, hoặc clip nằm ở track 1.",
+      "fix": "Đặt clip lên track trên và có clip nền ở dưới.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1199
+        }
+      ]
+    },
+    {
+      "mistake": "Chống rung làm nền méo như thạch.",
+      "why": "Kiểu Perspective quá mạnh cho cảnh đó.",
+      "fix": "Đổi sang Similarity hoặc Translation rồi bấm Stabilize lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1210
+        }
+      ]
+    },
+    {
+      "mistake": "Tách phông xong nền đen.",
+      "why": "Chưa có clip ở track dưới hoặc hiệu ứng khác che mất alpha.",
+      "fix": "Đặt nền ở track dưới, kiểm ô Use Alpha của hiệu ứng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1206
+        },
+        {
+          "source": "manual",
+          "page": 1207
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Trộn hai lớp",
+      "brief": "Lớp dưới là phố, lớp trên chọn được: lửa nền đen, chữ mực nền trắng, vân giấy xám. Chọn composite mode và Opacity, xem ngay kết quả và công thức một dòng.",
+      "alt": "Thấy mode nào bỏ nền đen, mode nào bỏ nền trắng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1199
+        },
+        {
+          "source": "manual",
+          "page": 1200
+        },
+        {
+          "source": "manual",
+          "page": 1204
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Chống rung đổi bằng gì?",
+      "brief": "Cảnh rung chạy thật. Thanh Cropping Ratio, Strength, ô Camera Lock và Zoom. Hiện đường máy trước và sau, phần hình bị mất.",
+      "alt": "Hiểu cái giá của chống rung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1209
+        },
+        {
+          "source": "manual",
+          "page": 1210
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Tắt bật khung điều khiển trên hình",
+      "mac": "Shift-`",
+      "windows": "Shift-`",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1212
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Ghép một cảnh gồm nền, người tách từ phông xanh, một lớp bụi sáng nền đen và một logo mờ ở góc. Chỉ dùng Edit Page.",
+    "hint": "Thứ tự track từ dưới lên: nền, người, bụi, logo.",
+    "self_check": [
+      "Viền người không còn ám xanh",
+      "Lớp bụi không làm xám cả hình",
+      "Logo đọc được mà không chói"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Clip khói quay trên nền đen. Dùng mode nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiply"
+        },
+        {
+          "id": "b",
+          "text": "Screen"
+        },
+        {
+          "id": "c",
+          "text": "Darken"
+        },
+        {
+          "id": "d",
+          "text": "Difference"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Màu đen không cộng thêm sáng nên biến mất.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1199
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Logo PNG có viền đen mảnh. Chỉnh ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Opacity"
+        },
+        {
+          "id": "b",
+          "text": "Crop"
+        },
+        {
+          "id": "c",
+          "text": "Dynamic Zoom"
+        },
+        {
+          "id": "d",
+          "text": "Clip Attributes > Alpha Mode"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Viền do hiểu sai kiểu alpha.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1205
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Giảm Cropping Ratio trong Stabilization thì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giữ chắc hơn, mất nhiều hình hơn"
+        },
+        {
+          "id": "b",
+          "text": "Rung nhiều hơn"
+        },
+        {
+          "id": "c",
+          "text": "Hình sáng hơn"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Phải phóng to để che viền trống.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1210
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Dynamic Zoom đi từ khung nào tới khung nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đỏ tới xanh"
+        },
+        {
+          "id": "b",
+          "text": "Từ giữa ra"
+        },
+        {
+          "id": "c",
+          "text": "Xanh tới đỏ"
+        },
+        {
+          "id": "d",
+          "text": "Tùy độ dài clip"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Muốn ngược lại thì bấm Swap.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1209
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m05-01",
+    "m05-05",
+    "m08-05",
+    "m07-10",
+    "m12-02",
+    "m14-03"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c4,s3",
+    "H03": "c1",
+    "H04": "skip: Đã đưa vào pro_tips",
+    "H05": "skip: Lệnh mờ dần tới playhead, tự thấy khi dùng",
+    "H06": "c5",
+    "H07": "c6",
+    "H08": "c6,s4",
+    "H09": "c6",
+    "H10": "c2",
+    "H11": "c2,s1",
+    "H12": "c7",
+    "H13": "c3,s2",
+    "H14": "c7,s5",
+    "H15": "c8,s6",
+    "H16": "skip: Sửa méo ống kính, học ở m03-04",
+    "H17": "skip: Retime học ở m05-04, Scaling học ở m12-02",
+    "H18": "c2",
+    "H19": "skip: Hình tự hút vào giữa và mép khung",
+    "H20": "c2"
+  },
+  "review_status": "draft"
+}

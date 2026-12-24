@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m06",
+  "title_vi": "Chỉnh màu nền tảng",
+  "title_en": "Color Page Essentials",
+  "stage": 2,
+  "level": "trung_binh",
+  "tracks": [
+    "colorist",
+    "editor",
+    "photo"
+  ],
+  "summary": "Đọc scope, cân bằng hình, tách vùng chỉnh màu và quản lý grade.",
+  "lesson_ids": [
+    "m06-01",
+    "m06-02",
+    "m06-03",
+    "m06-04",
+    "m06-05",
+    "m06-06",
+    "m06-07",
+    "m06-08",
+    "m06-09",
+    "m06-10"
+  ]
+}

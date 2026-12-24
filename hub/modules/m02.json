@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m02",
+  "title_vi": "Nhập và tổ chức media",
+  "title_en": "Media Page",
+  "stage": 1,
+  "level": "co_ban",
+  "tracks": [
+    "editor",
+    "colorist",
+    "vfx",
+    "audio"
+  ],
+  "summary": "Đưa footage vào project, sắp xếp, gắn metadata và sync âm thanh.",
+  "lesson_ids": [
+    "m02-01",
+    "m02-02",
+    "m02-03",
+    "m02-04"
+  ]
+}

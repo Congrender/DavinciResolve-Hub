@@ -1,0 +1,561 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-04",
+  "module_id": "m10",
+  "title_vi": "Thu âm và ADR",
+  "title_en": "Recording & ADR",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3831,
+      "end": 3850
+    }
+  ],
+  "summary": "Fairlight thu tiếng thẳng vào Timeline trong khi hình đang chạy. Bài này đi từ cắm micro tới có take đầu tiên, rồi tới ADR: cách thu lại lời thoại theo từng câu, có tiếng bíp đếm và danh sách take.",
+  "objectives": [
+    "Nối micro vào track và bật thu",
+    "Chọn kiểu nghe lại để không bị vọng",
+    "Thu nhiều take và giữ tất cả",
+    "Chạy một buổi ADR theo danh sách câu"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Ba việc trước khi thu",
+      "term_en": "Patch, arm, record",
+      "explanation": "Một là patch: nối đầu vào của micro với track trong Fairlight > Patch Input/Output. Hai là arm: bấm nút R trên track. Ba là bấm Record. Chưa patch thì nút R không sáng. Muốn khỏi patch mỗi lần, đánh dấu Default cho micro trong Setup I/O Names.",
+      "analogy": "Patch là cắm dây, arm là mở nắp micro, Record là bắt đầu nói.",
+      "example": "Micro USB: patch một lần vào A1, từ đó chỉ còn bấm R và Record.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3832,
+          "section": "Patching Inputs"
+        },
+        {
+          "source": "manual",
+          "page": 3833
+        },
+        {
+          "source": "manual",
+          "page": 3834
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "File thu nằm ở đâu?",
+      "term_en": "Working Folders, Record Name Prefix",
+      "explanation": "File được lưu vào Project media location trong Project Settings. Clip hiện trong bin đang chọn ở Media Pool, nên tạo và chọn bin THU AM trước. Right-click đầu track để đặt tên tiền tố, về sau tìm rất nhanh.",
+      "example": "Tiền tố LAN cho track của Lan: LAN_01, LAN_02.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3835,
+          "section": "Choosing Where to Record Audio Clips To"
+        },
+        {
+          "source": "manual",
+          "page": 3834
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Nghe mình nói mà không bị vọng",
+      "term_en": "Input Monitor Style",
+      "explanation": "Menu Fairlight > Input Monitor Style có năm kiểu. Input chỉ nghe micro. Auto nghe micro khi đã arm và nghe track khi phát lại. Record chỉ nghe micro lúc đang thu. Mute không nghe gì. Repro nghe lại thứ vừa thu. Nói thuyết minh một mình thì Mute hoặc nghe thẳng từ sound card.",
+      "example": "Nghe giọng mình trễ nửa giây: chọn Mute, bật nghe trực tiếp trên sound card.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3835,
+          "section": "User-Selectable Input Monitoring Options"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Thu chồng nhiều take",
+      "term_en": "Recording takes with layers",
+      "explanation": "Đưa playhead về đầu câu và thu lại, take mới nằm trên take cũ. Nhìn thì như bị ghi đè, nhưng bật View > Show Audio Track Layers là thấy mọi take còn nguyên. Sau đó cắt và đưa đoạn hay nhất lên trên.",
+      "example": "Thu câu mở đầu năm lần liền, tối về mới chọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3836,
+          "section": "Recording and Editing Multiple Takes Using Layering"
+        },
+        {
+          "source": "manual",
+          "page": 3837
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "ADR là gì và khi nào cần?",
+      "term_en": "Automated Dialog Replacement",
+      "explanation": "ADR là mời diễn viên tới phòng thu nói lại câu thoại bị hỏng, khớp theo miệng trên hình. Tên có chữ tự động nhưng vẫn phải làm từng câu. Hãy thử Voice Isolation trước. ADR chỉ dùng khi không cứu được.",
+      "example": "Cảnh ngoài phố, xe rú đúng lúc nói tên nhân vật: thu lại đúng một câu đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3842,
+          "section": "ADR (Automated Dialog Replacement)"
+        },
+        {
+          "source": "manual",
+          "page": 3841
+        },
+        {
+          "source": "manual",
+          "page": 3847
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Ba tab của bảng ADR",
+      "term_en": "Setup, List, Record",
+      "explanation": "Setup để chọn micro, track thu, track gốc để nghe theo, thời gian chạy đà và tên nhân vật. List để lập danh sách câu, mỗi câu gọi là một cue có điểm vào, điểm ra và lời. Record để tập và thu từng cue.",
+      "example": "Danh sách 12 câu, lọc theo nhân vật Minh còn 5, thu xong câu nào tích Done câu đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3842,
+          "section": "The ADR Interface"
+        },
+        {
+          "source": "manual",
+          "page": 3843
+        },
+        {
+          "source": "manual",
+          "page": 3844
+        },
+        {
+          "source": "manual",
+          "page": 3845
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Ba tiếng bíp và tiếng bíp không có",
+      "term_en": "Beep to In Point, Streamer",
+      "explanation": "Trước mỗi câu có ba tiếng bíp cách đều. Diễn viên bắt đầu nói đúng ở nhịp thứ tư. Trên hình có hai vạch chạy lại gần nhau và chạm nhau đúng lúc nói. Muốn nghe bíp thì phải patch System Generator Beeps ra loa.",
+      "analogy": "Như đèn đỏ đếm ngược: ai cũng biết chính xác lúc nào được đi.",
+      "example": "Bíp, bíp, bíp, nói. Giống đếm một hai ba rồi nhảy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3843,
+          "section": "The ADR Interface"
+        },
+        {
+          "source": "manual",
+          "page": 3846
+        },
+        {
+          "source": "manual",
+          "page": 3847
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Lập danh sách câu nhanh",
+      "term_en": "Cue list, AI Create ADR Cues",
+      "explanation": "Có ba cách. Đặt In và Out rồi bấm New Cue. Nhập file .csv gồm bốn cột: vào, ra, nhân vật, lời, không có dòng tiêu đề. Hoặc bản Studio có AI Create ADR Cues tự nghe và chép lời, thêm được cả tên người nói.",
+      "example": "Trợ lý gõ sẵn 40 câu trong Google Sheets, xuất .csv, nhập một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3847,
+          "section": "Creating and Importing ADR Cue Lists"
+        },
+        {
+          "source": "manual",
+          "page": 3848
+        },
+        {
+          "source": "manual",
+          "page": 3849
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Patch micro",
+      "action": "Mở Fairlight > Patch Input/Output. Chọn micro bên trái, track bên phải, bấm Patch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3833
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Bật thu",
+      "action": "Bấm R trên track, nói thử và xem thanh mức. Đỉnh nên quanh -12 dB.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3834
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chọn kiểu nghe",
+      "action": "Vào Fairlight > Input Monitor Style và chọn Auto hoặc Mute.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3835
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thu ba take",
+      "action": "Đưa playhead tới đầu câu, bấm Record, nói, Spacebar để dừng. Lặp lại ba lần cùng chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3836
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thiết lập ADR",
+      "action": "Mở bảng ADR, tab Setup: Pre Roll 3 giây, chọn Record Source, Record Track, Guide Track, thêm tên nhân vật.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3846
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thu một cue",
+      "action": "Đặt In Out quanh câu, New Cue. Sang tab Record, bấm Rehearse vài lần rồi Record. Chấm sao cho từng take.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3849
+        },
+        {
+          "source": "manual",
+          "page": 3850
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Tắt loa, đeo tai nghe khi thu. Nếu không, tiếng phim sẽ lọt vào micro.",
+      "basis": "practice"
+    },
+    {
+      "text": "Solo cả Guide track và Record track để chỉ nghe câu đang làm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3846
+        }
+      ]
+    },
+    {
+      "text": "Diễn viên hay vào sớm thì bật Record Early In để thu cả lúc chạy đà.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3846
+        }
+      ]
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Nút R bấm không sáng.",
+      "why": "Track chưa được patch.",
+      "fix": "Mở Patch Input/Output và nối micro vào track.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3834
+        }
+      ]
+    },
+    {
+      "mistake": "Có hình đếm ngược mà không nghe bíp.",
+      "why": "Chưa nối kênh Beeps ra loa.",
+      "fix": "Patch System Generator > Beeps tới Audio Outputs.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3847
+        }
+      ]
+    },
+    {
+      "mistake": "Danh sách .csv nhập vào lệch cột.",
+      "why": "File có dòng tiêu đề hoặc sai thứ tự cột.",
+      "fix": "Xóa dòng tiêu đề, hoặc đổi loại cột ở hộp thoại nhập.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3844
+        },
+        {
+          "source": "manual",
+          "page": 3849
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Vì sao không thu được?",
+      "brief": "Dãy micro > Patch > nút R > Record và loa nghe. Bật tắt từng khâu, chọn Input Monitor Style và trạng thái đang chờ, đang thu, đang phát lại. Cho biết có thu được không và tai nghe thấy gì.",
+      "alt": "Tập tìm khâu bị thiếu và hiểu năm kiểu nghe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3832
+        },
+        {
+          "source": "manual",
+          "page": 3835
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Tập vào câu theo tiếng bíp",
+      "brief": "Vạch streamer chạy, ba tiếng bíp, bấm nút Nói đúng lúc. Báo lệch bao nhiêu frame, vào sớm hay muộn. Có nút nghe bíp.",
+      "alt": "Cảm nhận cách ADR đếm nhịp cho diễn viên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3843
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Dừng thu",
+      "mac": "Spacebar",
+      "windows": "Spacebar",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3836
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay mình nói một câu 5 giây ngoài trời. Về nhà thu lại câu đó bằng ADR, ít nhất ba take, rồi ghép vào hình.",
+    "hint": "Tập bằng Rehearse nhiều lần. Dùng Dialogue Matcher để tiếng mới nghe như ở ngoài trời.",
+    "self_check": [
+      "Khớp miệng khi xem ở tốc độ thật",
+      "Giữ đủ ba take trong track",
+      "Tiếng mới không nghe như trong phòng kín"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Nút R không bật được. Kiểm gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Âm lượng loa"
+        },
+        {
+          "id": "b",
+          "text": "Track đã patch đầu vào chưa"
+        },
+        {
+          "id": "c",
+          "text": "Tốc độ khung hình"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Track phải có đầu vào mới arm được.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3834
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Diễn viên bắt đầu nói lúc nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ở nhịp thứ tư, ngay sau ba tiếng bíp"
+        },
+        {
+          "id": "b",
+          "text": "Ở tiếng bíp đầu"
+        },
+        {
+          "id": "c",
+          "text": "Ở tiếng bíp thứ ba"
+        },
+        {
+          "id": "d",
+          "text": "Lúc nào cũng được"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Ba tiếng bíp là đếm đà tới điểm vào.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3843
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Thu take hai lên cùng chỗ take một thì take một ra sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bị xóa"
+        },
+        {
+          "id": "b",
+          "text": "Chuyển sang track khác"
+        },
+        {
+          "id": "c",
+          "text": "Trộn chung"
+        },
+        {
+          "id": "d",
+          "text": "Còn nguyên ở lớp dưới"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Xem được bằng Show Audio Track Layers.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3836
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "File .csv nhập cue phải thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có dòng tiêu đề"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ cần lời thoại"
+        },
+        {
+          "id": "c",
+          "text": "Không tiêu đề, bốn cột vào, ra, nhân vật, lời"
+        },
+        {
+          "id": "d",
+          "text": "Mỗi nhân vật một file"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Sai thứ tự thì đổi cột ở hộp thoại nhập.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3844
+        },
+        {
+          "source": "manual",
+          "page": 3849
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m10-01",
+    "m10-03",
+    "m10-07",
+    "m10-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,s1",
+    "H03": "c1,s2",
+    "H04": "c2",
+    "H05": "c2",
+    "H06": "c3,s3",
+    "H07": "s4",
+    "H08": "c4",
+    "H09": "skip: Nhạc cụ VSTi và MIDI, chỉ khi có bàn phím MIDI",
+    "H10": "c5",
+    "H11": "c6,c7",
+    "H12": "c7,s5",
+    "H13": "c8",
+    "H14": "c8",
+    "H15": "c8",
+    "H16": "c8",
+    "H17": "s6"
+  },
+  "review_status": "draft"
+}

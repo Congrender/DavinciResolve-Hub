@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m14",
+  "title_vi": "Có gì mới trong DaVinci Resolve 21",
+  "title_en": "New in DaVinci Resolve 21",
+  "stage": 3,
+  "level": "trung_binh",
+  "tracks": [
+    "editor",
+    "colorist",
+    "vfx",
+    "audio",
+    "photo"
+  ],
+  "summary": "Các tính năng mới của bản 21, theo New Features Guide tháng 4/2026.",
+  "lesson_ids": [
+    "m14-01",
+    "m14-02",
+    "m14-03"
+  ]
+}

@@ -1,0 +1,735 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-03",
+  "module_id": "m10",
+  "title_vi": "Dựng âm thanh trên Timeline",
+  "title_en": "Transport & Editing Basics",
+  "level": "trung_binh",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3822,
+      "end": 3830
+    },
+    {
+      "source": "manual",
+      "start": 3851,
+      "end": 3906
+    }
+  ],
+  "summary": "Dựng tiếng khác dựng hình ở ba điểm: nghe là chính, cắt nhỏ hơn một frame được, và để lại khoảng trống là bình thường. Bài này dạy ba chế độ chọn, cách cắt sạch không lụp bụp, xếp nhiều take trong một track và dùng fade đúng chỗ.",
+  "objectives": [
+    "Chọn đúng chế độ Pointer, Range hay Focus",
+    "Cắt lời thoại không có tiếng click",
+    "Ghép nhiều take bằng Audio Track Layers",
+    "Làm cho hai đoạn thu khác nhau nghe liền một mạch"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Pointer, Range, Focus",
+      "term_en": "Edit selection modes",
+      "explanation": "Pointer (phím A) để chọn nguyên clip. Range (phím R) để quét một đoạn trên nhiều track. Focus (phím W) là công cụ đa năng cho chuột: nửa trên clip là con trỏ chữ I để quét đoạn, nửa dưới là bàn tay để chọn và kéo. Chỉ Focus cho sửa khi đang phát. Mới học thì bắt đầu bằng Focus.",
+      "analogy": "Pointer là cầm cả ổ bánh. Range là cắt ngang nhiều ổ. Focus là con dao vừa cắt vừa gắp.",
+      "example": "Quét chữ 'ờ' ở nửa trên clip, bấm Delete. Cầm nửa dưới kéo clip sang trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3859,
+          "section": "Making Audio Clip Selections in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 3861
+        },
+        {
+          "source": "manual",
+          "page": 3862
+        },
+        {
+          "source": "manual",
+          "page": 3867
+        },
+        {
+          "source": "manual",
+          "page": 3868
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Track được chọn mới bị tác động",
+      "term_en": "Track selection",
+      "explanation": "Ở Pointer và Range, chọn track rồi đưa playhead tới đâu thì clip dưới playhead trên track đó tự được chọn. Rất nhanh khi dùng bàn phím, nhưng cũng dễ cắt nhầm. Track nhạc không muốn đụng tới thì khóa lại.",
+      "example": "Chọn A1 và A2, dừng ở điểm cắt, bấm Command-B: cả hai cùng bị cắt, nhạc ở A3 thì không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3859,
+          "section": "Selecting Tracks"
+        },
+        {
+          "source": "manual",
+          "page": 3860
+        },
+        {
+          "source": "manual",
+          "page": 3870
+        },
+        {
+          "source": "manual",
+          "page": 3875
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Xóa để lại khoảng trống",
+      "term_en": "Gap, Ripple Delete",
+      "explanation": "Trong Fairlight, xóa một đoạn thì để lại chỗ trống và mọi thứ phía sau đứng yên. Như vậy tiếng không lệch hình. Muốn dồn lại thì phải chọn Edit > Ripple Delete, và chỉ nên làm khi tiếng chưa gắn với hình, như podcast.",
+      "example": "Cắt tiếng ho giữa phỏng vấn: để trống rồi lấp bằng tiếng nền phòng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3880,
+          "section": "Deleting Audio Clips and Regions"
+        },
+        {
+          "source": "manual",
+          "page": 3881
+        },
+        {
+          "source": "manual",
+          "page": 3875
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Vì sao cắt nghe tiếng 'tạch'?",
+      "term_en": "Zero crossing",
+      "explanation": "Sóng âm dao động quanh đường giữa. Cắt lúc sóng đang ở cao thì mức nhảy đột ngột, tai nghe thành tiếng tạch. Cắt đúng chỗ sóng đi qua đường giữa thì sạch. Nhanh hơn là thêm crossfade ngắn, nó tự đưa hai đầu về đường giữa.",
+      "example": "Hai câu nối nhau có tiếng tạch: kéo fade 2 frame ở mỗi bên là hết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3899,
+          "section": "Waveform Zero Crossing Indicator"
+        },
+        {
+          "source": "manual",
+          "page": 3900
+        },
+        {
+          "source": "manual",
+          "page": 3890
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Fade và crossfade",
+      "term_en": "Fade handles, crossfade level",
+      "explanation": "Rê chuột lên clip, kéo tay cầm ở góc trên để fade. Kéo điểm giữa để đổi dáng cong. Crossfade 0dB là đường thẳng. +3dB bù phần hụt ở giữa, hợp khi hai tiếng khác nhau. Trong Batch Fades, Equal Power giữ độ to đều, Equal Gain dùng khi hai tiếng gần giống nhau và dễ cộng dồn.",
+      "example": "Nối hai đoạn nhạc khác bài: Equal Power. Nối hai nửa của cùng một đoạn: Equal Gain.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3891,
+          "section": "Fades and Crossfades"
+        },
+        {
+          "source": "manual",
+          "page": 3890
+        },
+        {
+          "source": "manual",
+          "page": 3892
+        },
+        {
+          "source": "manual",
+          "page": 3895
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Xếp nhiều take trong một track",
+      "term_en": "Audio Track Layers",
+      "explanation": "Bật Timeline > Layered Audio Editing thì clip đè lên nhau không xóa nhau. Bật View > Show Audio Track Layers để thấy các lớp. Lớp trên cùng được nghe, lớp dưới im nhưng còn nguyên. Cắt nhỏ rồi đưa đoạn hay nhất lên trên.",
+      "analogy": "Như ba tờ giấy xếp chồng, bạn cắt và nhấc phần nào lên trên thì thấy phần đó.",
+      "example": "Thu ba lần câu mở đầu: lấy nửa đầu của take 2, nửa sau của take 3.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3854,
+          "section": "Overwriting Vs. Layering Clips That Overlap"
+        },
+        {
+          "source": "manual",
+          "page": 3888
+        },
+        {
+          "source": "manual",
+          "page": 3889
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Cắt khoảng lặng tự động",
+      "term_en": "Remove Silence, Checkerboard to New Tracks",
+      "explanation": "Remove Silence tìm chỗ nhỏ hơn Threshold rồi cắt bỏ, có Pre Head để không mất đầu chữ. AI Checkerboard to New Tracks chia một track nhiều người nói thành mỗi người một track, nhờ đó chỉnh EQ riêng cho từng người. Cả hai cần bản Studio.",
+      "example": "Podcast hai người thu chung một micro: Checkerboard tách ra hai track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3873,
+          "section": "Remove Silence (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 3874
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Làm hai đoạn thu nghe như một",
+      "term_en": "EQ Matcher, Level Matcher, Dialogue Matcher",
+      "explanation": "Câu thu lại ở nhà khác hẳn câu thu ngoài trường quay. EQ Matcher chép chất giọng, Level Matcher chép độ to, AI Dialogue Matcher chép cả tiếng phòng. Cách làm giống nhau: right-click clip mẫu và Capture, rồi right-click clip cần sửa và Apply.",
+      "example": "Câu thu lại bằng điện thoại: Dialogue Matcher rồi chỉnh Dry/Wet cho vừa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3886,
+          "section": "EQ, Level, and AI Dialogue Matching"
+        },
+        {
+          "source": "manual",
+          "page": 3887
+        },
+        {
+          "source": "manual",
+          "page": 3888
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Vào Focus và quét thử",
+      "action": "Bấm W. Quét ở nửa trên của clip để chọn một đoạn, kéo ở nửa dưới để dời clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3867
+        },
+        {
+          "source": "manual",
+          "page": 3868
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Cắt và để trống",
+      "action": "Quét một tiếng ho, bấm Delete. Kiểm clip phía sau không dịch chuyển.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3880
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thêm fade",
+      "action": "Kéo tay cầm ở hai góc trên của clip. Đặt playhead trong clip rồi thử Trim > Fade In to Playhead.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3891
+        },
+        {
+          "source": "manual",
+          "page": 3894
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Xếp lớp hai take",
+      "action": "Bật Layered Audio Editing và Show Audio Track Layers. Kéo take hai vào vùng trống phía trên take một.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3888
+        },
+        {
+          "source": "manual",
+          "page": 3889
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Fade hàng loạt",
+      "action": "Chọn nhiều clip, mở Batch Fades trong menu Fairlight, đặt độ dài rồi áp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3892
+        },
+        {
+          "source": "manual",
+          "page": 3893
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Khớp độ to",
+      "action": "Right-click clip mẫu > Clip Operations > Level Matching > Capture, rồi Apply cho clip khác.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3887
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Phím C đưa playhead tới ngay vị trí chuột.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3828
+        }
+      ]
+    },
+    {
+      "text": "Bật Timeline > Loop Jog rồi kéo playhead: tiếng được lặp ở chỗ dừng, dễ tìm đúng đầu chữ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3825
+        }
+      ]
+    },
+    {
+      "text": "Thu 30 giây tiếng nền phòng ở mỗi địa điểm. Nó lấp mọi khoảng trống tốt hơn im lặng tuyệt đối.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Kéo clip chồng lên clip khác thì clip cũ mất.",
+      "why": "Layered Audio Editing đang tắt nên clip mới ghi đè.",
+      "fix": "Undo, rồi bật Layered Audio Editing.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3854
+        },
+        {
+          "source": "manual",
+          "page": 3877
+        }
+      ]
+    },
+    {
+      "mistake": "Bấm cắt mà cắt cả track nhạc.",
+      "why": "Track nhạc đang được chọn hoặc không khóa.",
+      "fix": "Khóa track không muốn đụng tới.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3870
+        }
+      ]
+    },
+    {
+      "mistake": "Remove Silence làm mất âm cuối của chữ.",
+      "why": "Threshold quá cao hoặc không chừa đầu.",
+      "fix": "Hạ Threshold, tăng Pre Head và Minimum to Strip.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3873
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Thử ba chế độ chọn",
+      "brief": "Ba track có clip. Chọn Pointer, Range hoặc Focus rồi bấm hoặc quét lên clip: vùng được chọn sáng lên. Nút Delete và Ripple Delete cho thấy khác nhau. Có track bị khóa.",
+      "alt": "Hiểu mỗi chế độ chọn được gì và xóa để lại gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3861
+        },
+        {
+          "source": "manual",
+          "page": 3862
+        },
+        {
+          "source": "manual",
+          "page": 3867
+        },
+        {
+          "source": "manual",
+          "page": 3880
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Tiếng tạch ở điểm cắt",
+      "brief": "Hai đoạn sóng nối nhau. Thanh kéo vị trí cắt và độ dài crossfade. Độ nhảy tại điểm nối hiện bằng số, nút nghe thử.",
+      "alt": "Nghe và thấy vì sao cắt sai chỗ có tiếng tạch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3899
+        },
+        {
+          "source": "manual",
+          "page": 3900
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Ghép câu hay từ ba take",
+      "brief": "Một câu bốn cụm, ba take xếp chồng, mỗi cụm có đánh giá. Bấm một ô để đưa lên trên. Dòng kết quả cho biết đang nghe take nào.",
+      "alt": "Tập chọn đoạn tốt nhất bằng Audio Track Layers.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3888
+        },
+        {
+          "source": "manual",
+          "page": 3889
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Pointer / Range / Focus",
+      "mac": "A / R / W",
+      "windows": "A / R / W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3861
+        }
+      ]
+    },
+    {
+      "action": "Cắt clip tại playhead",
+      "mac": "Command-B",
+      "windows": "Ctrl-B",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3875
+        }
+      ]
+    },
+    {
+      "action": "Bật tắt clip",
+      "mac": "D",
+      "windows": "D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3880
+        }
+      ]
+    },
+    {
+      "action": "Playhead tới chuột",
+      "mac": "C",
+      "windows": "C",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3828
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một đoạn phỏng vấn 1 phút. Bỏ hết tiếng ờ và tiếng ho, giữ nguyên độ dài, lấp chỗ trống bằng tiếng nền.",
+    "hint": "Focus để quét, Delete, dán tiếng nền, rồi Batch Fades cho tất cả điểm nối.",
+    "self_check": [
+      "Nhắm mắt nghe không biết chỗ nào bị cắt",
+      "Không có chỗ nào im phăng phắc",
+      "Tiếng vẫn khớp miệng tới cuối"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Chế độ nào cho sửa khi đang phát?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pointer"
+        },
+        {
+          "id": "b",
+          "text": "Focus"
+        },
+        {
+          "id": "c",
+          "text": "Range"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Chỉ Focus cho phép sửa Timeline khi phát.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3867
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bấm Delete trong Fairlight thì phần phía sau thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dồn sang trái"
+        },
+        {
+          "id": "b",
+          "text": "Bị xóa theo"
+        },
+        {
+          "id": "c",
+          "text": "Bị khóa"
+        },
+        {
+          "id": "d",
+          "text": "Đứng yên, để lại khoảng trống"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Muốn dồn phải dùng Ripple Delete.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3880
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Cách nhanh nhất để hết tiếng tạch ở điểm nối?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Crossfade ngắn"
+        },
+        {
+          "id": "b",
+          "text": "Tăng âm lượng"
+        },
+        {
+          "id": "c",
+          "text": "Thêm reverb"
+        },
+        {
+          "id": "d",
+          "text": "Đổi định dạng file"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Crossfade đưa hai đầu về đường giữa.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3900
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Khi xếp lớp, tiếng nào được nghe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tất cả cùng lúc"
+        },
+        {
+          "id": "b",
+          "text": "Lớp dưới cùng"
+        },
+        {
+          "id": "c",
+          "text": "Lớp trên cùng"
+        },
+        {
+          "id": "d",
+          "text": "Lớp dài nhất"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Lớp trên làm im phần chồng ở lớp dưới.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3888
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m10-01",
+    "m10-02",
+    "m10-04",
+    "m04-06",
+    "m10-05"
+  ],
+  "coverage": {
+    "H01": "skip: Điều khiển phát, học ở m04-01",
+    "H02": "skip: Điều khiển phát, học ở m04-01",
+    "H03": "skip: JKL đã học ở m04-01",
+    "H04": "skip: Kéo playhead, tự quen",
+    "H05": "skip: Phát lặp, học ở m04-01",
+    "H06": "skip: Đã đưa vào pro_tips",
+    "H07": "skip: Gõ timecode, học ở m04-01",
+    "H08": "skip: Phím đi tới clip và marker, tra khi cần",
+    "H09": "c2",
+    "H10": "skip: Phím đi tới clip và marker, tra khi cần",
+    "H11": "skip: Phím đi tới clip và marker, tra khi cần",
+    "H12": "skip: Phóng và cuộn, học ở m10-01",
+    "H13": "skip: Phóng và cuộn, học ở m10-01",
+    "H14": "skip: Phóng và cuộn, học ở m10-01",
+    "H15": "skip: Đã đưa vào pro_tips",
+    "H16": "skip: Flag và marker, học ở m04-09",
+    "H17": "skip: Flag và marker, học ở m04-09",
+    "H18": "skip: Flag và marker, học ở m04-09",
+    "H19": "skip: Flag và marker, học ở m04-09",
+    "H20": "skip: Danh sách định dạng, tra khi cần",
+    "H21": "skip: Bốn cách đưa tiếng vào, học ở m10-01",
+    "H22": "c6",
+    "H23": "skip: Kéo clip từ Media Pool, giống Edit",
+    "H24": "skip: Kéo clip từ Media Pool, giống Edit",
+    "H25": "skip: Đặt clip theo timecode, dùng khi có timecode",
+    "H26": "skip: Clip Attributes, học ở m02-04",
+    "H27": "skip: Vẽ lại waveform khi bị thiếu",
+    "H28": "c1",
+    "H29": "skip: Chế độ được nhớ khi mở lại",
+    "H30": "c2",
+    "H31": "c1",
+    "H32": "c1",
+    "H33": "c1,s1",
+    "H34": "skip: Lệnh mở rộng vùng chọn trong menu",
+    "H35": "c2",
+    "H36": "skip: Folder Track, học ở m10-01",
+    "H37": "c7",
+    "H38": "c7",
+    "H39": "c7",
+    "H40": "c2",
+    "H41": "skip: Liên kết clip, học ở m04-06",
+    "H42": "c3",
+    "H43": "c5",
+    "H44": "skip: Kéo mép clip, giống Edit",
+    "H45": "skip: Trim Start và Trim End, học ở m04-04",
+    "H46": "skip: Trim to Selection, tự thấy khi dùng",
+    "H47": "c3",
+    "H48": "skip: Hút clip vào playhead, tra khi cần",
+    "H49": "skip: Nhích dưới một frame, đặt trong Preferences",
+    "H50": "skip: Manual ghi chưa dùng được trong Fairlight",
+    "H51": "skip: Nhân đôi clip, tự thấy khi dùng",
+    "H52": "skip: Bật tắt clip, có ở shortcuts",
+    "H53": "c3,s2",
+    "H54": "skip: Cắt dán theo bóng mờ, tra khi cần",
+    "H55": "skip: Cắt dán theo bóng mờ, tra khi cần",
+    "H56": "skip: Cắt đầu và cắt đuôi, tra khi cần",
+    "H57": "skip: Paste Attributes, học ở m04-05",
+    "H58": "skip: Paste Attributes, học ở m04-05",
+    "H59": "skip: Paste Attributes, học ở m04-05",
+    "H60": "skip: Paste Attributes, học ở m04-05",
+    "H61": "skip: Paste Attributes, học ở m04-05",
+    "H62": "c8",
+    "H63": "c8",
+    "H64": "c8,s6",
+    "H65": "c8",
+    "H66": "c6,s4",
+    "H67": "skip: Compound clip, học ở m04-12",
+    "H68": "c5",
+    "H69": "c5",
+    "H70": "c5,s3",
+    "H71": "c5,s5",
+    "H72": "s3",
+    "H73": "c5",
+    "H74": "skip: Crossfade ở Edit, học ở m05-01",
+    "H75": "skip: Tìm clip và đổi màu, tự thấy khi dùng",
+    "H76": "skip: Tìm clip và đổi màu, tự thấy khi dùng",
+    "H77": "skip: Gửi sang phần mềm khác, đặt khi cần",
+    "H78": "skip: Xuất clip ra file, tra khi cần",
+    "H79": "skip: Sửa từng mẫu sóng, dùng khi có tiếng nổ lẻ",
+    "H80": "c4",
+    "H81": "skip: Voice Convert, cần máy mạnh và quyền sử dụng giọng",
+    "H82": "skip: Voice Convert, cần máy mạnh và quyền sử dụng giọng",
+    "H83": "skip: Voice Convert, cần máy mạnh và quyền sử dụng giọng",
+    "H84": "skip: Voice Convert, cần máy mạnh và quyền sử dụng giọng",
+    "H85": "skip: Speech Generator, xem ở m14-02",
+    "H86": "skip: Speech Generator, xem ở m14-02",
+    "H87": "skip: Speech Generator, xem ở m14-02"
+  },
+  "review_status": "draft"
+}

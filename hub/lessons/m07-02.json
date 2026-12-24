@@ -1,0 +1,593 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-02",
+  "module_id": "m07",
+  "title_vi": "Camera Raw",
+  "title_en": "Camera Raw",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 165,
+      "end": 190
+    },
+    {
+      "source": "manual",
+      "start": 3135,
+      "end": 3140
+    }
+  ],
+  "summary": "File raw chưa phải là hình, mà là số đo từ cảm biến. Resolve phải giải mã nó trước khi bạn chỉnh màu. Bài này cho biết chỉnh gì ở bước giải mã, chỉnh ở đâu, và vì sao cháy sáng trong raw thường cứu được.",
+  "objectives": [
+    "Giải thích raw khác video thường ở đâu",
+    "Chọn chỉnh raw cho cả project hay từng clip",
+    "Cứu vùng sáng và cân bằng trắng trước khi vào node",
+    "Hạ Decode Quality để phát mượt mà không hỏng bản xuất"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Raw là số đo, chưa phải hình",
+      "term_en": "Camera raw, debayer",
+      "explanation": "Cảm biến ghi lượng ánh sáng ở từng điểm. Resolve phải ghép các điểm đó thành hình màu, gọi là debayer. Bước này chạy trước mọi thứ khác, trước cả node đầu tiên. Vì vậy chỉnh raw không phải để làm đẹp, mà để có điểm xuất phát tốt nhất cho các node sau.",
+      "analogy": "Raw là nguyên liệu tươi, video thường là món đã nấu. Món đã mặn thì khó bớt muối.",
+      "example": "Cùng một file BRAW, đổi Color Temp trong Camera Raw giống như đổi cân bằng trắng trên máy quay lúc quay lại cảnh đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 166,
+          "section": "Camera Raw Decoding Explained"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ba chỗ chỉnh, một thứ tự",
+      "term_en": "Decode Using: Camera Metadata, Project, Clip",
+      "explanation": "Mặc định Resolve dùng thông số máy quay ghi lúc quay. Muốn đổi cho cả phim, vào Project Settings > Camera Raw và đặt Decode Using thành Project. Muốn đổi riêng một clip, mở palette Camera Raw ở Color Page và đặt thành Clip. Thông số của Clip thắng Project. Inspector ở Media, Cut và Edit cũng có các thông số này.",
+      "example": "Cả buổi quay bị đặt nhầm 3200K: sửa một lần ở Project. Chỉ một cảnh trong nhà sai: sửa ở Clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 166,
+          "section": "Camera Raw Project Settings"
+        },
+        {
+          "source": "manual",
+          "page": 167
+        },
+        {
+          "source": "manual",
+          "page": 3136
+        },
+        {
+          "source": "manual",
+          "page": 3137
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Exposure, Color Temp, Tint",
+      "term_en": "Exposure, White Balance",
+      "explanation": "Ba thông số nên chỉnh trước. Exposure tính bằng stop, giống mở khẩu trên máy quay. Color Temp số thấp chữa ánh đèn vàng, số cao chữa ánh lạnh. Tint chữa ám xanh lá hoặc hồng, thường gặp với đèn huỳnh quang. Color Temp chỉ mở khi White Balance khác As Shot. Đẩy Exposure lên quá cũng không mất chi tiết, vì phần vượt vẫn được giữ.",
+      "example": "Cảnh quán cà phê ám vàng: White Balance thành Custom, Color Temp 5600 xuống 3600.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 173,
+          "section": "Use Camera Metadata"
+        },
+        {
+          "source": "manual",
+          "page": 3138
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Highlights, Shadows, Highlight Recovery",
+      "term_en": "Highlight Recovery",
+      "explanation": "Highlights kéo xuống để lấy lại chi tiết ở vùng quá sáng mà vùng giữa gần như không đổi. Shadows kéo lên để thấy trong bóng tối. Với BRAW, hai mục này tên là Highlight Rolloff và Shadow Rolloff. Highlight Recovery lấy thêm phần cảm biến thường bị bỏ; dùng khi đỉnh sáng cháy hẳn, và coi chừng ám màu lạ ở viền sáng.",
+      "example": "Cửa sổ cháy trắng phía sau người ngồi: hạ Highlights còn -60, thấy lại khung cửa và cây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 172,
+          "section": "Project Settings"
+        },
+        {
+          "source": "manual",
+          "page": 3138
+        },
+        {
+          "source": "manual",
+          "page": 176
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Color Space và Gamma khi giải mã",
+      "term_en": "Color Space, Gamma",
+      "explanation": "Raw chưa có color space nên bạn phải chọn. Chọn Rec.709 cho hình xem được ngay; chọn log như Blackmagic Design Film, Log-C hay S-Log3 thì hình xám nhưng giữ nhiều chi tiết. Không có lựa chọn nào bắt buộc. Nếu project bật RCM thì Resolve tự lo phần này và khóa palette Camera Raw.",
+      "example": "Làm dailies cho người dựng: Blackmagic Design Extended Video, đẹp ngay. Chỉnh màu kỹ: Blackmagic Design Film.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 171,
+          "section": "Project Settings"
+        },
+        {
+          "source": "manual",
+          "page": 172
+        },
+        {
+          "source": "manual",
+          "page": 176
+        },
+        {
+          "source": "manual",
+          "page": 169
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Decode Quality: nhẹ lúc làm, nặng lúc xuất",
+      "term_en": "Decode Quality",
+      "explanation": "Giải mã raw rất nặng. Hạ Decode Quality xuống Half hoặc Quarter thì phát mượt hơn nhiều, hình mềm đi chút ít. Khi xuất, tích Force debayer res to highest quality trong Render Settings để Resolve tự dùng mức cao nhất. Nhờ vậy bạn không phải nhớ đổi lại.",
+      "example": "Clip R3D 8K phát 9 khung mỗi giây. Hạ xuống Quarter, đủ 24 khung trên Timeline 1080p.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 170,
+          "section": "Master Settings"
+        },
+        {
+          "source": "manual",
+          "page": 168
+        },
+        {
+          "source": "manual",
+          "page": 182
+        },
+        {
+          "source": "manual",
+          "page": 183
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Chép thông số raw sang clip khác",
+      "term_en": "Use Changes, Use Settings",
+      "explanation": "Chỉnh xong một clip, chọn các clip khác trong Timeline rồi bấm Use Changes: chỉ những mục bạn đã đổi, có tên màu hổ phách, được chép sang. Use Settings chép tất cả và đè hết khác biệt. Thông số raw cũng đi theo grade khi chép grade, trừ khi bật Preserve Camera Raw Settings trong Gallery.",
+      "example": "12 clip cùng cảnh cùng thiếu nửa stop: chỉnh một clip, chọn 11 clip kia, Use Changes.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3137,
+          "section": "Making Changes to Clip Camera Raw Settings"
+        },
+        {
+          "source": "manual",
+          "page": 3136
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "BRAW và file sidecar",
+      "term_en": "Blackmagic RAW, .sidecar",
+      "explanation": "BRAW lưu thông số ở hai nơi: trong file .braw và trong file .sidecar nằm cạnh. Có .sidecar thì nó thắng. Chỉnh trong palette rồi bấm Update Sidecar, mọi phần mềm đọc được BRAW sẽ thấy đúng thay đổi đó. Khi chép footage nhớ chép cả .sidecar.",
+      "example": "Người quay chỉnh look trên phim trường, gửi kèm .sidecar. Bạn mở ra thấy đúng look mà không cần LUT.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 170,
+          "section": "BRAW Sidecar Metadata Files"
+        },
+        {
+          "source": "manual",
+          "page": 3139
+        },
+        {
+          "source": "manual",
+          "page": 3140
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xem project đang giải mã thế nào",
+      "action": "Bấm Shift-9, mở Camera Raw, chọn đúng loại trong RAW profile và đọc ô Decode Using.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 166
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chỉnh riêng một clip",
+      "action": "Ở Color Page chọn clip raw, mở palette Camera Raw, đặt Decode Using thành Clip. Chỉnh Exposure và xem Waveform.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3137
+        },
+        {
+          "source": "manual",
+          "page": 3138
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Cứu vùng sáng",
+      "action": "Hạ Highlights từng chút và nhìn mép trên của Waveform tách ra khỏi đường phẳng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3138
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chép sang cả cảnh",
+      "action": "Chọn các clip cùng cảnh rồi bấm Use Changes.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3137
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử Decode Quality",
+      "action": "Đổi xuống Quarter, xem số FPS và độ mềm của hình, rồi đặt lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 170
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Reset đưa mọi thông số về mặc định. Revert đưa về trạng thái lúc bạn vừa chọn clip, tiện khi lỡ tay.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3139
+        }
+      ]
+    },
+    {
+      "text": "Tạo version mới thì mỗi version có thông số raw riêng. Dùng để so hai cách giải mã trên cùng một clip.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3136
+        }
+      ]
+    },
+    {
+      "text": "Chỉnh Exposure và cân bằng trắng trong Camera Raw, để phần sáng tạo cho node. Khi cần làm lại look, phần kỹ thuật vẫn còn nguyên.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Các thanh trong palette Camera Raw bị mờ.",
+      "why": "Decode Using không phải Clip, clip không phải raw, hoặc project đang bật RCM.",
+      "fix": "Đổi Decode Using thành Clip. Nếu đang dùng RCM thì chỉnh bằng node.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3136
+        },
+        {
+          "source": "manual",
+          "page": 3137
+        }
+      ]
+    },
+    {
+      "mistake": "Color Temp không kéo được.",
+      "why": "White Balance đang là As Shot.",
+      "fix": "Đổi White Balance thành Custom.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 173
+        }
+      ]
+    },
+    {
+      "mistake": "Chép grade xong clip khác bị sai sáng.",
+      "why": "Thông số raw đi kèm grade.",
+      "fix": "Bật Copy Grade: Preserve Camera Raw Settings trong menu của Gallery.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3137
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Hạ sáng: raw và video thường",
+      "brief": "Hai hình cùng một cảnh quay dư sáng. Thanh kéo Exposure. Bên raw, trời và mây hiện lại khi hạ sáng. Bên video đã nén, vùng cháy chỉ xám đi. Mỗi hình có nhận xét.",
+      "alt": "So sánh khả năng cứu vùng sáng của raw và video đã nén.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 166
+        },
+        {
+          "source": "manual",
+          "page": 173
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Thông số nào thắng?",
+      "brief": "Ba cột: Camera Metadata, Project, Clip. Mỗi cột ghi phạm vi áp dụng, chỗ chỉnh và khi nào dùng.",
+      "alt": "Ba cấp thông số raw và phạm vi của từng cấp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 166
+        },
+        {
+          "source": "manual",
+          "page": 167
+        },
+        {
+          "source": "manual",
+          "page": 3137
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Project Settings",
+      "mac": "Shift-9",
+      "windows": "Shift-9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 166
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tải một clip BRAW mẫu trên trang Blackmagic. Làm hai version: một version giải mã Blackmagic Design Film, một version Extended Video. Chỉnh cả hai về cùng một hình và xem bản nào dễ hơn.",
+    "hint": "Đặt Decode Using thành Clip trước khi tạo version thứ hai.",
+    "self_check": [
+      "Hai version có thông số raw khác nhau",
+      "Trời không còn cháy ở bản đã chỉnh",
+      "Đã đặt lại Decode Quality hoặc tích Force debayer khi xuất"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bước giải mã raw nằm ở đâu trong đường xử lý?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sau node cuối"
+        },
+        {
+          "id": "b",
+          "text": "Trước mọi node"
+        },
+        {
+          "id": "c",
+          "text": "Lúc render"
+        },
+        {
+          "id": "d",
+          "text": "Trong Fusion"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Raw phải thành hình trước thì node mới có gì để chỉnh.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 166
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Cả buổi quay đặt sai Kelvin. Sửa ở đâu nhanh nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Từng node"
+        },
+        {
+          "id": "b",
+          "text": "Từng clip"
+        },
+        {
+          "id": "c",
+          "text": "Fusion"
+        },
+        {
+          "id": "d",
+          "text": "Project Settings > Camera Raw, Decode Using là Project"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Cấp Project áp dụng cho mọi clip cùng loại raw.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 166
+        },
+        {
+          "source": "manual",
+          "page": 170
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn phát mượt mà bản xuất vẫn đẹp nhất, làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hạ Decode Quality và tích Force debayer khi xuất"
+        },
+        {
+          "id": "b",
+          "text": "Xuất bằng Quarter"
+        },
+        {
+          "id": "c",
+          "text": "Đổi sang H.264"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Hạ chất lượng chỉ lúc làm việc, lúc xuất Resolve dùng mức cao nhất.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 170
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Use Changes khác Use Settings ở điểm nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhanh hơn"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ dùng cho RED"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ chép những mục đã đổi"
+        },
+        {
+          "id": "d",
+          "text": "Không khác"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Các mục có tên màu hổ phách là mục đã đổi.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3137
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m07-01",
+    "m12-01",
+    "m06-01",
+    "m06-03",
+    "m07-07",
+    "m11-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,s1",
+    "H03": "c2",
+    "H04": "c4,c5,c6",
+    "H05": "c4,c5,c6",
+    "H06": "c4,c5,c6",
+    "H07": "c3",
+    "H08": "c8",
+    "H09": "c8",
+    "H10": "c6,s5",
+    "H11": "c4,c5",
+    "H12": "c3",
+    "H13": "skip: Canon RAW dùng cùng nhóm thông số với BRAW, tra manual khi gặp",
+    "H14": "skip: Canon RAW dùng cùng nhóm thông số với BRAW, tra manual khi gặp",
+    "H15": "skip: Canon RAW dùng cùng nhóm thông số với BRAW, tra manual khi gặp",
+    "H16": "skip: Canon RAW dùng cùng nhóm thông số với BRAW, tra manual khi gặp",
+    "H17": "skip: CinemaDNG là định dạng cũ, thông số giống các loại khác",
+    "H18": "skip: CinemaDNG là định dạng cũ, thông số giống các loại khác",
+    "H19": "skip: CinemaDNG là định dạng cũ, thông số giống các loại khác",
+    "H20": "skip: CinemaDNG là định dạng cũ, thông số giống các loại khác",
+    "H21": "skip: Nikon RAW, tra manual khi gặp",
+    "H22": "skip: Panasonic Varicam RAW, tra manual khi gặp",
+    "H23": "skip: Panasonic Varicam RAW, tra manual khi gặp",
+    "H24": "skip: Panasonic Varicam RAW, tra manual khi gặp",
+    "H25": "skip: Panasonic Varicam RAW, tra manual khi gặp",
+    "H26": "skip: Phantom Cine, máy quay tốc độ cao",
+    "H27": "skip: Phantom Cine, máy quay tốc độ cao",
+    "H28": "skip: Phantom Cine, máy quay tốc độ cao",
+    "H29": "skip: Bảng thông số riêng của RED, tra manual khi gặp",
+    "H30": "skip: Bảng thông số riêng của RED, tra manual khi gặp",
+    "H31": "skip: Bảng thông số riêng của RED, tra manual khi gặp",
+    "H32": "skip: Bảng thông số riêng của RED, tra manual khi gặp",
+    "H33": "skip: Bảng thông số riêng của RED, tra manual khi gặp",
+    "H34": "skip: Bảng thông số riêng của RED, tra manual khi gặp",
+    "H35": "skip: Sony RAW, tra manual khi gặp",
+    "H36": "skip: Sony RAW, tra manual khi gặp",
+    "H37": "skip: Sony RAW, tra manual khi gặp",
+    "H38": "skip: Sony RAW, tra manual khi gặp",
+    "H39": "c2",
+    "H40": "c7",
+    "H41": "c2,c7,s2,s4",
+    "H42": "c3,c4,s3",
+    "H43": "skip: Đã đưa vào pro_tips",
+    "H44": "c8"
+  },
+  "review_status": "draft"
+}

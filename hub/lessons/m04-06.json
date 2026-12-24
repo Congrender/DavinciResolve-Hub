@@ -1,0 +1,756 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-06",
+  "module_id": "m04",
+  "title_vi": "Three-Point và Four-Point Editing",
+  "title_en": "Three- and Four-Point Editing",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 966,
+      "end": 993
+    }
+  ],
+  "summary": "Three-point editing là cách đặt đúng đoạn clip vào đúng chỗ trên Timeline mà không cần kéo tay. Bạn đặt ba điểm, Resolve tự tính điểm thứ tư. Bài này giải thích quy tắc, cách canh ngược từ điểm cuối và bảy lệnh dựng của Edit Page.",
+  "objectives": [
+    "Giải thích vì sao ba điểm là đủ",
+    "Dùng phím X và Shift-A để đánh dấu nhanh trên Timeline",
+    "Canh ngược một clip theo điểm Out",
+    "Chọn đúng giữa Replace, Fit to Fill và Ripple Overwrite"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Ba điểm, điểm thứ tư tự tính",
+      "term_en": "Three-Point Editing",
+      "explanation": "Mỗi lần dựng có bốn điểm: In và Out của clip nguồn, In và Out trên Timeline. Biết ba điểm là biết độ dài, nên Resolve tự suy ra điểm còn lại. Trường hợp quen nhất: In và Out ở nguồn, playhead làm In trên Timeline, bấm F10. Nếu Timeline không có In, Out thì playhead chính là In.",
+      "analogy": "Như treo tranh: biết mép trái và bề rộng bức tranh thì khỏi đo mép phải.",
+      "example": "Bạn có câu nói dài 4 giây, đã đánh dấu In và Out. Đặt playhead ở giây 20, bấm F10: câu nói chiếm từ giây 20 đến giây 24.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 968,
+          "section": "Introduction to Three-Point Editing"
+        },
+        {
+          "source": "manual",
+          "page": 975
+        },
+        {
+          "source": "manual",
+          "page": 977
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Chọn track nhận clip",
+      "term_en": "Source Track Selector",
+      "explanation": "Trên đầu mỗi track có hai ô: xanh là track của clip nguồn, đỏ là track trên Timeline. Clip vào track nào là do ô xanh nằm cạnh ô đỏ nào. Kéo ô xanh sang track khác, hoặc bấm Option kèm số cho hình, Option-Command kèm số cho tiếng. Bấm vào ô để tắt: tắt ô tiếng thì chỉ hình được đưa xuống. Lỡ rối thì chọn Timeline > Source Track Selector > Reset Track Selectors.",
+      "example": "Cảnh minh họa cần vào V2 và không lấy tiếng: Option-2, tắt ô A1, bấm F10.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 968,
+          "section": "Choosing a Track to Edit and Using the Source Track Selector"
+        },
+        {
+          "source": "manual",
+          "page": 969
+        },
+        {
+          "source": "manual",
+          "page": 970
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Đánh dấu nhanh trên Timeline",
+      "term_en": "Mark Clip, Mark Selection",
+      "explanation": "I và O đặt điểm tại playhead. Nhanh hơn, phím X đặt In và Out vừa khít clip hoặc khoảng trống dưới playhead. Shift-A đặt vừa khít những clip đang chọn. Nếu nhiều clip chồng nhau, X lấy clip ở track thấp nhất có track selector đang bật. Option-X xóa cả hai điểm. Shift-I và Shift-O đưa playhead về điểm đã đặt.",
+      "example": "Có khoảng trống giữa hai cảnh: đưa playhead vào đó, bấm X, và vùng cần lấp đã được đánh dấu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 970,
+          "section": "Setting In and Out Points in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 972
+        },
+        {
+          "source": "manual",
+          "page": 973
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Quy tắc khi thiếu hoặc thừa điểm",
+      "term_en": "The Rules of Three-Point Editing",
+      "explanation": "Timeline có đủ In và Out thì độ dài theo Timeline, nguồn chỉ cần một điểm. Timeline chỉ có In thì cả đoạn nguồn được đặt từ đó. Nguồn thiếu In thì lấy từ khung đầu; thiếu Out thì lấy tới khung cuối. Đặt cả bốn điểm thì Timeline vẫn quyết định độ dài và In canh với In, trừ khi bạn dùng Fit to Fill hoặc Ripple Overwrite. Vạch xem trước cho thấy điểm thứ tư sẽ rơi ở đâu; bật bằng View > Show Preview Marks.",
+      "example": "Bạn đánh dấu 6 giây ở nguồn nhưng vùng trên Timeline chỉ 4 giây. Kết quả là 4 giây đầu của đoạn nguồn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 975,
+          "section": "The Rules of Three-Point Editing"
+        },
+        {
+          "source": "manual",
+          "page": 976
+        },
+        {
+          "source": "manual",
+          "page": 973
+        },
+        {
+          "source": "manual",
+          "page": 974
+        },
+        {
+          "source": "manual",
+          "page": 978
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Canh ngược từ điểm cuối",
+      "term_en": "Backtiming",
+      "explanation": "Khi khoảnh khắc quan trọng nằm ở cuối clip, hãy canh theo Out. Cách một: đặt In và Out ở nguồn, chỉ đặt Out trên Timeline. Cách hai: chỉ đặt Out ở nguồn, đặt In và Out trên Timeline. Cả hai cách đều làm khung cuối của nguồn trùng với Out trên Timeline, phần còn lại tính lùi về trước.",
+      "example": "Cầu thủ chạm bóng đúng nhịp trống cuối: đặt Out ở nguồn lúc chạm bóng, đặt Out trên Timeline ở nhịp trống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 979,
+          "section": "Backtiming a Source Clip When Editing Into the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 980
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Overwrite và Insert",
+      "term_en": "Overwrite, Insert",
+      "explanation": "Overwrite đè lên nội dung cũ, tổng độ dài không đổi. Insert chẻ Timeline tại playhead và đẩy phần sau ra, tổng độ dài tăng. Với nhạc nền thì tùy Sync Lock của track nhạc: tắt thì nhạc đứng yên, bật thì nhạc có thể bị cắt tại điểm chèn để giữ khớp.",
+      "example": "Phủ cảnh minh họa lên lời nói thì dùng Overwrite trên V2. Thêm một câu bị sót vào giữa cuộc phỏng vấn thì dùng Insert.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 981,
+          "section": "Overwrite Edits"
+        },
+        {
+          "source": "manual",
+          "page": 982
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Replace: canh theo khung hình",
+      "term_en": "Replace Edit",
+      "explanation": "Replace không cần In hay Out. Nó đặt clip nguồn sao cho khung dưới playhead của Source Viewer trùng với khung dưới playhead của Timeline, và giữ nguyên độ dài clip cũ. Đây là cách nhanh nhất để thay take hoặc đặt một tiếng động đúng khoảnh khắc trên một track trống.",
+      "example": "Đặt tiếng gõ cửa: playhead Timeline ở khung tay chạm cửa, playhead nguồn ở đỉnh tiếng gõ, chọn track trống, bấm F11.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 983,
+          "section": "Replace Edits"
+        },
+        {
+          "source": "manual",
+          "page": 984
+        },
+        {
+          "source": "manual",
+          "page": 985
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Fit to Fill: ép vừa bằng tốc độ",
+      "term_en": "Fit to Fill",
+      "explanation": "Fit to Fill dùng cả bốn điểm và đổi tốc độ clip cho vừa khít. Đoạn nguồn ngắn hơn vùng trống thì clip chậm lại, dài hơn thì nhanh lên. Trên clip có biểu tượng báo đã đổi tốc độ. Thay đổi nhỏ thường khó thấy; thay đổi lớn thì lộ, nhất là khi có người đi lại hoặc nói.",
+      "example": "Khoảng trống 5 giây, cảnh hoàng hôn chỉ có 4 giây: Fit to Fill làm nó chậm còn 80 phần trăm và người xem khó nhận ra.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 986,
+          "section": "Fit to Fill"
+        },
+        {
+          "source": "manual",
+          "page": 987
+        },
+        {
+          "source": "manual",
+          "page": 988
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Place on Top, Ripple Overwrite, Append",
+      "term_en": "Place on Top, Ripple Overwrite, Append to End",
+      "explanation": "Place on Top đặt clip lên track trống đầu tiên phía trên, bỏ qua track bạn chọn, và tạo track mới nếu cần. Ripple Overwrite thay một clip hoặc một vùng bằng clip dài ngắn khác nhau rồi tự dồn phần sau. Append to End luôn đặt vào cuối. Với Ripple Overwrite cho nguyên một clip, hãy xóa In và Out trên Timeline trước.",
+      "example": "Take mới của câu thứ ba dài hơn 2 giây: Ripple Overwrite thay nó và đẩy phần sau ra đúng 2 giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 988,
+          "section": "Place on Top"
+        },
+        {
+          "source": "manual",
+          "page": 989
+        },
+        {
+          "source": "manual",
+          "page": 990
+        },
+        {
+          "source": "manual",
+          "page": 991
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Đưa nhiều clip xuống một lần",
+      "term_en": "Insert Selected Clips",
+      "explanation": "Chọn nhiều clip trong Media Pool rồi bấm lệnh; thứ tự theo cách sort. Replace và Fit to Fill chỉ nhận clip đầu tiên. Hai lệnh trong menu right-click hữu ích: Insert Selected Clips to Timeline With Handles chừa sẵn đầu đuôi để thêm transition; Using Timecode đặt mỗi clip đúng timecode gốc, hợp với sự kiện nhiều máy quay.",
+      "example": "Làm slideshow 20 ảnh động: chọn hết, chèn kèm handles, chọn mọi clip trên Timeline và bấm Command-T để thêm transition cho tất cả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 991,
+          "section": "Insert Selected Clips to Timeline Using Timecode"
+        },
+        {
+          "source": "manual",
+          "page": 992
+        },
+        {
+          "source": "manual",
+          "page": 993
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Dựng ba điểm cơ bản",
+      "action": "Đặt In và Out cho một clip ở Source Viewer, đưa playhead tới chỗ cần trên Timeline, bấm F10.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 977
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Lấp một khoảng trống",
+      "action": "Đưa playhead vào khoảng trống, bấm X. Ở Source Viewer chỉ đặt In, rồi bấm F10. Clip vừa khít khoảng trống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 972
+        },
+        {
+          "source": "manual",
+          "page": 978
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Canh ngược",
+      "action": "Xóa mọi điểm bằng Option-X. Đặt In và Out ở nguồn, chỉ đặt Out trên Timeline, bấm F10 và kiểm tra khung cuối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 979
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thay một take bằng Replace",
+      "action": "Đặt playhead Timeline ở một động tác rõ, mở take khác ở Source Viewer, đặt playhead ở cùng động tác đó, bấm F11.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 983
+        },
+        {
+          "source": "manual",
+          "page": 984
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Ép vừa bằng Fit to Fill",
+      "action": "Đánh dấu một vùng trên Timeline, đánh dấu In và Out ngắn hơn ở nguồn, bấm Shift-F11. Phát lại để xem clip chậm đi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 986
+        },
+        {
+          "source": "manual",
+          "page": 987
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Ráp nhiều đoạn từ một clip phỏng vấn dài thì tắt Edit > Switch focus to timeline after edit. Focus ở lại Source Viewer nên bạn tua và đánh dấu tiếp ngay.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 980
+        }
+      ]
+    },
+    {
+      "text": "Kéo clip thả lên Timeline Viewer để thấy danh sách lệnh dựng. Đây là cách dễ nhất để nhớ tên từng lệnh khi mới học.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 978
+        },
+        {
+          "source": "manual",
+          "page": 981
+        }
+      ]
+    },
+    {
+      "text": "Tập với Overwrite cho đến khi thành thói quen, rồi mới thêm từng lệnh khác. Ba lệnh Overwrite, Place on Top và Replace đủ cho phần lớn công việc hằng ngày.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Đánh dấu đoạn nguồn 10 giây nhưng clip trên Timeline chỉ có 3 giây.",
+      "why": "Timeline còn In và Out cũ, và chúng quyết định độ dài.",
+      "fix": "Bấm Option-X khi focus đang ở Timeline rồi dựng lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 973
+        },
+        {
+          "source": "manual",
+          "page": 976
+        }
+      ]
+    },
+    {
+      "mistake": "Bấm F10 và clip xuống nhầm track hoặc không có tiếng.",
+      "why": "Ô xanh đang nằm ở track khác, hoặc ô tiếng đang bị tắt.",
+      "fix": "Kiểm tra ô xanh cạnh ô đỏ trên đầu track, hoặc dùng Reset Track Selectors.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 969
+        },
+        {
+          "source": "manual",
+          "page": 970
+        }
+      ]
+    },
+    {
+      "mistake": "Dùng Fit to Fill cho cảnh có người nói, hình trông lạ.",
+      "why": "Lệnh này đổi tốc độ để vừa vùng trống nên cử động không còn tự nhiên.",
+      "fix": "Chọn đoạn nguồn khác đủ dài và dùng Overwrite, hoặc thu ngắn vùng trống.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 986
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bật từng điểm và xem kết quả",
+      "brief": "Hai dải: clip nguồn dài 12 giây và Timeline dài 20 giây có playhead ở giây 4. Bốn ô chọn: Source In, Source Out, Timeline In, Timeline Out. Mỗi tổ hợp cho thấy đoạn nguồn nào được lấy, rơi vào đâu, và giải thích quy tắc đang áp dụng, gồm cả canh ngược.",
+      "alt": "Mô phỏng quy tắc three-point editing với bốn điểm bật tắt được.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 975
+        },
+        {
+          "source": "manual",
+          "page": 976
+        },
+        {
+          "source": "manual",
+          "page": 979
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Bảy lệnh dựng theo tác động",
+      "brief": "Hai cột. Không đổi độ dài phần sau: Overwrite, Replace, Fit to Fill, Place on Top, mỗi lệnh kèm phím và một câu mô tả. Có thể đổi độ dài: Insert, Ripple Overwrite, Append to End, cũng kèm phím và mô tả.",
+      "alt": "Phân loại bảy lệnh dựng theo việc chúng có làm đổi độ dài Timeline hay không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 981
+        },
+        {
+          "source": "manual",
+          "page": 982
+        },
+        {
+          "source": "manual",
+          "page": 983
+        },
+        {
+          "source": "manual",
+          "page": 986
+        },
+        {
+          "source": "manual",
+          "page": 988
+        },
+        {
+          "source": "manual",
+          "page": 989
+        },
+        {
+          "source": "manual",
+          "page": 991
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mark Clip: đánh dấu vừa khít clip",
+      "mac": "X",
+      "windows": "X",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 967
+        }
+      ]
+    },
+    {
+      "action": "Mark Selection: đánh dấu vừa khít phần đang chọn",
+      "mac": "Shift-A",
+      "windows": "Shift-A",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 967
+        }
+      ]
+    },
+    {
+      "action": "Xóa In và Out",
+      "mac": "Option-X",
+      "windows": "Alt-X",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 967
+        }
+      ]
+    },
+    {
+      "action": "Đưa playhead tới In, tới Out",
+      "mac": "Shift-I, Shift-O",
+      "windows": "Shift-I, Shift-O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 967
+        }
+      ]
+    },
+    {
+      "action": "Replace",
+      "mac": "F11",
+      "windows": "F11",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 967
+        }
+      ]
+    },
+    {
+      "action": "Fit to Fill",
+      "mac": "Shift-F11",
+      "windows": "Shift-F11",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 968
+        }
+      ]
+    },
+    {
+      "action": "Ripple Overwrite",
+      "mac": "Shift-F10",
+      "windows": "Shift-F10",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 968
+        }
+      ]
+    },
+    {
+      "action": "Append to End",
+      "mac": "Shift-F12",
+      "windows": "Shift-F12",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 968
+        }
+      ]
+    },
+    {
+      "action": "Đưa hình nguồn vào track V1 đến V8",
+      "mac": "Option-1 đến Option-8",
+      "windows": "Alt-1 đến Alt-8",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 967
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Switch focus to timeline after edit",
+      "mac": "Option-Shift-Q",
+      "windows": "Alt-Shift-Q",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 967
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một đoạn phỏng vấn đã dựng. Phủ ba cảnh minh họa lên V2, mỗi cảnh một cách: cảnh đầu bằng In ở nguồn và vùng đánh dấu trên Timeline, cảnh hai canh ngược theo Out, cảnh ba bằng Fit to Fill. Sau đó thay một cảnh bằng Replace.",
+    "hint": "Bấm Option-X ở cả Source Viewer và Timeline trước mỗi cảnh để không dùng nhầm điểm cũ.",
+    "self_check": [
+      "Lời phỏng vấn bên dưới không bị xê dịch",
+      "Khung cuối của cảnh hai rơi đúng chỗ bạn đặt Out",
+      "Cảnh ba có biểu tượng báo đã đổi tốc độ",
+      "Bạn không dùng chuột kéo clip lần nào"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Timeline có In và Out dài 4 giây, nguồn có In và Out dài 6 giây. Bấm Overwrite thì clip dài bao nhiêu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 giây"
+        },
+        {
+          "id": "b",
+          "text": "10 giây"
+        },
+        {
+          "id": "c",
+          "text": "4 giây"
+        },
+        {
+          "id": "d",
+          "text": "5 giây"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Đặt đủ bốn điểm thì Timeline quyết định độ dài, In canh với In.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 976
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Cú đấm phải trúng đúng nhịp nhạc ở cuối đoạn. Cách đặt điểm nào hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In và Out ở nguồn, Out trên Timeline"
+        },
+        {
+          "id": "b",
+          "text": "In và Out ở nguồn, In trên Timeline"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ In ở nguồn, In trên Timeline"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Chỉ đặt Out trên Timeline thì clip được canh ngược, khung cuối trùng với Out.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 979
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Lệnh nào canh hai playhead với nhau mà không cần In, Out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fit to Fill"
+        },
+        {
+          "id": "b",
+          "text": "Place on Top"
+        },
+        {
+          "id": "c",
+          "text": "Insert"
+        },
+        {
+          "id": "d",
+          "text": "Replace"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Replace đặt khung dưới playhead nguồn trùng với khung dưới playhead Timeline.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 983
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Khoảng trống 5 giây, đoạn nguồn chỉ 4 giây, chậm một chút không sao. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Overwrite"
+        },
+        {
+          "id": "b",
+          "text": "Fit to Fill"
+        },
+        {
+          "id": "c",
+          "text": "Append to End"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Fit to Fill đổi tốc độ đoạn nguồn để vừa khít khoảng trống.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 986
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-02",
+    "m04-04",
+    "m04-07",
+    "m05-04"
+  ],
+  "coverage": {
+    "H01": "skip: Đã đưa vào bảng phím tắt",
+    "H02": "c1",
+    "H03": "c2",
+    "H04": "c3",
+    "H05": "c3",
+    "H06": "c4",
+    "H07": "c4",
+    "H08": "c4",
+    "H09": "skip: Split In và Out là trường hợp ít gặp, để dành cho người dùng nâng cao",
+    "H10": "c1,s1",
+    "H11": "c4,s2",
+    "H12": "c5,s3",
+    "H13": "skip: Đã đưa vào pro_tips",
+    "H14": "c6",
+    "H15": "c6",
+    "H16": "c6",
+    "H17": "c7,s4",
+    "H18": "c8,s5",
+    "H19": "c9",
+    "H20": "c9",
+    "H21": "c9",
+    "H22": "c10",
+    "H23": "c10",
+    "H24": "c10",
+    "H25": "c10"
+  },
+  "review_status": "draft"
+}

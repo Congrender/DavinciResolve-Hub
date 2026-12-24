@@ -1,0 +1,512 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m09-07",
+  "module_id": "m09",
+  "title_vi": "Particle",
+  "title_en": "Particle Systems",
+  "level": "nang_cao",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1890,
+      "end": 1898
+    }
+  ],
+  "summary": "Hạt là cách làm mưa, tuyết, bụi, tia lửa, lá rơi mà không phải vẽ từng cái. Bạn đặt luật, máy tính tạo ra hàng nghìn hạt theo luật đó. Bài này dạy dựng hệ hạt đơn giản, thêm lực tự nhiên, và ghép vào cảnh.",
+  "objectives": [
+    "Dựng hệ hạt với pEmitter và pRender",
+    "Chỉnh số lượng, tuổi thọ, vận tốc và độ ngẫu nhiên",
+    "Thêm trọng lực, gió xoáy và va chạm",
+    "Chọn xuất 2D hay 3D cho đúng cảnh"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Hai node là có hạt",
+      "term_en": "pEmitter, pRender",
+      "explanation": "pEmitter phun hạt, pRender biến hạt thành hình. Mọi node hạt đều có chữ p ở đầu và chỉ nối được với nhau cho tới pRender. Ba nút pEmitter, pMerge, pRender nằm sẵn trên thanh công cụ, bấm từ trái sang phải là đúng thứ tự.",
+      "example": "pEmitter1 > pRender1 > Merge với clip: đã có bụi bay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1891,
+          "section": "Introduction to Particle Systems"
+        },
+        {
+          "source": "manual",
+          "page": 1892
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Bốn thông số tạo nên mọi loại hạt",
+      "term_en": "Number, Lifespan, Velocity, Angle",
+      "explanation": "Number là số hạt sinh ra mỗi frame. Lifespan là hạt sống bao nhiêu frame. Velocity là tốc độ, Angle là hướng, Angle Variance là độ xòe. Number nhân Lifespan ra số hạt có mặt cùng lúc, nên tăng cả hai là máy nặng rất nhanh.",
+      "analogy": "Như vòi phun nước: mở to hay nhỏ, tia mạnh hay yếu, chụm hay xòe.",
+      "example": "Number 10, Lifespan 100: khoảng 1000 hạt trên màn hình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1894,
+          "section": "Particle System Distribution"
+        },
+        {
+          "source": "manual",
+          "page": 1896
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Variance làm cho tự nhiên",
+      "term_en": "Variance",
+      "explanation": "Mỗi thông số có một ô Variance đi kèm. Để 0 thì hạt nào cũng giống nhau, trông như máy in. Thêm Variance cho vận tốc, cỡ và tuổi thọ là trông như thật. Đây thường là khác biệt giữa bản nháp và bản đẹp.",
+      "example": "Tuyết rơi đều tăm tắp trông giả. Velocity Variance và Size Variance thêm một chút là thành tuyết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896,
+          "section": "Emitters"
+        },
+        {
+          "source": "manual",
+          "page": 1894
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Hạt đổi theo tuổi",
+      "term_en": "Style tab, Over Life",
+      "explanation": "Tab Style đổi màu, cỡ và độ mờ theo tuổi của hạt. Tia lửa sinh ra màu trắng vàng, già thì đỏ rồi tắt. Khói sinh ra nhỏ và đậm, già thì to và nhạt. Nối một ảnh có alpha vào pEmitter thì hạt mang hình đó.",
+      "example": "Lá rơi: vẽ một chiếc lá có alpha, nối vào pEmitter, bật Spin.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896,
+          "section": "Emitters"
+        },
+        {
+          "source": "manual",
+          "page": 1892
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Region: hạt sinh ra ở đâu",
+      "term_en": "Region tab",
+      "explanation": "Mặc định hạt phun từ một điểm. Đổi Region sang Line đặt trên mép khung là có mưa, sang Rectangle hay Sphere là có bụi lơ lửng. Region kiểu Mesh cho hạt bay ra từ bề mặt của chữ hay vật 3D.",
+      "example": "Chữ tan thành bụi: Region Mesh lấy hình của Text3D.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896,
+          "section": "Emitters"
+        },
+        {
+          "source": "manual",
+          "page": 1893
+        },
+        {
+          "source": "manual",
+          "page": 1895
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Lực: để vật lý làm việc",
+      "term_en": "Forces",
+      "explanation": "Chèn node lực giữa pEmitter và pRender. pDirectionalForce là trọng lực. pTurbulence là gió rối. pVortex là xoáy. pFriction là sức cản. Nhóm khác cần hình khối: pBounce nảy lên khi chạm, pKill xóa hạt đi vào vùng, pAvoid né vật.",
+      "example": "Tia lửa: phun lên, pDirectionalForce kéo xuống, pBounce cho nảy trên sàn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896,
+          "section": "Forces"
+        },
+        {
+          "source": "manual",
+          "page": 1892
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Xuất 2D hay 3D?",
+      "term_en": "pRender Output Mode",
+      "explanation": "Cần lớp tuyết phủ lên clip: 2D rồi Merge. Cần hạt bay quanh vật, nhận đèn, đổ bóng: nối pRender vào Merge3D, nó tự khóa ở 3D. Chọn từ đầu, vì khi đã chỉnh thông số thì không đổi lại được. Ghép nhiều loại hạt bằng pMerge.",
+      "example": "Lá bay quanh nhân vật đã Camera Track: 3D. Bụi trong tia nắng: 2D.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1893,
+          "section": "Anatomy of a Simple Particle System"
+        },
+        {
+          "source": "manual",
+          "page": 1894
+        },
+        {
+          "source": "manual",
+          "page": 1897
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Học từ mẫu có sẵn",
+      "term_en": "Particle templates",
+      "explanation": "Trong Effects của Fusion có mục Templates với hơn 20 hệ hạt làm sẵn. Kéo vào Node Editor, đưa node cuối lên Viewer, rồi tắt từng node để biết nó làm gì. Sửa mẫu gần giống luôn nhanh hơn dựng từ đầu.",
+      "example": "Cần lá bay: mở mẫu Blowing Leaves, thay ảnh lá của mình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1897,
+          "section": "Example Particle Systems"
+        },
+        {
+          "source": "manual",
+          "page": 1898
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Dựng hệ hạt tối thiểu",
+      "action": "Bấm pEmitter rồi pRender trên thanh công cụ. Merge pRender lên clip. Phát từ đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1891
+        },
+        {
+          "source": "manual",
+          "page": 1892
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Biến thành tuyết",
+      "action": "Tab Region: Line hoặc Rectangle đặt trên mép khung. Angle -90, Velocity nhỏ, Lifespan đủ dài để rơi hết khung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1894
+        },
+        {
+          "source": "manual",
+          "page": 1896
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thêm Variance",
+      "action": "Tăng Velocity Variance và Lifespan Variance. Tab Style: thêm Size Variance.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thêm gió",
+      "action": "Chèn pTurbulence giữa pEmitter và pRender, chỉnh Strength thật nhỏ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Mở một mẫu",
+      "action": "Effects > Templates > Particles, kéo một mẫu vào comp trống và tắt từng node.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1897
+        },
+        {
+          "source": "manual",
+          "page": 1898
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Hạt mô phỏng từ frame đầu. Muốn tuyết đã rơi sẵn khi clip bắt đầu, tăng Pre-Generate Frames trong pRender.",
+      "basis": "practice"
+    },
+    {
+      "text": "Làm ba lớp hạt: gần to và mờ, giữa vừa, xa nhỏ và nét. Một lớp duy nhất luôn trông phẳng.",
+      "basis": "practice"
+    },
+    {
+      "text": "Thử với Number thấp để chỉnh chuyển động, ưng rồi mới tăng số lượng và bật blur.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Phát lên thấy hạt nhảy lung tung.",
+      "why": "Kéo playhead ngược hoặc nhảy cóc, trong khi hạt phải tính tuần tự.",
+      "fix": "Đưa về frame đầu và phát từ đó, hoặc bật cache cho comp.",
+      "basis": "practice"
+    },
+    {
+      "mistake": "Nối pEmitter vào Merge không được.",
+      "why": "Thiếu pRender.",
+      "fix": "Đặt pRender ở cuối chuỗi hạt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1892
+        }
+      ]
+    },
+    {
+      "mistake": "Không đổi được pRender từ 3D sang 2D.",
+      "why": "Đang nối vào Merge3D, hoặc đã chỉnh thông số.",
+      "fix": "Tạo pRender mới và chọn Output Mode trước tiên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1894
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Một vòi phun, nhiều hiệu ứng",
+      "brief": "Hệ hạt chạy thật. Nút chọn nhanh: vòi phun, tuyết, tia lửa, khói. Thanh kéo Number, Lifespan, Velocity, Angle Variance, trọng lực, gió rối. Hiện số hạt đang sống.",
+      "alt": "Thử các thông số cơ bản của pEmitter và lực.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1894
+        },
+        {
+          "source": "manual",
+          "page": 1896
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Bốn cách nối node hạt",
+      "brief": "Bốn sơ đồ: tối thiểu, hai loại hạt với pMerge, có lực, và vào cảnh 3D. Mỗi sơ đồ kèm khi nào dùng.",
+      "alt": "Bốn kiểu nối hệ hạt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1892
+        },
+        {
+          "source": "manual",
+          "page": 1893
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Làm một cảnh tuyết rơi có ba lớp xa gần trên một clip có người. Tuyết lớp xa phải nằm sau người.",
+    "hint": "Dùng Magic Mask hoặc roto để có mask người, đặt lớp xa vào sau.",
+    "self_check": [
+      "Hạt không giống hệt nhau",
+      "Clip bắt đầu là đã có tuyết khắp khung",
+      "Phát được gần thời gian thật hoặc đã cache"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Number 20, Lifespan 50. Khoảng bao nhiêu hạt cùng lúc?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20"
+        },
+        {
+          "id": "b",
+          "text": "50"
+        },
+        {
+          "id": "c",
+          "text": "1000"
+        },
+        {
+          "id": "d",
+          "text": "70"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Số hạt sống cùng lúc xấp xỉ Number nhân Lifespan.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Tuyết rơi đều như máy in. Thêm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Variance"
+        },
+        {
+          "id": "b",
+          "text": "Nhiều hạt hơn"
+        },
+        {
+          "id": "c",
+          "text": "Blur"
+        },
+        {
+          "id": "d",
+          "text": "pKill"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Variance làm mỗi hạt khác nhau một chút.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn tia lửa rơi xuống rồi nảy trên sàn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "pVortex và pFriction"
+        },
+        {
+          "id": "b",
+          "text": "pTurbulence"
+        },
+        {
+          "id": "c",
+          "text": "pMerge"
+        },
+        {
+          "id": "d",
+          "text": "pDirectionalForce và pBounce"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Một cái kéo xuống, một cái nảy khi chạm hình khối.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1896
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Lá phải bay quanh vật 3D và nhận đèn. Nối pRender vào đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Merge"
+        },
+        {
+          "id": "b",
+          "text": "Merge3D"
+        },
+        {
+          "id": "c",
+          "text": "MediaOut"
+        },
+        {
+          "id": "d",
+          "text": "Blur"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Nối vào Merge3D thì hạt là một phần của cảnh 3D.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1893
+        },
+        {
+          "source": "manual",
+          "page": 1894
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m09-05",
+    "m09-06",
+    "m08-02",
+    "m08-08",
+    "m12-01"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,c7",
+    "H03": "c2,c5",
+    "H04": "c2",
+    "H05": "c2,c3,c4,c5",
+    "H06": "c6,s4",
+    "H07": "c7",
+    "H08": "c7",
+    "H09": "c8,s5"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m13",
+  "title_vi": "Chỉnh ảnh với Photo Page",
+  "title_en": "Photo Page",
+  "stage": 2,
+  "level": "co_ban",
+  "tracks": [
+    "photo",
+    "colorist"
+  ],
+  "summary": "Quản lý, chỉnh và xuất ảnh tĩnh trong Resolve.",
+  "lesson_ids": [
+    "m13-01",
+    "m13-02",
+    "m13-03"
+  ]
+}

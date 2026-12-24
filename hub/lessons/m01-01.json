@@ -1,0 +1,792 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m01-01",
+  "module_id": "m01",
+  "title_vi": "Bản đồ các page trong DaVinci Resolve",
+  "title_en": "Introduction to DaVinci Resolve",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 13,
+      "end": 52
+    }
+  ],
+  "summary": "DaVinci Resolve gộp dựng phim, VFX, chỉnh màu, âm thanh và xuất file vào một ứng dụng, chia thành các page theo từng công việc. Bài này giúp bạn biết page nào dùng để làm gì và chuyển qua lại giữa chúng. Bạn cũng sẽ phân biệt Preferences với Project Settings.",
+  "objectives": [
+    "Nói được mỗi page dùng cho công đoạn nào",
+    "Chuyển page bằng nút, menu và phím tắt",
+    "Phân biệt Preferences với Project Settings",
+    "Chọn giữa Cut Page và Edit Page cho một dự án"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Một ứng dụng, nhiều page",
+      "term_en": "Pages",
+      "explanation": "Resolve chia công việc hậu kỳ thành các page, mỗi page là một không gian làm việc riêng. Các nút chuyển page nằm ở đáy cửa sổ, xếp theo thứ tự quy trình: nhập media, dựng nhanh, dựng chi tiết, compositing, chỉnh màu, mix âm thanh, xuất. Bạn không phải export hay mở phần mềm khác khi đổi việc; thay đổi trên Timeline ở Edit Page hiện ngay ở Color Page. Từ bản 21 có thêm Photo Page nằm giữa Media và Cut, dành riêng cho ảnh tĩnh, nên thanh dưới có tám page.",
+      "analogy": "Như một xưởng phim có nhiều phòng: bạn đi từ phòng này sang phòng khác, còn cuốn phim vẫn là một.",
+      "example": "Đang dựng bạn thấy một shot quá tối. Bạn sang Color Page chỉnh sáng, quay lại Edit Page cắt tiếp, không phải xuất file nào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 13
+        },
+        {
+          "source": "manual",
+          "page": 20,
+          "section": "Switching Among Pages"
+        },
+        {
+          "source": "manual",
+          "page": 42
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Media Page: nơi footage đi vào",
+      "term_en": "Media Page",
+      "explanation": "Media Page dùng để tìm, nhập và sắp xếp clip. Media Storage browser cho xem các ổ đĩa đang kết nối; Viewer phát clip được chọn; Media Pool chứa mọi thứ đã nhập vào project; Metadata Editor hiện thông tin của clip; Audio Panel hiện mức âm thanh hoặc waveform để sync tay. Media nhập vào mặc định nằm trong bin Master, và bạn có thể tạo thêm bin tùy ý.",
+      "example": "Bạn cắm ổ cứng của buổi quay, tìm thư mục trong Media Storage, xem lướt trong Viewer rồi chỉ đưa các clip dùng được vào Media Pool.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 21,
+          "section": "The Media Page"
+        },
+        {
+          "source": "manual",
+          "page": 22
+        },
+        {
+          "source": "manual",
+          "page": 23
+        },
+        {
+          "source": "manual",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Cut Page: dựng nhanh",
+      "term_en": "Cut Page",
+      "explanation": "Cut Page gọn, dễ học và ưu tiên tốc độ: chỉ có Media Pool, một Viewer và Timeline. Timeline có hai tầng, phía trên hiện toàn bộ chương trình, phía dưới phóng to đoạn quanh playhead, nên bạn ít phải zoom. Video và âm thanh của một clip nằm chung một item. Viewer có bốn chế độ: Source Clip, Source Tape, Timeline và Multi Source. Bạn có thể xuất file ngay từ page này.",
+      "example": "Bạn cần dựng bản tin hai phút trong buổi chiều. Cut Page đủ công cụ để nhập, cắt và xuất mà không phải đổi page.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 24,
+          "section": "The Cut Page"
+        },
+        {
+          "source": "manual",
+          "page": 25
+        },
+        {
+          "source": "manual",
+          "page": 26
+        },
+        {
+          "source": "manual",
+          "page": 27
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Edit Page: dựng chi tiết",
+      "term_en": "Edit Page",
+      "explanation": "Edit Page là không gian dựng kiểu source-record: Source Viewer để xem clip gốc, Timeline Viewer để xem kết quả. Video và audio nằm trên các track riêng. Effects Library chứa transition, title và generator; Inspector chỉnh thông số của clip hoặc hiệu ứng đang chọn; Edit Index liệt kê các edit event theo kiểu EDL. Source Viewer thường hiện màu gốc, còn Timeline Viewer hiện cả phần grade từ Color Page.",
+      "example": "Dựng phỏng vấn có lời thoại chồng lên cảnh minh họa: bạn cần tách audio khỏi video và điều khiển từng track, nên chọn Edit Page thay vì Cut Page.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 28,
+          "section": "The Edit Page"
+        },
+        {
+          "source": "manual",
+          "page": 29
+        },
+        {
+          "source": "manual",
+          "page": 30
+        },
+        {
+          "source": "manual",
+          "page": 31
+        },
+        {
+          "source": "manual",
+          "page": 32
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Fusion Page: VFX và motion graphics",
+      "term_en": "Fusion Page",
+      "explanation": "Fusion Page dùng node để ghép hình, tạo chữ động, key, mask và dựng 3D. Node Editor là trung tâm: mỗi node làm một việc, nối lại thành composition. Inspector chỉnh node đang chọn; Spline Editor và Keyframes Editor chỉnh chuyển động. Nếu công cụ trong Resolve không đủ, VFX Connect gửi clip sang Fusion bản riêng hoặc phần mềm khác như Nuke rồi nhận lại bản render.",
+      "example": "Bạn cần thay nội dung màn hình điện thoại trong một shot. Đặt playhead lên clip ở Edit Page, sang Fusion Page để ghép, rồi quay lại Timeline xem kết quả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 33,
+          "section": "Motion Graphics and Visual Effects in DaVinci Resolve"
+        },
+        {
+          "source": "manual",
+          "page": 34
+        },
+        {
+          "source": "manual",
+          "page": 35
+        },
+        {
+          "source": "manual",
+          "page": 36
+        },
+        {
+          "source": "manual",
+          "page": 37
+        },
+        {
+          "source": "manual",
+          "page": 38
+        },
+        {
+          "source": "manual",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Color Page: chỉnh màu",
+      "term_en": "Color Page",
+      "explanation": "Color Page dành cho color grading. Viewer nằm trên cùng; Gallery lưu still kèm grade để so sánh và sao chép; Node Editor chứa các bước chỉnh màu; hàng thumbnail bên dưới giúp nhảy giữa các clip. Các palette như Color Wheels, Curves, Qualifiers, Windows và Tracker nằm ở đáy. Keyframe Editor làm cho chỉnh sửa thay đổi theo thời gian. Đây vẫn là Timeline của Edit Page, chỉ trình bày khác đi.",
+      "example": "Hai shot cùng cảnh nhưng khác tông. Bạn lưu still của shot đẹp vào Gallery, so sánh với shot kia rồi chỉnh cho khớp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 40,
+          "section": "The Color Page"
+        },
+        {
+          "source": "manual",
+          "page": 41
+        },
+        {
+          "source": "manual",
+          "page": 42
+        },
+        {
+          "source": "manual",
+          "page": 43
+        },
+        {
+          "source": "manual",
+          "page": 44
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Fairlight Page: âm thanh",
+      "term_en": "Fairlight Page",
+      "explanation": "Fairlight Page trình bày lại Timeline theo hướng âm thanh: mỗi kênh có lane riêng để dễ mix. Mixer có một channel strip cho mỗi track, gồm EQ, Dynamics và Pan. Monitoring Panel hiện mức của từng track, bus và loudness. Track Layers cho phép xếp nhiều clip âm thanh trong cùng một track, clip nằm trên quyết định âm thanh được nghe.",
+      "example": "Bạn có ba take đọc lời bình. Xếp chúng thành các layer trong một track, đưa đoạn hay nhất lên trên và giữ các take còn lại ở dưới để dùng khi cần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 44,
+          "section": "The Fairlight Page"
+        },
+        {
+          "source": "manual",
+          "page": 45
+        },
+        {
+          "source": "manual",
+          "page": 46
+        },
+        {
+          "source": "manual",
+          "page": 47
+        },
+        {
+          "source": "manual",
+          "page": 48
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Deliver Page: xuất thành phẩm",
+      "term_en": "Deliver Page",
+      "explanation": "Deliver Page tạo file giao khách hoặc xuất ra băng. Render Settings chia thành ba nhóm Video, Audio và File. Timeline ở đây giúp chọn đoạn cần xuất và tắt track không cần. Mỗi cấu hình được thêm vào Render Queue thành một job riêng, nên bạn có thể xuất nhiều phiên bản trong một lượt.",
+      "example": "Khách cần một bản chất lượng cao để lưu và một bản nhẹ để duyệt. Bạn tạo hai job từ cùng một timeline rồi render cả hai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 49,
+          "section": "The Deliver Page"
+        },
+        {
+          "source": "manual",
+          "page": 50
+        },
+        {
+          "source": "manual",
+          "page": 51
+        },
+        {
+          "source": "manual",
+          "page": 52
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Project Manager, Preferences và Project Settings",
+      "term_en": "Project Manager",
+      "explanation": "Ba nơi này dễ nhầm. Project Manager là cửa sổ đầu tiên, dùng để tạo, mở, nhập và xuất project. Preferences thiết lập máy và cách bạn làm việc: tab System lo phần cứng như GPU, ổ scratch, thiết bị I/O; tab User lo giao diện, ngôn ngữ, tự động lưu. Project Settings chỉ thuộc về project đang mở, ví dụ độ phân giải và frame rate của timeline. Mỗi tài khoản đăng nhập trên máy có Preferences và bố cục riêng.",
+      "analogy": "Preferences là cách bạn bày bàn làm việc; Project Settings là yêu cầu kỹ thuật của từng đơn hàng.",
+      "example": "Muốn đổi ngôn ngữ giao diện, bạn vào Preferences. Muốn timeline chạy 25 fps, bạn vào Project Settings.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 15,
+          "section": "The Project Manager"
+        },
+        {
+          "source": "manual",
+          "page": 16
+        },
+        {
+          "source": "manual",
+          "page": 17
+        },
+        {
+          "source": "manual",
+          "page": 18
+        },
+        {
+          "source": "manual",
+          "page": 19
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Thành phần lặp lại ở nhiều page",
+      "term_en": "Media Pool, Viewer, Inspector",
+      "explanation": "Một số panel xuất hiện ở nhiều page và dùng chung dữ liệu. Media Pool ở Media, Edit, Fusion, Color và Fairlight đều hiện cùng các clip và timeline. Viewer có thể phủ kín màn hình bằng Cinema Viewer. Floating Timecode Window mở được từ menu Workspace ở mọi page. Học một panel ở một page, bạn dùng lại được phần lớn kiến thức đó ở page khác.",
+      "example": "Đang ở Fusion Page mà cần thêm logo, bạn kéo logo từ Media Pool vào Node Editor và nó thành một node MediaIn, không cần quay lại Media Page.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 23
+        },
+        {
+          "source": "manual",
+          "page": 28
+        },
+        {
+          "source": "manual",
+          "page": 32
+        },
+        {
+          "source": "manual",
+          "page": 38
+        },
+        {
+          "source": "manual",
+          "page": 49
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo project để thử",
+      "action": "Mở Resolve. Trong Project Manager, bấm New Project hoặc double-click vào Untitled Project.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 15,
+          "section": "The Project Manager"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đi một vòng các page",
+      "action": "Bấm lần lượt từng nút ở đáy cửa sổ. Ở mỗi page, tìm Viewer và Media Pool để thấy phần nào giữ nguyên, phần nào thay đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chuyển page không cần chuột",
+      "action": "Mở Workspace > Switch to Page để xem phím tắt, rồi thử chuyển bằng Shift kèm phím số từ 1 đến 8.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 20
+        },
+        {
+          "source": "manual",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Làm gọn thanh page",
+      "action": "Right-click vào thanh page và chọn Show Icons Only. Để ẩn nút của page không dùng, vào Workspace > Show Page. Để ẩn cả thanh, bỏ chọn Workspace > Show Page Navigation.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 20
+        },
+        {
+          "source": "manual",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "So sánh hai cửa sổ thiết lập",
+      "action": "Mở DaVinci Resolve > Preferences và xem hai tab System, User. Đóng lại, bấm nút bánh răng ở góc dưới bên phải để mở Project Settings.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 16
+        },
+        {
+          "source": "manual",
+          "page": 18
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Ẩn một page không xóa hiệu ứng đã làm ở page đó. Phần việc vẫn tác động lên project và bạn vẫn vào được bằng menu hoặc phím tắt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "text": "Trong Preferences, mục Media Storage, đặt ổ nhanh nhất lên đầu danh sách. Cache và Gallery still được lưu ở ổ đầu tiên này.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "text": "Khi mới học, hãy làm trọn một video ngắn qua Cut Page và Deliver Page trước. Học sâu từng page sau khi đã thấy cả quy trình sẽ dễ hơn.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Đổi thiết lập phần cứng trong Preferences nhưng không thấy tác dụng.",
+      "why": "Một số thiết lập hệ thống chỉ có hiệu lực sau khi khởi động lại.",
+      "fix": "Thoát và mở lại DaVinci Resolve.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "mistake": "Tìm độ phân giải timeline trong Preferences mà không thấy.",
+      "why": "Độ phân giải và frame rate thuộc về từng project.",
+      "fix": "Bấm nút bánh răng để mở Project Settings, vào Master Settings.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 18
+        },
+        {
+          "source": "manual",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "mistake": "Thấy audio ở Edit Page tách khỏi video và nghĩ rằng clip bị lỗi.",
+      "why": "Cut Page gộp video và audio thành một item, còn Edit Page hiện chúng trên các track riêng.",
+      "fix": "Đây là cách hiển thị bình thường; chọn page hợp với việc bạn đang làm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 27
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bản đồ các page",
+      "brief": "Tám ô nằm ngang theo thứ tự Media, Photo, Cut, Edit, Fusion, Color, Fairlight, Deliver. Bấm vào một ô thì hiện: công việc chính, ba panel quan trọng nhất và một ví dụ khi nào nên dùng. Một dải Timeline chạy dưới cả tám ô để cho thấy mọi page dùng chung dữ liệu.",
+      "alt": "Tám page xếp theo quy trình hậu kỳ, dùng chung một project.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 20
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Cut Page và Edit Page cạnh nhau",
+      "brief": "Hai khung bố cục đơn giản. Trái là Cut Page: Media Pool, một Viewer, Timeline hai tầng, clip liền video với audio. Phải là Edit Page: Media Pool, hai Viewer, Timeline có track V1 và A1 tách riêng. Dùng cùng màu cho các panel tương ứng.",
+      "alt": "Cut Page có một Viewer và Timeline hai tầng; Edit Page có hai Viewer và track tách riêng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 25
+        },
+        {
+          "source": "manual",
+          "page": 27
+        },
+        {
+          "source": "manual",
+          "page": 28
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "svg_diagram",
+      "title": "Thiết lập nào nằm ở đâu",
+      "brief": "Hai cột. Cột Preferences chia thành System (GPU, Media Storage, Video and Audio I/O) và User (ngôn ngữ, tự động lưu, Editing). Cột Project Settings gồm timeline resolution, frame rate, Color Management. Ghi dưới mỗi cột: áp dụng cho máy và người dùng, áp dụng cho project đang mở.",
+      "alt": "Preferences dành cho máy và người dùng, Project Settings dành cho từng project.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 16
+        },
+        {
+          "source": "manual",
+          "page": 18
+        },
+        {
+          "source": "manual",
+          "page": 19
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Project Manager (manual 21.1 ghi Shift-1)",
+      "mac": "Shift-0",
+      "windows": "Shift-0",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "action": "Chuyển giữa tám page, từ Media tới Deliver (manual 21.1 ghi Shift-2 đến Shift-8)",
+      "mac": "Shift-1 đến Shift-8",
+      "windows": "Shift-1 đến Shift-8",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "action": "Mở Project Settings",
+      "mac": "Shift-9",
+      "windows": "Shift-9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Cinema Viewer",
+      "mac": "Command-F",
+      "windows": "Ctrl-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 23
+        },
+        {
+          "source": "manual",
+          "page": 31
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lập kế hoạch cho một video giới thiệu sản phẩm dài 60 giây có phỏng vấn, chữ động, nhạc nền và chỉnh màu. Viết ra bạn sẽ làm việc gì ở page nào, theo thứ tự, rồi mở từng page đó bằng phím tắt.",
+    "hint": "Không phải dự án nào cũng cần đủ mọi page. Hãy tự hỏi phần chữ động có thật sự cần Fusion Page không.",
+    "self_check": [
+      "Mỗi công việc được gán cho đúng một page chính",
+      "Bạn chuyển được giữa ít nhất bốn page mà không dùng chuột",
+      "Bạn giải thích được vì sao chọn Cut Page hoặc Edit Page"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn cần đổi frame rate của timeline đang làm. Mở ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preferences, tab System"
+        },
+        {
+          "id": "b",
+          "text": "Preferences, tab User"
+        },
+        {
+          "id": "c",
+          "text": "Project Settings"
+        },
+        {
+          "id": "d",
+          "text": "Project Manager"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Frame rate là thuộc tính của từng project nên nằm trong Project Settings.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Việc nào hợp với Cut Page hơn Edit Page?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ráp nhanh một bản tin ngắn cho kịp giờ phát"
+        },
+        {
+          "id": "b",
+          "text": "Điều khiển riêng từng track audio của clip"
+        },
+        {
+          "id": "c",
+          "text": "So sánh hai Viewer nguồn và kết quả cạnh nhau"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Cut Page tinh gọn để dựng nhanh; hai việc còn lại cần track tách riêng hoặc hai Viewer của Edit Page.",
+      "concept_ids": [
+        "c3",
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 24
+        },
+        {
+          "source": "manual",
+          "page": 28
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bạn ẩn nút Fusion Page. Các hiệu ứng Fusion đã làm sẽ thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bị xóa khỏi timeline"
+        },
+        {
+          "id": "b",
+          "text": "Vẫn hoạt động bình thường"
+        },
+        {
+          "id": "c",
+          "text": "Tạm tắt cho đến khi hiện lại page"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Ẩn page chỉ ẩn nút bấm; mọi chỉnh sửa vẫn tác động lên project.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Cần xuất cùng một timeline thành ba định dạng. Cách gọn nhất là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhân đôi project thành ba bản"
+        },
+        {
+          "id": "b",
+          "text": "Đổi Project Settings rồi xuất từng lần"
+        },
+        {
+          "id": "c",
+          "text": "Tạo ba timeline khác nhau"
+        },
+        {
+          "id": "d",
+          "text": "Thêm ba job vào Render Queue"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Mỗi job trong Render Queue có thiết lập riêng, nên một timeline xuất được nhiều định dạng.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 52
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m01-02",
+    "m01-03",
+    "m01-04",
+    "m03-01",
+    "m04-01",
+    "m11-01"
+  ],
+  "coverage": {
+    "H01": "c9,s1",
+    "H02": "c9,s5",
+    "H03": "c9,s5",
+    "H04": "c9,s5",
+    "H05": "c9,s5",
+    "H06": "c9,s5",
+    "H07": "c9,s5",
+    "H08": "c1,s2",
+    "H09": "s4",
+    "H10": "s3",
+    "H11": "s4",
+    "H12": "s4",
+    "H13": "c2",
+    "H14": "c2",
+    "H15": "c2",
+    "H16": "c2",
+    "H17": "c2",
+    "H18": "c2",
+    "H19": "c3",
+    "H20": "c3",
+    "H21": "c3",
+    "H22": "c3",
+    "H23": "c3",
+    "H24": "c4",
+    "H25": "c4",
+    "H26": "c4",
+    "H27": "c4",
+    "H28": "c4",
+    "H29": "c4",
+    "H30": "c4",
+    "H31": "c4",
+    "H32": "c10",
+    "H33": "c5",
+    "H34": "c5",
+    "H35": "c5",
+    "H36": "c5",
+    "H37": "c5",
+    "H38": "c5",
+    "H39": "c5",
+    "H40": "c5",
+    "H41": "c5",
+    "H42": "c5",
+    "H43": "c10",
+    "H44": "skip: Chi tiết theo dõi lỗi trong Fusion, thuộc bài m08-01",
+    "H45": "skip: Chi tiết theo dõi lỗi trong Fusion, thuộc bài m08-01",
+    "H46": "c6",
+    "H47": "c6",
+    "H48": "c6",
+    "H49": "c6",
+    "H50": "c6",
+    "H51": "c6",
+    "H52": "c6",
+    "H53": "c6",
+    "H54": "c7",
+    "H55": "c7",
+    "H56": "c7",
+    "H57": "c7",
+    "H58": "c7",
+    "H59": "c7",
+    "H60": "c10",
+    "H61": "c8",
+    "H62": "c8",
+    "H63": "c8",
+    "H64": "c8",
+    "H65": "c8"
+  },
+  "review_status": "draft"
+}

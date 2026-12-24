@@ -1,0 +1,544 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-12",
+  "module_id": "m04",
+  "title_vi": "Compound Clip, Nested Timeline và Take Selector",
+  "title_en": "Compound Clips & Nested Timelines",
+  "level": "nang_cao",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1049,
+      "end": 1059
+    }
+  ],
+  "summary": "Ba cách gói nhiều clip thành một: Compound Clip gói một đoạn, Nested Timeline đặt cả timeline vào timeline khác, Take Selector cất nhiều take trong một chỗ. Bài này giúp bạn chọn đúng cách và mở ra lại được.",
+  "objectives": [
+    "Biết khi nào dùng Compound, Nested, Take Selector",
+    "Mở ra sửa bên trong rồi quay lại",
+    "Thay take mà không phá timeline",
+    "Rã gói về clip gốc"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Ba kiểu gói",
+      "term_en": "Compound clip, Nested timeline, Take Selector",
+      "explanation": "Compound Clip gói vài clip đứng cạnh hoặc chồng nhau thành một. Nested Timeline đặt cả một timeline khác vào. Take Selector xếp nhiều lựa chọn vào cùng một chỗ, chỉ một cái được phát. Trên timeline cả ba đều trông như một clip.",
+      "analogy": "Compound là hộp cơm. Nested là cuốn sách trong bộ sách. Take Selector là tủ áo, mỗi ngày mặc một cái.",
+      "example": "Hai lớp chữ và logo: Compound. Phim chia 5 tập: Nested. Câu nói có 4 take: Take Selector.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1049,
+          "section": "Take Selectors, Compound Clips, and Nested Timelines"
+        },
+        {
+          "source": "manual",
+          "page": 1050
+        },
+        {
+          "source": "manual",
+          "page": 1051
+        },
+        {
+          "source": "manual",
+          "page": 1055
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Tạo Compound Clip",
+      "term_en": "New Compound Clip",
+      "explanation": "Chọn các clip, right-click > New Compound Clip, đặt tên. Một bản cũng nằm trong Media Pool. Muốn gói chính xác theo In Out thì right-click thước > Convert In and Out to Compound Clip, khi đó mọi track trong khoảng đều bị gói.",
+      "example": "Cảnh chia đôi màn hình 4 lớp thành một clip, phóng to cả cụm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1051,
+          "section": "Compound Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1052
+        },
+        {
+          "source": "manual",
+          "page": 1053
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Vào trong và đi ra",
+      "term_en": "Open in Timeline, path control",
+      "explanation": "Right-click > Open in Timeline để sửa ruột. Góc trái dưới timeline hiện đường dẫn, bấm đúp tên timeline cha để ra. Nested Timeline thì không có đường dẫn, bạn phải chọn lại timeline cha trong menu trên Viewer.",
+      "example": "Sửa chữ trong intro, bấm đúp MAIN để quay lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1054,
+          "section": "Compound Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1056
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Sửa bên trong không đổi độ dài bên ngoài",
+      "term_en": "Nested duration",
+      "explanation": "Rút ngắn nội dung bên trong một timeline thì timeline cha không ngắn lại, phần thiếu thành đen. Phải trim lại ở timeline cha. Đây là lỗi hay gặp nhất khi ráp phim từ nhiều tập.",
+      "example": "Tập 2 cắt bớt 10 giây: phim chính có 10 giây đen.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1056,
+          "section": "Re-Editing a Nested Timeline"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Take Selector",
+      "term_en": "Take Selector, Finalize Take",
+      "explanation": "Right-click clip > Take Selector, kéo các take khác vào. Bấm take nào thì phát take đó. Bật Ripple Take để timeline tự co giãn theo take dài ngắn. Kéo ngang một take để slip. Chọn xong hẳn thì Finalize Take.",
+      "example": "Họp với đạo diễn: đổi 4 take ngay trên phim, 10 giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1050,
+          "section": "Take Selectors"
+        },
+        {
+          "source": "manual",
+          "page": 1051
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Rã ra lại",
+      "term_en": "Decompose in Place",
+      "explanation": "Right-click > Decompose in Place để compound hoặc nested trở về clip lẻ, có thể thêm track mới. Muốn đưa vào dưới dạng clip lẻ ngay từ đầu thì bật Edit > Decompose Compound Clips on Edit. Rất hợp khi lấy cảnh từ timeline chọn lọc.",
+      "example": "Timeline SELECTS 80 cảnh hay: kéo từng cảnh sang phim chính.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1054,
+          "section": "Compound Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1056
+        },
+        {
+          "source": "manual",
+          "page": 1057
+        },
+        {
+          "source": "manual",
+          "page": 1058
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Hiệu ứng và màu trên cả gói",
+      "term_en": "Compositing and grading",
+      "explanation": "Cả gói là một MediaIn trong Fusion và một clip trong Color, nên một hiệu ứng phủ lên tất cả. Muốn chỉnh từng clip thì mở ruột ra. Riêng Take Selector: mọi take dùng chung một grade, còn multicam thì mỗi góc một grade.",
+      "example": "Vignette cho cả cảnh ghép: chỉnh trên compound clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1055,
+          "section": "Compositing With and Grading Compound Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1051
+        },
+        {
+          "source": "manual",
+          "page": 1058
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Khi nào không nên gói?",
+      "term_en": "When not to nest",
+      "explanation": "Gói nhiều lớp làm máy nặng, khó tìm lỗi, và nhiều phần mềm khác không đọc được khi trao đổi XML hoặc AAF. Chỉ gói khi cần một hiệu ứng chung, cần gọn timeline, hoặc cần dùng lại. Trước khi gửi đi nơi khác thì rã ra.",
+      "example": "Gửi phòng tiếng: Decompose rồi mới xuất AAF.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1057,
+          "section": "Decomposing Nested Timelines"
+        },
+        {
+          "source": "manual",
+          "page": 1054
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Gói một cụm chữ",
+      "action": "Chọn hai lớp chữ và logo, New Compound Clip, tên LOWER_THIRD.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1052
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Áp hiệu ứng chung",
+      "action": "Thêm mờ dần và Dynamic Zoom cho cả cụm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1051
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sửa ruột",
+      "action": "Open in Timeline, đổi chữ, bấm đúp tên timeline cha để ra.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1054
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Ráp nhiều tập",
+      "action": "Chọn các timeline trong Media Pool > Create Timeline Using Selected Clips.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1056
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử take",
+      "action": "Right-click một clip > Take Selector, kéo hai take khác vào, bật Ripple Take, bấm thử.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1050
+        },
+        {
+          "source": "manual",
+          "page": 1051
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Rã",
+      "action": "Right-click compound > Decompose in Place.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1054
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Đổi compound thành multicam là một chiều. Nhân bản trước khi đổi.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1059
+        }
+      ]
+    },
+    {
+      "text": "Trong Source Viewer, bấm X để lấy đúng một clip trong timeline đang mở.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1057
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên gói theo nội dung, có phiên bản: INTRO_v3. Compound Clip 14 thì tuần sau không ai biết là gì.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Phim chính có đoạn đen giữa tập.",
+      "why": "Nội dung timeline con bị rút ngắn.",
+      "fix": "Trim lại clip nested ở timeline cha.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1056
+        }
+      ]
+    },
+    {
+      "mistake": "Đổi take thì keyframe màu lệch.",
+      "why": "Keyframe tính theo thời gian của Take Selector, không theo từng take.",
+      "fix": "Chọn take xong, Finalize Take, rồi mới đặt keyframe.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1051
+        }
+      ]
+    },
+    {
+      "mistake": "Gói theo In Out mà dính cả track nhạc.",
+      "why": "Cách này lấy mọi track trong khoảng, kể cả track tắt.",
+      "fix": "Chọn từng clip rồi New Compound Clip.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1053
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Gói lại rồi mở ra",
+      "brief": "Timeline có 6 clip hai track. Nút gói thành compound, vào trong, rút ngắn một clip bên trong, ra ngoài xem điều gì xảy ra, và rã ra.",
+      "alt": "Thấy ruột và vỏ là hai thứ riêng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1052
+        },
+        {
+          "source": "manual",
+          "page": 1054
+        },
+        {
+          "source": "manual",
+          "page": 1056
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đổi take ngay trên timeline",
+      "brief": "Take Selector mở ra với ba take dài khác nhau, công tắc Ripple Take. Timeline bên dưới cho thấy đè, hở hoặc tự dời.",
+      "alt": "Hiểu Take Selector và Ripple Take.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1050
+        },
+        {
+          "source": "manual",
+          "page": 1051
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Làm một intro 5 giây có ba lớp, gói lại, dùng ở hai timeline khác nhau. Sau đó sửa chữ một lần và kiểm cả hai nơi.",
+    "hint": "Sửa bằng Open in Timeline.",
+    "self_check": [
+      "Biết sửa ở đâu thì cả hai nơi đổi",
+      "Timeline chính gọn hơn",
+      "Rã ra vẫn đủ ba lớp"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Một câu có 4 take, muốn thử ngay trên phim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take Selector"
+        },
+        {
+          "id": "b",
+          "text": "Nested Timeline"
+        },
+        {
+          "id": "c",
+          "text": "Compound Clip"
+        },
+        {
+          "id": "d",
+          "text": "Multicam"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Mọi take nằm cùng một chỗ, bấm để đổi.",
+      "concept_ids": [
+        "c1",
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1050
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Rút ngắn timeline con 10 giây thì timeline cha thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tự ngắn lại"
+        },
+        {
+          "id": "b",
+          "text": "Bị xóa"
+        },
+        {
+          "id": "c",
+          "text": "Độ dài giữ nguyên, có đoạn đen"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Phải trim lại ở timeline cha.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1056
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Trả compound clip về clip lẻ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Finalize Take"
+        },
+        {
+          "id": "b",
+          "text": "Decompose in Place"
+        },
+        {
+          "id": "c",
+          "text": "Flatten"
+        },
+        {
+          "id": "d",
+          "text": "Ripple Delete"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Lệnh này dùng được cho cả nested timeline.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1054
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Đổi take trong Take Selector thì grade ra sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mất hết"
+        },
+        {
+          "id": "b",
+          "text": "Mỗi take một grade"
+        },
+        {
+          "id": "c",
+          "text": "Trả về LUT"
+        },
+        {
+          "id": "d",
+          "text": "Vẫn dùng chung grade đó"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Grade gắn với Take Selector, không gắn với từng take.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1051
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m04-11",
+    "m04-02",
+    "m12-04",
+    "m08-03",
+    "m04-05"
+  ],
+  "coverage": {
+    "H01": "c5,s5",
+    "H02": "c7",
+    "H03": "c2,c3",
+    "H04": "skip: Chọn track đích khi rã lúc đưa vào, ít dùng",
+    "H05": "c7",
+    "H06": "c1,s4",
+    "H07": "c3,c4",
+    "H08": "skip: Đổi chỗ Source Viewer và timeline, dùng khi ráp nhiều timeline",
+    "H09": "c6",
+    "H10": "c6,s6",
+    "H11": "c7",
+    "H12": "skip: Bus trong timeline lồng, học ở m10-02",
+    "H13": "skip: Match Frame với timeline lồng, giống m04-09",
+    "H14": "skip: Đã đưa vào pro_tips"
+  },
+  "review_status": "draft"
+}

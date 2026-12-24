@@ -1,0 +1,631 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m03-03",
+  "module_id": "m03",
+  "title_vi": "Trim trong Cut Page",
+  "title_en": "Trimming in the Cut Page",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 715,
+      "end": 732
+    }
+  ],
+  "summary": "Trim là chỉnh chỗ cắt cho đúng nhịp. Cut Page làm việc này rất nhanh vì track 1 tự khép khoảng trống. Bài này dạy từng kiểu trim bằng chuột, rồi trim bằng phím J K L trong lúc phim đang chạy.",
+  "objectives": [
+    "Kéo ngắn, kéo dài clip mà không để lại khoảng trống",
+    "Phân biệt Resize, Roll và Slip",
+    "Tạo J-cut và L-cut",
+    "Trim bằng bàn phím trong lúc phát"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Track 1 tự khép lại",
+      "term_en": "Ripple On",
+      "explanation": "Trên track 1, rút ngắn hoặc xóa một clip thì các clip sau tự trượt lại. Từ track 2 trở lên thì không. Tắt bằng nút Ripple On cạnh thước, hoặc giữ Alt khi kéo để tắt tạm.",
+      "analogy": "Như xếp sách trên giá nghiêng: rút một cuốn, cả hàng trượt vào.",
+      "example": "Xóa câu nói thừa 3 giây: cả phim ngắn lại 3 giây, không có khoảng đen.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 716,
+          "section": "Ripple on Main Track Option to Disable Ripple Trims"
+        },
+        {
+          "source": "manual",
+          "page": 725
+        },
+        {
+          "source": "manual",
+          "page": 726
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ba kiểu kéo",
+      "term_en": "Resize, Roll, Slip",
+      "explanation": "Kéo mép clip là Resize: clip dài ngắn, phim dài ngắn theo. Kéo đúng giữa chỗ cắt là Roll: dời chỗ cắt, tổng thời lượng giữ nguyên. Kéo tay nắm giữa clip là Slip: vị trí và độ dài giữ nguyên, chỉ đổi đoạn footage bên trong.",
+      "example": "Người nói bắt đầu trễ 5 frame: Slip. Cắt sớm quá: Roll.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 726,
+          "section": "Resize Clips While Rippling the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 727
+        },
+        {
+          "source": "manual",
+          "page": 728
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Dời clip: thả nhanh hay chờ?",
+      "term_en": "Ripple overwrite, overwrite, swap",
+      "explanation": "Kéo clip đè lên clip khác rồi thả ngay: thay cả clip đó. Kéo rồi chờ một chút: đè một phần, clip dưới bị chẻ đôi. Kéo tới đúng chỗ cắt, vạch chuyển tím: chèn vào giữa hai clip. Nhìn hình xem trước rồi hãy thả tay.",
+      "example": "Đổi thứ tự câu 3 và câu 2: kéo câu 3 tới chỗ cắt trước câu 2, thấy vạch tím thì thả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 720,
+          "section": "Ripple Overwriting An Entire Clip in Track 1"
+        },
+        {
+          "source": "manual",
+          "page": 721
+        },
+        {
+          "source": "manual",
+          "page": 722
+        },
+        {
+          "source": "manual",
+          "page": 723
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chẻ, xóa, tắt",
+      "term_en": "Split, Delete, Disable",
+      "explanation": "Ctrl-gạch chéo ngược để chẻ tại playhead. Delete để xóa. Muốn bỏ một đoạn giữa clip thì đặt In Out rồi Delete. Chưa chắc có bỏ không thì bấm D để tắt clip, nó vẫn nằm đó, tiếng vẫn phát.",
+      "example": "Người nói vấp ở giữa: I trước chỗ vấp, O sau, Delete.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 723,
+          "section": "Splitting Clips"
+        },
+        {
+          "source": "manual",
+          "page": 724
+        },
+        {
+          "source": "manual",
+          "page": 725
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "J-cut và L-cut",
+      "term_en": "Split edits",
+      "explanation": "Mở rộng track, rê chuột vào phần tiếng của chỗ cắt, con trỏ có nốt nhạc. Kéo sẽ chỉ dời chỗ cắt tiếng. Tiếng tới trước hình là J-cut, tiếng ở lại sau hình là L-cut. Hội thoại nghe tự nhiên hơn hẳn.",
+      "example": "Tiếng cửa mở vang lên khi vẫn thấy mặt Lan: J-cut 10 frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 728,
+          "section": "Roll and Trim Audio Edit Points to Add Split Edits"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Trim Editor",
+      "term_en": "Trim Editor",
+      "explanation": "Bấm đúp vào chỗ cắt, Viewer hiện hai dải phim: clip trước ở trên, clip sau ở dưới. Kéo mép từng dải hoặc kéo tay nắm trắng ở giữa để Roll. Có nút nhích từng frame. Bấm đúp vào transition cũng mở được.",
+      "example": "Cắt theo cái gật đầu: nhìn từng frame của cả hai cảnh cùng lúc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 729,
+          "section": "Trimming Edits in the Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 730
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Trim khi phim đang chạy",
+      "term_en": "Dynamic Trim",
+      "explanation": "Chọn chỗ cắt, bấm W, playhead chuyển vàng. Lúc này J và L vừa phát vừa dời chỗ cắt. Giữ K và gõ J hoặc L để nhích một frame. Space để xem thử quanh chỗ cắt. Xong nhớ bấm W lần nữa để thoát.",
+      "example": "Nghe hết câu rồi bấm K đúng lúc thở: chỗ cắt nằm đúng đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 730,
+          "section": "Dynamic Trimming Using JKL Controls"
+        },
+        {
+          "source": "manual",
+          "page": 731
+        },
+        {
+          "source": "manual",
+          "page": 732
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Vài công tắc giúp đỡ sai",
+      "term_en": "Snapping, Audio Trim View, Safe Edit",
+      "explanation": "N bật tắt hút dính. Trim to Audio phóng to dạng sóng khi kéo để cắt giữa hai chữ. Trim with Safe Edit dừng lại khi chạm clip kế, phải kéo tiếp mới đè. Khóa track nhạc trước khi dựng hình.",
+      "example": "Cắt giữa hai từ: bật Trim to Audio, thả ở chỗ sóng phẳng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 716,
+          "section": "Snapping"
+        },
+        {
+          "source": "manual",
+          "page": 717
+        },
+        {
+          "source": "manual",
+          "page": 718
+        },
+        {
+          "source": "manual",
+          "page": 732
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Bật đúng công tắc",
+      "action": "Kiểm Ripple On đang sáng, bật Trim to Audio và Trim with Safe Edit trong Timeline Options.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 716
+        },
+        {
+          "source": "manual",
+          "page": 718
+        },
+        {
+          "source": "manual",
+          "page": 732
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Tỉa đầu đuôi",
+      "action": "Kéo mép từng clip ở track 1, bỏ phần chưa vào việc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 726
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Dời chỗ cắt",
+      "action": "Kéo giữa hai clip để Roll, tìm frame có chuyển động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 727
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Làm J-cut",
+      "action": "Mở rộng track, kéo chỗ cắt tiếng sang trái khoảng 8 frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 728
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử Dynamic Trim",
+      "action": "Bấm V chọn chỗ cắt gần nhất, bấm W, dùng J K L, rồi W để thoát.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 720
+        },
+        {
+          "source": "manual",
+          "page": 731
+        },
+        {
+          "source": "manual",
+          "page": 732
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Cắt tới playhead",
+      "action": "Đặt playhead, mở Edit Actions, chọn Trim End to Playhead.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 729
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bấm U để đổi giữa đầu ra, đầu vào hoặc cả chỗ cắt đang chọn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 720
+        }
+      ]
+    },
+    {
+      "text": "Ghi chỗ cần sửa bằng M ngay khi đang xem, xem hết rồi mới sửa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 718
+        }
+      ]
+    },
+    {
+      "text": "Xem lại chỗ cắt từ trước đó năm giây. Xem đúng ngay chỗ cắt thì cắt nào cũng thấy gấp.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Bấm L để phát mà chỗ cắt chạy lung tung.",
+      "why": "Dynamic Trim vẫn đang bật, playhead màu vàng.",
+      "fix": "Bấm W để tắt, rồi Ctrl-Z.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 732
+        }
+      ]
+    },
+    {
+      "mistake": "Kéo dài clip mà không được nữa.",
+      "why": "Hết footage dự trữ ở đầu hoặc đuôi clip.",
+      "fix": "Nhìn khung trắng để biết còn bao nhiêu, hoặc Roll chỗ cắt ngược lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 727
+        }
+      ]
+    },
+    {
+      "mistake": "Clip ở track 2 biến mất sau khi trim.",
+      "why": "Rút clip track 1 quá đầu của clip nằm trên nó.",
+      "fix": "Ctrl-Z, dời clip track 2 trước rồi mới rút.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 727
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bốn kiểu trim",
+      "brief": "Timeline hai track hình và tiếng với ba clip. Chọn Resize, Roll, Slip hoặc J-cut rồi kéo thanh. Hiện khung hình ở hai bên chỗ cắt, độ dài phim, phần footage còn dư. Có công tắc Ripple On.",
+      "alt": "So sánh các kiểu trim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 716
+        },
+        {
+          "source": "manual",
+          "page": 726
+        },
+        {
+          "source": "manual",
+          "page": 727
+        },
+        {
+          "source": "manual",
+          "page": 728
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Dynamic Trim",
+      "mac": "W",
+      "windows": "W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 731
+        }
+      ]
+    },
+    {
+      "action": "Chọn chỗ cắt gần nhất",
+      "mac": "V",
+      "windows": "V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 720
+        }
+      ]
+    },
+    {
+      "action": "Đổi phần được chọn",
+      "mac": "U",
+      "windows": "U",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 720
+        }
+      ]
+    },
+    {
+      "action": "Chẻ clip",
+      "mac": "Command-\\",
+      "windows": "Ctrl-\\",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 723
+        }
+      ]
+    },
+    {
+      "action": "Tắt bật clip",
+      "mac": "D",
+      "windows": "D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 724
+        }
+      ]
+    },
+    {
+      "action": "Hút dính",
+      "mac": "N",
+      "windows": "N",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 716
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một đoạn hội thoại hai người dài 30 giây. Làm hai bản: bản chỉ cắt thẳng, bản có J-cut hoặc L-cut ở mỗi chỗ đổi người.",
+    "hint": "Dùng 6 tới 12 frame cho J-cut.",
+    "self_check": [
+      "Hai bản dài gần bằng nhau",
+      "Bản hai nghe liền mạch hơn",
+      "Không còn khoảng đen nào"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Muốn dời chỗ cắt mà tổng thời lượng không đổi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resize"
+        },
+        {
+          "id": "b",
+          "text": "Delete"
+        },
+        {
+          "id": "c",
+          "text": "Roll"
+        },
+        {
+          "id": "d",
+          "text": "Split"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Clip này dài thêm bao nhiêu, clip kia ngắn đi bấy nhiêu.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 727
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vị trí và độ dài đúng rồi, chỉ muốn lấy đoạn diễn sớm hơn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slip"
+        },
+        {
+          "id": "b",
+          "text": "Roll"
+        },
+        {
+          "id": "c",
+          "text": "Swap"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Slip chỉ đổi phần footage bên trong.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 727
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Playhead màu vàng nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hết RAM"
+        },
+        {
+          "id": "b",
+          "text": "Đang ghi âm"
+        },
+        {
+          "id": "c",
+          "text": "Track bị khóa"
+        },
+        {
+          "id": "d",
+          "text": "Đang ở Dynamic Trim"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "J K L lúc này sẽ dời chỗ cắt.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 731
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Tiếng cảnh sau vang lên trước hình của nó. Gọi là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L-cut"
+        },
+        {
+          "id": "b",
+          "text": "J-cut"
+        },
+        {
+          "id": "c",
+          "text": "Slip"
+        },
+        {
+          "id": "d",
+          "text": "Ripple"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Phần tiếng thò sang trái, nhìn giống chữ J.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 728
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-02",
+    "m04-07",
+    "m03-04",
+    "m04-10"
+  ],
+  "coverage": {
+    "H01": "c8",
+    "H02": "c1,s1",
+    "H03": "skip: Playhead cố định hay tự do, học ở m03-01",
+    "H04": "c8",
+    "H05": "c8",
+    "H06": "c8",
+    "H07": "skip: Marker, đã đưa vào pro_tips và học ở m04-09",
+    "H08": "skip: Cách chọn clip, giống phần mềm khác",
+    "H09": "c3",
+    "H10": "c3",
+    "H11": "c1",
+    "H12": "c3",
+    "H13": "c3",
+    "H14": "c3",
+    "H15": "skip: Cắt dán, giống soạn văn bản",
+    "H16": "c4",
+    "H17": "c4",
+    "H18": "c4",
+    "H19": "c4",
+    "H20": "c4",
+    "H21": "c2",
+    "H22": "c2,s2",
+    "H23": "c2,s3",
+    "H24": "c2",
+    "H25": "c5,s4",
+    "H26": "skip: Trim tới playhead, làm ở bước s6",
+    "H27": "c6",
+    "H28": "c6",
+    "H29": "c7,s5",
+    "H30": "c8"
+  },
+  "review_status": "draft"
+}

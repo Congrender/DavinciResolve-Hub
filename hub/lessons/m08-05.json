@@ -1,0 +1,695 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m08-05",
+  "module_id": "m08",
+  "title_vi": "Ghép lớp, chữ và green screen",
+  "title_en": "Compositing Layers in Fusion",
+  "level": "trung_binh",
+  "estimated_minutes": 40,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1700,
+      "end": 1723
+    }
+  ],
+  "summary": "Ghép hình là xếp lớp sao cho người xem tin rằng mọi thứ cùng ở một chỗ. Bài này đi từ hai lớp đơn giản tới tách phông xanh: đổi cách nghĩ từ track sang node, làm chữ, dùng chữ làm khuôn cắt, lấy key và sửa viền.",
+  "objectives": [
+    "Chuyển một chồng track thành cây Merge",
+    "Dùng Text+ làm chữ và làm khuôn cắt hình",
+    "Lấy key phông xanh bằng Delta Keyer",
+    "Kiểm matte bằng kênh alpha",
+    "Sửa viền sáng, viền tối và màu xanh hắt lên người"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Từ track sang node",
+      "term_en": "Layers to nodes",
+      "explanation": "Trên Timeline, V3 che V2, V2 che V1. Trong Fusion, mỗi track là một MediaIn và cứ thêm một lớp là thêm một Merge. V1 vào Background của Merge đầu, V2 vào Foreground. Kết quả đó thành Background của Merge thứ hai, V3 vào Foreground. Nối bao nhiêu Merge cũng không giảm chất lượng. Chọn các clip chồng nhau ở Edit và tạo Fusion Clip thì cây này được dựng sẵn.",
+      "example": "Bản tin: nền ở V1, người dẫn ở V2, logo ở V3. Vào Fusion thành ba MediaIn và hai Merge.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1714,
+          "section": "Mapping Timeline Layers to Nodes in Fusion"
+        },
+        {
+          "source": "manual",
+          "page": 1715
+        },
+        {
+          "source": "manual",
+          "page": 1716
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đặt lớp trên bằng chính Merge",
+      "term_en": "Merge transform",
+      "explanation": "Merge có sẵn Center, Size, Angle và Flip cho Foreground, nên không cần thêm node Transform khi chỉ đặt một logo. Chọn Merge rồi kéo tay nắm ngay trong Viewer. Kích thước khung ra theo Background, vì vậy lớp trên to hơn khung thì phần thừa bị khuất chứ khung không nở ra.",
+      "example": "Logo cần nằm góc phải và nhỏ một nửa: chọn Merge2, Size 0.5, kéo vào góc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1713,
+          "section": "Using Transform Controls in the Merge Node"
+        },
+        {
+          "source": "manual",
+          "page": 1714
+        },
+        {
+          "source": "manual",
+          "page": 1707
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Hòa trộn",
+      "term_en": "Apply Mode, Blend",
+      "explanation": "Apply Mode trong Merge là chế độ hòa trộn quen thuộc của Photoshop. Screen làm sáng lên, hợp với phản chiếu, tia sáng, khói nền đen. Multiply làm tối đi, hợp với bóng và vết bẩn. Blend giảm độ mạnh của lớp trên. Cách làm: chọn chế độ, rồi hạ Blend tới khi không còn thấy giả.",
+      "example": "Phản chiếu thành phố trên cửa kính: đặt hình thành phố làm Foreground, Screen, Blend khoảng 0.4.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1706,
+          "section": "Using Composite Modes in the Merge Node"
+        },
+        {
+          "source": "manual",
+          "page": 1707
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Text+",
+      "term_en": "Text+ node",
+      "explanation": "Chọn node nền, bấm nút Text+ trên thanh công cụ: Fusion tạo chữ và Merge cùng lúc. Gõ trong Viewer hoặc trong ô Styled Text. Font, Size, Tracking nằm ở tab đầu; các tab sau lo bố cục và màu, viền, bóng. Công cụ Manual Kerning hiện chấm đỏ dưới từng chữ để chỉnh khoảng cách từng cặp. Đây cũng chính là Text+ ở Edit Page.",
+      "example": "Chữ AV trông hở hơn các cặp khác: bật Manual Kerning, Option-kéo chấm đỏ dưới chữ V sang trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1707,
+          "section": "Creating Text Using the Text+ Node"
+        },
+        {
+          "source": "manual",
+          "page": 1708
+        },
+        {
+          "source": "manual",
+          "page": 1709
+        },
+        {
+          "source": "manual",
+          "page": 1710
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chữ làm khuôn cắt",
+      "term_en": "MatteControl, Garbage Matte",
+      "explanation": "Muốn hình chỉ hiện bên trong nét chữ, dùng MatteControl. Nối hình cần cắt vào Background của MatteControl, nối Text vào Garbage Matte. Mặc định chữ khoét thủng hình; đảo Garbage Matte trong Inspector thì hình nằm trong chữ. Không thấy gì xảy ra thì gần như chắc chắn là nối sai đầu vào.",
+      "example": "Mở đầu phim du lịch: chữ HÀ GIANG lớn, bên trong chữ là cảnh đèo đang chạy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1710,
+          "section": "Using Text as a Mask"
+        },
+        {
+          "source": "manual",
+          "page": 1711
+        },
+        {
+          "source": "manual",
+          "page": 1712
+        },
+        {
+          "source": "manual",
+          "page": 1713
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Lấy key phông xanh",
+      "term_en": "Delta Keyer",
+      "explanation": "Thêm DeltaKeyer ngay sau clip phông xanh, trước Merge. Kéo Eyedropper từ Inspector thả lên phần xanh gần người nhất. Xem Merge ở Viewer thứ hai để thấy nền hiện ra ngay. Gain đẩy phần xanh trong suốt hơn, nhưng quá tay thì ăn vào người. DeltaKeyer không chỉ dùng cho xanh lá, màu nào tách biệt cũng được.",
+      "analogy": "Bạn chỉ cho máy một màu và bảo: chỗ nào giống màu này thì làm thủng.",
+      "example": "Phông sáng không đều, góc trái tối hơn. Lấy mẫu cạnh vai người dẫn, góc trái sẽ che bằng mask.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1716,
+          "section": "Pulling a Green-Screen Key Using the Delta Keyer"
+        },
+        {
+          "source": "manual",
+          "page": 1717
+        },
+        {
+          "source": "manual",
+          "page": 1718
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Kiểm matte, đừng tin hình màu",
+      "term_en": "Alpha channel, Threshold, Clean Foreground",
+      "explanation": "Đưa DeltaKeyer vào Viewer và bấm C để đổi sang alpha. Trắng là giữ, đen là trong suốt, xám là nửa trong. Trừ kính, khói và tóc, bạn cần trắng hẳn và đen hẳn. Ở tab Matte, chỉnh hai đầu Threshold để ép đen và trắng, rồi nhích Clean Foreground để vá lỗ thủng nhỏ. Tăng nhiều thì viền cứng như cắt giấy.",
+      "example": "Hình màu trông ổn, nhưng alpha cho thấy cà vạt xám. Khi đổi nền sáng, cà vạt sẽ bị nhìn xuyên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1718,
+          "section": "Pulling a Green-Screen Key Using the Delta Keyer"
+        },
+        {
+          "source": "manual",
+          "page": 1719
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Màu xanh hắt lên người",
+      "term_en": "Spill",
+      "explanation": "Ánh xanh từ phông dội lên tóc, vai và viền áo gọi là spill. DeltaKeyer tự xử lý một phần. Khi cần kiểm soát kỹ hơn, vào tab Matte, đổi Replace Mode thành Source để tắt phần tự động, rồi sửa màu bằng node riêng sau key. Có thể chẻ nhánh: một nhánh lấy key, một nhánh sửa màu, ghép lại bằng MatteControl.",
+      "example": "Tóc vàng ngả xanh sau khi ghép vào cảnh hoàng hôn. Kéo màu xanh lá xuống ở nhánh màu, matte không bị ảnh hưởng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1720,
+          "section": "Dealing with Spill"
+        },
+        {
+          "source": "manual",
+          "page": 1721
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Viền sáng quanh lớp trên",
+      "term_en": "Premultiplied, Additive, Subtractive",
+      "explanation": "Merge tưởng rằng lớp trên đã được nhân sẵn với alpha. Nếu chưa, viền hiện một đường sáng. Chọn Merge và kéo Subtractive/Additive hết sang trái. Ngược lại, viền tối thì kéo về phải. Thanh này chỉ hiện khi Apply Mode là Normal.",
+      "example": "Logo PNG tải trên mạng có viền trắng mảnh trên nền tối. Kéo sang Subtractive, viền biến mất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1705,
+          "section": "Fixing Problem Edges in a Composite"
+        },
+        {
+          "source": "manual",
+          "page": 1706
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Mask che, Crop cắt thật",
+      "term_en": "Rectangle mask, Crop",
+      "explanation": "Chọn MediaIn rồi bấm nút Rectangle để che bớt hình; Corner Radius bo góc. Nhưng mask chỉ che, khung hình vẫn to như cũ, nên tâm của hình không nằm giữa phần còn thấy. Dùng node Crop khi cần đổi kích thước thật để canh giữa hoặc xoay quanh tâm cho đúng.",
+      "example": "Bảng có mười logo, cần một cái. Crop lấy đúng logo đó, rồi đặt và xoay bằng Merge quanh tâm của nó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1721,
+          "section": "Masking a Graphic"
+        },
+        {
+          "source": "manual",
+          "page": 1722
+        },
+        {
+          "source": "manual",
+          "page": 1723
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Chồng hai lớp",
+      "action": "Kéo clip thứ hai từ Media Pool thả lên dây nối trong Node Editor. Merge tự hiện, clip mới là lớp trên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1704
+        },
+        {
+          "source": "manual",
+          "page": 1705
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt và thu lớp trên",
+      "action": "Chọn Merge1, chỉnh Size và kéo tâm trong Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1713
+        },
+        {
+          "source": "manual",
+          "page": 1714
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thêm chữ",
+      "action": "Chọn Merge1, bấm nút Text+, gõ tiêu đề. Đổi Font, Size, Tracking.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1708
+        },
+        {
+          "source": "manual",
+          "page": 1709
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Lấy key",
+      "action": "Thêm DeltaKeyer sau clip phông xanh. Đưa DeltaKeyer vào Viewer 1 và Merge vào Viewer 2, kéo Eyedropper lên phần xanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1717
+        },
+        {
+          "source": "manual",
+          "page": 1718
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Làm sạch matte",
+      "action": "Bấm vào Viewer 1 rồi bấm C để xem alpha. Ở tab Matte chỉnh Threshold, sau đó nhích Clean Foreground.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1718
+        },
+        {
+          "source": "manual",
+          "page": 1719
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Soi viền",
+      "action": "Phóng Viewer lên 200% ở tóc và vai. Viền sáng thì kéo Subtractive/Additive, viền xanh thì xử lý spill.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1705
+        },
+        {
+          "source": "manual",
+          "page": 1706
+        },
+        {
+          "source": "manual",
+          "page": 1720
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Chấm nhỏ dưới thanh kéo trong Inspector là giá trị mặc định, bấm vào để đặt lại. Gõ số lớn hơn vào ô thì nhiều thanh kéo tự nới giới hạn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1703
+        }
+      ]
+    },
+    {
+      "text": "Tab Settings của mọi node đều có Blend. Dùng nó để giảm nhẹ một hiệu ứng mà không phải chỉnh lại từng thông số.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1702
+        }
+      ]
+    },
+    {
+      "text": "Command-kéo thanh thông số để chỉnh từng chút một, rất cần khi làm key.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1709
+        }
+      ]
+    },
+    {
+      "text": "Đặt tạm một nền đỏ hoặc tím đậm sau người khi lấy key. Lỗ thủng và viền sót hiện ra ngay, khó thấy trên nền thật.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Nối chữ vào MatteControl mà hình không bị cắt.",
+      "why": "Hình cần cắt không nằm ở Background của MatteControl, hoặc chữ vào nhầm đầu.",
+      "fix": "Option-kéo dây và chọn tên đầu vào: hình vào Background, chữ vào Garbage Matte.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1711
+        },
+        {
+          "source": "manual",
+          "page": 1712
+        }
+      ]
+    },
+    {
+      "mistake": "Kéo Clean Foreground thật mạnh cho sạch.",
+      "why": "Tóc và viền mềm biến thành đường cắt cứng.",
+      "fix": "Chỉnh Threshold trước, chỉ nhích Clean Foreground để vá lỗ nhỏ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1719
+        }
+      ]
+    },
+    {
+      "mistake": "Xoay logo đã mask thì nó văng ra khỏi chỗ.",
+      "why": "Mask không đổi kích thước khung nên tâm xoay vẫn là tâm của ảnh gốc.",
+      "fix": "Dùng Crop trước Merge.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1722
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Track thành node",
+      "brief": "Bên trái là Timeline ba track: nền, người dẫn, logo. Bên phải là cây ba MediaIn, hai Merge, MediaOut. Nút chọn lớp làm sáng track và các node tương ứng, đồng thời nút tắt từng lớp cho thấy hình thay đổi.",
+      "alt": "Đối chiếu ba track với cây node tương ứng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1714
+        },
+        {
+          "source": "manual",
+          "page": 1715
+        },
+        {
+          "source": "manual",
+          "page": 1716
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Lấy key và làm sạch matte",
+      "brief": "Cảnh người trước phông xanh sáng không đều. Thanh kéo Threshold thấp và Threshold cao. Nút xem ảnh gốc, alpha, kết quả trên nền cảnh núi, và nút khử spill. Lời nhận xét đo phông còn sót và lỗ thủng trên người.",
+      "alt": "Mô phỏng lấy key phông xanh và kiểm alpha.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1717
+        },
+        {
+          "source": "manual",
+          "page": 1718
+        },
+        {
+          "source": "manual",
+          "page": 1719
+        },
+        {
+          "source": "manual",
+          "page": 1720
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đổi giữa màu và alpha trong Viewer",
+      "mac": "C",
+      "windows": "C",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1718
+        }
+      ]
+    },
+    {
+      "action": "Chỉnh thông số từng chút",
+      "mac": "Command-kéo",
+      "windows": "Ctrl-kéo",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1709
+        }
+      ]
+    },
+    {
+      "action": "Chọn đầu vào theo tên",
+      "mac": "Option-kéo dây",
+      "windows": "Alt-kéo dây",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1712
+        }
+      ]
+    },
+    {
+      "action": "Tìm và thêm DeltaKeyer",
+      "mac": "Shift-Space",
+      "windows": "Shift-Space",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1717
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Ghép một người quay trước phông xanh vào một cảnh ngoài trời, thêm một dòng chữ lớn nằm giữa người và cảnh nền.",
+    "hint": "Chữ phải vào Merge trước, người vào Merge sau. Không có footage phông xanh thì tải clip mẫu miễn phí trên mạng.",
+    "self_check": [
+      "Alpha của người trắng hẳn, nền đen hẳn, trừ viền tóc",
+      "Người che được một phần chữ",
+      "Phóng 200% ở vai không thấy viền xanh hay viền sáng"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Ba track chồng nhau cần mấy Merge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Một"
+        },
+        {
+          "id": "b",
+          "text": "Hai"
+        },
+        {
+          "id": "c",
+          "text": "Ba"
+        },
+        {
+          "id": "d",
+          "text": "Bốn"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Mỗi Merge ghép hai hình, nên ba lớp cần hai Merge nối tiếp.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1716
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Trong alpha của DeltaKeyer, áo người dẫn có mảng xám. Nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Áo đang nửa trong suốt"
+        },
+        {
+          "id": "b",
+          "text": "Áo có màu xám"
+        },
+        {
+          "id": "c",
+          "text": "Key đã hoàn hảo"
+        },
+        {
+          "id": "d",
+          "text": "Viewer bị lỗi"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Xám trong matte là nửa trong. Nền sẽ lộ qua chỗ đó.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1718
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Logo PNG có viền sáng mảnh sau khi Merge. Thử gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng Blur"
+        },
+        {
+          "id": "b",
+          "text": "Đổi font"
+        },
+        {
+          "id": "c",
+          "text": "Đổi frame rate"
+        },
+        {
+          "id": "d",
+          "text": "Kéo Subtractive/Additive sang trái"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Viền sáng là dấu hiệu hình chưa được nhân sẵn với alpha.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1705
+        },
+        {
+          "source": "manual",
+          "page": 1706
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn cảnh biển hiện bên trong chữ, cảnh biển nối vào đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Garbage Matte của MatteControl"
+        },
+        {
+          "id": "b",
+          "text": "Effect Mask của Text"
+        },
+        {
+          "id": "c",
+          "text": "Background của MatteControl"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Hình cần cắt vào Background, chữ vào Garbage Matte.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1711
+        },
+        {
+          "source": "manual",
+          "page": 1712
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-02",
+    "m08-03",
+    "m08-06",
+    "m09-01",
+    "m09-03",
+    "m05-04"
+  ],
+  "coverage": {
+    "H01": "skip: Thêm node đã có ở m08-01",
+    "H02": "skip: Thêm node đã có ở m08-01",
+    "H03": "skip: Đã đưa vào pro_tips",
+    "H04": "skip: Thay node đã có ở m08-02",
+    "H05": "skip: Đã đưa vào pro_tips",
+    "H06": "c1,s1",
+    "H07": "c1,s1",
+    "H08": "c1,s1",
+    "H09": "c9,s6",
+    "H10": "c3",
+    "H11": "c4,s3",
+    "H12": "c4,s3",
+    "H13": "c4",
+    "H14": "c5",
+    "H15": "c2,s2",
+    "H16": "c1",
+    "H17": "c1",
+    "H18": "c6,c7,s4,s5",
+    "H19": "c8",
+    "H20": "c10"
+  },
+  "review_status": "draft"
+}

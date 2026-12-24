@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m09",
+  "title_vi": "Fusion nâng cao",
+  "title_en": "Advanced Fusion",
+  "stage": 3,
+  "level": "nang_cao",
+  "tracks": [
+    "vfx"
+  ],
+  "summary": "Tracking, paint, 3D, particle và template tái sử dụng.",
+  "lesson_ids": [
+    "m09-01",
+    "m09-02",
+    "m09-03",
+    "m09-04",
+    "m09-05",
+    "m09-06",
+    "m09-07",
+    "m09-08"
+  ]
+}

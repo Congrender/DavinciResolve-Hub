@@ -1,0 +1,757 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-05",
+  "module_id": "m10",
+  "title_vi": "Mix: EQ, Dynamics và Pan",
+  "title_en": "Inspector & Mixing",
+  "level": "trung_binh",
+  "estimated_minutes": 40,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3907,
+      "end": 3971
+    }
+  ],
+  "summary": "Mix là cân nhiều thứ tiếng để người xem nghe rõ lời và cảm được không khí. Bài này đi theo đúng thứ tự làm việc: cân từng clip, lọc bằng EQ, giữ đều bằng Dynamics, rồi đặt vị trí bằng Pan.",
+  "objectives": [
+    "Cân mức từng clip trước khi chạm vào fader",
+    "Dùng EQ để bớt ù và làm rõ lời",
+    "Đặt compressor cho giọng nói với thông số hợp lý",
+    "Cho nhạc tự nhỏ lại khi có lời"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Clip trước, track sau",
+      "term_en": "Clip Mode, Track Mode",
+      "explanation": "Có hai tầng chỉnh âm lượng. Tầng clip là đường gain trên clip và mục Volume trong Inspector, chỉ đổi clip đó. Tầng track là fader trong Mixer, đổi mọi clip trên track. Hãy làm các clip đều nhau trước, sau đó dùng fader để cân giữa các track. Đầu Inspector có nút Clip Mode và Track Mode cho biết bạn đang ở tầng nào.",
+      "analogy": "Gọt từng củ khoai cho bằng nhau rồi mới nêm cả nồi.",
+      "example": "Hai câu phỏng vấn, một câu to một câu nhỏ, nằm cùng track. Kéo fader thì cả hai cùng đổi; phải chỉnh gain của riêng câu nhỏ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3908,
+          "section": "Clip Mode vs. Track Mode"
+        },
+        {
+          "source": "manual",
+          "page": 3923,
+          "section": "Setting Clip Volume in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 3909
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Normalize nhiều clip",
+      "term_en": "Normalize Audio Levels",
+      "explanation": "Right-click vào clip, chọn Normalize Audio Levels, chọn kiểu đo và mức đích. Lệnh này chỉ đổi âm lượng, không nén. Relative coi cả nhóm là một, mọi clip cộng cùng một lượng. Independent chỉnh từng clip để chúng khớp nhau. Kiểu đo loudness sát với tai người hơn kiểu đo đỉnh.",
+      "example": "20 câu phỏng vấn thu ở nhiều nơi: chọn hết, Independent. Một buổi thu đã đều sẵn, chỉ hơi nhỏ: Relative.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3924,
+          "section": "Normalizing Audio Levels"
+        },
+        {
+          "source": "manual",
+          "page": 3925
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Keyframe âm lượng",
+      "term_en": "Volume keyframe",
+      "explanation": "Option-click vào đường gain để thêm keyframe, rồi kéo lên xuống. Nhanh hơn: quét chọn một khoảng rồi kéo đường gain, Resolve tự tạo keyframe ở hai đầu khoảng. Đây là cách sửa một tiếng thở mạnh hay một từ bị nuốt.",
+      "example": "Quét chữ cuối câu bị hụt hơi, kéo lên 4 dB. Phần còn lại không đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3924,
+          "section": "Adding and Adjusting Volume Keyframes"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Thứ tự trong cột Mixer",
+      "term_en": "Fairlight Mixer Signal Path",
+      "explanation": "Tín hiệu đi qua Track FX, rồi Effects, Dynamics, EQ, cuối cùng là pan và fader. Nút Order đổi được thứ tự ba khối giữa. Khử nhiễu nên đứng đầu, vì các bước sau sẽ khuếch đại cả tiếng ồn. Cắt tiếng ù bằng EQ trước khi nén cũng giúp compressor không phản ứng với tiếng ù đó.",
+      "example": "Compressor cứ nhấp nhô theo tiếng xe tải ngoài đường. Đổi thứ tự cho EQ đứng trước Dynamics và cắt phần trầm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3938,
+          "section": "Fairlight Mixer Signal Path"
+        },
+        {
+          "source": "manual",
+          "page": 3942,
+          "section": "Changing the Order of Effects on a Channel"
+        },
+        {
+          "source": "manual",
+          "page": 3941
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "EQ: bớt trước, thêm sau",
+      "term_en": "Equalizer",
+      "explanation": "Double-click vào đồ thị EQ nhỏ trên cột để mở. Có sáu band: band 1 và 6 ở hai đầu, tắt sẵn, dùng để cắt trầm hoặc cắt cao; band 2 tới 5 cho phần giữa. Frequency chọn vùng, Gain tăng giảm, Q chọn rộng hẹp: Q càng cao càng hẹp. Kéo số trên đồ thị, lăn chuột để đổi Q. EQ trong Inspector của clip chỉ có bốn band.",
+      "example": "Giọng thu trong phòng nhỏ bị ù: bật band 1 High Pass quanh 80 Hz, rồi giảm nhẹ một band ở vùng 200 đến 300 Hz.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3949,
+          "section": "EQ"
+        },
+        {
+          "source": "manual",
+          "page": 3950,
+          "section": "The EQ Graph"
+        },
+        {
+          "source": "manual",
+          "page": 3951
+        },
+        {
+          "source": "manual",
+          "page": 3952
+        },
+        {
+          "source": "manual",
+          "page": 3912
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Compressor: thu hẹp khoảng to nhỏ",
+      "term_en": "Compressor",
+      "explanation": "Compressor hạ phần vượt Threshold xuống theo Ratio. Với 3:1, tín hiệu vượt 3 dB thì chỉ còn vượt 1 dB. Attack là tốc độ bắt đầu nén, Release là tốc độ nhả. Nén xong tiếng nhỏ đi, nên dùng Make Up Gain bù lại. Manual gợi ý 2.5:1 tới 3:1 cho lời thoại. Nén quá tay thì giọng bẹt và nghe rõ tiếng thở.",
+      "analogy": "Một người ngồi cạnh núm âm lượng, vặn nhỏ mỗi khi có người hét.",
+      "example": "Người dẫn lúc thì thầm lúc nói to: Ratio 3:1, hạ Threshold tới khi các câu to bị kéo xuống vài dB, rồi bù Make Up Gain.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3946,
+          "section": "Compressor"
+        },
+        {
+          "source": "manual",
+          "page": 3947
+        },
+        {
+          "source": "manual",
+          "page": 3945
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Gate và Limiter",
+      "term_en": "Expander/Gate, Limiter",
+      "explanation": "Gate làm im những gì nhỏ hơn Threshold, dùng để tắt tiếng ồn giữa các câu; Expander làm việc đó nhẹ tay hơn. Limiter đặt trần: tín hiệu không vượt qua Threshold. Gate đặt cao quá sẽ cắt mất đầu và đuôi chữ, khi đó hạ Threshold hoặc tăng Hold và Release. Limiter thường nằm ở bus chính, sau cùng.",
+      "example": "Mic bàn dính tiếng quạt máy tính giữa các câu: bật Expander, nâng Threshold dần tới khi quạt chìm xuống mà chữ còn nguyên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3945,
+          "section": "Expander/Gate"
+        },
+        {
+          "source": "manual",
+          "page": 3948,
+          "section": "Limiter"
+        },
+        {
+          "source": "manual",
+          "page": 3946
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Ducking: nhạc tự nhường lời",
+      "term_en": "Sidechain",
+      "explanation": "Bật Compressor trên track hoặc bus Nhạc, chọn Source là bus Thoại trong phần Sidechain và bấm On. Giờ compressor của nhạc nghe theo lời: có lời thì nhạc nhỏ, hết lời thì nhạc lên lại. Hold và Release dài giúp nhạc không nhấp nhô giữa các chữ.",
+      "example": "Video hướng dẫn có nhạc nền: thay vì đặt keyframe cho 40 câu, bật ducking một lần cho cả bài.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3948,
+          "section": "Sidechaining and “Ducking” with Dynamics"
+        },
+        {
+          "source": "manual",
+          "page": 3947
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Pan và Send",
+      "term_en": "Pan, Bus Sends",
+      "explanation": "Kéo chấm trong ô Pan để đặt tiếng sang trái hoặc phải; lời thoại nên ở giữa. Bus Send gửi một phần tín hiệu tới bus khác, ví dụ bus có reverb. Send mặc định đi sau fader, nên hạ track thì reverb hạ theo. Bật Pre thì mức gửi không phụ thuộc fader, hợp với bản nghe riêng cho người đang thu.",
+      "example": "Hai người đứng hai bên khung hình: pan nhẹ mỗi người về một phía. Cho cả hai send tới cùng một reverb để nghe như chung phòng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3952,
+          "section": "Bus Sends"
+        },
+        {
+          "source": "manual",
+          "page": 3953
+        },
+        {
+          "source": "manual",
+          "page": 3954,
+          "section": "Pan"
+        },
+        {
+          "source": "manual",
+          "page": 3938
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "VCA: kéo nhiều fader bằng một tay",
+      "term_en": "VCA fader",
+      "explanation": "Gán nhiều cột Mixer vào một VCA bằng cách right-click vào ô VCA. Một cột VCA hiện ra ở bên phải. Kéo nó thì các fader thành viên đi theo và giữ nguyên khoảng cách với nhau. Khác với bus, VCA không trộn tín hiệu nên không gắn được EQ hay hiệu ứng lên nó.",
+      "example": "12 track tiếng động đã cân xong với nhau nhưng tất cả hơi to: gán vào VCA 1 rồi kéo xuống 2 dB.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3963,
+          "section": "VCA Faders"
+        },
+        {
+          "source": "manual",
+          "page": 3964
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Làm đều các clip thoại",
+      "action": "Chọn mọi clip thoại, right-click, chọn Normalize Audio Levels. Chọn một kiểu đo loudness và Independent.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3925
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Cân sơ bằng fader",
+      "action": "Đưa mọi fader về 0 bằng cách double-click. Phát phim, để thoại làm mốc và kéo nhạc, tiếng động xuống tới khi nghe rõ lời.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3966
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Lọc trầm cho giọng",
+      "action": "Double-click vào EQ của track thoại, bật band 1, chọn High Pass và kéo tần số lên tới khi giọng bắt đầu mỏng thì lùi lại một chút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3949
+        },
+        {
+          "source": "manual",
+          "page": 3951
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Nén nhẹ giọng nói",
+      "action": "Double-click vào ô Dynamics, bật Compressor, đặt Ratio 3:1. Hạ Threshold và nhìn đồ thị, rồi tăng Make Up Gain. Bật tắt để so sánh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3945
+        },
+        {
+          "source": "manual",
+          "page": 3946
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Bật ducking cho nhạc",
+      "action": "Trên bus Nhạc bật Compressor, chọn Source là bus Thoại, bấm On trong Sidechain. Hạ Threshold cho tới khi nhạc nhường lời vừa đủ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3948
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Nghe lại toàn bộ",
+      "action": "Tắt hết Solo, nghe từ đầu tới cuối không dừng, ghi marker ở chỗ chưa ổn rồi mới quay lại sửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3965
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bản Studio có Timeline > AI Tools > Audio Assistant: chọn chuẩn giao hàng, bấm Auto Mix, Resolve tự phân loại track, cân mức và ducking. Bạn vẫn sửa tiếp được hoặc undo.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3969
+        },
+        {
+          "source": "manual",
+          "page": 3970
+        }
+      ]
+    },
+    {
+      "text": "Command-Shift-click vào nút Solo của bus reverb để bật Solo Safe. Khi solo một giọng, bạn vẫn nghe được reverb của nó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3965
+        }
+      ]
+    },
+    {
+      "text": "Nghe thử ở mức nhỏ, gần như thì thầm. Nếu vẫn hiểu hết lời thì nhạc không quá to.",
+      "basis": "practice"
+    },
+    {
+      "text": "Mỗi lần thêm hiệu ứng, bù mức cho bằng lúc chưa có rồi mới bật tắt so sánh. Tai luôn tưởng bản to hơn là bản hay hơn.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Kéo Volume trong Inspector và cả track đổi theo.",
+      "why": "Inspector đang ở Track Mode.",
+      "fix": "Click lại vào clip hoặc bấm Clip Mode, rồi nhìn tên ở đầu Inspector.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3908
+        }
+      ]
+    },
+    {
+      "mistake": "Nhạc nhấp nhô theo từng chữ khi ducking.",
+      "why": "Release và Hold quá ngắn nên nhạc bật lên ở mọi khoảng nghỉ nhỏ.",
+      "fix": "Tăng Hold và Release cho tới khi nhạc chỉ lên lại sau khi dứt câu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3948
+        }
+      ]
+    },
+    {
+      "mistake": "Double-click fader mà nó không về 0.",
+      "why": "Track đã có automation.",
+      "fix": "Xóa automation của track trước.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3966
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "EQ cho giọng nói",
+      "brief": "Đồ thị tần số 20 Hz tới 20 kHz với phổ giọng nói tô mờ. Nút chọn vấn đề: ù phòng, giọng đục, thiếu rõ, chói. Ba thanh kéo Frequency, Gain, Q và nút High Pass. Đường EQ cập nhật và có nhận xét ngắn.",
+      "alt": "Đồ thị EQ tương tác trên phổ giọng nói.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3950
+        },
+        {
+          "source": "manual",
+          "page": 3951
+        },
+        {
+          "source": "manual",
+          "page": 3952
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Compressor làm gì với giọng?",
+      "brief": "Bên trái là đồ thị vào ra với Threshold và đường nén. Bên phải là dạng sóng của một câu có chỗ to chỗ nhỏ: mờ là trước, đậm là sau. Thanh kéo Threshold, Ratio, Knee, Make Up Gain. Hiện chênh lệch giữa chỗ to và chỗ nhỏ, trước và sau.",
+      "alt": "Mô phỏng Threshold, Ratio, Knee và Make Up Gain trên một câu nói.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3944
+        },
+        {
+          "source": "manual",
+          "page": 3946
+        },
+        {
+          "source": "manual",
+          "page": 3947
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Nhạc nhường lời",
+      "brief": "Hai dải theo thời gian: lời ở trên, mức nhạc ở dưới. Nút bật tắt Sidechain và thanh kéo độ giảm, Release. Release ngắn thì mức nhạc nhảy lên ở mọi khoảng nghỉ; Release dài thì đường mượt.",
+      "alt": "Mức nhạc thay đổi theo lời thoại khi bật Sidechain.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3948
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Thêm keyframe trên đường gain",
+      "mac": "Option-click",
+      "windows": "Alt-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3924
+        }
+      ]
+    },
+    {
+      "action": "Tăng, giảm gain clip 1 dB",
+      "mac": "Command-Option-= và Command-Option-–",
+      "windows": "Ctrl-Alt-= và Ctrl-Alt--",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3923
+        }
+      ]
+    },
+    {
+      "action": "Chép hiệu ứng sang cột khác",
+      "mac": "Option-kéo",
+      "windows": "Alt-kéo",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3943
+        }
+      ]
+    },
+    {
+      "action": "Bật Solo Safe",
+      "mac": "Command-Shift-click nút Solo",
+      "windows": "Ctrl-Shift-click nút Solo",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3965
+        }
+      ]
+    },
+    {
+      "action": "Đưa fader về 0 dB",
+      "mac": "Double-click tay fader",
+      "windows": "Double-click tay fader",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3966
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Mix một đoạn 60 giây có lời, nhạc và ít nhất hai tiếng động. Dùng High Pass và Compressor cho lời, ducking cho nhạc, pan nhẹ cho tiếng động.",
+    "hint": "Làm theo thứ tự: clip đều nhau, fader, EQ, Compressor, ducking. Mỗi bước bật tắt để nghe khác biệt.",
+    "self_check": [
+      "Nghe trên loa điện thoại vẫn rõ từng chữ",
+      "Nhạc nhỏ xuống và lên lại mà không gây chú ý",
+      "Tắt hết hiệu ứng rồi bật lại, bản có hiệu ứng rõ lời hơn chứ không chỉ to hơn"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Ratio 3:1, tín hiệu vượt Threshold 6 dB. Sau khi nén nó vượt bao nhiêu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 dB"
+        },
+        {
+          "id": "b",
+          "text": "3 dB"
+        },
+        {
+          "id": "c",
+          "text": "6 dB"
+        },
+        {
+          "id": "d",
+          "text": "18 dB"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Cứ 3 dB vượt ngưỡng thì còn 1 dB, nên 6 dB còn 2 dB.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3946
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Cần giảm âm lượng của một câu duy nhất trên track. Chỉnh ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fader của track"
+        },
+        {
+          "id": "b",
+          "text": "Fader của Bus 1"
+        },
+        {
+          "id": "c",
+          "text": "Gain của clip đó"
+        },
+        {
+          "id": "d",
+          "text": "VCA"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Fader và VCA đổi cả track. Gain của clip chỉ đổi clip.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3923
+        },
+        {
+          "source": "manual",
+          "page": 3908
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn nhạc tự nhỏ khi có lời, đặt Compressor ở đâu và Source là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trên thoại, Source là nhạc"
+        },
+        {
+          "id": "b",
+          "text": "Trên nhạc, Source là thoại"
+        },
+        {
+          "id": "c",
+          "text": "Trên Bus 1, không cần Source"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Compressor nằm trên thứ cần nhỏ đi, Source là thứ kích hoạt nó.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3948
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn nén chung tất cả track thoại bằng một compressor, vì sao phải dùng bus chứ không dùng VCA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VCA chỉ có ở bản Studio"
+        },
+        {
+          "id": "b",
+          "text": "VCA chỉ nhận hai track"
+        },
+        {
+          "id": "c",
+          "text": "Bus kêu to hơn"
+        },
+        {
+          "id": "d",
+          "text": "VCA không trộn tín hiệu nên không gắn hiệu ứng được"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "VCA chỉ điều khiển fader từ xa. Bus mới là nơi tín hiệu thật sự đi qua.",
+      "concept_ids": [
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3963
+        },
+        {
+          "source": "manual",
+          "page": 3964
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m04-08",
+    "m10-02",
+    "m10-06",
+    "m10-07",
+    "m10-08",
+    "m11-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c1",
+    "H04": "c1,c5",
+    "H05": "c1",
+    "H06": "skip: Hiệu ứng trong Inspector thuộc bài m10-07",
+    "H07": "skip: Crossfade thuộc bài m10-03",
+    "H08": "skip: Metadata, kênh và timecode của clip đã có ở m02-02 và m02-04",
+    "H09": "skip: Metadata, kênh và timecode của clip đã có ở m02-02 và m02-04",
+    "H10": "skip: Metadata, kênh và timecode của clip đã có ở m02-02 và m02-04",
+    "H11": "skip: Metadata, kênh và timecode của clip đã có ở m02-02 và m02-04",
+    "H12": "skip: Metadata, kênh và timecode của clip đã có ở m02-02 và m02-04",
+    "H13": "skip: Metadata, kênh và timecode của clip đã có ở m02-02 và m02-04",
+    "H14": "skip: Metadata, kênh và timecode của clip đã có ở m02-02 và m02-04",
+    "H15": "skip: Chỉnh nhiều clip cùng lúc giống Edit Page",
+    "H16": "c3",
+    "H17": "skip: Paste Attributes giống Edit Page, đã có ở m05-02",
+    "H18": "c1",
+    "H19": "c1",
+    "H20": "c3",
+    "H21": "c2,s1",
+    "H22": "skip: Paste Attributes giống Edit Page, đã có ở m05-02",
+    "H23": "c4,s2",
+    "H24": "c4,s2",
+    "H25": "skip: Bus đã học kỹ ở m10-02",
+    "H26": "skip: Bus đã học kỹ ở m10-02",
+    "H27": "skip: Tùy chọn hiển thị Mixer",
+    "H28": "skip: Chọn, sắp và ẩn track đã có ở m10-01 và m10-02",
+    "H29": "skip: Chọn, sắp và ẩn track đã có ở m10-01 và m10-02",
+    "H30": "skip: Chọn, sắp và ẩn track đã có ở m10-01 và m10-02",
+    "H31": "skip: Chọn, sắp và ẩn track đã có ở m10-01 và m10-02",
+    "H32": "skip: Chọn, sắp và ẩn track đã có ở m10-01 và m10-02",
+    "H33": "c4",
+    "H34": "c4",
+    "H35": "skip: Input và Path Settings đã có ở m10-02",
+    "H36": "skip: Input và Path Settings đã có ở m10-02",
+    "H37": "c4",
+    "H38": "c4",
+    "H39": "skip: Thao tác chép hiệu ứng thuộc bài m10-07, phím đã có trong shortcuts",
+    "H40": "skip: Thao tác chép hiệu ứng thuộc bài m10-07, phím đã có trong shortcuts",
+    "H41": "skip: Thao tác chép hiệu ứng thuộc bài m10-07, phím đã có trong shortcuts",
+    "H42": "skip: Thuộc bài m10-07",
+    "H43": "c6,s4",
+    "H44": "c6",
+    "H45": "c6",
+    "H46": "c7",
+    "H47": "c6,c8,s4,s5",
+    "H48": "c7",
+    "H49": "c5,s3",
+    "H50": "c5,s3",
+    "H51": "c5,s3",
+    "H52": "c5,s3",
+    "H53": "c5,s3",
+    "H54": "c9",
+    "H55": "c9",
+    "H56": "c9",
+    "H57": "skip: Tên gọi cũ của Bus Send",
+    "H58": "c9",
+    "H59": "c9",
+    "H60": "c9",
+    "H61": "skip: Pan 3D thuộc bài m10-09",
+    "H62": "skip: Gán bus đã có ở m10-02",
+    "H63": "skip: Giao diện Mixer cũ",
+    "H64": "skip: Nested timeline âm thanh là việc của dự án nhiều người dựng",
+    "H65": "c10",
+    "H66": "c10",
+    "H67": "c10",
+    "H68": "skip: Automation thuộc bài m10-06",
+    "H69": "skip: VCA lồng nhau chỉ cần ở phim rất nhiều track",
+    "H70": "s6",
+    "H71": "s2",
+    "H72": "skip: Metering thuộc bài m10-08",
+    "H73": "skip: Metering thuộc bài m10-08",
+    "H74": "skip: Metering thuộc bài m10-08",
+    "H75": "skip: Metering thuộc bài m10-08",
+    "H76": "skip: Bounce thuộc bài m10-03 và m10-07",
+    "H77": "skip: Đã đưa vào pro_tips",
+    "H78": "skip: Đã đưa vào pro_tips",
+    "H79": "skip: Cần bàn điều khiển của hãng khác"
+  },
+  "review_status": "draft"
+}

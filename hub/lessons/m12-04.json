@@ -1,0 +1,618 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m12-04",
+  "module_id": "m12",
+  "title_vi": "Round trip bằng XML, AAF, EDL và OTIO",
+  "title_en": "XML, AAF, EDL & OTIO Round Trips",
+  "level": "nang_cao",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 500,
+      "end": 531
+    }
+  ],
+  "summary": "Round trip là gửi phim từ Premiere hay Avid sang Resolve tô màu, rồi gửi trở về. Bài này cho hai lộ trình rõ ràng, cách dựng dailies, và cách xử lý khi chỉ có một file phim đã xuất cùng một EDL.",
+  "objectives": [
+    "Làm trọn một vòng Premiere và Resolve",
+    "Biết phần khác biệt khi làm với Avid",
+    "Tạo dailies có màu và chữ timecode",
+    "Cắt lại một file phim đã xuất bằng EDL"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Vòng đi và vòng về",
+      "term_en": "Round trip",
+      "explanation": "Vòng đi: phần mềm dựng xuất XML hoặc AAF, Resolve nhập và nối với footage. Vòng về: Resolve render từng clip đã tô màu, kèm một XML hoặc AAF mới trỏ tới chúng. Phần mềm dựng mở file mới đó ra là thấy phim có màu.",
+      "analogy": "Như gửi quần áo đi nhuộm: từng món được đánh số, nhuộm xong trả về đúng ngăn cũ.",
+      "example": "Premiere xuất XML ngày 1, nhận lại thư mục clip và XML mới ngày 5.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 505,
+          "section": "Step 6–Output Final Media for Finishing"
+        },
+        {
+          "source": "manual",
+          "page": 506
+        },
+        {
+          "source": "manual",
+          "page": 515
+        },
+        {
+          "source": "manual",
+          "page": 519
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Có cần round trip không?",
+      "term_en": "One-way finishing",
+      "explanation": "Hai chiều chỉ cần khi việc hoàn thiện, chữ và âm thanh vẫn làm ở phần mềm kia. Không thì đi một chiều: đưa sang Resolve, tô màu, thêm chữ rồi xuất luôn. Ít bước hơn thì ít lỗi hơn.",
+      "example": "Video YouTube dựng ở Premiere, chỉ cần màu: đi một chiều, xuất từ Resolve.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 505,
+          "section": "Step 5–Reconform Media to an EDL, AAF, OTIO, or XML Project File"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Hộp thoại nhập: năm ô cần để ý",
+      "term_en": "Load XML, Load AAF options",
+      "explanation": "Automatically set project settings lấy cỡ và fps của file. Automatically import source clips tự tìm media. Ignore file extensions để đổi sang file gốc. Use sizing information giữ phóng to dời hình. Mixed frame rate để Resolve, trừ khi file tới từ Final Cut.",
+      "example": "Quên Use sizing information thì mọi cảnh phóng to về lại 100%.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 507,
+          "section": "Importing XML Project Files"
+        },
+        {
+          "source": "manual",
+          "page": 508
+        },
+        {
+          "source": "manual",
+          "page": 513
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Handles và tên file duy nhất",
+      "term_en": "Handles, Render Clip with Unique Filename",
+      "explanation": "Khi render trả về, thêm 12 tới 24 frame handles để người dựng còn chỉnh được. Bật Unique Filename, vì nhiều clip cắt từ cùng một file gốc sẽ trùng tên và đè lên nhau.",
+      "example": "PV_LAN dùng ở 9 chỗ: phải ra 9 file khác tên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 519,
+          "section": "Step 5–Render Graded Media and Export a New AAF"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Riêng với Avid",
+      "term_en": "AAF, DNxHD, Avid MediaFiles",
+      "explanation": "Media nên là DNxHD hoặc DNxHR trong MXF. Xuất AAF có bật AAF Edit Protocol. Khi trả về, chép clip vào Avid MediaFiles > MXF > một thư mục đánh số chưa dùng. Nếu bạn không sửa timeline, Resolve cập nhật AAF gốc nên hiệu ứng Avid còn nguyên.",
+      "example": "Thư mục 1 đã dùng thì tạo thư mục 27 cho clip đã tô màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 516,
+          "section": "Step 2–Exporting an AAF for DaVinci Resolve"
+        },
+        {
+          "source": "manual",
+          "page": 510
+        },
+        {
+          "source": "manual",
+          "page": 517
+        },
+        {
+          "source": "manual",
+          "page": 519
+        },
+        {
+          "source": "manual",
+          "page": 520
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Dailies: bản xem hằng ngày",
+      "term_en": "Digital dailies",
+      "explanation": "Quay xong trong ngày: nhập, ghép tiếng, đặt màu cơ bản, in timecode và tên clip lên hình, xuất bản nhẹ cho người dựng. Dựng xong thì XML quay về đúng project này, và màu cơ bản vẫn còn. Dùng Remote grade thì mọi bản dựng mới đều có màu.",
+      "example": "Mỗi tối xuất ProRes Proxy có Burn-In, sáng hôm sau người dựng đã làm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 500,
+          "section": "Creating Digital Dailies for Round Trip Workflows"
+        },
+        {
+          "source": "manual",
+          "page": 501
+        },
+        {
+          "source": "manual",
+          "page": 502
+        },
+        {
+          "source": "manual",
+          "page": 504
+        },
+        {
+          "source": "manual",
+          "page": 505
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Chỉ có một file phim và một EDL",
+      "term_en": "Preconform",
+      "explanation": "Người ta gửi file phim đã xuất. Đưa file đó vào Media Pool, right-click > Timelines > Import > Preconformed EDL. Resolve cắt file thành từng shot đúng như EDL. Không có EDL thì dùng Scene Cut Detection.",
+      "example": "Phim quảng cáo 60 giây có 42 shot: cắt xong trong vài giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 524,
+          "section": "Preconforming “Flat” Media Files to EDLs"
+        },
+        {
+          "source": "manual",
+          "page": 525
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Âm thanh từ Pro Tools",
+      "term_en": "AAF to current timeline",
+      "explanation": "Người làm âm thanh gửi AAF về. Chọn File > Import Timeline > Import AAF to Current Timeline, bật Insert Additional Tracks để tiếng mới nằm dưới các track cũ. Không đè gì cả.",
+      "example": "Bản mix 8 track từ Pro Tools vào thẳng timeline đang tô màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 521,
+          "section": "Import AAF to Current Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 513
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xuất từ Premiere",
+      "action": "Dọn sequence, xuất Final Cut Pro XML và một file H.264 tham chiếu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 506
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Nhập vào Resolve",
+      "action": "Bấm Ctrl-Shift-I, chọn XML, kiểm năm ô quan trọng, bấm OK.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 506
+        },
+        {
+          "source": "manual",
+          "page": 507
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tô màu",
+      "action": "Kiểm conform bằng bản tham chiếu rồi mới tô màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 509
+        },
+        {
+          "source": "manual",
+          "page": 519
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Render trả về",
+      "action": "Trong Deliver chọn preset Premiere XML hoặc Avid AAF, đặt handles, bật Unique Filename.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 519
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Mở lại ở phần mềm dựng",
+      "action": "Nhập file XML hoặc AAF nằm trong thư mục vừa render.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 519
+        },
+        {
+          "source": "manual",
+          "page": 520
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thử Preconform",
+      "action": "Nhập một file phim đã xuất cùng EDL của nó và xem các điểm cắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 524
+        },
+        {
+          "source": "manual",
+          "page": 525
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Sau khi nhập, mở Edit Index và lọc Offline Clips để có danh sách clip đỏ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 509
+        }
+      ]
+    },
+    {
+      "text": "Chọn Import log messages as markers khi nhập AAF. Lỗi hiện thành marker ngay trên Timeline.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 511
+        }
+      ]
+    },
+    {
+      "text": "Làm thử cả vòng với một đoạn 30 giây trước ngày chốt phim. Lỗi round trip rất khó sửa lúc nửa đêm.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Clip trả về đè lên nhau, nhiều shot giống hệt.",
+      "why": "Các file render trùng tên.",
+      "fix": "Bật Render Clip with Unique Filename rồi render lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 519
+        }
+      ]
+    },
+    {
+      "mistake": "Avid không nhận clip đã tô màu.",
+      "why": "Thư mục trong MXF không phải là số, hoặc codec không hợp.",
+      "fix": "Đặt tên thư mục bằng số chưa dùng, render DNxHD hoặc DNxHR MXF.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 510
+        },
+        {
+          "source": "manual",
+          "page": 520
+        }
+      ]
+    },
+    {
+      "mistake": "EDL cắt lệch vài frame.",
+      "why": "Tốc độ khung của project không giống EDL.",
+      "fix": "Đặt Timeline frame rate đúng trước khi nhập media.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 523
+        },
+        {
+          "source": "manual",
+          "page": 525
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đi một vòng",
+      "brief": "Sơ đồ hai trạm: phần mềm dựng và Resolve. Bấm từng chặng để xem việc phải làm, file được gửi, lỗi hay gặp. Chọn Premiere hoặc Avid, một chiều hoặc hai chiều.",
+      "alt": "Tra từng bước của round trip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 506
+        },
+        {
+          "source": "manual",
+          "page": 515
+        },
+        {
+          "source": "manual",
+          "page": 519
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Cắt lại phim bằng EDL",
+      "brief": "Dải phim liền có 9 shot. Bấm Nhập EDL để cắt. Kéo chọn fps sai để thấy điểm cắt trôi dần về cuối.",
+      "alt": "Hiểu Preconform và lỗi sai fps.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 524
+        },
+        {
+          "source": "manual",
+          "page": 525
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Nhập timeline",
+      "mac": "Shift-Command-I",
+      "windows": "Ctrl-Shift-I",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 506
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Làm trọn một vòng với đoạn 30 giây có 8 shot, một shot phóng to, một shot đổi tốc độ, hai shot cắt từ cùng một file.",
+    "hint": "Không có Premiere thì dùng project Resolve thứ hai thay cho nó.",
+    "self_check": [
+      "Shot phóng to vẫn đúng cỡ khi về",
+      "Hai shot chung nguồn là hai file riêng",
+      "Kéo dài được mỗi shot vài frame"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao phải bật Unique Filename khi render trả về?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cho nhanh"
+        },
+        {
+          "id": "b",
+          "text": "Cho nhẹ"
+        },
+        {
+          "id": "c",
+          "text": "Tránh clip cùng nguồn đè lên nhau"
+        },
+        {
+          "id": "d",
+          "text": "Để có màu"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Nhiều clip cắt từ một file sẽ trùng tên.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 519
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Khi nào nên đi một chiều?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Khi Resolve là nơi hoàn thiện và xuất"
+        },
+        {
+          "id": "b",
+          "text": "Khi có nhiều hiệu ứng Avid"
+        },
+        {
+          "id": "c",
+          "text": "Luôn luôn phải hai chiều"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Ít bước hơn thì ít lỗi hơn.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 505
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Có một file phim liền và một EDL. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Relink"
+        },
+        {
+          "id": "b",
+          "text": "Media Management"
+        },
+        {
+          "id": "c",
+          "text": "Multicam"
+        },
+        {
+          "id": "d",
+          "text": "Preconformed EDL"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Resolve cắt file theo EDL.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 524
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Clip đã tô màu cho Avid chép vào đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desktop"
+        },
+        {
+          "id": "b",
+          "text": "Thư mục đánh số trong Avid MediaFiles/MXF"
+        },
+        {
+          "id": "c",
+          "text": "Thư mục Fonts"
+        },
+        {
+          "id": "d",
+          "text": "Media Pool"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Avid tự quét thư mục đánh số.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 519
+        },
+        {
+          "source": "manual",
+          "page": 520
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m12-03",
+    "m11-04",
+    "m11-01",
+    "m12-05",
+    "m12-06"
+  ],
+  "coverage": {
+    "H01": "c6",
+    "H02": "c6",
+    "H03": "c6",
+    "H04": "c6",
+    "H05": "c6",
+    "H06": "c2,c6",
+    "H07": "c1",
+    "H08": "c1,s1",
+    "H09": "c3,s2",
+    "H10": "c5",
+    "H11": "c5",
+    "H12": "c5",
+    "H13": "skip: AMA của Avid, tra khi cần",
+    "H14": "skip: Fast Import của Avid",
+    "H15": "skip: Đã đưa vào pro_tips",
+    "H16": "c3",
+    "H17": "skip: Danh sách tính năng AAF",
+    "H18": "c1,c5",
+    "H19": "skip: Tạo project trong Avid",
+    "H20": "c5",
+    "H21": "c3,c5",
+    "H22": "c5,s3",
+    "H23": "c4,c5,s4",
+    "H24": "c5",
+    "H25": "s5",
+    "H26": "skip: Nối lại AMA trong Avid, tra khi cần",
+    "H27": "skip: Nối lại AMA trong Avid, tra khi cần",
+    "H28": "skip: Nối lại AMA trong Avid, tra khi cần",
+    "H29": "skip: Nối lại AMA trong Avid, tra khi cần",
+    "H30": "skip: Nối lại AMA trong Avid, tra khi cần",
+    "H31": "c8",
+    "H32": "c8",
+    "H33": "c8",
+    "H34": "skip: Cấu trúc EDL, học ở m11-04",
+    "H35": "skip: Cách xuất EDL từ từng phần mềm",
+    "H36": "skip: Conform EDL với file rời, học ở m12-03",
+    "H37": "c7,s6",
+    "H38": "skip: Đổi không gian màu từng shot sau khi cắt",
+    "H39": "skip: Split and Add, cách khác của Preconform",
+    "H40": "skip: Thêm EDL thành track mới",
+    "H41": "skip: Nhập OTIO, giống XML, xem m11-04",
+    "H42": "skip: Nhập OTIO, giống XML, xem m11-04",
+    "H43": "skip: Nhập OTIO, giống XML, xem m11-04",
+    "H44": "skip: Nhập ADL từ phần mềm âm thanh",
+    "H45": "skip: Nhập ADL từ phần mềm âm thanh"
+  },
+  "review_status": "draft"
+}

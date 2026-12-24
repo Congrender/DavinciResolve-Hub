@@ -1,0 +1,1 @@
+PDF.js 6.5.438 (Mozilla, giấy phép Apache 2.0), lấy từ gói npm pdfjs-dist. Dùng cho khung đọc manual, js/reader.js.

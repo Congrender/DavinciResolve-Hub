@@ -1,0 +1,578 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m08-03",
+  "module_id": "m08",
+  "title_vi": "Đưa clip vào Fusion",
+  "title_en": "Getting Clips into Fusion",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1331,
+      "end": 1356
+    }
+  ],
+  "summary": "Clip vào Fusion theo nhiều đường, và mỗi đường cho độ phân giải khác nhau. Chọn sai đường là hình 4K tụt xuống HD mà không biết vì sao. Bài này giúp bạn chọn đúng đường, căn thời gian các clip và dùng lại một comp cho nhiều clip.",
+  "objectives": [
+    "Chọn giữa mở một clip, Fusion Clip và Referenced Composition",
+    "Giữ được độ phân giải gốc khi ghép hình",
+    "Thêm clip từ Media Pool và căn thời gian",
+    "Dùng lại một comp cho nhiều clip"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Mở thẳng một clip",
+      "term_en": "MediaIn, MediaOut",
+      "explanation": "Đặt playhead lên clip rồi bấm Fusion: bạn có MediaIn1 nối vào MediaOut1. Chỉ clip trên cùng đang thấy được mới vào. Độ phân giải là của file gốc, không phải của Timeline. Comp nằm luôn trong clip, nên trim hay dời clip thì hiệu ứng đi theo.",
+      "example": "Xóa dây điện ở một cảnh 4K trên Timeline HD: mở thẳng clip để sửa trên hình 4K.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1332,
+          "section": "Working on Single Clips in the Fusion Page"
+        },
+        {
+          "source": "manual",
+          "page": 1333
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Fusion Clip: gói cả chồng clip",
+      "term_en": "New Fusion Clip",
+      "explanation": "Xếp phông xanh, nền và logo chồng lên nhau trong Edit, chọn cả ba, right-click > New Fusion Clip. Vào Fusion là các Merge đã nối sẵn đúng thứ tự. Đổi lại, mọi lớp bị đưa về độ phân giải Timeline. Clip 4K trong Timeline HD chỉ còn HD.",
+      "analogy": "Như bỏ đồ vào vali cỡ Timeline: tiện mang, nhưng đồ to phải gấp nhỏ.",
+      "example": "Ba lớp đã canh thời gian trong Edit: gói lại là ghép được ngay, không phải canh lần nữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1333,
+          "section": "Turning One or More Clips into Fusion Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1334
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Referenced Composition: một comp, nhiều clip",
+      "term_en": "Referenced Fusion Composition",
+      "explanation": "Right-click clip > Create Referenced Fusion Composition. Comp nằm trong Media Pool, và clip khác có thể trỏ tới nó bằng Link to Referenced Composition. Sửa một lần, mọi clip đổi theo. Nó giữ độ phân giải gốc và vẫn còn khi bạn xóa clip. Không dùng được với clip khác frame rate hoặc đã đổi tốc độ.",
+      "example": "20 cảnh quay cùng một màn hình tivi cần thay: một comp, 20 clip trỏ vào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1334,
+          "section": "Referenced Fusion Compositions"
+        },
+        {
+          "source": "manual",
+          "page": 1335
+        },
+        {
+          "source": "manual",
+          "page": 1336
+        },
+        {
+          "source": "manual",
+          "page": 1337
+        },
+        {
+          "source": "manual",
+          "page": 1338
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Kéo thêm clip từ Media Pool",
+      "term_en": "MediaIn from Media Pool",
+      "explanation": "Mở Media Pool trong Fusion, kéo clip vào chỗ trống trong Node Editor: có thêm một MediaIn chưa nối. Thả ngay lên một dây nối thì Resolve tự tạo Merge và đặt clip đó làm foreground. Clip kéo kiểu này giữ độ phân giải gốc. Tiếng của nó mặc định tắt.",
+      "example": "Cần nền 6K cho cảnh phông xanh: mở thẳng clip phông xanh, kéo nền từ Media Pool vào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1339,
+          "section": "Adding Clips from the Media Pool"
+        },
+        {
+          "source": "manual",
+          "page": 1340
+        },
+        {
+          "source": "manual",
+          "page": 1341
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Căn thời gian clip trong comp",
+      "term_en": "Global In/Out, Trim, Hold, Loop",
+      "explanation": "Clip kéo từ Media Pool bắt đầu ở frame 0 của comp. Global In/Out dời nó tới đúng lúc. Trim bỏ khung đầu cuối. Hold First và Hold Last giữ khung đầu cuối cho dài thêm. Loop lặp lại, Reverse chạy ngược. Nhìn trong Keyframes Editor dễ hơn kéo số.",
+      "example": "Vụ nổ phải xảy ra ở frame 48: đặt Global In là 48.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1344,
+          "section": "Inspector Properties of MediaIn Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1345
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Bắt đầu từ comp trống",
+      "term_en": "Fusion Composition generator",
+      "explanation": "Kéo Fusion Composition từ Effects vào Timeline, mặc định dài 5 giây, bên trong chỉ có MediaOut. Dùng cho tiêu đề và đồ họa tự vẽ. Cũng tạo được trong bin bằng New Fusion Composition khi chưa có Timeline.",
+      "example": "Logo mở đầu dùng cho năm video: tạo comp trong bin, kéo vào năm Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1338,
+          "section": "Adding Fusion Composition Generators"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Lấy hình ở track dưới",
+      "term_en": "Media Source: Background",
+      "explanation": "Trong Inspector của MediaIn có mục Media Source. Timeline là clip đang mở. Media Pool là lấy thẳng file gốc. Background là lấy kết quả của mọi track bên dưới, nên bạn làm méo hay làm mờ được nền mà không phải gói clip.",
+      "example": "Kính lúp trên V3: MediaIn chọn Background, phóng to phần nằm dưới kính.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1342,
+          "section": "Inspector Properties of MediaIn Nodes"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "File Photoshop và EXR nhiều lớp",
+      "term_en": "PSD, Loader, Saver",
+      "explanation": "PSD kéo từ Media Pool là một node, chọn lớp trong menu Layer. Muốn mỗi lớp thành một node kèm đúng chế độ hòa trộn, chọn Fusion > Import > PSD. EXR từ phần mềm 3D thì dùng node Loader để giữ mọi kênh. Saver ghi một nhánh ra EXR, dùng để khóa phần nặng đã xong.",
+      "example": "Poster 12 lớp cần cho chữ bay riêng: Import PSD để mỗi lớp là một node.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1355,
+          "section": "File Format Options"
+        },
+        {
+          "source": "manual",
+          "page": 1345
+        },
+        {
+          "source": "manual",
+          "page": 1346
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mở thẳng một clip",
+      "action": "Ở Edit đặt playhead lên một clip, bấm Shift-5. Rê chuột lên MediaIn1 để đọc độ phân giải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1332
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "So với Fusion Clip",
+      "action": "Về Edit, chồng hai clip, chọn cả hai, right-click > New Fusion Clip. Vào Fusion xem lại độ phân giải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1333
+        },
+        {
+          "source": "manual",
+          "page": 1334
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Kéo clip từ Media Pool",
+      "action": "Mở Media Pool, thả một clip lên dây nối để tạo Merge.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1339
+        },
+        {
+          "source": "manual",
+          "page": 1340
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Dời thời gian",
+      "action": "Chọn MediaIn mới, đổi Global In thành 24, bật Hold Last Frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1344
+        },
+        {
+          "source": "manual",
+          "page": 1345
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Tạo comp dùng chung",
+      "action": "Về Edit, right-click một clip > Create Referenced Fusion Composition. Chọn comp đó trong Media Pool, right-click clip khác > Link to Referenced Composition.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1335
+        },
+        {
+          "source": "manual",
+          "page": 1337
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Chọn MediaIn rồi bấm Option-F để tìm đúng clip đó trong Media Pool.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1341
+        }
+      ]
+    },
+    {
+      "text": "Mask rỗng nối vào MediaIn làm hình biến mất. Vẽ xong và khép kín mask rồi mới nối.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1341
+        }
+      ]
+    },
+    {
+      "text": "Chỉ gói Fusion Clip khi cần giữ thời gian đã canh trong Edit. Các trường hợp khác, mở thẳng clip rồi kéo thêm từ Media Pool.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Phóng to trong Fusion thì hình mờ dù nguồn là 4K.",
+      "why": "Clip đã bị gói thành Fusion Clip trên Timeline HD.",
+      "fix": "Mở thẳng clip chính, kéo clip phụ từ Media Pool.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1334
+        }
+      ]
+    },
+    {
+      "mistake": "Vào Fusion mà không thấy clip cần sửa.",
+      "why": "Có clip khác nằm trên nó.",
+      "fix": "Tắt clip hoặc track phía trên rồi vào lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1332
+        }
+      ]
+    },
+    {
+      "mistake": "Clip kéo từ Media Pool không có tiếng.",
+      "why": "Tiếng của clip này mặc định tắt.",
+      "fix": "Chọn track trong tab Audio của Inspector, rồi right-click biểu tượng loa và chọn MediaIn đó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1340
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đi đường nào, còn bao nhiêu điểm ảnh?",
+      "brief": "Chọn cỡ clip gốc, cỡ Timeline và đường vào: mở thẳng, Fusion Clip, Referenced Composition, kéo từ Media Pool. Hiện cỡ hình thật trong Fusion và nhận xét, kèm hình phóng to để thấy độ nét.",
+      "alt": "Cho thấy độ phân giải còn lại theo từng đường vào Fusion.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1332
+        },
+        {
+          "source": "manual",
+          "page": 1334
+        },
+        {
+          "source": "manual",
+          "page": 1337
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đặt clip vào đúng lúc",
+      "brief": "Comp dài 100 frame. Clip dài 40 frame với số trên từng khung. Thanh kéo Global In, Trim In, nút Hold Last, Loop, Reverse. Hiện dải clip và khung đang thấy tại playhead.",
+      "alt": "Mô phỏng Global In, Trim, Hold và Loop.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1344
+        },
+        {
+          "source": "manual",
+          "page": 1345
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Fusion Page",
+      "mac": "Shift-5",
+      "windows": "Shift-5",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1332
+        }
+      ]
+    },
+    {
+      "action": "Find Clip in Media Pool",
+      "mac": "Option-F",
+      "windows": "Alt-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1341
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Dùng một clip 4K trên Timeline 1080p. Ghép một logo và một nền vào clip đó mà vẫn giữ được 4K bên trong Fusion. Sau đó dùng lại comp cho clip thứ hai.",
+    "hint": "Không dùng Fusion Clip.",
+    "self_check": [
+      "Rê chuột lên node thấy đúng 3840x2160",
+      "Đổi vị trí logo thì cả hai clip cùng đổi",
+      "Clip phụ xuất hiện đúng frame bạn muốn"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Clip 4K trên Timeline HD, gói thành Fusion Clip. Trong Fusion còn bao nhiêu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4K"
+        },
+        {
+          "id": "b",
+          "text": "HD"
+        },
+        {
+          "id": "c",
+          "text": "8K"
+        },
+        {
+          "id": "d",
+          "text": "Tùy Viewer"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Fusion Clip đưa mọi lớp về độ phân giải Timeline.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1334
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn sửa một comp mà 20 clip cùng đổi, dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compound Clip"
+        },
+        {
+          "id": "b",
+          "text": "Copy node 20 lần"
+        },
+        {
+          "id": "c",
+          "text": "Referenced Composition"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Mọi clip trỏ chung vào một comp trong Media Pool.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1334
+        },
+        {
+          "source": "manual",
+          "page": 1335
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Clip kéo vào từ Media Pool phải xuất hiện ở frame 48. Chỉnh gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Global In"
+        },
+        {
+          "id": "b",
+          "text": "Trim In"
+        },
+        {
+          "id": "c",
+          "text": "Hold First Frame"
+        },
+        {
+          "id": "d",
+          "text": "Reverse"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Global In là vị trí của clip trong comp, Trim chỉ cắt đầu clip.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1344
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn lấy hình của các track bên dưới, chọn Media Source nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Timeline"
+        },
+        {
+          "id": "b",
+          "text": "Media Pool"
+        },
+        {
+          "id": "c",
+          "text": "Layer"
+        },
+        {
+          "id": "d",
+          "text": "Background"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Background lấy kết quả của mọi track dưới.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1342
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-01",
+    "m08-02",
+    "m04-12",
+    "m08-05",
+    "m09-08",
+    "m12-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,s1",
+    "H03": "c2,s2",
+    "H04": "c3,s5",
+    "H05": "c6",
+    "H06": "c6",
+    "H07": "skip: Đưa Fusion clip về ban đầu, một lệnh trong menu",
+    "H08": "skip: Fusion Transition, học ở bài Macro và Template",
+    "H09": "c4,s3",
+    "H10": "skip: Đã đưa vào pro_tips",
+    "H11": "c4",
+    "H12": "c1",
+    "H13": "skip: Đã đưa vào pro_tips",
+    "H14": "c5,c7,s4",
+    "H15": "c8",
+    "H16": "skip: Dành cho Fusion Studio, phần mềm riêng",
+    "H17": "skip: Dành cho Fusion Studio, phần mềm riêng",
+    "H18": "skip: Dành cho Fusion Studio, phần mềm riêng",
+    "H19": "skip: Dành cho Fusion Studio, phần mềm riêng",
+    "H20": "skip: Dành cho Fusion Studio, phần mềm riêng",
+    "H21": "skip: OGraf và Lottie, kéo vào như clip thường",
+    "H22": "skip: Proxy trong Fusion, học ở bài tối ưu phát lại",
+    "H23": "skip: Dành cho Fusion Studio",
+    "H24": "c8",
+    "H25": "skip: Dành cho Fusion Studio"
+  },
+  "review_status": "draft"
+}

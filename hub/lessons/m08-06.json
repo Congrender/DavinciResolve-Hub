@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m08-06",
+  "module_id": "m08",
+  "title_vi": "Mask và Rotoscoping",
+  "title_en": "Rotoscoping with Masks",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1724,
+      "end": 1745
+    }
+  ],
+  "summary": "Mask quyết định hiệu ứng chạy ở đâu và phần nào của hình được giữ lại. Rotoscoping là mask đi theo vật qua từng khung. Bài này dạy vẽ ít điểm mà khít, ghép nhiều mask, làm mềm viền không đều, và animate theo cách đỡ mất công nhất.",
+  "objectives": [
+    "Nối mask vào đúng cổng cho đúng việc",
+    "Vẽ và sửa Polygon bằng ít điểm nhất",
+    "Cộng, trừ nhiều mask",
+    "Rotoscope một vật chuyển động theo khung chính"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Mask làm hai việc khác nhau",
+      "term_en": "Effect Mask, alpha",
+      "explanation": "Nối mask vào cổng xanh dương của một node: hiệu ứng chỉ chạy trong vùng trắng. Nối mask vào MediaIn, hoặc vào Garbage Matte của MatteControl: phần ngoài mask thành trong suốt, tức là cắt vật ra khỏi nền. Chọn node trước rồi thêm mask thì Fusion tự nối vào cổng Effect Mask.",
+      "example": "Làm mờ biển số: mask nối vào node Blur. Cắt người ra để đặt trước nền khác: mask nối vào MatteControl.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1728,
+          "section": "How to Use Masks with Other Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1729
+        },
+        {
+          "source": "manual",
+          "page": 1730
+        },
+        {
+          "source": "manual",
+          "page": 1731
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Chọn loại mask",
+      "term_en": "Polygon, B-Spline, Ellipse, Rectangle",
+      "explanation": "Polygon dùng điểm có tay cầm, hợp với vật có góc cạnh. B-Spline không có tay cầm, đường luôn mềm, hợp với người và vật tròn. Ellipse và Rectangle cho vùng đơn giản. Bitmap lấy độ sáng hoặc alpha của một hình khác làm mask. Đổi qua lại giữa Polygon và B-Spline được trong menu chuột phải.",
+      "example": "Khung cửa: Polygon. Vai và lưng: B-Spline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1725,
+          "section": "Mask Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1726
+        },
+        {
+          "source": "manual",
+          "page": 1727
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Vẽ ít điểm, đặt đúng chỗ",
+      "term_en": "Click Append, Insert and Modify",
+      "explanation": "Bấm từng điểm quanh vật, bấm lại điểm đầu để khép kín. Sau đó tự chuyển sang chế độ sửa. Đặt điểm ở chỗ đường đổi hướng, đừng rải đều. Shift-S làm mềm điểm, Shift-L làm thẳng. Càng ít điểm thì animate càng nhanh và viền càng đỡ rung.",
+      "analogy": "Như uốn dây thép quanh vật: chỉ bẻ ở khúc quẹo.",
+      "example": "Cánh tay cong: 4 điểm mềm đẹp hơn 20 điểm nhọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1734,
+          "section": "Polyline Creation Modes"
+        },
+        {
+          "source": "manual",
+          "page": 1735
+        },
+        {
+          "source": "manual",
+          "page": 1736
+        },
+        {
+          "source": "manual",
+          "page": 1737
+        },
+        {
+          "source": "manual",
+          "page": 1738
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Ghép nhiều mask",
+      "term_en": "Paint Mode: Merge, Subtract",
+      "explanation": "Nối mask này vào mask kia, trong Inspector hiện Paint Mode. Merge cộng, Subtract khoét lỗ, Multiply giữ phần chung. Tách người thành đầu, thân, từng cánh tay thay vì một đường duy nhất. Mỗi phần chuyển động kiểu riêng nên dễ animate hơn nhiều.",
+      "example": "Khoảng hở giữa tay và hông: một mask nhỏ, Paint Mode là Subtract.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1730,
+          "section": "Combining Multiple Masks"
+        },
+        {
+          "source": "manual",
+          "page": 1728
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Animate theo khung chính",
+      "term_en": "Rotoscoping, auto keyframe",
+      "explanation": "Polygon và B-Spline tự đặt keyframe khi bạn sửa hình. Đừng đi từng khung. Đặt khung đầu, khung cuối, rồi khung giữa, rồi chia đôi tiếp ở chỗ lệch nhiều nhất. Fusion tự nối phần còn lại. Vật chuyển động đều có thể chỉ cần 5 keyframe cho 60 khung.",
+      "example": "Xe chạy ngang 48 khung: keyframe ở 0, 48, 24, rồi chỉ thêm ở 12 vì xe tăng tốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1744,
+          "section": "Animating Polyline Masks"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Để Tracker làm phần nặng",
+      "term_en": "Track then roto",
+      "explanation": "Tâm và góc xoay của mask không tự keyframe. Đó là chỗ để nối Tracker vào. Track vật trước cho mask đi theo, sau đó chỉ sửa phần hình dáng thay đổi. Số keyframe giảm đi rất nhiều.",
+      "example": "Đầu người quay nhẹ: nối Center của mask vào Tracker, chỉ sửa cằm ở ba khung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1744,
+          "section": "Animating Polyline Masks"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Mềm viền: đều và không đều",
+      "term_en": "Soft Edge, Double Polyline",
+      "explanation": "Soft Edge làm mềm cả viền như nhau. Khi một cạnh nhòe vì chuyển động còn cạnh kia nét, dùng Double Polyline: đường trong giữ hình, đường ngoài kéo ra càng xa thì chỗ đó càng mềm. Viền mask nên mềm bằng viền thật của vật, không hơn.",
+      "example": "Bàn tay vẫy: đầu ngón mềm rộng, cổ tay gần như nét.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1742,
+          "section": "Creating Softness Using Double Polylines"
+        },
+        {
+          "source": "manual",
+          "page": 1743
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Garbage Matte và Solid Matte",
+      "term_en": "Garbage Matte, Solid Matte",
+      "explanation": "Node tách phông có thêm hai cổng mask. Garbage Matte màu xám để bỏ đèn, micro, mép phông. Solid Matte màu trắng để lấp lỗ bên trong người. Hai mask này vẽ thô cũng được, ít khi phải animate chi tiết.",
+      "example": "Phông xanh không phủ hết khung: Garbage Matte bao quanh người, phần ngoài bỏ sạch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1732,
+          "section": "Mask Inputs on Other Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1733
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mask cho hiệu ứng",
+      "action": "Thêm node Blur sau MediaIn1. Giữ Blur đang chọn, bấm biểu tượng Polygon trên thanh công cụ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1730
+        },
+        {
+          "source": "manual",
+          "page": 1731
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Vẽ quanh một vật",
+      "action": "Bấm 5 tới 8 điểm quanh vật, bấm lại điểm đầu để khép.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1734
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Làm mềm góc",
+      "action": "Chọn các điểm ở đoạn cong, bấm Shift-S. Chỉnh tay cầm cho khít.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1737
+        },
+        {
+          "source": "manual",
+          "page": 1738
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Animate",
+      "action": "Sang khung cuối, dời cả hình bằng cách chọn hết điểm rồi kéo. Sang khung giữa, sửa chỗ lệch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1736
+        },
+        {
+          "source": "manual",
+          "page": 1744
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Khoét lỗ",
+      "action": "Thêm một Ellipse nối vào Polygon, đặt Paint Mode của mask sau là Subtract.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1730
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Kiểm viền",
+      "action": "Đưa mask lên Viewer kia, phát lại và nhìn viền có rung không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1728
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Roto Assist trước khi vẽ để điểm tự bám vào mép tương phản gần nhất.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1741
+        }
+      ]
+    },
+    {
+      "text": "Shift-B bật Shape Box: co giãn, xoay cả nhóm điểm một lần thay vì kéo từng điểm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1740
+        }
+      ]
+    },
+    {
+      "text": "Vẽ mask ở khung mà vật hiện rõ và to nhất, rồi đi ra hai phía. Khung đầu clip hiếm khi là khung tốt nhất.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Nối mask vào MediaIn thì hình đen hoặc trống trơn.",
+      "why": "Mask chưa vẽ gì hoặc chưa khép kín.",
+      "fix": "Ngắt dây, vẽ và khép kín mask, rồi nối lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1729
+        }
+      ]
+    },
+    {
+      "mistake": "Mask tự méo ở các khung khác.",
+      "why": "Polygon tự đặt keyframe khi bạn sửa ở khung khác.",
+      "fix": "Cần mask đứng yên thì right-click dòng Right Click Here For Shape Animation ở cuối Inspector và xóa animation.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1744
+        }
+      ]
+    },
+    {
+      "mistake": "Viền mask rung khi phát.",
+      "why": "Quá nhiều điểm hoặc quá nhiều keyframe.",
+      "fix": "Xóa bớt điểm và keyframe, chỉ giữ ở chỗ chuyển động đổi hướng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1740
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cùng một mask, ba cổng",
+      "brief": "Cảnh có người và mask bao quanh. Chọn cổng nối: Effect Mask của Blur, Effect Mask đảo, Garbage Matte của MatteControl. Hình và sơ đồ node đổi theo.",
+      "alt": "Cho thấy mask giới hạn hiệu ứng khác với mask cắt hình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1728
+        },
+        {
+          "source": "manual",
+          "page": 1729
+        },
+        {
+          "source": "manual",
+          "page": 1731
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đi từng khung hay chia đôi?",
+      "brief": "Quả bóng nảy qua khung 0 tới 60, có mask tròn. Nút thêm keyframe: 2, 3, 5, 9 keyframe. Đồ thị độ lệch của mask theo thời gian và hình tại playhead.",
+      "alt": "So sánh số keyframe và độ lệch của mask.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1744
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Paint Mode ghép hai mask",
+      "brief": "Hai mask: thân tròn và lỗ nhỏ. Nút Merge, Subtract, Multiply và Invert. Hiện mask ra.",
+      "alt": "Mô phỏng cách ghép hai mask nối tiếp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1730
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Khép kín hoặc mở đường",
+      "mac": "Shift-O",
+      "windows": "Shift-O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1736
+        }
+      ]
+    },
+    {
+      "action": "Làm mềm / làm thẳng điểm",
+      "mac": "Shift-S / Shift-L",
+      "windows": "Shift-S / Shift-L",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1737
+        }
+      ]
+    },
+    {
+      "action": "Shape Box",
+      "mac": "Shift-B",
+      "windows": "Shift-B",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1740
+        }
+      ]
+    },
+    {
+      "action": "Chuyển sang chế độ sửa",
+      "mac": "Shift-I",
+      "windows": "Shift-I",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1735
+        }
+      ]
+    },
+    {
+      "action": "Chọn hết điểm",
+      "mac": "Command-A",
+      "windows": "Ctrl-A",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1736
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy 2 giây clip có người hoặc xe đi ngang. Rotoscope vật đó với nhiều nhất 8 keyframe, làm nền đen trắng còn vật giữ màu.",
+    "hint": "Tách làm hai hoặc ba mask nếu các phần chuyển động khác nhau.",
+    "self_check": [
+      "Không quá 8 keyframe",
+      "Phát ở tốc độ thật không thấy viền trượt",
+      "Viền mềm ngang với viền thật"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Muốn làm mờ riêng khuôn mặt, nối mask vào đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MediaOut"
+        },
+        {
+          "id": "b",
+          "text": "MediaIn"
+        },
+        {
+          "id": "c",
+          "text": "Effect Mask của node Blur"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Cổng xanh dương giới hạn vùng node tác động.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1731
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Rotoscope nên bắt đầu thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Khung đầu, cuối, rồi giữa"
+        },
+        {
+          "id": "b",
+          "text": "Từng khung một"
+        },
+        {
+          "id": "c",
+          "text": "Mỗi 2 khung một keyframe"
+        },
+        {
+          "id": "d",
+          "text": "Chỉ một keyframe"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Chia đôi dần giúp ít keyframe và viền ít rung.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1744
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Tay vẫy có đầu ngón nhòe, cổ tay nét. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Soft Edge lớn"
+        },
+        {
+          "id": "b",
+          "text": "Blur cả mask"
+        },
+        {
+          "id": "c",
+          "text": "Thêm 30 điểm"
+        },
+        {
+          "id": "d",
+          "text": "Double Polyline"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chỉ có đường kép cho độ mềm khác nhau từng đoạn.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1742
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Khoảng trống giữa tay và hông xử lý sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vẽ đường vòng vào trong"
+        },
+        {
+          "id": "b",
+          "text": "Thêm mask, Paint Mode là Subtract"
+        },
+        {
+          "id": "c",
+          "text": "Tăng Soft Edge"
+        },
+        {
+          "id": "d",
+          "text": "Dùng Multiply"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Subtract khoét phần đó khỏi mask trước.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1730
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-02",
+    "m08-05",
+    "m08-07",
+    "m09-01",
+    "m07-05",
+    "m06-08"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2",
+    "H03": "c2",
+    "H04": "c2",
+    "H05": "c1",
+    "H06": "c1",
+    "H07": "c4,s5",
+    "H08": "c1,c8,s1",
+    "H09": "c3",
+    "H10": "skip: Thanh công cụ và chọn đường, tự thấy khi dùng",
+    "H11": "skip: Thanh công cụ và chọn đường, tự thấy khi dùng",
+    "H12": "c3,s2",
+    "H13": "skip: Khóa không cho sửa điểm, ít dùng",
+    "H14": "c3,s2",
+    "H15": "s4",
+    "H16": "s4",
+    "H17": "c3,s3",
+    "H18": "c3,s3",
+    "H19": "c3,s3",
+    "H20": "skip: Co giãn nhóm điểm, đã có Shape Box trong mẹo",
+    "H21": "skip: Co giãn nhóm điểm, đã có Shape Box trong mẹo",
+    "H22": "s3",
+    "H23": "skip: Nhập tọa độ từng điểm, ít dùng",
+    "H24": "skip: Giảm số điểm, dùng cho nét vẽ tay",
+    "H25": "skip: Đã đưa vào pro_tips",
+    "H26": "skip: Tùy chọn hiển thị",
+    "H27": "skip: Tùy chọn hiển thị",
+    "H28": "skip: Đã đưa vào pro_tips",
+    "H29": "c7",
+    "H30": "c7",
+    "H31": "c7",
+    "H32": "skip: Thêm và khóa cặp điểm của đường kép, chi tiết nâng cao",
+    "H33": "skip: Thêm và khóa cặp điểm của đường kép, chi tiết nâng cao",
+    "H34": "c5,c6,s4",
+    "H35": "skip: Đã đưa vào common_pitfalls",
+    "H36": "c5",
+    "H37": "skip: Tách riêng một điểm, dành cho roto phức tạp"
+  },
+  "review_status": "draft"
+}

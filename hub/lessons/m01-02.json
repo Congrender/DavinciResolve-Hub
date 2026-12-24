@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m01-02",
+  "module_id": "m01",
+  "title_vi": "Giao diện, bố cục và thao tác chung",
+  "title_en": "Using the User Interface",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 53,
+      "end": 70
+    }
+  ],
+  "summary": "Resolve có nhiều panel nhưng tất cả theo cùng một bộ quy ước. Khi biết cách ẩn hiện panel, chỉnh thông số, dùng ba nút chuột và Undo, bạn sẽ thao tác được ở mọi page. Bài này cũng chỉ cách lưu bố cục riêng và quay về mặc định khi giao diện bị rối.",
+  "objectives": [
+    "Ẩn, hiện, co giãn panel và lưu thành Layout Preset",
+    "Chỉnh thông số số học chính xác và đặt lại về mặc định",
+    "Dùng đúng chuột trái, phải và giữa",
+    "Hiểu vì sao Undo hoạt động khác nhau giữa các page"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Panel và focus",
+      "term_en": "Panel Focus",
+      "explanation": "Mỗi page gồm nhiều panel, mỗi panel lo một việc. Panel bạn vừa bấm vào sẽ có focus, nghĩa là nó nhận phím tắt. Nhiều phím tắt dùng chung cho nhiều panel, nên bấm phím mà kết quả lạ thì thường do focus đang ở chỗ khác. Bạn có thể bật hiển thị focus trong User Preferences, mục UI Settings: panel đang hoạt động có vạch đỏ ở cạnh trên.",
+      "analogy": "Như cầm micro trong phòng họp: ai đang cầm thì lời nói của người đó được phát ra loa.",
+      "example": "Bạn muốn phát Timeline nhưng clip trong Source Viewer lại chạy. Bấm một lần vào Timeline để chuyển focus rồi phát lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 54,
+          "section": "Panels and Panel Focus"
+        },
+        {
+          "source": "manual",
+          "page": 55
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ẩn, hiện và co giãn panel",
+      "term_en": "Interface Toolbar",
+      "explanation": "Thanh công cụ trên cùng của mỗi page có các nút bật tắt panel. Cùng chức năng đó có trong Workspace > Show Panel in Workspace. Kéo đường ranh giữa hai panel để đổi kích thước. Một số panel dọc như Media Pool và Inspector có nút chuyển giữa nửa chiều cao và toàn chiều cao; vài panel khác có nút Expand riêng.",
+      "example": "Khi trim kỹ, bạn ẩn Media Pool và để Inspector ở nửa chiều cao để Timeline có nhiều chỗ nhất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 55,
+          "section": "Showing and Hiding Panels Using the Interface Toolbar"
+        },
+        {
+          "source": "manual",
+          "page": 56
+        },
+        {
+          "source": "manual",
+          "page": 57
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Layout Preset: lưu bố cục riêng",
+      "term_en": "Layout Presets",
+      "explanation": "Sau khi sắp panel vừa ý, bạn lưu lại thành preset và gọi ra khi cần. Preset có thể cập nhật, xóa, xuất sang máy khác và gán phím tắt cho tối đa năm bố cục. Khi giao diện rối, Reset UI Layout đưa mọi thứ về mặc định.",
+      "example": "Bạn lưu một bố cục tên Dựng với Timeline lớn và một bố cục tên Chọn cảnh với Media Pool lớn, rồi đổi qua lại theo giai đoạn làm việc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 60,
+          "section": "Saving Custom Screen Layouts"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Một hoặc nhiều màn hình",
+      "term_en": "Dual Screen",
+      "explanation": "Media, Edit, Color và Fairlight Page có bố cục hai màn hình. Ở Edit Page bạn có thể dành trọn một màn hình cho Timeline. Media Pool bin và video scopes mở được thành cửa sổ rời để kéo sang màn hình khác. Resolve cũng chạy được toàn màn hình hoặc trong cửa sổ thường. Riêng Video Clean Feed, đưa hình xem trước ra trọn một màn hình phụ, chỉ có ở bản Studio.",
+      "example": "Bạn có laptop và một màn hình rời: để Timeline ở màn hình lớn, các panel còn lại ở laptop.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 54,
+          "section": "Working Full Screen vs. Within a Floating Window"
+        },
+        {
+          "source": "manual",
+          "page": 57
+        },
+        {
+          "source": "manual",
+          "page": 58
+        },
+        {
+          "source": "manual",
+          "page": 59
+        },
+        {
+          "source": "manual",
+          "page": 60
+        },
+        {
+          "source": "manual",
+          "page": 61
+        },
+        {
+          "source": "manual",
+          "page": 62
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Các kiểu menu ẩn",
+      "term_en": "Contextual Menus",
+      "explanation": "Nhiều lệnh không nằm sẵn trên màn hình. Right-click vào clip, node hoặc vùng trống để mở contextual menu; vị trí bấm khác nhau cho lệnh khác nhau. Nút ba chấm là Option menu của panel. Một số palette có dropdown Mode ở góc trên bên phải. Khi trỏ vào nút mà thấy mũi tên nhỏ hướng xuống, bạn right-click vào nút đó để xem tùy chọn.",
+      "example": "Không tìm thấy lệnh đổi tên một still trong Gallery, bạn right-click vào chính still đó thay vì right-click vào vùng trống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 62,
+          "section": "Contextual Menus"
+        },
+        {
+          "source": "manual",
+          "page": 63
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Chỉnh thông số số học",
+      "term_en": "Virtual Slider",
+      "explanation": "Slider hợp với chỉnh thô trong một khoảng giới hạn; dial cho phép tăng giảm không giới hạn. Muốn chỉnh tinh, trỏ vào ô số cho đến khi con trỏ đổi hình rồi kéo ngang. Double-click vào ô để gõ số, hoặc đặt con trỏ sau một chữ số và bấm mũi tên lên, xuống để đổi đúng hàng đó. Giá trị có thể sao chép giữa các ô. Double-click vào tên thông số để trả về mặc định.",
+      "example": "Bạn cần zoom hình từ 1.000 lên 1.050: double-click vào ô Zoom, gõ 1.05 và bấm Return thay vì kéo slider dò từng chút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 63,
+          "section": "Adjusting Parameters"
+        },
+        {
+          "source": "manual",
+          "page": 64
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Ba nút chuột và cử chỉ",
+      "term_en": "Mouse Buttons",
+      "explanation": "Nút trái để chọn, bật tắt và chuyển focus; double-click thường để mở. Nút phải thường mở contextual menu. Nút giữa để kéo khung nhìn: giữ và kéo trong Viewer hay Timeline sẽ di chuyển vùng đang xem. Lăn con lăn trong Viewer để zoom hình. Trackpad dùng hai ngón để kéo và chụm để zoom. Vài nơi có ngoại lệ, như right-click vào điểm trên Curve ở Color Page sẽ xóa điểm đó. Trên Windows có màn hình cảm ứng hỗ trợ, Resolve còn rung phản hồi khi snap.",
+      "example": "Kiểm tra độ nét của mắt nhân vật: lăn để phóng to Viewer, giữ nút giữa kéo đến vùng mắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 65,
+          "section": "Using a Mouse or Other Input Device"
+        },
+        {
+          "source": "manual",
+          "page": 66
+        },
+        {
+          "source": "manual",
+          "page": 67
+        },
+        {
+          "source": "manual",
+          "page": 68
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Phím tắt trong manual và trên Windows",
+      "term_en": "Keyboard Shortcuts",
+      "explanation": "Manual viết mọi phím tắt theo macOS. Trên Windows và Linux, đổi Command thành Ctrl và Option thành Alt; các phím khác giữ nguyên. Bạn có thể tự gán phím trong Keyboard Customization, kể cả phím bật tắt từng panel.",
+      "example": "Manual ghi Option-Command-S. Trên Windows bạn bấm Ctrl-Alt-S.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 54,
+          "section": "About Keyboard Shortcuts"
+        },
+        {
+          "source": "manual",
+          "page": 68,
+          "section": "Keyboard Shortcuts"
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Undo có nhiều ngăn",
+      "term_en": "Undo Stack",
+      "explanation": "Resolve giữ toàn bộ lịch sử thao tác từ lúc mở project, nhưng chia thành các ngăn riêng. Media, Cut, Edit và Fairlight Page dùng chung một ngăn (trang 358 ghi rõ có Cut Page). Trong Fusion Page và Color Page, mỗi clip có ngăn riêng. Vì vậy Undo ở Color Page chỉ lùi grade của clip đang chọn. Đóng project thì lịch sử bị xóa. Edit > History cho phép lùi nhiều bước một lần.",
+      "example": "Bạn chỉnh màu clip A rồi clip B. Muốn lùi grade của clip A, bạn phải chọn lại clip A rồi mới Undo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69,
+          "section": "Undo and Redo in DaVinci Resolve"
+        },
+        {
+          "source": "manual",
+          "page": 70
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Hiện vạch báo focus",
+      "action": "Vào DaVinci Resolve > Preferences > User > UI Settings và bật Show focus indicators in the User Interface. Bấm vào vài panel để thấy vạch đỏ di chuyển.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 55
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Sắp xếp lại Edit Page",
+      "action": "Tắt bật vài panel ở thanh công cụ trên cùng, kéo ranh giới giữa Viewer và Timeline, rồi đổi Inspector giữa nửa và toàn chiều cao.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 55
+        },
+        {
+          "source": "manual",
+          "page": 56
+        },
+        {
+          "source": "manual",
+          "page": 57
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Lưu bố cục",
+      "action": "Chọn Workspace > Layout Presets > Save Layout As Preset, đặt tên và bấm OK.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 60
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Quay về mặc định rồi gọi lại",
+      "action": "Chọn Workspace > Reset UI Layout. Sau đó vào Workspace > Layout Presets, chọn tên bố cục vừa lưu và bấm Load.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 60
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Chỉnh một thông số bằng ba cách",
+      "action": "Chọn một clip và mở Inspector. Với cùng một thông số, thử kéo slider, kéo ngang trên ô số, rồi gõ số trực tiếp. Double-click vào tên thông số để đặt lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 63
+        },
+        {
+          "source": "manual",
+          "page": 64
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Lùi nhiều bước",
+      "action": "Làm khoảng năm thao tác trên Timeline, mở Edit > History > Open History Window và bấm vào một bước ở giữa danh sách.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69
+        },
+        {
+          "source": "manual",
+          "page": 70
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Trong menu History, thao tác mới nhất nằm trên cùng; trong cửa sổ History thì nó nằm dưới cùng. Nhìn kỹ trước khi bấm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69
+        },
+        {
+          "source": "manual",
+          "page": 70
+        }
+      ]
+    },
+    {
+      "text": "Màn hình siêu rộng cũng dùng được bố cục Dual Screen: Resolve chia giao diện như hai màn hình đặt cạnh nhau.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 57
+        }
+      ]
+    },
+    {
+      "text": "Chuột có con lăn bấm được giúp việc kéo Timeline và Viewer nhanh hơn nhiều so với trackpad, nhất là khi học Fusion Page.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Lùi nhiều bước để xem lại bản cũ, lỡ làm một thao tác mới rồi không Redo được.",
+      "why": "Sau khi Undo, một thay đổi mới sẽ xóa các bước đang chờ Redo.",
+      "fix": "Nếu chỉ muốn xem lại, hãy Redo trở về trước khi làm gì khác. Khi cần giữ cả hai phiên bản, nhân đôi timeline trước.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "mistake": "Đóng project rồi mở lại và mong Undo được thao tác của hôm trước.",
+      "why": "Lịch sử Undo bị xóa khi đóng project.",
+      "fix": "Dùng Project Backups hoặc Timeline Backups để quay lại phiên bản cũ; xem bài m01-03.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "mistake": "Giao diện mất panel hoặc bị kéo lệch và không biết cách sửa.",
+      "why": "Panel bị ẩn hoặc đổi kích thước do bấm nhầm.",
+      "fix": "Chọn Workspace > Reset UI Layout.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 60
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "ui_screenshot",
+      "title": "Vạch đỏ báo panel đang có focus",
+      "brief": "Chụp Edit Page sau khi bật Show focus indicators in the User Interface. Bấm vào Timeline để vạch đỏ nằm ở cạnh trên Timeline. Khoanh vạch đỏ và chú thích: panel này đang nhận phím tắt.",
+      "alt": "Vạch đỏ ở cạnh trên Timeline cho biết Timeline đang có focus.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 55
+        }
+      ],
+      "asset": "assets/shots/m01-02-vach-focus.jpg",
+      "callouts": [
+        "Vạch đỏ mảnh ở cạnh trên Timeline (khung dưới phóng to 4 lần): panel này đang nhận phím tắt. Bấm sang panel khác thì vạch chuyển theo."
+      ]
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Bốn cách đổi một con số",
+      "brief": "Một ô Zoom có slider, ô số và nhãn. Người học thử kéo slider, kéo ngang trên ô số, double-click để gõ, dùng mũi tên trên từng hàng chữ số, và double-click nhãn để đặt lại 1.000. Một khung hình bên cạnh phóng to theo giá trị.",
+      "alt": "Ô Zoom mô phỏng các cách chỉnh thông số trong Resolve.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 63
+        },
+        {
+          "source": "manual",
+          "page": 64
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "svg_diagram",
+      "title": "Các ngăn Undo",
+      "brief": "Bên trái một ngăn lớn ghi Media, Cut, Edit, Fairlight dùng chung. Giữa là nhóm ngăn nhỏ Fusion: clip 1, clip 2, clip 3. Phải là nhóm ngăn nhỏ Color: clip 1, clip 2, clip 3. Mũi tên Undo chỉ tác động vào ngăn đang được chọn.",
+      "alt": "Undo dùng chung cho Media, Cut, Edit, Fairlight và tách theo từng clip ở Fusion, Color.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Undo",
+      "mac": "Command-Z",
+      "windows": "Ctrl-Z",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "action": "Redo",
+      "mac": "Shift-Command-Z",
+      "windows": "Ctrl-Shift-Z",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "action": "Sao chép giá trị trong ô số",
+      "mac": "Command-C",
+      "windows": "Ctrl-C",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 64
+        }
+      ]
+    },
+    {
+      "action": "Dán giá trị vào ô số",
+      "mac": "Command-V",
+      "windows": "Ctrl-V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 64
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tạo hai Layout Preset cho Edit Page: một bố cục để chọn cảnh với Media Pool lớn, một bố cục để cắt với Timeline lớn và Media Pool ẩn. Chuyển qua lại hai lần, reset giao diện rồi gọi lại bố cục cắt.",
+    "hint": "Lưu bố cục thứ nhất xong mới sắp lại panel cho bố cục thứ hai.",
+    "self_check": [
+      "Hai preset xuất hiện trong Workspace > Layout Presets",
+      "Sau khi reset, gọi lại preset thì bố cục trở về đúng như đã lưu",
+      "Bạn chỉ ra được panel nào đang có focus"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn bấm phím phát nhưng clip ở Source Viewer chạy thay vì Timeline. Nên làm gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Khởi động lại Resolve"
+        },
+        {
+          "id": "b",
+          "text": "Bấm vào Timeline để chuyển focus"
+        },
+        {
+          "id": "c",
+          "text": "Đổi phím tắt trong Keyboard Customization"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Phím tắt dùng chung sẽ tác động lên panel đang có focus.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 55
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Ở Color Page, bạn vừa chỉnh clip B và muốn lùi grade của clip A. Làm thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bấm Undo nhiều lần ngay tại clip B"
+        },
+        {
+          "id": "b",
+          "text": "Mở lại project"
+        },
+        {
+          "id": "c",
+          "text": "Sang Edit Page rồi Undo"
+        },
+        {
+          "id": "d",
+          "text": "Chọn clip A rồi Undo"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Mỗi clip trong Color Page có lịch sử Undo riêng.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn đưa một thông số về giá trị mặc định mà không thấy nút reset thì làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Double-click vào tên thông số"
+        },
+        {
+          "id": "b",
+          "text": "Right-click vào slider"
+        },
+        {
+          "id": "c",
+          "text": "Gõ số 0 vào ô"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Double-click vào nhãn sẽ đặt lại thông số; giá trị mặc định không phải lúc nào cũng là 0.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 64
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Manual ghi phím Option-S. Trên Windows bạn bấm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ctrl-S"
+        },
+        {
+          "id": "b",
+          "text": "Shift-S"
+        },
+        {
+          "id": "c",
+          "text": "Alt-S"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Option trên macOS tương ứng với Alt trên Windows và Linux.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 54
+        },
+        {
+          "source": "manual",
+          "page": 68
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m01-01",
+    "m01-05",
+    "m01-03",
+    "m04-01"
+  ],
+  "coverage": {
+    "H01": "skip: Định nghĩa UI và con trỏ, quá sơ đẳng với người học",
+    "H02": "skip: Định nghĩa UI và con trỏ, quá sơ đẳng với người học",
+    "H03": "skip: Định nghĩa UI và con trỏ, quá sơ đẳng với người học",
+    "H04": "c8",
+    "H05": "c2,c3",
+    "H06": "c4",
+    "H07": "c1,s1",
+    "H08": "c2,s2",
+    "H09": "c2,s2",
+    "H10": "c2,s2",
+    "H11": "c4",
+    "H12": "c4",
+    "H13": "c4",
+    "H14": "c3,s3,s4",
+    "H15": "c3,s4",
+    "H16": "c4",
+    "H17": "c5,c6",
+    "H18": "c5",
+    "H19": "c5",
+    "H20": "c6,s5",
+    "H21": "c7",
+    "H22": "c7",
+    "H23": "c7",
+    "H24": "c7",
+    "H25": "c7",
+    "H26": "c8",
+    "H27": "c9,s6"
+  },
+  "review_status": "draft"
+}

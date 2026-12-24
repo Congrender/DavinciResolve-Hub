@@ -1,0 +1,604 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m09-03",
+  "module_id": "m09",
+  "title_vi": "Kênh hình ảnh và Premultiply",
+  "title_en": "Understanding Image Channels",
+  "level": "nang_cao",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1664,
+      "end": 1699
+    }
+  ],
+  "summary": "Viền trắng hoặc viền đen quanh vật ghép gần như luôn do một chuyện: RGB đã nhân với alpha hay chưa. Bài này giải thích premultiply bằng ví dụ, cho bốn quy tắc dễ nhớ, rồi giới thiệu các kênh phụ như Z-Depth và Vector.",
+  "objectives": [
+    "Biết hình đang premultiplied hay straight",
+    "Sửa viền sáng và viền tối khi ghép",
+    "Chỉnh màu vật có alpha mà không hỏng viền",
+    "Dùng Z-Depth, Object ID và Vector từ bản render 3D"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Một dây nối mang nhiều kênh",
+      "term_en": "RGBA, auxiliary channels",
+      "explanation": "Dây nối trong Fusion không chỉ mang màu. Nó mang đỏ, xanh lá, xanh dương, alpha, và có khi cả độ sâu, hướng bề mặt, chuyển động. Node 2D thường xử lý mọi kênh cùng lúc để chúng không lệch nhau. Bốn ô RGBA trong tab Settings cho phép chỉ tác động lên vài kênh.",
+      "example": "Transform dời vật sang phải: màu, alpha và độ sâu cùng dời.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1665,
+          "section": "Channels in Fusion"
+        },
+        {
+          "source": "manual",
+          "page": 1666
+        },
+        {
+          "source": "manual",
+          "page": 1667
+        },
+        {
+          "source": "manual",
+          "page": 1672
+        },
+        {
+          "source": "manual",
+          "page": 1673
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Premultiplied nghĩa là gì?",
+      "term_en": "Premultiplied, straight alpha",
+      "explanation": "Straight: màu để nguyên, độ trong nằm riêng ở alpha, viền RGB trông răng cưa. Premultiplied: mỗi điểm màu đã nhân với alpha, nên viền mờ dần về đen. Điểm viền alpha 0.5 của áo trắng sẽ là 1.0 ở bản straight và 0.5 ở bản premultiplied.",
+      "analogy": "Straight là sơn đặc kèm tờ giấy ghi pha bao nhiêu nước. Premultiplied là sơn đã pha sẵn.",
+      "example": "Mở file render 3D thấy viền mượt trên nền đen: premultiplied. Thấy viền thô, lem ra ngoài: straight.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1676,
+          "section": "Understanding Premultiplication"
+        },
+        {
+          "source": "manual",
+          "page": 1677
+        },
+        {
+          "source": "manual",
+          "page": 1678
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Merge cần hình đã nhân",
+      "term_en": "Merge, additive",
+      "explanation": "Merge cộng foreground lên background, nên cần foreground premultiplied. Đưa hình straight vào thì viền sáng rực. Nhân hai lần thì viền tối bẩn. Sửa bằng node Alpha Multiply, bằng Alpha Mode trong Clip Attributes, hoặc kéo Subtractive trong Merge khi hình là straight.",
+      "example": "Logo PNG có viền trắng mảnh: đổi Alpha Mode của clip sang đúng loại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1678,
+          "section": "The Rules of Premultiplication"
+        },
+        {
+          "source": "manual",
+          "page": 1679
+        },
+        {
+          "source": "manual",
+          "page": 1680
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chỉnh màu trên hình chưa nhân",
+      "term_en": "Pre-Divide/Post-Multiply",
+      "explanation": "Tăng sáng một hình đã nhân sẽ làm vùng trong suốt sáng lên theo, và nền phía sau bị ảnh hưởng. Bật Pre-Divide/Post-Multiply trong node chỉnh màu: nó chia ra, chỉnh, rồi nhân lại. Có nhiều node chỉnh màu liền nhau thì kẹp chúng giữa Alpha Divide và Alpha Multiply.",
+      "example": "Nâng Brightness của nhân vật thì cả nền sáng lên: quên bật ô này.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1679,
+          "section": "The Rules of Premultiplication"
+        },
+        {
+          "source": "manual",
+          "page": 1680
+        },
+        {
+          "source": "manual",
+          "page": 1681
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Bốn quy tắc",
+      "term_en": "Rules of premultiplication",
+      "explanation": "Một: đưa vào Merge thì phải đã nhân. Hai: chỉnh màu thì phải chưa nhân. Ba: làm mờ và dời hình thì phải đã nhân. Bốn: đừng nhân hai lần. Gặp viền lạ, đi ngược cây node và hỏi ở mỗi chỗ: lúc này hình đã nhân chưa?",
+      "example": "Key > chỉnh màu có Pre-Divide > Blur > Merge: đúng cả bốn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1678,
+          "section": "The Rules of Premultiplication"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Đổi và ghép kênh",
+      "term_en": "Channel Booleans, MatteControl",
+      "explanation": "Channel Booleans lấy kênh từ hình này bỏ sang hình kia, ví dụ lấy alpha của A gắn cho B. MatteControl cộng, trừ, chỉnh alpha và nhận mask qua Garbage Matte. Nối một hình duy nhất vào Channel Booleans thì phải nối vào cổng nền màu cam.",
+      "example": "Bản render có alpha nằm ở file riêng: MatteControl, Combine Alpha, Copy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1675,
+          "section": "Rearranging or Combining Channels"
+        },
+        {
+          "source": "manual",
+          "page": 1676
+        },
+        {
+          "source": "manual",
+          "page": 1687
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Kênh phụ: mỗi điểm ảnh kèm thông tin 3D",
+      "term_en": "Z-Depth, Object ID, Vector, Normals",
+      "explanation": "Z-Depth cho biết điểm đó xa hay gần: làm mờ hậu cảnh bằng Depth Blur, thêm sương bằng Fog. Object ID cho mask từng vật mà không phải khoanh. Vector cho biết hướng chuyển động để thêm nhòe. Normals cho hướng bề mặt để chiếu sáng lại. Các kênh này đến từ EXR hoặc Renderer3D.",
+      "example": "Render 3D xong mới muốn lấy nét vào xe phía trước: Depth Blur, không phải render lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1687,
+          "section": "Working with Auxiliary Channels"
+        },
+        {
+          "source": "manual",
+          "page": 1690
+        },
+        {
+          "source": "manual",
+          "page": 1691
+        },
+        {
+          "source": "manual",
+          "page": 1692
+        },
+        {
+          "source": "manual",
+          "page": 1694
+        },
+        {
+          "source": "manual",
+          "page": 1695
+        },
+        {
+          "source": "manual",
+          "page": 1697
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Beauty pass: ghép ánh sáng từng lớp",
+      "term_en": "Multi-pass compositing",
+      "explanation": "Phần mềm 3D xuất riêng lớp màu, ánh sáng, phản chiếu, bóng đổ. Mỗi lớp là một MediaIn hoặc Loader. Các lớp ánh sáng thì cộng lại, lớp Ambient Occlusion thì nhân. Nhờ vậy chỉnh riêng phản chiếu mà không render lại. Merge chỉ giữ kênh phụ của hình nối vào nền.",
+      "example": "Khách muốn xe bóng hơn: tăng Gain lớp Reflection, 5 giây thay vì 5 giờ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1682,
+          "section": "Compositing with Beauty Passes"
+        },
+        {
+          "source": "manual",
+          "page": 1683
+        },
+        {
+          "source": "manual",
+          "page": 1685
+        },
+        {
+          "source": "manual",
+          "page": 1686
+        },
+        {
+          "source": "manual",
+          "page": 1697
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xem hình thuộc loại nào",
+      "action": "Đưa hình có alpha lên Viewer, phóng to viền, bấm C rồi A để so màu và alpha.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1677
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Kiểm Alpha Mode",
+      "action": "Trong Media Pool right-click clip > Clip Attributes, xem Alpha Mode là Premultiplied hay Straight.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1680
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo lỗi có chủ đích",
+      "action": "Merge vật lên nền sáng. Thêm Alpha Multiply trước Merge và nhìn viền tối đi. Xóa node đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1679
+        },
+        {
+          "source": "manual",
+          "page": 1681
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chỉnh màu đúng cách",
+      "action": "Thêm Brightness Contrast sau vật, tăng Brightness. Bật tắt Pre-Divide/Post-Multiply và nhìn nền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1680
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử Z-Depth",
+      "action": "Dùng cảnh Renderer3D có bật kênh Z, nối sang Depth Blur, kéo Sample vào vật cần nét, hạ Z Scale về 0.2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1691
+        },
+        {
+          "source": "manual",
+          "page": 1699
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Ghép thử lên nền sáng và nền tối. Viền tối chỉ lộ trên nền sáng, viền sáng chỉ lộ trên nền tối.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1679
+        }
+      ]
+    },
+    {
+      "text": "Luôn nối cổng nền màu cam trước ở các node nhiều cổng. Nhiều node cho kết quả lạ nếu thiếu nền.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1669
+        },
+        {
+          "source": "manual",
+          "page": 1670
+        }
+      ]
+    },
+    {
+      "text": "Hỏi bên 3D ba câu trước khi nhận file: alpha loại gì, hình ở linear hay sRGB, và có những pass nào.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Viền trắng mảnh quanh vật.",
+      "why": "Foreground là straight mà Merge đang cộng.",
+      "fix": "Thêm Alpha Multiply, hoặc đổi Alpha Mode trong Clip Attributes.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1678
+        },
+        {
+          "source": "manual",
+          "page": 1680
+        }
+      ]
+    },
+    {
+      "mistake": "Viền xám đen như bị bẩn.",
+      "why": "RGB bị nhân alpha hai lần.",
+      "fix": "Tìm và bỏ một lần nhân, thường là ở Clip Attributes hoặc MatteControl.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1679
+        }
+      ]
+    },
+    {
+      "mistake": "Kênh Z biến mất sau Merge.",
+      "why": "Merge chỉ giữ kênh phụ của hình nối vào nền.",
+      "fix": "Nối hình có Z vào cổng nền, hoặc chép lại bằng Channel Booleans.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1675
+        },
+        {
+          "source": "manual",
+          "page": 1697
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Viền sáng, viền tối, viền sạch",
+      "brief": "Một vòng tròn mềm ghép lên nền. Chọn hình vào: straight hay premultiplied, có thêm Alpha Multiply không, nền sáng hay tối, và có tăng Brightness trước Merge không. Hình phóng to viền và số tính tại một điểm viền.",
+      "alt": "Tính thử phép ghép ở viền để thấy nguồn gốc của viền sáng và viền tối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1678
+        },
+        {
+          "source": "manual",
+          "page": 1679
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Một bản render, nhiều kênh",
+      "brief": "Cảnh có ba khối ở xa gần khác nhau. Nút xem: màu, alpha, Z-Depth, Object ID, Normals. Thanh kéo điểm lấy nét dùng Z để làm mờ.",
+      "alt": "Xem kênh phụ và dùng Z-Depth để đổi điểm nét sau khi render.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1690
+        },
+        {
+          "source": "manual",
+          "page": 1692
+        },
+        {
+          "source": "manual",
+          "page": 1694
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy một logo PNG có viền mềm. Ghép lên nền trắng và nền đen. Tạo ra cả ba kiểu viền: sáng, tối, sạch, và ghi lại node nào gây ra.",
+    "hint": "Alpha Multiply và Alpha Divide là đủ để tạo cả ba.",
+    "self_check": [
+      "Giải thích được viền sáng bằng phép tính",
+      "Tăng Brightness của logo mà nền không đổi",
+      "Biết file của mình là straight hay premultiplied"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Merge cần foreground ở dạng nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Straight"
+        },
+        {
+          "id": "b",
+          "text": "Premultiplied"
+        },
+        {
+          "id": "c",
+          "text": "Dạng nào cũng được"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Merge cộng nên phần trong suốt phải đã về đen.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1678
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Tăng Brightness nhân vật mà nền cũng sáng lên. Quên gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mask"
+        },
+        {
+          "id": "b",
+          "text": "Alpha Invert"
+        },
+        {
+          "id": "c",
+          "text": "Motion Blur"
+        },
+        {
+          "id": "d",
+          "text": "Pre-Divide/Post-Multiply"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chỉnh màu trên hình đã nhân làm vùng trong suốt sáng theo.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1679
+        },
+        {
+          "source": "manual",
+          "page": 1680
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Viền tối bẩn quanh vật thường do đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhân alpha hai lần"
+        },
+        {
+          "id": "b",
+          "text": "Thiếu alpha"
+        },
+        {
+          "id": "c",
+          "text": "Nền quá sáng"
+        },
+        {
+          "id": "d",
+          "text": "Bit depth thấp"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Viền mờ bị nhân thêm lần nữa nên tối đi.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1679
+        },
+        {
+          "source": "manual",
+          "page": 1680
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn mờ hậu cảnh của bản render 3D mà không render lại?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Object ID"
+        },
+        {
+          "id": "b",
+          "text": "Normals"
+        },
+        {
+          "id": "c",
+          "text": "Z-Depth và Depth Blur"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Z-Depth cho biết điểm nào xa.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1690
+        },
+        {
+          "source": "manual",
+          "page": 1691
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-02",
+    "m08-05",
+    "m08-04",
+    "m09-04",
+    "m09-05"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,c7",
+    "H03": "c1",
+    "H04": "skip: Cổng nối đã học ở m08-02, mẹo quan trọng ở pro_tips",
+    "H05": "skip: Màu của node, tự quen khi dùng",
+    "H06": "c1",
+    "H07": "c1",
+    "H08": "skip: Tạo alpha đã học ở m08-05 và m08-06",
+    "H09": "c8",
+    "H10": "c6",
+    "H11": "c2",
+    "H12": "c3,c4,c5,s3",
+    "H13": "c3,s2",
+    "H14": "c4,s4",
+    "H15": "c4",
+    "H16": "c8",
+    "H17": "c6,c8",
+    "H18": "c7",
+    "H19": "c7,s5",
+    "H20": "c8",
+    "H21": "c7",
+    "H22": "c7",
+    "H23": "c7"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,646 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-08",
+  "module_id": "m07",
+  "title_vi": "Key, Matte và tách kênh",
+  "title_en": "Combining Keys, Mattes & Channels",
+  "level": "nang_cao",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3416,
+      "end": 3451
+    }
+  ],
+  "summary": "Key là một ảnh xám: trắng là được chỉnh, đen là không. Khi hiểu như vậy, bạn nối, cộng, trừ và sửa key như mọi hình khác. Bài này dạy đi dây key giữa các node và dùng matte từ ngoài để ghép hình ngay trong Color Page.",
+  "objectives": [
+    "Gửi key từ node này sang node khác",
+    "Cộng, trừ và giao key bằng Key Mixer",
+    "Dùng matte từ file hoặc từ Fusion",
+    "Tạo vùng trong suốt bằng Alpha Output"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Key là ảnh xám đi theo dây riêng",
+      "term_en": "Key input, key output",
+      "explanation": "Mỗi node có hai đường: chấm xanh lá mang hình, tam giác xanh dương mang key. Nối tam giác của node A sang node B thì B chỉ chỉnh ở vùng key của A. Outside node là cách làm sẵn: nó nhận key rồi đảo lại, nên chỉnh phần còn lại của hình.",
+      "example": "Node 2 khoanh mặt. Add Outside Node tạo node 3 chỉnh mọi thứ trừ mặt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3417,
+          "section": "Outside Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 3416
+        },
+        {
+          "source": "manual",
+          "page": 3418
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Lấy key ở chỗ hình còn sạch",
+      "term_en": "Feeding keys",
+      "explanation": "Sau vài node tạo look, màu đã bị bóp méo và Qualifier khó chọn. Hãy tạo một node rời, lấy hình từ node đầu tiên, kéo Qualifier ở đó, rồi gửi key sang node cuối. Key sạch hơn nhiều mà hình không bị ảnh hưởng.",
+      "analogy": "Lấy khuôn từ bức tượng còn nguyên, đừng lấy từ bức đã sơn.",
+      "example": "Look gần đen trắng ở node 4, vẫn muốn da ấm: node 6 lấy da từ node 1, gửi key cho node 5.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3418,
+          "section": "Feeding Keys From One Node to Another"
+        },
+        {
+          "source": "manual",
+          "page": 3419
+        },
+        {
+          "source": "manual",
+          "page": 3420
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Key Mixer: cộng, trừ, giao",
+      "term_en": "Key Mixer",
+      "explanation": "Gom key từ nhiều node thành một. Mặc định là cộng. Muốn trừ, chọn Key Mixer, mở palette Key, bật cả Matte và Invert cho đường muốn trừ. Muốn chỉ giữ phần chung, bật Matte cho một đường. Key ra nối vào node cần chỉnh.",
+      "example": "Ám xanh cho vùng trung tính trừ da: key trung tính ở đường 1, key da ở đường 2 bật Matte và Invert.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3431,
+          "section": "Using the Key Mixer"
+        },
+        {
+          "source": "manual",
+          "page": 3432
+        },
+        {
+          "source": "manual",
+          "page": 3433
+        },
+        {
+          "source": "manual",
+          "page": 3434
+        },
+        {
+          "source": "manual",
+          "page": 3435
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Key Output Gain: âm lượng của node",
+      "term_en": "Key Output Gain",
+      "explanation": "Chỉnh xong thấy hơi quá tay, đừng kéo lại từng thanh. Mở palette Key, hạ Key Output Gain. Bằng 1 là đủ lực, 0 là không có gì. Có thể đặt keyframe để cả node mờ dần. Mục này dùng cho mọi node, kể cả node có LUT hay hiệu ứng.",
+      "example": "Node ám cam hơi gắt: Key Output Gain từ 1 xuống 0.6, xong trong hai giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3438,
+          "section": "The Many Uses of Key Output Gain"
+        },
+        {
+          "source": "manual",
+          "page": 3436
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Matte từ file ngoài",
+      "term_en": "External Matte",
+      "explanation": "Matte là clip trắng đen do người làm kỹ xảo gửi kèm. Kéo nó từ Media Pool vào Node Editor, Resolve tạo node EXT MATTE. Nối key của nó vào node cần giới hạn. Clip có vết bẩn, hạt hay lóa sáng cũng dùng được: nối đường RGB vào Layer Mixer, chọn Overlay. Lệch thời gian thì tắt Lock Matte và chỉnh Offset.",
+      "example": "Cảnh nhân vật 3D kèm ba matte: áo, da, tóc. Chỉnh riêng áo mà không cần khoanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3421,
+          "section": "Using External Mattes"
+        },
+        {
+          "source": "manual",
+          "page": 3422
+        },
+        {
+          "source": "manual",
+          "page": 3423
+        },
+        {
+          "source": "manual",
+          "page": 3424
+        },
+        {
+          "source": "manual",
+          "page": 3425
+        },
+        {
+          "source": "manual",
+          "page": 3426
+        },
+        {
+          "source": "manual",
+          "page": 3428
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Lấy matte từ Fusion",
+      "term_en": "MediaOut2, Add Source",
+      "explanation": "Đã tách phông trong Fusion thì đừng tách lại. Trong Fusion thêm một node MediaOut thứ hai, nối matte vào đó. Sang Color Page, right-click nền Node Editor > Add Source, đường vào thứ hai chính là matte ấy.",
+      "example": "Nhân vật ghép trước hành tinh xanh bị ấm quá: lấy matte từ MediaOut2, làm mát riêng nhân vật.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3428,
+          "section": "Using Mattes From the Fusion Page"
+        },
+        {
+          "source": "manual",
+          "page": 3429
+        },
+        {
+          "source": "manual",
+          "page": 3430
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Ghép hình ngay trong Color Page",
+      "term_en": "Alpha Output",
+      "explanation": "Right-click nền Node Editor > Add Alpha Output. Nối key vào đó: trắng thì thấy clip, đen thì trong suốt và lộ track dưới. Tách phông xanh bằng 3D Qualifier, bật Invert, bật Despill để khử ám xanh, thêm Power Window để bỏ đèn và chân máy.",
+      "example": "Cảnh phông xanh đơn giản: 4 thao tác trong Color Page, không phải mở Fusion.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3446,
+          "section": "Introduction to Compositing Using the Alpha Output"
+        },
+        {
+          "source": "manual",
+          "page": 3447
+        },
+        {
+          "source": "manual",
+          "page": 3448
+        },
+        {
+          "source": "manual",
+          "page": 3449
+        },
+        {
+          "source": "manual",
+          "page": 3450
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Tách kênh trong một node",
+      "term_en": "Channels, Splitter Combiner",
+      "explanation": "Right-click node, đổi Color Space sang YUV rồi tắt kênh 2 và 3: node chỉ còn chỉnh độ sáng. Làm nét kiểu này thì viền không bị lem màu. Splitter Combiner tách ra ba nhánh đỏ, xanh lá, xanh dương để phóng to lệch một kênh, tạo viền màu kiểu ống kính cũ.",
+      "example": "Clip điện thoại nhiều nhiễu màu: làm nét ở YUV kênh 1, nhiễu màu không nổi lên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3440,
+          "section": "Enabling, Disabling, and Converting Node Channels"
+        },
+        {
+          "source": "manual",
+          "page": 3441
+        },
+        {
+          "source": "manual",
+          "page": 3442
+        },
+        {
+          "source": "manual",
+          "page": 3443
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo Outside node",
+      "action": "Khoanh mặt bằng Power Window ở node 2, right-click node đó > Add Outside Node, giảm Saturation ở node mới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3417
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Lấy key từ node 1",
+      "action": "Thêm node rời, nối hình từ node 1 vào nó, chọn da bằng Qualifier, nối tam giác key sang node cuối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3419
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Trừ key",
+      "action": "Add Node > Key Mixer. Nối hai key vào. Mở palette Key, bật Matte và Invert cho Input Link 2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3431
+        },
+        {
+          "source": "manual",
+          "page": 3433
+        },
+        {
+          "source": "manual",
+          "page": 3434
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Giảm lực",
+      "action": "Chọn node cuối, hạ Key Output Gain còn 0.5.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3438
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử Alpha Output",
+      "action": "Đặt clip phông xanh trên V2, nền trên V1. Add Alpha Output, nối key, bật Invert.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3446
+        },
+        {
+          "source": "manual",
+          "page": 3447
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Nối key vào chấm hình của một node khác để sửa key bằng Curves hoặc Blur, rồi nối hình ra vào key của node chỉnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3420
+        }
+      ]
+    },
+    {
+      "text": "Matte có thể chứa bốn mặt nạ trong một file: mỗi kênh đỏ, xanh lá, xanh dương, alpha một cái. Hỏi bên kỹ xảo trước khi nhận 4 file.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3422
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên node ngay khi đi dây key: KEY DA, KEY TROI. Ba tuần sau mở lại vẫn hiểu.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Nối key rồi mà node chỉnh đúng vùng ngược lại.",
+      "why": "Node là Outside node nên Key Input Invert đang bật.",
+      "fix": "Mở palette Key và tắt Invert.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3417
+        },
+        {
+          "source": "manual",
+          "page": 3418
+        }
+      ]
+    },
+    {
+      "mistake": "Chỉnh EXT MATTE mà các thanh bị khóa.",
+      "why": "Lock Matte đang bật.",
+      "fix": "Tắt Lock Matte trước khi đổi Offset hoặc Zoom.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3424
+        },
+        {
+          "source": "manual",
+          "page": 3428
+        }
+      ]
+    },
+    {
+      "mistake": "Add Alpha Output xong clip mất hình.",
+      "why": "Key đang chọn phần nền chứ không phải người.",
+      "fix": "Bật Invert ở node tạo key.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3447
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cộng, trừ, giao hai key",
+      "brief": "Hai key xám: vùng trung tính và da. Nút chọn chế độ: cộng, giao, trừ 2, trừ 1, và đảo kết quả. Hiện key ra và hình được ám xanh theo key. Ghi rõ nút nào bật trong palette Key.",
+      "alt": "Mô phỏng Key Mixer với hai đường vào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3432
+        },
+        {
+          "source": "manual",
+          "page": 3434
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Bốn cách đi dây hay dùng",
+      "brief": "Bốn sơ đồ node: Outside, key từ node đầu, matte ngoài, Alpha Output. Mỗi sơ đồ có dây hình và dây key khác màu, kèm khi nào dùng.",
+      "alt": "Bốn cách nối dây key trong Node Editor.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3417
+        },
+        {
+          "source": "manual",
+          "page": 3419
+        },
+        {
+          "source": "manual",
+          "page": 3422
+        },
+        {
+          "source": "manual",
+          "page": 3447
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Add Outside node",
+      "mac": "Option-O",
+      "windows": "Chưa gán ở bản 21.2.2, dùng right-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3417
+        }
+      ]
+    },
+    {
+      "action": "Add Layer node",
+      "mac": "Option-L",
+      "windows": "Alt-L",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3444
+        }
+      ]
+    },
+    {
+      "action": "Add Splitter Combiner",
+      "mac": "Option-Y",
+      "windows": "Alt-Y",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3441
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Làm một look nhạt màu và tương phản cao cho cả hình, nhưng da vẫn ấm. Key da lấy từ node đầu. Trừ thêm một vật bị dính nhầm bằng Key Mixer.",
+    "hint": "Vẽ sơ đồ dây ra giấy trước.",
+    "self_check": [
+      "Tắt node look, key da không đổi",
+      "Key Mixer cho ra đúng vùng da",
+      "Hạ Key Output Gain thấy da nhạt dần về look"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Trong key, màu trắng nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bị cháy sáng"
+        },
+        {
+          "id": "b",
+          "text": "Không chỉnh"
+        },
+        {
+          "id": "c",
+          "text": "Trong suốt"
+        },
+        {
+          "id": "d",
+          "text": "Chỉnh đủ lực"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Đen là không chỉnh, xám là chỉnh một phần.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3420
+        },
+        {
+          "source": "manual",
+          "page": 3436
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn trừ key 2 khỏi key 1 trong Key Mixer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bật Matte và Invert cho Input Link 2"
+        },
+        {
+          "id": "b",
+          "text": "Xóa Input Link 2"
+        },
+        {
+          "id": "c",
+          "text": "Hạ Gain của Input Link 1"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Đảo rồi lấy phần giao chính là phép trừ.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3434
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Look đã gần đen trắng, muốn chọn da. Lấy key từ đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Node cuối"
+        },
+        {
+          "id": "b",
+          "text": "Từ Viewer"
+        },
+        {
+          "id": "c",
+          "text": "Node đầu, khi màu còn nguyên"
+        },
+        {
+          "id": "d",
+          "text": "Từ Deliver"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Màu còn đủ thì Qualifier mới tách được.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3419
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Alpha Output dùng để làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Xuất file alpha"
+        },
+        {
+          "id": "b",
+          "text": "Làm clip trong suốt theo key để lộ track dưới"
+        },
+        {
+          "id": "c",
+          "text": "Đảo màu"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Trắng là thấy, đen là trong suốt.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3446
+        },
+        {
+          "source": "manual",
+          "page": 3447
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-07",
+    "m06-08",
+    "m06-09",
+    "m07-05",
+    "m08-05",
+    "m08-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,s1",
+    "H03": "c2,s2",
+    "H04": "skip: Đã đưa vào pro_tips",
+    "H05": "c5",
+    "H06": "c5",
+    "H07": "skip: OpenEXR nhiều lớp, dành cho cảnh 3D",
+    "H08": "c5",
+    "H09": "c7",
+    "H10": "c5",
+    "H11": "c6",
+    "H12": "c3",
+    "H13": "c3",
+    "H14": "c3,s3",
+    "H15": "skip: Thêm đường vào bằng cách kéo dây",
+    "H16": "c1,c4",
+    "H17": "c4",
+    "H18": "c3",
+    "H19": "c4,s4",
+    "H20": "c8",
+    "H21": "c8",
+    "H22": "c8",
+    "H23": "skip: RED HDRx, tính năng riêng của máy RED cũ",
+    "H24": "c7",
+    "H25": "c7,s5",
+    "H26": "c7",
+    "H27": "skip: Composite Mode đã học ở bài Layer Mixer",
+    "H28": "skip: Tùy chọn cho project cũ"
+  },
+  "review_status": "draft"
+}

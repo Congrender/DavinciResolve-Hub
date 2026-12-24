@@ -1,0 +1,720 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-01",
+  "module_id": "m07",
+  "title_vi": "Color Management: RCM và ACES",
+  "title_en": "Data Levels, Color Management, and ACES",
+  "level": "nang_cao",
+  "estimated_minutes": 40,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 219,
+      "end": 251
+    }
+  ],
+  "summary": "Cùng một con số màu nhưng máy quay khác nhau hiểu khác nhau. Color Management cho Resolve biết mỗi clip nói thứ tiếng nào, rồi dịch tất cả về một chỗ chung để bạn chỉnh. Bài này giúp bạn bật nó đúng cách và nhận ra lỗi khi hình bạc, bết hoặc cháy.",
+  "objectives": [
+    "Giải thích được Input, Timeline và Output Color Space",
+    "Bật Resolve Color Management cho project có footage log",
+    "Gắn đúng Input Color Space cho clip bị nhận sai",
+    "Sửa được hình bạc hoặc bết đen do sai Data Levels",
+    "Biết khi nào cần ACES, khi nào không"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Một con số, nhiều màu",
+      "term_en": "Color space, gamma",
+      "explanation": "File video chỉ chứa các con số. Số đó là màu nào còn tùy color space. Color space gồm hai phần: gamut là phạm vi màu có thể có, gamma là cách chia sáng tối thành số. Footage log dồn nhiều chi tiết sáng tối vào ít chỗ, nên nếu đem chiếu thẳng lên màn hình thì xám và nhạt. Hình không hỏng, chỉ là đang bị đọc sai thứ tiếng.",
+      "analogy": "Chữ gift trong tiếng Anh là món quà, trong tiếng Đức là chất độc. Phải biết đang đọc tiếng nào.",
+      "example": "Hai máy cùng quay một hàng cây. Con số trong hai file khác nhau, dù ngoài đời là cùng một màu xanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 225,
+          "section": "Display Referred vs. Scene Referred Color Management"
+        },
+        {
+          "source": "manual",
+          "page": 226
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Tự quản lý hay để Resolve quản lý?",
+      "term_en": "Display Referred, Scene Referred",
+      "explanation": "Mặc định, Resolve dùng DaVinci YRGB: nó không biết clip đến từ máy nào, bạn tự nhìn màn hình rồi chỉnh, hoặc tự gắn LUT. DaVinci YRGB Color Managed, gọi tắt là RCM, thì khác: Resolve biết gốc của từng clip và tự chuyển đổi. RCM không chỉnh màu thay bạn, nó chỉ đưa mọi clip về điểm xuất phát đúng.",
+      "example": "Phim chỉ có một máy quay sẵn Rec.709: YRGB là đủ. Phim có ba máy log khác hãng: bật RCM đỡ hàng giờ khớp màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 224,
+          "section": "Introduction to DaVinci Resolve Color Management"
+        },
+        {
+          "source": "manual",
+          "page": 225
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Ba chặng: Input, Timeline, Output",
+      "term_en": "Input, Timeline, Output Color Space",
+      "explanation": "Input là thứ tiếng của file gốc. Timeline là nơi bạn chỉnh màu. Output là thứ tiếng của màn hình và file xuất ra. Resolve dịch hai lần: Input sang Timeline, rồi Timeline sang Output. Lần đầu không làm mất chi tiết nào. Lần hai có thể cắt những gì vượt quá Output, vì màn hình chỉ hiện được chừng đó.",
+      "analogy": "Khách nói ba thứ tiếng, cuộc họp dùng tiếng Anh, biên bản gửi đi bằng tiếng Việt.",
+      "example": "Clip S-Log3 của Sony, chỉnh trong DaVinci Wide Gamut, xuất Rec.709 cho YouTube. Ba ô, ba giá trị khác nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 226,
+          "section": "The Input, Timeline, and Output Color Space"
+        },
+        {
+          "source": "manual",
+          "page": 227
+        },
+        {
+          "source": "manual",
+          "page": 228
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Resolve đoán gốc clip bằng cách nào?",
+      "term_en": "Input Color Space tagging",
+      "explanation": "Nó thử theo thứ tự. File camera raw thì tự biết, bạn không đổi được. File có ghi sẵn thông tin màu thì đọc thông tin đó. Không có thì dùng giá trị mặc định của project. Bạn sửa được bằng tay: right-click vào clip trong Media Pool và chọn Input Color Space. Cách chọn tay thắng cả thông tin trong file.",
+      "example": "Clip log chép qua phần mềm khác bị mất nhãn. Resolve tưởng là Rec.709 nên hình vẫn xám. Gắn lại đúng tên log của máy quay, hình lên màu ngay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 228,
+          "section": "Identifying the Input Color Space of Different Clips"
+        },
+        {
+          "source": "manual",
+          "page": 229
+        },
+        {
+          "source": "manual",
+          "page": 230
+        },
+        {
+          "source": "manual",
+          "page": 235
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Bật RCM kiểu đơn giản",
+      "term_en": "Automatic Color Management, Preset",
+      "explanation": "Mở Project Settings > Color Management, đổi Color science thành DaVinci YRGB Color Managed. Với Automatic Color Management, bạn chỉ chọn SDR hoặc HDR và nơi xuất. Bỏ dấu đó thì hiện danh sách preset: SDR Rec.709 cho web và truyền hình thường, DaVinci Wide Gamut khi muốn giữ nhiều chi tiết nhất. Custom mở mọi tùy chọn, chỉ dùng khi biết mình cần gì.",
+      "example": "Video YouTube từ hai máy log: bật Automatic, chọn SDR và Rec.709. Xong trong một phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 230,
+          "section": "Simple RCM Setup"
+        },
+        {
+          "source": "manual",
+          "page": 231
+        },
+        {
+          "source": "manual",
+          "page": 232
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Chọn Timeline Color Space một lần",
+      "term_en": "DaVinci Wide Gamut, DaVinci Intermediate",
+      "explanation": "DaVinci Wide Gamut là không gian làm việc rất rộng, chứa được màu của hầu hết máy quay, nên không mất gì khi đổi Output sau này. Rec.709 thì quen tay hơn nếu bạn chỉ làm SDR. Quan trọng nhất: chọn trước khi chỉnh màu và đừng đổi nữa. Mọi grade được tính theo không gian này, đổi là hỏng hết. Output thì đổi lúc nào cũng được.",
+      "example": "Đã chỉnh xong 200 shot trong Rec.709 rồi đổi Timeline sang Wide Gamut: cả 200 shot sai màu. Đặt lại Rec.709 ngay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 235,
+          "section": "Choosing a Timeline Color Space"
+        },
+        {
+          "source": "manual",
+          "page": 236
+        },
+        {
+          "source": "manual",
+          "page": 237
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Vùng sáng vượt màn hình thì sao?",
+      "term_en": "Input DRT, Output DRT, tone mapping",
+      "explanation": "Máy quay ghi được vùng sáng mà màn hình SDR không hiện nổi. DRT quyết định phần dư đó đi đâu. None thì cắt cụt, thành mảng trắng trơn. DaVinci thì ép mềm vùng sáng vào khung và giảm bớt màu ở chỗ sáng nhất; hợp khi trộn nhiều máy. Saturation Preserving giữ màu đậm hơn ở vùng sáng. Các preset đã chọn sẵn, chỉ chế độ Custom mới hiện hai ô này.",
+      "example": "Cảnh trong nhà nhìn ra cửa sổ: None làm bầu trời trắng bệch, DaVinci còn thấy mây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 239,
+          "section": "Input DRT Tone Mapping"
+        },
+        {
+          "source": "manual",
+          "page": 240
+        },
+        {
+          "source": "manual",
+          "page": 241
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Một grade, nhiều bản xuất",
+      "term_en": "Output Color Space, trim pass",
+      "explanation": "Muốn thêm bản chiếu rạp hoặc bản HDR, chỉ đổi Output Color Space. Từ SDR sang HDR, vùng tối giữ nguyên, vùng 91 tới 100 nit được kéo lên 101 tới 1000 nit; chiều ngược lại thì ép xuống. Đây chỉ là điểm khởi đầu. Bạn vẫn phải xem lại từng shot và chỉnh nhẹ, gọi là trim pass. Footage SDR có mảng sáng lớn có thể lộ nhiễu khi kéo lên HDR.",
+      "example": "Phim đã xong bản Rec.709. Đổi Output sang P3 cho rạp, xem lại một lượt, sửa 12 shot thay vì làm lại từ đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 232,
+          "section": "Output Color Space"
+        },
+        {
+          "source": "manual",
+          "page": 233
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "ACES khác gì?",
+      "term_en": "ACES, IDT, ODT",
+      "explanation": "ACES giải cùng bài toán nhưng là chuẩn chung của ngành điện ảnh. IDT tương đương Input, ODT tương đương Output. Không gian làm việc của ACES cố định, bạn không đổi được. ACEScct cho cảm giác nâng vùng tối giống film scan hơn ACEScc. Chỉ dùng ACES khi đoàn phim hoặc hãng VFX yêu cầu; còn lại RCM đơn giản hơn. LUT thường không chạy đúng trong ACES.",
+      "example": "Hãng VFX gửi shot EXR và ghi ACEScct, phiên bản 1.3. Đặt project đúng như vậy, cả phiên bản cũng phải trùng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 226,
+          "section": "How Is DaVinci Resolve Color Management Different from ACES?"
+        },
+        {
+          "source": "manual",
+          "page": 244
+        },
+        {
+          "source": "manual",
+          "page": 245
+        },
+        {
+          "source": "manual",
+          "page": 251,
+          "section": "The Timeline Color Space in ACES Workflows is Fixed"
+        },
+        {
+          "source": "manual",
+          "page": 249
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Data Levels: đen nằm ở số nào?",
+      "term_en": "Data Levels: Video, Full",
+      "explanation": "Có hai cách ghi mức sáng 10-bit. Video đặt đen ở 64 và trắng ở 940. Full dùng gần hết dải, từ 4 tới 1023. Đọc file Full như Video thì hình bết đen và cháy. Đọc file Video như Full thì hình bạc. Resolve để Auto và thường đoán đúng. Đoán sai thì right-click clip, chọn Clip Attributes và đổi Levels. Ô Video hay Full trong Master Settings chỉ ảnh hưởng tín hiệu ra màn hình ngoài.",
+      "example": "Render 3D gửi tới trông gắt và bết. Đổi Levels sang Full, hình về đúng, chưa cần chạm vào màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 221,
+          "section": "Data Levels Settings and Conversions"
+        },
+        {
+          "source": "manual",
+          "page": 222
+        },
+        {
+          "source": "manual",
+          "page": 223
+        },
+        {
+          "source": "manual",
+          "page": 224
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xem project đang ở chế độ nào",
+      "action": "Bấm Shift-9, mở Color Management và đọc ô Color science. Nếu là DaVinci YRGB thì chưa có quản lý màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 224
+        },
+        {
+          "source": "manual",
+          "page": 230
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Bật RCM trên project mới",
+      "action": "Tạo project nháp có vài clip log. Đổi Color science thành DaVinci YRGB Color Managed, bật Automatic Color Management, chọn SDR và Rec.709, rồi Save.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 230
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Kiểm từng loại máy quay",
+      "action": "Trong Media Pool, chọn một clip của mỗi máy. Clip nào vẫn xám thì right-click, mở Input Color Space và chọn đúng tên log của máy đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 228
+        },
+        {
+          "source": "manual",
+          "page": 230
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm Data Levels",
+      "action": "Xem Waveform của một clip. Đen lơ lửng quanh 64 hoặc bị cắt phẳng ở đáy thì mở Clip Attributes và thử đổi Levels.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 222
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "So DRT",
+      "action": "Bỏ Automatic, chọn preset Custom. Tìm clip có bầu trời sáng, đổi Output DRT giữa None và DaVinci và nhìn Waveform.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 233
+        },
+        {
+          "source": "manual",
+          "page": 240
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Bỏ quản lý màu cho một clip",
+      "action": "Ở Color Page, right-click thumbnail và tích Bypass Color Management. Dùng cho clip bạn muốn tự xử lý bằng LUT.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 243
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Mặc định Color science là DaVinci YRGB. Muốn dùng RCM thì bạn phải tự bật, nên hãy kiểm ô này ngay khi mở project mới.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 224
+        }
+      ]
+    },
+    {
+      "text": "Bật RCM thì palette Camera Raw bị khóa, vì Resolve tự giải mã raw. Muốn chỉnh raw bằng tay thì ở lại YRGB.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 229
+        }
+      ]
+    },
+    {
+      "text": "Fusion cũng được lợi: khi có RCM, MediaIn tự đổi hình sang Linear để ghép lớp đúng, MediaOut tự đổi ngược lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 243
+        }
+      ]
+    },
+    {
+      "text": "Hỏi người quay ba thứ ngay khi nhận footage: máy gì, log gì, gamut gì. Một câu trả lời đúng hơn mọi phép đoán bằng mắt.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Bật RCM xong hình gắt và cháy.",
+      "why": "Clip vừa được RCM chuyển, vừa có LUT log sang Rec.709 trong node, nên bị chuyển hai lần.",
+      "fix": "Xóa LUT chuyển đổi, hoặc tích Bypass Color Management cho clip đó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 225
+        },
+        {
+          "source": "manual",
+          "page": 243
+        }
+      ]
+    },
+    {
+      "mistake": "Đang làm giữa chừng thì mọi grade sai màu.",
+      "why": "Ai đó đổi Timeline Color Space hoặc đổi preset RCM.",
+      "fix": "Đặt lại đúng giá trị cũ. Ghi giá trị này vào tên project hoặc ghi chú để cả nhóm biết.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 235
+        },
+        {
+          "source": "manual",
+          "page": 231
+        }
+      ]
+    },
+    {
+      "mistake": "Sửa Data Levels trong Master Settings mà file xuất ra không đổi.",
+      "why": "Ô đó chỉ điều khiển tín hiệu ra màn hình ngoài.",
+      "fix": "Sửa ở Clip Attributes cho clip, hoặc ở Data Levels trong Render Settings cho file xuất.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 223
+        },
+        {
+          "source": "manual",
+          "page": 224
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Hai máy quay, một Timeline",
+      "brief": "Hai khung hình cùng một cảnh: máy A quay log, máy B quay Rec.709. Nút chọn Color science YRGB hoặc RCM, nhãn Input của từng máy, và nút thêm LUT cho máy A. Hình đổi theo phép tính log thật. Lời nhận xét nói đúng, xám, hay bị chuyển hai lần.",
+      "alt": "So sánh hai máy quay khi bật RCM và gắn nhãn đúng hoặc sai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 225
+        },
+        {
+          "source": "manual",
+          "page": 226
+        },
+        {
+          "source": "manual",
+          "page": 228
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Vùng sáng đi đâu?",
+      "brief": "Cảnh có bầu trời sáng vượt màn hình. Thanh kéo độ sáng bầu trời tính bằng stop, nút chọn DRT None hoặc DaVinci. Waveform bên cạnh cho thấy vùng sáng bị cắt phẳng hoặc được ép mềm.",
+      "alt": "So sánh cắt cụt và tone mapping ở vùng sáng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 240
+        },
+        {
+          "source": "manual",
+          "page": 241
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Video hay Full?",
+      "brief": "Nút chọn file được ghi kiểu Video hoặc Full, và Resolve đọc kiểu nào. Hình và Waveform cho thấy đúng, bạc, hoặc bết đen và cháy.",
+      "alt": "Kết quả khi đọc đúng và sai Data Levels.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 221
+        },
+        {
+          "source": "manual",
+          "page": 222
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Project Settings",
+      "mac": "Shift-9",
+      "windows": "Shift-9",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 230
+        }
+      ]
+    },
+    {
+      "action": "Tắt bật toàn bộ grade để so",
+      "mac": "Shift-D",
+      "windows": "Shift-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 240
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tạo project nháp với clip log và clip Rec.709 của cùng một cảnh. Bật RCM, làm cho hai clip gần giống nhau mà không dùng node chỉnh màu nào. Sau đó đổi Output sang P3 rồi đổi lại Rec.709.",
+    "hint": "Chỉ dùng Input Color Space trong Media Pool. Nếu không có clip log, tải clip mẫu trên trang của hãng máy quay.",
+    "self_check": [
+      "Clip log không còn xám dù chưa có node nào",
+      "Bạn nói được giá trị của ba ô Input, Timeline, Output",
+      "Không clip nào vừa có RCM vừa có LUT chuyển đổi"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Clip log vẫn xám sau khi bật RCM. Làm gì trước tiên?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng Contrast"
+        },
+        {
+          "id": "b",
+          "text": "Thêm LUT"
+        },
+        {
+          "id": "c",
+          "text": "Gắn đúng Input Color Space cho clip"
+        },
+        {
+          "id": "d",
+          "text": "Đổi Timeline Color Space"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "RCM chỉ chuyển đúng khi biết gốc của clip. Clip thiếu nhãn bị coi như giá trị mặc định.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 228
+        },
+        {
+          "source": "manual",
+          "page": 230
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Đã chỉnh màu xong, ô nào có thể đổi mà không làm hỏng grade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Output Color Space"
+        },
+        {
+          "id": "b",
+          "text": "Timeline Color Space"
+        },
+        {
+          "id": "c",
+          "text": "Color science"
+        },
+        {
+          "id": "d",
+          "text": "Preset RCM"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Grade được tính trong Timeline Color Space. Output chỉ là bước dịch cuối.",
+      "concept_ids": [
+        "c3",
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 235
+        },
+        {
+          "source": "manual",
+          "page": 231
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "File Full bị đọc thành Video sẽ trông thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bạc, đen thành xám"
+        },
+        {
+          "id": "b",
+          "text": "Không đổi"
+        },
+        {
+          "id": "c",
+          "text": "Ngả xanh"
+        },
+        {
+          "id": "d",
+          "text": "Bết đen và cháy vùng sáng"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Các mức dưới 64 và trên 940 bị đẩy ra ngoài khoảng 0 tới 100 phần trăm.",
+      "concept_ids": [
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 221
+        },
+        {
+          "source": "manual",
+          "page": 222
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Khi nào nên chọn ACES thay vì RCM?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Luôn luôn, vì mới hơn"
+        },
+        {
+          "id": "b",
+          "text": "Khi dự án hoặc hãng VFX yêu cầu quy trình ACES"
+        },
+        {
+          "id": "c",
+          "text": "Khi chỉ có một máy quay"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Hai hệ giải cùng bài toán. RCM đơn giản hơn nếu không ai yêu cầu ACES.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 226
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-01",
+    "m06-03",
+    "m07-02",
+    "m07-07",
+    "m07-12",
+    "m11-02"
+  ],
+  "coverage": {
+    "H01": "c10",
+    "H02": "c10",
+    "H03": "c10",
+    "H04": "c10,s4",
+    "H05": "c10",
+    "H06": "skip: Chỉ dùng khi thu và xuất băng",
+    "H07": "c10",
+    "H08": "c10",
+    "H09": "c2,s1",
+    "H10": "c1,c2",
+    "H11": "skip: Lịch sử thay đổi của phiên bản 17",
+    "H12": "c1,s2",
+    "H13": "c3",
+    "H14": "c3",
+    "H15": "c4,s3",
+    "H16": "c5,s2",
+    "H17": "c5,s2",
+    "H18": "c5",
+    "H19": "c8",
+    "H20": "c5,s5",
+    "H21": "skip: Tách gamut và gamma thành hai ô, chỉ cần ở chế độ Custom",
+    "H22": "c4",
+    "H23": "c6",
+    "H24": "skip: Chỉ hiện ở Custom, thuộc bài m07-12",
+    "H25": "skip: Chuẩn 203 nit thuộc bài m07-12",
+    "H26": "skip: Giới hạn gamut khi giao HDR, thuộc bài m07-12",
+    "H27": "c7,s5",
+    "H28": "c7,s5",
+    "H29": "c8",
+    "H30": "skip: Đổi điểm trắng giữa D60 và D65, chỉ cần khi làm bản chiếu rạp",
+    "H31": "skip: Mặc định đã phù hợp khi dùng preset",
+    "H32": "skip: Tùy chọn chuyên biệt, để mặc định",
+    "H33": "skip: Thuộc bài m07-12 Quy trình HDR và Dolby Vision",
+    "H34": "skip: Thuộc bài m07-12 Quy trình HDR và Dolby Vision",
+    "H35": "skip: Thuộc bài m07-12 Quy trình HDR và Dolby Vision",
+    "H36": "skip: Đã đưa vào pro_tips",
+    "H37": "s6",
+    "H38": "skip: Color Space Tag và Gamma Tag đã có ở m11-02",
+    "H39": "c9",
+    "H40": "c9",
+    "H41": "skip: File AMF dành cho đoàn phim dùng ACES",
+    "H42": "c9",
+    "H43": "skip: Xuất EXR cho quy trình ACES, chỉ cần khi đối tác yêu cầu"
+  },
+  "review_status": "draft"
+}

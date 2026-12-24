@@ -1,0 +1,38 @@
+{
+  "ghi_chu": "Tóm tắt tự viết từ New Features Guide (tháng 4/2026). page là trang PDF của tài liệu đó.",
+  "items": [
+    {"area": "photo", "hot": true, "page": 8, "vi": "Photo Page", "en": "Photo page", "d_vi": "Một page riêng để quản lý, chỉnh và xuất ảnh tĩnh bằng công cụ màu của Resolve.", "d_en": "A page of its own for managing, adjusting, and exporting stills with Resolve's color tools."},
+    {"area": "ai", "hot": true, "page": 38, "vi": "IntelliSearch", "en": "IntelliSearch", "d_vi": "Tìm clip trong project bằng cách mô tả nội dung muốn tìm.", "d_en": "Find clips in a project by describing what you are looking for."},
+    {"area": "ai", "page": 42, "vi": "Speech Generator", "en": "Speech Generator", "d_vi": "Tạo giọng đọc từ văn bản.", "d_en": "Generate a spoken voice from text."},
+    {"area": "ai", "hot": true, "page": 45, "vi": "CineFocus", "en": "CineFocus", "d_vi": "Đổi điểm nét và độ sâu trường ảnh sau khi đã quay.", "d_en": "Change focus and depth of field after the shoot."},
+    {"area": "ai", "page": 51, "vi": "Face Age Transformer", "en": "Face Age Transformer", "d_vi": "Điều chỉnh tuổi nhìn thấy trên khuôn mặt.", "d_en": "Adjust the apparent age of a face."},
+    {"area": "ai", "page": 52, "vi": "Face Reshaper", "en": "Face Reshaper", "d_vi": "Chỉnh hình dáng các phần trên khuôn mặt.", "d_en": "Reshape facial features."},
+    {"area": "ai", "page": 54, "vi": "Blemish Removal", "en": "Blemish Removal", "d_vi": "Giảm khuyết điểm trên da.", "d_en": "Reduce skin blemishes."},
+    {"area": "ai", "page": 55, "vi": "Slate ID", "en": "Slate ID", "d_vi": "Đọc bảng clapper trong clip để lấy metadata.", "d_en": "Read the slate in a clip to fill in metadata."},
+    {"area": "ai", "page": 56, "vi": "UltraSharpen", "en": "UltraSharpen", "d_vi": "Làm nét hình ảnh mềm hoặc được phóng lớn.", "d_en": "Sharpen soft or upscaled images."},
+    {"area": "ai", "page": 57, "vi": "Motion Deblur", "en": "Motion Deblur", "d_vi": "Giảm nhòe chuyển động. Kết quả là clip mới, clip gốc được giữ nguyên.", "d_en": "Reduce motion blur. It renders new clips and leaves the originals alone."},
+    {"area": "edit", "page": 60, "vi": "Nhập file Affinity", "en": "Affinity file import", "d_vi": "Đưa file .af của Affinity vào project.", "d_en": "Bring Affinity .af files into a project."},
+    {"area": "edit", "hot": true, "page": 63, "vi": "Keyframe trên nhiều clip", "en": "Multi-clip keyframes", "d_vi": "Xem và chỉnh keyframe của nhiều clip cùng lúc.", "d_en": "View and adjust keyframes across several clips at once."},
+    {"area": "edit", "page": 62, "vi": "Easing cho Retime", "en": "Retime easing", "d_vi": "Làm mượt chỗ đổi tốc độ bằng easing.", "d_en": "Smooth speed changes with easing."},
+    {"area": "edit", "page": 67, "vi": "Đồ họa OGraf và Lottie", "en": "OGraf and Lottie graphics", "d_vi": "Dùng đồ họa động OGraf và Lottie trên Timeline.", "d_en": "Use OGraf and Lottie animated graphics on the timeline."},
+    {"area": "edit", "page": 68, "vi": "Font Browser", "en": "Font Browser", "d_vi": "Duyệt và chọn font dễ hơn khi làm chữ.", "d_en": "Browse and pick fonts more easily when building text."},
+    {"area": "edit", "page": 71, "vi": "Kiểm tra chính tả", "en": "Spell check", "d_vi": "Phát hiện lỗi chính tả khi soạn chữ.", "d_en": "Catch spelling mistakes while you write text."},
+    {"area": "edit", "page": 76, "vi": "So với Timeline Backup", "en": "Compare with a timeline backup", "d_vi": "So timeline hiện tại với một bản sao lưu.", "d_en": "Compare the current timeline with a backup."},
+    {"area": "edit", "page": 77, "vi": "Tìm và thay trong phụ đề", "en": "Find and replace in subtitles", "d_vi": "Sửa một từ lặp lại trong toàn bộ phụ đề.", "d_en": "Fix a repeated word across all subtitles."},
+    {"area": "media", "page": 82, "vi": "Tab trong Media Pool", "en": "Media Pool tabs", "d_vi": "Mở nhiều bin ở các tab khác nhau.", "d_en": "Open several bins in separate tabs."},
+    {"area": "media", "page": 83, "vi": "Chấm sao cho clip", "en": "Star ratings", "d_vi": "Chấm sao để lọc clip tốt nhanh hơn.", "d_en": "Rate clips so the good ones are easier to filter."},
+    {"area": "media", "page": 86, "vi": "Smart Bin cho clip offline", "en": "Offline Smart Bin", "d_vi": "Tự gom các clip bị mất liên kết.", "d_en": "Gathers clips that have lost their media."},
+    {"area": "color", "page": 88, "vi": "MultiMaster Trim Manager", "en": "MultiMaster Trim Manager", "d_vi": "Quản lý nhiều bản trim cho các chuẩn xuất khác nhau.", "d_en": "Manage several trims for different delivery standards."},
+    {"area": "color", "hot": true, "page": 91, "vi": "Layer List cho node", "en": "Node Layer List", "d_vi": "Xem cây node dưới dạng danh sách lớp.", "d_en": "See the node tree as a list of layers."},
+    {"area": "fairlight", "hot": true, "page": 105, "vi": "Folder Track", "en": "Folder tracks", "d_vi": "Gom nhiều track âm thanh vào một thư mục trên Timeline.", "d_en": "Group audio tracks into a folder on the timeline."},
+    {"area": "fusion", "page": 108, "vi": "Bộ công cụ Krokodove", "en": "Krokodove toolset", "d_vi": "Thêm bộ node Krokodove cho motion graphics.", "d_en": "Adds the Krokodove nodes for motion graphics."},
+    {"area": "fusion", "page": 112, "vi": "Macro Editor", "en": "Macro Editor", "d_vi": "Cửa sổ tạo và sửa macro được làm mới.", "d_en": "An updated window for building and editing macros."},
+    {"area": "fusion", "page": 130, "vi": "Multi-Inspector", "en": "Multi-Inspector", "d_vi": "Chỉnh thông số của nhiều node cùng lúc.", "d_en": "Adjust several nodes at the same time."},
+    {"area": "deliver", "hot": true, "page": 146, "vi": "Render nền", "en": "Background rendering", "d_vi": "Tiếp tục làm việc trong khi project đang render.", "d_en": "Keep working while a project renders."},
+    {"area": "deliver", "page": 149, "vi": "Tìm trong Preferences và Project Settings", "en": "Search in Preferences and Project Settings", "d_vi": "Gõ tên để tới nhanh một thiết lập.", "d_en": "Type a name to reach a setting quickly."}
+  ],
+  "areas": {
+    "photo": ["Photo", "Photo"], "ai": ["Công cụ AI", "AI tools"], "edit": ["Cut và Edit", "Cut and Edit"], "media": ["Media", "Media"],
+    "color": ["Color", "Color"], "fairlight": ["Fairlight", "Fairlight"], "fusion": ["Fusion", "Fusion"], "deliver": ["Xuất và hệ thống", "Delivery and system"]
+  }
+}

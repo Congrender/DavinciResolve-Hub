@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m11-03",
+  "module_id": "m11",
+  "title_vi": "Media Management",
+  "title_en": "Media Management",
+  "level": "trung_binh",
+  "estimated_minutes": 15,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1135,
+      "end": 1141
+    }
+  ],
+  "summary": "Phim xong mà ổ cứng còn 2 TB footage, trong đó bản dựng chỉ dùng 40 phút. Media Management chép ra đúng phần cần, chừa thêm chút đầu đuôi, và tự nối project với file mới. Bài này dạy chọn đúng phạm vi và tùy chọn.",
+  "objectives": [
+    "Chọn Copy hay Transcode",
+    "Cắt bỏ phần thừa mà vẫn chừa handles",
+    "Biết khi nào nên gộp thành một file",
+    "Nhận và mở lại bộ file đã gói"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Nó làm được gì?",
+      "term_en": "Media Management",
+      "explanation": "File > Media Management chép hoặc đổi định dạng những file đang dùng trong project, timeline hay vài clip. Nó không đụng tới file gốc. Dùng khi giao project cho người khác, khi lưu trữ phim đã xong, hoặc khi nhận một ổ cứng khổng lồ mà chỉ cần vài trăm shot.",
+      "analogy": "Như dọn nhà: chỉ đóng thùng đồ còn dùng, không bê cả kho.",
+      "example": "Phim 12 phút dùng 80 GB trong 2 TB: chép 80 GB đó sang ổ nhỏ rồi giao.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1136,
+          "section": "What Is Media Management in DaVinci Resolve?"
+        },
+        {
+          "source": "manual",
+          "page": 1135
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ba phạm vi",
+      "term_en": "Entire Project, Timelines, Clips",
+      "explanation": "Entire Project lấy mọi thứ trong Media Pool. Timelines chỉ lấy những gì có trong timeline bạn tích. Clips lấy các clip đang chọn. Cửa sổ tự đoán theo thứ bạn chọn trước đó, nên luôn nhìn lại dòng trên cùng.",
+      "example": "Giao bản dựng cuối: chọn Timelines, tích đúng PHIM_v12.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1138,
+          "section": "Using Media Management"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Copy hay Transcode?",
+      "term_en": "Copy, Transcode",
+      "explanation": "Copy chép nguyên chất lượng, nhanh, giữ định dạng máy quay. Transcode đổi sang codec bạn chọn, hữu ích khi người nhận không mở được file gốc hoặc máy họ yếu. Còn cần chỉnh màu thì ưu tiên Copy.",
+      "example": "Người nhận dùng máy cũ, file gốc H.265: Transcode sang DNxHR HQ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1138,
+          "section": "Using Media Management"
+        },
+        {
+          "source": "manual",
+          "page": 1141
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Ba mức lấy file",
+      "term_en": "All media, Used media, Trim with handles",
+      "explanation": "All lấy hết. Used lấy nguyên file của những clip có mặt trong timeline. Used and trim chỉ lấy đúng đoạn dùng, cộng thêm vài frame hai đầu gọi là handles. Nhỏ nhất là mức cuối. Handles để người sau còn kéo dài shot hay thêm transition.",
+      "example": "Clip gốc 20 phút, dùng 6 giây, handles 12 frame: chỉ chép 7 giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1140,
+          "section": "Options in the Media Management Window"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Cắt mà không nén lại",
+      "term_en": "Trim for long-GOP codecs",
+      "explanation": "Phần lớn định dạng được cắt thẳng, kể cả H.264 và XAVC, nên không mất chất lượng. Danh sách gồm QuickTime, MXF, R3D, Blackmagic RAW, chuỗi DPX và EXR.",
+      "example": "File H.264 từ máy ảnh cắt còn 7 giây vẫn là dữ liệu gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1137,
+          "section": "File Formats That Are Compatible With Media Management"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Gộp nhiều đoạn vào một file",
+      "term_en": "Consolidate multiple edit segments",
+      "explanation": "Một file dùng ở năm chỗ thì mặc định ra năm file nhỏ. Bật tùy chọn này thì ra một file chứa từ đoạn đầu tới đoạn cuối, kể cả phần ở giữa. Nặng hơn, nhưng giữ liên hệ với file gốc nên chỉnh màu bằng Remote Version thuận tiện.",
+      "example": "Phỏng vấn dùng 30 đoạn từ một file: bật để còn một file, chỉnh màu một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1140,
+          "section": "Options in the Media Management Window"
+        },
+        {
+          "source": "manual",
+          "page": 1141
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "File đi kèm: .drp và .drt",
+      "term_en": "Project and timeline files",
+      "explanation": "Gói cả project thì có thêm file .drp. Gói timeline thì có file .drt. Chúng đã nối sẵn với file media mới. Người nhận nhập file đó vào là chạy, không phải tìm lại từng clip.",
+      "example": "Gửi thư mục có media và PHIM_v12.drt: người nhận import .drt là xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1136,
+          "section": "Media Management of Projects Creates .drp Files"
+        },
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Relink và cây thư mục",
+      "term_en": "Relink to new files, Preserve folder hierarchy",
+      "explanation": "Relink to new files làm timeline của bạn trỏ sang file mới ngay. Bật khi bạn sẽ làm tiếp trên bộ mới. Tắt khi chỉ gói để gửi đi. Preserve folder hierarchy giữ lại vài cấp thư mục, cần khi hai máy quay cùng có file C0001.",
+      "example": "Gói để giao: tắt Relink, để project của mình vẫn dùng ổ cũ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1141,
+          "section": "Options in the Media Management Window"
+        },
+        {
+          "source": "manual",
+          "page": 1139
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Sao lưu trước",
+      "action": "Xuất project ra .drp ở chỗ khác. Lưu project.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1136
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chọn timeline",
+      "action": "Chọn timeline trong Media Pool, mở File > Media Management. Kiểm dòng Timelines đang sáng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1137
+        },
+        {
+          "source": "manual",
+          "page": 1138
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chọn Copy và trim",
+      "action": "Chọn Copy, chọn Used media and trim, đặt handles 24 frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1138
+        },
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Xem ước tính",
+      "action": "So hai số dung lượng hiện tại và sau khi làm ở dưới. Chọn ổ đích đủ chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1138
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Chạy và kiểm",
+      "action": "Bấm Start. Xong thì xem có báo lỗi file nào không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1138
+        },
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Mở thử",
+      "action": "Tạo project mới, nhập file .drt vừa tạo, phát từ đầu tới cuối xem có clip đỏ không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1136
+        },
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Gặp file lỗi, Resolve bỏ qua và làm tiếp. Vì vậy phải đọc báo cáo cuối, đừng thấy chạy xong là yên tâm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    },
+    {
+      "text": "Bật Use project name subfolder để mỗi lần gói nằm trong một thư mục riêng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    },
+    {
+      "text": "Đừng xóa footage gốc ngay. Giữ ít nhất tới khi khách nghiệm thu và bạn đã mở thử bộ mới trên máy khác.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Dung lượng sau khi gói còn lớn hơn trước.",
+      "why": "Transcode sang codec nặng hơn, hoặc đang chọn Entire Project.",
+      "fix": "Xem số ước tính trước khi Start, đổi sang Copy hoặc Timelines.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1138
+        }
+      ]
+    },
+    {
+      "mistake": "Người nhận không kéo dài shot được.",
+      "why": "Đã trim với handles bằng 0.",
+      "fix": "Đặt handles ít nhất 12 frame, phim nhiều dissolve thì 24 tới 48.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1139
+        },
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    },
+    {
+      "mistake": "Hai clip khác nhau hiện cùng một hình sau khi gói.",
+      "why": "Hai file trùng tên nằm chung một thư mục.",
+      "fix": "Bật Preserve folder hierarchy với đủ số cấp.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1141
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Chép bao nhiêu là đủ?",
+      "brief": "Bốn file nguồn dài, phần dùng trong timeline tô đậm. Chọn All, Used, Used and trim, thanh kéo handles, ô Consolidate. Phần sẽ chép sáng lên, có dung lượng và số file tạo ra.",
+      "alt": "So sánh dung lượng giữa các tùy chọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1140
+        },
+        {
+          "source": "manual",
+          "page": 1141
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Chọn cách gói theo việc",
+      "brief": "Chọn tình huống: giao màu, lưu trữ, máy yếu, nhận ổ khổng lồ. Hiện bộ tùy chọn nên bật và lý do.",
+      "alt": "Tra nhanh cấu hình Media Management.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1138
+        },
+        {
+          "source": "manual",
+          "page": 1139
+        },
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy một project cũ đã xong. Gói timeline cuối với handles 24 frame sang ổ khác rồi mở lại bằng project trống.",
+    "hint": "Rút hoặc đổi tên ổ footage gốc trong lúc thử để chắc chắn đang đọc file mới.",
+    "self_check": [
+      "Không có clip Media Offline",
+      "Dung lượng nhỏ hơn hẳn bản gốc",
+      "Kéo dài được mỗi shot vài frame"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Giao bản dựng cuối cho người chỉnh màu, nhỏ gọn nhất mà vẫn an toàn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Entire Project, All media"
+        },
+        {
+          "id": "b",
+          "text": "Clips, Transcode H.264"
+        },
+        {
+          "id": "c",
+          "text": "Timelines, Used and trim có handles"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Chỉ lấy đoạn dùng, chừa đầu đuôi.",
+      "concept_ids": [
+        "c2",
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1138
+        },
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Handles dùng để làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Còn chỗ kéo dài shot hoặc thêm transition"
+        },
+        {
+          "id": "b",
+          "text": "Tăng chất lượng"
+        },
+        {
+          "id": "c",
+          "text": "Đặt tên file"
+        },
+        {
+          "id": "d",
+          "text": "Giảm dung lượng"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Đó là phần dư hai đầu mỗi clip.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1140
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Gói một timeline thì có thêm file gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": ".xml"
+        },
+        {
+          "id": "b",
+          "text": ".drt"
+        },
+        {
+          "id": "c",
+          "text": ".edl"
+        },
+        {
+          "id": "d",
+          "text": ".cube"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "File .drt đã nối sẵn với media mới.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1136
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Khi nào nên tắt Relink to new files?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Khi ổ đầy"
+        },
+        {
+          "id": "b",
+          "text": "Khi dùng R3D"
+        },
+        {
+          "id": "c",
+          "text": "Luôn luôn"
+        },
+        {
+          "id": "d",
+          "text": "Khi chỉ gói để gửi, mình vẫn dùng ổ cũ"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Bật lên là project của bạn trỏ sang bộ mới.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1141
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-02",
+    "m11-04",
+    "m12-03",
+    "m11-01",
+    "m01-04"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c7",
+    "H03": "c7",
+    "H04": "c5",
+    "H05": "c2,c3,s2,s3,s5",
+    "H06": "skip: Đã đưa vào pro_tips",
+    "H07": "c4,c6,c8",
+    "H08": "c3",
+    "H09": "c6"
+  },
+  "review_status": "draft"
+}

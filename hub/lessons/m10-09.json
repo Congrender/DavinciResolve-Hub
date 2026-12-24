@@ -1,0 +1,568 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-09",
+  "module_id": "m10",
+  "title_vi": "Âm thanh immersive và Dolby Atmos",
+  "title_en": "Immersive Audio Workflows",
+  "level": "nang_cao",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4064,
+      "end": 4087
+    }
+  ],
+  "summary": "Âm thanh vòm truyền thống gửi tiếng tới từng loa. Dolby Atmos ghi lại vị trí của tiếng trong không gian, rồi để phòng nào tính theo loa của phòng đó. Bài này giúp bạn hiểu bed, object, binaural và biết khi nào thật sự cần tới chúng.",
+  "objectives": [
+    "Đọc được 5.1, 7.1.4, 9.1.6",
+    "Phân biệt bed với object và chọn đúng cho từng tiếng",
+    "Nghe thử Atmos bằng tai nghe",
+    "Xuất file ADM BWF"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Đọc con số 7.1.4",
+      "term_en": "Speaker configuration",
+      "explanation": "Số đầu là loa ngang tai quanh người nghe. Số giữa là loa trầm. Số cuối là loa trên cao. 5.1 có năm loa quanh và một loa trầm, không có loa trên cao. 7.1.4 thêm hai loa phía sau và bốn loa trần.",
+      "example": "Soundbar ghi 5.1.2: năm quanh, một trầm, hai loa hắt lên trần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066,
+          "section": "Dolby Atmos Speaker Configurations"
+        },
+        {
+          "source": "manual",
+          "page": 4065
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ghi vị trí, không ghi loa",
+      "term_en": "Object-based audio",
+      "explanation": "Mix 7.1 truyền thống ghi tiếng vào loa số mấy. Sang phòng to hơn, loa ở chỗ khác thì vị trí sai. Atmos ghi tiếng ở nửa đường tính từ màn hình. Rạp có tám loa bên hay bốn loa bên, máy tự tính loa nào phát.",
+      "analogy": "Như chỉ đường bằng 'giữa cầu' thay vì 'cột đèn số 7'. Cầu nào cũng tìm ra.",
+      "example": "Phòng nhỏ: loa bên thứ hai phát. Rạp to: loa bên thứ tư phát. Khán giả nghe cùng một chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4065,
+          "section": "Dolby Atmos"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Bed: phần nền",
+      "term_en": "Bed",
+      "explanation": "Bed là lớp âm thanh có số kênh cố định, tối đa 7.1.2, chứa lời thoại, nhạc, gió, tiếng phố. Trong Resolve, bus gửi vào Atmos Master trở thành bed. Mười kênh đầu của bản master luôn dành cho bed. Tiếng trầm LFE bắt buộc phải đi qua bed.",
+      "example": "Nhạc nền, tiếng mưa rơi đều khắp phòng: bed.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066,
+          "section": "The Components of a Dolby Atmos Mix"
+        },
+        {
+          "source": "manual",
+          "page": 4067
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Object: tiếng có vị trí riêng",
+      "term_en": "Object",
+      "explanation": "Object là tiếng có tọa độ riêng và bay được trong phòng. Track gửi thẳng vào Atmos Master trở thành object, từ kênh 11 trở đi. Cả bed và object cộng lại tối đa 128 kênh. Đừng cho mọi thứ thành object, chỉ dành cho tiếng cần chỉ đúng chỗ.",
+      "example": "Trực thăng bay vòng trên đầu, bước chân tầng trên: object.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066,
+          "section": "The Components of a Dolby Atmos Mix"
+        },
+        {
+          "source": "manual",
+          "page": 4067
+        },
+        {
+          "source": "manual",
+          "page": 4068
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Nghe bằng tai nghe",
+      "term_en": "Binaural",
+      "explanation": "Không có mười hai loa vẫn làm được. Chọn Binaural ở mục monitor, Resolve giả lập không gian vòm qua tai nghe thường. Trong Index, mỗi object chọn được Off, Near, Mid hoặc Far để đặt cảm giác gần xa. Lựa chọn này lưu trong file.",
+      "example": "Đeo tai nghe, chọn Binaural, cho tiếng ruồi bay vòng: nghe được nó ở sau gáy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4069,
+          "section": "Binaural Audio Monitoring"
+        },
+        {
+          "source": "manual",
+          "page": 4070
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Tự gộp về ít loa hơn",
+      "term_en": "Downmix",
+      "explanation": "Người xem có hai loa thì Atmos tự gộp 7.1.4 về stereo. Vì vậy luôn nghe thử bản gộp. Nhiều nơi như Netflix đo độ to trên bản 5.1, nên bật đo song song 5.1 khi xuất.",
+      "example": "Nghe bản stereo thấy lời chìm: sửa ở bed rồi nghe lại cả hai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066,
+          "section": "Dolby Atmos Speaker Configurations"
+        },
+        {
+          "source": "manual",
+          "page": 4077
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Bật và xuất Atmos",
+      "term_en": "Enable Dolby Atmos, ADM BWF",
+      "explanation": "Vào Preferences > Video and Audio I/O > Immersive Audio và bật Dolby Atmos. Mix xong, đặt vùng In Out, chọn Fairlight > Immersive Audio > Export Master File, định dạng Dolby Atmos ADM BWF. Tên file lấy theo tên Timeline. Cần kiểm lại: bản miễn phí làm được tới đâu.",
+      "example": "Nộp nhạc phim: một file ADM 48 kHz, tên trùng tên Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066,
+          "section": "Enabling Dolby Atmos"
+        },
+        {
+          "source": "manual",
+          "page": 4075
+        },
+        {
+          "source": "manual",
+          "page": 4076
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Ambisonics cho video 360",
+      "term_en": "Ambisonics orders",
+      "explanation": "Ambisonics ghi cả quả cầu âm thanh quanh một điểm, không gắn với loa nào. Hợp với VR và video 360, vì người xem quay đầu thì tiếng quay theo. Bậc càng cao càng chính xác: bậc một 4 kênh, bậc ba 16 kênh, bậc năm 36 kênh. Bậc ba là đủ tốt.",
+      "example": "Quay tham quan 360 độ ở Hội An: thu bằng micro Ambisonics bậc một.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4071,
+          "section": "Ambisonics"
+        },
+        {
+          "source": "manual",
+          "page": 4073
+        },
+        {
+          "source": "manual",
+          "page": 4074
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Bật Atmos",
+      "action": "Preferences > Video and Audio I/O > Immersive Audio, bật Dolby Atmos, khởi động lại nếu được hỏi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066
+        },
+        {
+          "source": "manual",
+          "page": 4075
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Tạo bus",
+      "action": "Trong Bus Format tạo một bus 7.1.2 làm bed và một Dolby Atmos Master. Gửi bus đó vào Master.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4067
+        },
+        {
+          "source": "manual",
+          "page": 4068
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo object",
+      "action": "Đặt một tiếng mono lên track riêng, gửi thẳng track đó vào Atmos Master.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4067
+        },
+        {
+          "source": "manual",
+          "page": 4068
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Nghe Binaural",
+      "action": "Ở mục monitor chọn Binaural, đeo tai nghe, mở Panner và di chuyển object.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4069
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Xem Space View",
+      "action": "Mở Fairlight > Immersive > Space View để thấy các nguồn trong phòng 3D.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4086
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xuất thử",
+      "action": "Đặt In Out, Fairlight > Immersive Audio > Export Master File, chọn ADM BWF 48000.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4076
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Đổi tên Timeline trước khi xuất, vì file master lấy tên đó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4075
+        },
+        {
+          "source": "manual",
+          "page": 4076
+        }
+      ]
+    },
+    {
+      "text": "Giữ lời thoại chính ở loa giữa. Tiếng bay khắp phòng thì hay, lời bay khắp phòng thì mệt.",
+      "basis": "practice"
+    },
+    {
+      "text": "Làm bản stereo thật tốt trước. Phần lớn người xem vẫn nghe bằng điện thoại và TV.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Object không có tiếng trầm trong bản master.",
+      "why": "LFE chỉ được render khi đi qua bed.",
+      "fix": "Gửi phần LFE vào một bus làm bed.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4067
+        },
+        {
+          "source": "manual",
+          "page": 4068
+        }
+      ]
+    },
+    {
+      "mistake": "Không thấy định dạng Atmos khi đổi loại track.",
+      "why": "Chưa bật trong Preferences.",
+      "fix": "Bật Dolby Atmos ở mục Immersive Audio.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066
+        }
+      ]
+    },
+    {
+      "mistake": "Liên kết 12 track rồi gửi ra 7.1.4 mà không thành bed.",
+      "why": "7.1.4 không phải loại bed của Atmos, và liên kết file không tạo ra master.",
+      "fix": "Dùng bus 7.1.2 làm bed, phần còn lại làm object.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4067
+        },
+        {
+          "source": "manual",
+          "page": 4068
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đếm loa theo con số",
+      "brief": "Phòng nhìn từ trên và từ bên cạnh. Chọn Stereo, 5.1, 7.1, 5.1.2, 7.1.4, 9.1.6. Loa hiện đúng chỗ, tô màu theo ba nhóm: ngang tai, trầm, trên cao.",
+      "alt": "Đọc được tên cấu hình loa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Cùng một vị trí, ba căn phòng",
+      "brief": "Kéo một tiếng trên sơ đồ phòng. Ba phòng có số loa khác nhau cho thấy loa nào sáng và sáng bao nhiêu. Chuyển giữa object và gửi vào loa cố định.",
+      "alt": "Thấy vì sao object giữ đúng vị trí ở mọi phòng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4065
+        },
+        {
+          "source": "manual",
+          "page": 4067
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Làm một cảnh 20 giây chỉ có tiếng: mưa quanh phòng, sấm phía sau, một con ong bay vòng. Nghe bằng Binaural và bằng stereo.",
+    "hint": "Mưa và sấm là bed, ong là object.",
+    "self_check": [
+      "Nhắm mắt chỉ được con ong đang ở đâu",
+      "Bản stereo vẫn nghe ổn",
+      "Nói được vì sao sấm phải đi qua bed"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Số 4 trong 7.1.4 là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Số loa trầm"
+        },
+        {
+          "id": "b",
+          "text": "Số loa trên cao"
+        },
+        {
+          "id": "c",
+          "text": "Số người nghe"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Số cuối là loa độ cao.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4066
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Trong Resolve, cái gì trở thành object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bus gửi vào Atmos Master"
+        },
+        {
+          "id": "b",
+          "text": "Clip stereo"
+        },
+        {
+          "id": "c",
+          "text": "Mọi track lời"
+        },
+        {
+          "id": "d",
+          "text": "Track gửi vào Atmos Master"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Bus thành bed, track thành object.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4067
+        },
+        {
+          "source": "manual",
+          "page": 4068
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Tiếng trầm LFE phải đi qua đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bed"
+        },
+        {
+          "id": "b",
+          "text": "Object"
+        },
+        {
+          "id": "c",
+          "text": "Tai nghe"
+        },
+        {
+          "id": "d",
+          "text": "Ambisonics"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Object chỉ mang vị trí nên không có LFE.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4067
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Không có dàn loa vòm, nghe Atmos bằng cách nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Không nghe được"
+        },
+        {
+          "id": "b",
+          "text": "Mở to loa"
+        },
+        {
+          "id": "c",
+          "text": "Chọn Binaural và đeo tai nghe"
+        },
+        {
+          "id": "d",
+          "text": "Đổi sang mono"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Binaural giả lập không gian qua tai nghe.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4069
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m10-05",
+    "m10-06",
+    "m10-08",
+    "m11-05",
+    "m10-07"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,c2",
+    "H03": "c1,c6",
+    "H04": "c7,s1",
+    "H05": "c3,c4",
+    "H06": "c3,c4,s2,s3",
+    "H07": "skip: Nối với máy Dolby Renderer ngoài, dùng ở phòng thu lớn",
+    "H08": "c5,s4",
+    "H09": "c5",
+    "H10": "c8",
+    "H11": "c8",
+    "H12": "skip: Danh sách file, tra khi cần",
+    "H13": "skip: Bật Ambisonics ở cùng chỗ với Atmos",
+    "H14": "skip: Đồng hồ và hiệu ứng Ambisonics, tra khi cần",
+    "H15": "skip: Đồng hồ và hiệu ứng Ambisonics, tra khi cần",
+    "H16": "skip: Đồng hồ và hiệu ứng Ambisonics, tra khi cần",
+    "H17": "c8",
+    "H18": "skip: Theo dõi đầu, cần thiết bị riêng",
+    "H19": "skip: Theo dõi đầu, cần thiết bị riêng",
+    "H20": "skip: Xuất song song nhiều định dạng, tra khi cần",
+    "H21": "skip: Xuất song song nhiều định dạng, tra khi cần",
+    "H22": "s1",
+    "H23": "c7,s6",
+    "H24": "c6",
+    "H25": "skip: Danh sách định dạng và cấu hình phòng thu",
+    "H26": "skip: Danh sách định dạng và cấu hình phòng thu",
+    "H27": "skip: Danh sách định dạng và cấu hình phòng thu",
+    "H28": "skip: Danh sách định dạng và cấu hình phòng thu",
+    "H29": "skip: Danh sách định dạng và cấu hình phòng thu",
+    "H30": "skip: Preset xuất lại, tra khi cần",
+    "H31": "skip: MPEG-H, ít gặp ở Việt Nam",
+    "H32": "skip: MPEG-H, ít gặp ở Việt Nam",
+    "H33": "skip: MPEG-H, ít gặp ở Việt Nam",
+    "H34": "skip: MPEG-H, ít gặp ở Việt Nam",
+    "H35": "skip: B-Chain, cấu hình phòng thu",
+    "H36": "skip: B-Chain, cấu hình phòng thu",
+    "H37": "s5",
+    "H38": "s5"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m03",
+  "title_vi": "Dựng nhanh với Cut Page",
+  "title_en": "Cut Page",
+  "stage": 1,
+  "level": "co_ban",
+  "tracks": [
+    "editor"
+  ],
+  "summary": "Hoàn thành video đầu tiên từ nhập footage đến xuất file.",
+  "lesson_ids": [
+    "m03-01",
+    "m03-02",
+    "m03-03",
+    "m03-04",
+    "m03-05"
+  ]
+}

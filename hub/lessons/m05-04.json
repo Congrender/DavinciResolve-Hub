@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m05-04",
+  "module_id": "m05",
+  "title_vi": "Speed Ramp và Retime",
+  "title_en": "Speed Effects",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1215,
+      "end": 1226
+    }
+  ],
+  "summary": "Đổi tốc độ clip là cách nhanh nhất để tạo nhịp. Bài này đi từ dừng hình, chậm đều, tới speed ramp nhiều đoạn, và chọn cách sinh thêm frame để hình chậm không giật.",
+  "objectives": [
+    "Dừng hình tại một frame",
+    "Chậm hoặc nhanh cả clip và biết khi nào đẩy timeline",
+    "Làm speed ramp bằng speed point",
+    "Chọn Nearest, Frame Blend hay Optical Flow"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Chậm lại thì thiếu frame",
+      "term_en": "Speed change",
+      "explanation": "Phim 24 fps cần 24 hình mỗi giây. Chậm 50% thì chỉ còn 12 hình thật, 12 hình kia phải lặp hoặc tự vẽ. Quay 60 fps thì chậm còn 40% vẫn đủ hình thật. Vì vậy cảnh muốn chậm phải quay fps cao.",
+      "example": "Quay 120 fps, phim 24: chậm tới 20% vẫn mượt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1216,
+          "section": "Speed Effects and Retiming"
+        },
+        {
+          "source": "manual",
+          "page": 1225
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Dừng hình",
+      "term_en": "Freeze Frame",
+      "explanation": "Shift-R biến cả clip thành hình đứng tại playhead. Chỉ muốn dừng giữa chừng thì mở Retime Controls và chọn Freeze Frame trong menu tốc độ, clip sẽ chạy, dừng, rồi chạy tiếp.",
+      "example": "Giới thiệu nhân vật: dừng hình 2 giây, hiện tên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1216,
+          "section": "Creating Freeze Frames"
+        },
+        {
+          "source": "manual",
+          "page": 1217
+        },
+        {
+          "source": "manual",
+          "page": 1220
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Đổi đều cả clip",
+      "term_en": "Change Clip Speed, Speed Change",
+      "explanation": "Right-click > Change Clip Speed, gõ phần trăm hoặc fps. Hoặc dùng Speed Change trong Inspector, gõ thẳng Duration muốn có. Tích Ripple Sequence để các clip sau tự dời, không tích thì clip bị giữ trong ô cũ hoặc đè lên clip sau.",
+      "example": "B-roll 4 giây cần lấp 5 giây: gõ Duration 5 giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1217,
+          "section": "Creating Simple Linear Speed Effects"
+        },
+        {
+          "source": "manual",
+          "page": 1218
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Retime Controls",
+      "term_en": "Retime Controls",
+      "explanation": "Ctrl-R hiện thanh tốc độ trên clip. Kéo mép trên của clip để đổi nhanh chậm. Hàng mũi tên cho biết tốc độ: xanh dày là nhanh, vàng thưa là chậm. Khi dùng công cụ Trim thì đổi tốc độ đẩy timeline, dùng Selection thì không.",
+      "example": "Nhìn hàng mũi tên là biết đoạn nào đang chậm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1218,
+          "section": "Clip Retiming Controls"
+        },
+        {
+          "source": "manual",
+          "page": 1219
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Speed ramp",
+      "term_en": "Speed points",
+      "explanation": "Thêm Speed Point ở chỗ muốn đổi tốc độ. Mỗi đoạn giữa hai điểm có phần trăm riêng. Kéo tay nắm trên để đổi tốc độ, kéo tay nắm dưới để dời điểm. Ví dụ chạy 100, vụt 400, rồi chậm 30 đúng lúc va chạm.",
+      "example": "Nhảy ván: chạy đà 100, bay lên 25, tiếp đất 100.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1220,
+          "section": "Creating Variable Speed Effects Using the Retime Controls"
+        },
+        {
+          "source": "manual",
+          "page": 1221
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Làm mềm chỗ đổi tốc độ",
+      "term_en": "Retime curve",
+      "explanation": "Mở Retime Curve để thấy đường tốc độ. Chọn điểm rồi bấm nút Bezier, kéo tay nắm cho dốc từ từ. Đường Retime Frame thì càng dốc càng nhanh, nằm ngang là đứng hình, dốc ngược là chạy lùi. Đường Retime Speed thì đọc thẳng ra phần trăm.",
+      "example": "Từ 100 xuống 30 trong 10 frame thay vì nhảy ngay: mắt thấy êm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1223,
+          "section": "Using Retime Curves"
+        },
+        {
+          "source": "manual",
+          "page": 1224
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Ba cách sinh frame",
+      "term_en": "Nearest, Frame Blend, Optical Flow",
+      "explanation": "Nearest lặp frame: sắc nét nhưng giật. Frame Blend trộn hai frame: êm nhưng nhòe. Optical Flow tính chuyển động rồi vẽ frame mới: đẹp nhất, nhưng méo ở chỗ tay chân che nhau, hàng rào, nước bắn. Chọn trong Inspector > Retime and Scaling. Speed Warp mạnh hơn nữa và nặng máy.",
+      "example": "Tóc bay trước nền trơn: Optical Flow. Đám đông: thử Frame Blend.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1225,
+          "section": "Speed Effect Processing"
+        },
+        {
+          "source": "manual",
+          "page": 1226
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Còn tiếng thì sao?",
+      "term_en": "Pitch correction",
+      "explanation": "Đổi đều cả clip thì tiếng đổi theo và có thể giữ cao độ. Với speed ramp, chương này ghi tiếng gốc sẽ bị tắt, nên người dựng thường thay bằng nhạc và tiếng vụt. Cần kiểm lại: trang 1127 lại ghi clip nhiều tốc độ vẫn phát được tiếng và có ô giữ cao độ.",
+      "example": "Ramp cảnh xe: bỏ tiếng gốc, đặt tiếng động cơ và tiếng gió.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1216,
+          "section": "Speed Effects and Retiming"
+        },
+        {
+          "source": "manual",
+          "page": 1217
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Chậm đều một clip",
+      "action": "Right-click > Change Clip Speed, 50%, tích Ripple Sequence.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1217
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Mở Retime Controls",
+      "action": "Chọn clip, Ctrl-R.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1218
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thêm hai speed point",
+      "action": "Đặt playhead, mở menu tốc độ > Add Speed Point. Lặp lại ở chỗ thứ hai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1220
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đổi tốc độ đoạn giữa",
+      "action": "Kéo tay nắm trên của speed point tới khi đoạn giữa còn 30%.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1221
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Làm mềm",
+      "action": "Mở Retime Curve, chọn điểm, bấm nút Bezier, kéo tay nắm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1223
+        },
+        {
+          "source": "manual",
+          "page": 1224
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Chọn cách sinh frame",
+      "action": "Inspector > Retime and Scaling > Retime Process, thử Optical Flow rồi so với Nearest.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1225
+        },
+        {
+          "source": "manual",
+          "page": 1226
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Muốn biết chậm được bao nhiêu mà vẫn đủ hình thật: lấy fps timeline chia fps quay. 24 chia 60 bằng 40%.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1216
+        }
+      ]
+    },
+    {
+      "text": "Optical Flow nặng khi phát. Bật render cache rồi hãy đánh giá.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1225
+        }
+      ]
+    },
+    {
+      "text": "Đặt điểm chậm nhất ngay trước cú va chạm khoảng hai frame. Đặt đúng lúc va thì người xem thấy trễ.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Đổi tốc độ xong đè mất clip sau.",
+      "why": "Không tích Ripple Sequence hoặc đang dùng công cụ Selection.",
+      "fix": "Ctrl-Z, tích Ripple hoặc đổi sang Trim mode.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1217
+        },
+        {
+          "source": "manual",
+          "page": 1219
+        }
+      ]
+    },
+    {
+      "mistake": "Hình chậm bị giật từng nấc.",
+      "why": "Đang dùng Nearest.",
+      "fix": "Đổi sang Optical Flow hoặc Frame Blend.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1225
+        }
+      ]
+    },
+    {
+      "mistake": "Viền người méo mó khi chậm.",
+      "why": "Optical Flow đoán sai chỗ bị che.",
+      "fix": "Đổi Motion estimation sang Enhanced Better, hoặc chậm ít lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1226
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Vẽ một speed ramp",
+      "brief": "Quả bóng rơi và nảy. Ba đoạn, mỗi đoạn một thanh tốc độ, thanh làm mềm. Hiện hàng mũi tên, đường Retime Frame và thời lượng mới. Nút phát.",
+      "alt": "Hiểu speed point và đường cong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1219
+        },
+        {
+          "source": "manual",
+          "page": 1220
+        },
+        {
+          "source": "manual",
+          "page": 1223
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Ba cách sinh frame",
+      "brief": "Xe chạy chậm 25% với Nearest, Frame Blend và Optical Flow đặt cạnh nhau. Có nút phát, nút từng frame, và cảnh có hàng rào che để thấy Optical Flow sai.",
+      "alt": "So sánh chất lượng ba cách.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1225
+        },
+        {
+          "source": "manual",
+          "page": 1226
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Dừng hình",
+      "mac": "Shift-R",
+      "windows": "Shift-R",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1216
+        }
+      ]
+    },
+    {
+      "action": "Retime Controls",
+      "mac": "Command-R",
+      "windows": "Ctrl-R",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1218
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay một người nhảy qua vũng nước ở 60 fps trở lên. Làm ramp: chạy đà bình thường, bay lên chậm, tiếp đất bình thường. Thêm tiếng.",
+    "hint": "Hai speed point là đủ.",
+    "self_check": [
+      "Chỗ đổi tốc độ không giật",
+      "Đoạn chậm không thấy hình lặp",
+      "Tiếng vụt khớp lúc bay lên"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Quay 60 fps, timeline 24. Chậm tới mức nào vẫn đủ frame thật?",
+      "options": [
+        {
+          "id": "a",
+          "text": "80%"
+        },
+        {
+          "id": "b",
+          "text": "60%"
+        },
+        {
+          "id": "c",
+          "text": "40%"
+        },
+        {
+          "id": "d",
+          "text": "10%"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "24 chia 60 bằng 40%.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1216
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Mũi tên vàng thưa trên clip nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đang chậm"
+        },
+        {
+          "id": "b",
+          "text": "Đang nhanh"
+        },
+        {
+          "id": "c",
+          "text": "Chạy lùi"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Xanh dày là nhanh, vàng thưa là chậm.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1219
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Cách nào vẽ ra frame mới?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nearest"
+        },
+        {
+          "id": "b",
+          "text": "Freeze Frame"
+        },
+        {
+          "id": "c",
+          "text": "Ripple"
+        },
+        {
+          "id": "d",
+          "text": "Optical Flow"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Nó tính chuyển động giữa hai frame.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1225
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn clip chạy, đứng hình 1 giây, rồi chạy tiếp?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shift-R"
+        },
+        {
+          "id": "b",
+          "text": "Freeze Frame trong Retime Controls"
+        },
+        {
+          "id": "c",
+          "text": "Xóa clip"
+        },
+        {
+          "id": "d",
+          "text": "Nearest"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Shift-R làm cả clip đứng hình, không chỉ một đoạn.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1216
+        },
+        {
+          "source": "manual",
+          "page": 1220
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m05-05",
+    "m12-01",
+    "m02-04",
+    "m04-05"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2",
+    "H03": "c3,s1",
+    "H04": "c3",
+    "H05": "c4,s2",
+    "H06": "c4",
+    "H07": "c4",
+    "H08": "c4",
+    "H09": "c5,s3,s4",
+    "H10": "skip: Đóng bằng Ctrl-R lần nữa",
+    "H11": "c6,s5",
+    "H12": "c7,s6",
+    "H13": "c7"
+  },
+  "review_status": "draft"
+}

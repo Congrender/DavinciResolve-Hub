@@ -1,0 +1,658 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m05-05",
+  "module_id": "m05",
+  "title_vi": "Keyframe và Curve Editor",
+  "title_en": "Keyframing Effects",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1249,
+      "end": 1269
+    }
+  ],
+  "summary": "Keyframe ghi lại giá trị của một thông số tại một thời điểm. Hai keyframe khác giá trị là có chuyển động. Bài này đi từ zoom đơn giản trong Inspector tới Curve Editor, nơi bạn làm cho chuyển động khởi động và dừng lại tự nhiên.",
+  "objectives": [
+    "Tạo chuyển động bằng hai keyframe trong Inspector",
+    "Sửa thời điểm và giá trị trong Keyframe Editor",
+    "Dùng Ease để chuyển động mềm hơn",
+    "Lặp một chuyển động bằng Loop hoặc Ping Pong"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Hai keyframe tạo một chuyển động",
+      "term_en": "Keyframe",
+      "explanation": "Keyframe là một mốc: tại khung này, thông số này có giá trị này. Resolve tự tính mọi khung nằm giữa hai mốc. Vì vậy cần ít nhất hai keyframe khác giá trị. Hầu hết thông số trong Inspector đặt keyframe được, từ Zoom, Position, Opacity tới thông số của hiệu ứng.",
+      "analogy": "Như hẹn hai điểm trên bản đồ kèm giờ tới; đường đi ở giữa để Resolve lo.",
+      "example": "Zoom 1.0 ở đầu clip và 1.15 ở cuối clip: cảnh tiến gần chậm rãi suốt thời gian đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1250,
+          "section": "Keyframing Effects"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đặt keyframe trong Inspector",
+      "term_en": "Keyframe Button",
+      "explanation": "Đưa playhead tới khung bắt đầu, bấm nút hình thoi cạnh thông số. Đưa playhead tới khung khác và đổi giá trị; keyframe thứ hai tự được tạo. Từ lúc có keyframe đầu tiên, mỗi lần bạn đổi giá trị ở khung khác là thêm một keyframe. Hai mũi tên cạnh hình thoi nhảy tới keyframe trước và sau.",
+      "example": "Mờ dần lúc kết: đặt keyframe Opacity 100 ở một giây trước cuối clip, tới khung cuối kéo về 0.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1250,
+          "section": "Basic Keyframing in the Video Inspector"
+        },
+        {
+          "source": "manual",
+          "page": 1251
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Sửa và xóa keyframe",
+      "term_en": "Delete Keyframe",
+      "explanation": "Muốn sửa giá trị, playhead phải nằm đúng trên keyframe; lệch một khung là tạo keyframe mới. Dùng phím ngoặc vuông để nhảy chính xác. Bấm vào hình thoi đang sáng để xóa keyframe đó. Nút Reset cạnh thông số xóa mọi keyframe của thông số ấy. Nút bật tắt ở tên nhóm tạm tắt cả nhóm để so sánh.",
+      "example": "Zoom bị giật vì có hai keyframe cách nhau một khung. Nhảy bằng phím ngoặc, xóa cái thừa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1251,
+          "section": "Basic Keyframing in the Video Inspector"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Ease: khởi động và dừng mềm",
+      "term_en": "Linear, Ease In, Ease Out",
+      "explanation": "Linear đi đều, bắt đầu và dừng đột ngột nên trông máy móc. Ease làm chuyển động tăng tốc từ từ hoặc chậm dần rồi dừng. Trong Inspector, đưa playhead lên keyframe, right-click vào hình thoi và chọn kiểu. Cách đọc chắc nhất là nhìn đường cong: chỗ nằm ngang là chậm, chỗ dốc là nhanh. Ease In là chậm dần khi tiến vào keyframe, Ease Out là rời keyframe từ từ rồi nhanh dần, Ease In and Out là chậm ở cả hai đầu.",
+      "analogy": "Như ô tô: đạp ga từ từ, phanh từ từ, hành khách không bị giật.",
+      "example": "Logo bay vào rồi đứng khựng: đặt Ease In cho keyframe cuối để nó chậm dần trước khi dừng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1251,
+          "section": "Basic Keyframing in the Video Inspector"
+        },
+        {
+          "source": "manual",
+          "page": 1262
+        },
+        {
+          "source": "manual",
+          "page": 1263
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Đường chuyển động trong Viewer",
+      "term_en": "Motion Path",
+      "explanation": "Khi Position có keyframe và Transform overlay đang bật, Viewer vẽ đường đi của clip. Kéo điểm trên đường để đổi vị trí, right-click và chọn Smooth để uốn cong góc nhọn. Các chấm trên đường cho biết tốc độ: chấm sát nhau là chậm, chấm thưa là nhanh.",
+      "example": "Mũi tên bay từ góc màn hình tới sản phẩm theo đường cong: ba keyframe Position, điểm giữa chọn Smooth.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1252,
+          "section": "Keyframing Motion Paths in the Timeline Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 1253
+        },
+        {
+          "source": "manual",
+          "page": 1254
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Keyframe Editor: thấy mọi mốc một chỗ",
+      "term_en": "Keyframe Editor",
+      "explanation": "Bấm nút Keyframes ở thanh trên cùng để mở. Mỗi thông số là một hàng, hình thoi là keyframe. Kéo ngang để đổi thời điểm, kéo khung để chọn nhiều cái. Danh sách rất dài, nên vào menu ba chấm và chọn Display Parameters with Keyframes để chỉ hiện hàng có keyframe. Dời keyframe trên hàng nhóm thì mọi thông số trong nhóm dời theo.",
+      "example": "Chuyển động đúng nhưng vào trễ nửa giây: chọn mọi keyframe và kéo sang trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1255,
+          "section": "The Keyframe Editor"
+        },
+        {
+          "source": "manual",
+          "page": 1256
+        },
+        {
+          "source": "manual",
+          "page": 1257
+        },
+        {
+          "source": "manual",
+          "page": 1258
+        },
+        {
+          "source": "manual",
+          "page": 1259
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Curve Editor: chỉnh nhịp chuyển động",
+      "term_en": "Curve Editor",
+      "explanation": "Bấm biểu tượng đường cong trong Keyframe Editor. Trục ngang là thời gian, trục dọc là giá trị. Kéo điểm sang ngang để đổi thời điểm, lên xuống để đổi giá trị; giữ Shift để chỉ đi một hướng. Tay nắm Bezier uốn đường cong, tức là đổi tốc độ ở từng đoạn. Option-click trên đường để thêm điểm.",
+      "example": "Zoom nhanh lúc đầu rồi trôi chậm: kéo đường cong dốc ở nửa đầu và gần nằm ngang ở nửa sau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1261,
+          "section": "The Curve Editor"
+        },
+        {
+          "source": "manual",
+          "page": 1262
+        },
+        {
+          "source": "manual",
+          "page": 1263
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Step: nhảy giá trị, không trôi",
+      "term_en": "Step In, Step Out",
+      "explanation": "Step bỏ phần chuyển tiếp, giá trị nhảy ngay từ mốc này sang mốc kia. Step In giữ giá trị cũ cho tới keyframe sau rồi mới nhảy. Step Out nhảy ngay tại keyframe đầu rồi giữ giá trị mới. Chọn nhiều keyframe rồi bấm biểu tượng Step trên thanh công cụ.",
+      "example": "Kim giây đồng hồ nhích từng nấc, hoặc dòng chữ nhấp nháy bật tắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1266,
+          "section": "Keyframing Ease Options"
+        },
+        {
+          "source": "manual",
+          "page": 1263
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Lặp chuyển động",
+      "term_en": "Loop, Ping Pong, Reverse",
+      "explanation": "Chọn một nhóm keyframe rồi mở Option Menu > Loop Type. Loop lặp lại nhóm đó từ đầu cho tới hết clip. Ping Pong chạy tới rồi chạy ngược lại, liên tục. Reverse Keyframes đảo ngược thứ tự nhóm đang chọn. Nhờ vậy bạn chỉ cần làm một nhịp.",
+      "example": "Mũi tên nảy lên xuống suốt 10 giây: đặt hai keyframe Position, chọn Ping Pong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1267,
+          "section": "Keyframing Ease Options"
+        },
+        {
+          "source": "manual",
+          "page": 1264
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Nhiều clip, title và hiệu ứng",
+      "term_en": "Display Selected Parameters",
+      "explanation": "Chọn nhiều clip thì Keyframe Editor hiện keyframe của tất cả để so nhịp. Fusion Title, generator và Resolve FX cũng chỉnh được ở đây, nhưng có rất nhiều thông số; vào menu ba chấm, chọn Display Selected Parameters và chỉ bật thứ cần dùng. Speed cũng dùng được Ease như thông số khác.",
+      "example": "Hai bảng tên phải vào cùng nhịp: chọn cả hai, mở Keyframe Editor và canh keyframe đầu thẳng hàng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1268,
+          "section": "Keyframe and Add Curves for Multiple Selected Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1264
+        },
+        {
+          "source": "manual",
+          "page": 1265
+        },
+        {
+          "source": "manual",
+          "page": 1269
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Zoom chậm bằng hai keyframe",
+      "action": "Chọn clip, đưa playhead tới khung đầu, bấm hình thoi cạnh Zoom. Tới khung cuối, đổi Zoom thành 1.15 và phát lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1251
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Làm mềm chuyển động",
+      "action": "Nhảy tới từng keyframe, right-click vào hình thoi và chọn Ease In and Out. Phát lại và so với lúc Linear.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1251
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đổi thời điểm trong Keyframe Editor",
+      "action": "Mở panel Keyframes, lọc bằng Display Parameters with Keyframes, rồi kéo keyframe cuối về giữa clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1256
+        },
+        {
+          "source": "manual",
+          "page": 1258
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Uốn đường cong",
+      "action": "Bấm biểu tượng đường cong, chọn đường Zoom, kéo tay nắm Bezier và phát lại sau mỗi lần đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1261
+        },
+        {
+          "source": "manual",
+          "page": 1262
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Vẽ đường bay",
+      "action": "Đặt logo PNG lên V2, tạo ba keyframe Position. Bật Transform overlay trong Viewer, right-click vào điểm giữa và chọn Smooth.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1252
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Lặp bằng Ping Pong",
+      "action": "Chọn hai keyframe đầu, mở Option Menu > Loop Type và chọn Ping Pong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1267
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Command-[ đặt keyframe ngay khi đang phát. Resolve chọn thông số theo thứ bạn vừa chỉnh gần nhất; nếu chưa chỉnh gì, nó đặt vào âm lượng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1254
+        },
+        {
+          "source": "manual",
+          "page": 1255
+        }
+      ]
+    },
+    {
+      "text": "Trên bản 21.2.2, phím mặc định trên Windows để thêm keyframe là Ctrl-[ và xóa là Alt-]. Trang 1255 của manual nhắc tới Option-[, có thể là in nhầm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1254
+        },
+        {
+          "source": "manual",
+          "page": 1255
+        }
+      ]
+    },
+    {
+      "text": "Làm chuyển động nhỏ hơn bạn nghĩ. Zoom từ 1.0 lên 1.05 đủ làm ảnh tĩnh có sức sống mà người xem không để ý.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Đặt keyframe rồi mà không có chuyển động.",
+      "why": "Mới có một keyframe, hoặc hai keyframe cùng giá trị.",
+      "fix": "Đưa playhead sang khung khác rồi đổi giá trị để tạo keyframe thứ hai.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1250
+        },
+        {
+          "source": "manual",
+          "page": 1251
+        }
+      ]
+    },
+    {
+      "mistake": "Chỉnh vị trí clip và nó trôi đi suốt cảnh.",
+      "why": "Thông số đã có keyframe nên mỗi lần chỉnh ở khung khác là thêm một mốc.",
+      "fix": "Bấm Reset cạnh thông số để xóa hết keyframe, hoặc đứng đúng trên keyframe rồi mới chỉnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1251
+        }
+      ]
+    },
+    {
+      "mistake": "Trim ngắn clip thì chuyển động không chạy hết.",
+      "why": "Keyframe cuối nằm ngoài phần còn lại của clip; nó hiện thành mũi tên chỉ hướng.",
+      "fix": "Mở Keyframe Editor, nhảy tới keyframe đó và kéo vào trong clip.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1258
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cùng hai keyframe, khác nhịp",
+      "brief": "Đồ thị có hai keyframe ở đầu và cuối. Nút chọn Linear, Ease In, Ease Out, Ease In and Out, Step In, Step Out. Bên dưới là quả bóng chạy từ trái sang phải theo đúng đường cong và dấu vết để lại cách đều thời gian: dấu sát nhau là chậm. Có thanh kéo thời gian và nút phát.",
+      "alt": "So sánh các kiểu nội suy giữa hai keyframe bằng đồ thị và quả bóng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1251
+        },
+        {
+          "source": "manual",
+          "page": 1262
+        },
+        {
+          "source": "manual",
+          "page": 1263
+        },
+        {
+          "source": "manual",
+          "page": 1266
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Loop và Ping Pong",
+      "brief": "Ba đồ thị nhỏ cùng thang thời gian. Gốc: giá trị đi lên một lần rồi giữ nguyên. Loop: đi lên rồi nhảy về đầu và lặp lại. Ping Pong: đi lên, đi xuống, liên tục.",
+      "alt": "So sánh chuyển động gốc, Loop và Ping Pong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1267
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Keyframe trước, keyframe sau",
+      "mac": "[, ]",
+      "windows": "[, ]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1258
+        }
+      ]
+    },
+    {
+      "action": "Thêm keyframe tại playhead",
+      "mac": "Command-[",
+      "windows": "Ctrl-[",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1254
+        }
+      ]
+    },
+    {
+      "action": "Xóa keyframe đang chọn",
+      "mac": "Option-]",
+      "windows": "Alt-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1254
+        }
+      ]
+    },
+    {
+      "action": "Sao chép, dán keyframe",
+      "mac": "Command-C, Command-V",
+      "windows": "Ctrl-C, Ctrl-V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1258
+        }
+      ]
+    },
+    {
+      "action": "Thêm điểm trên đường cong",
+      "mac": "Option-click",
+      "windows": "Alt-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1261
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Từ một ảnh tĩnh và một logo PNG, làm cảnh 6 giây: ảnh zoom chậm từ 1.0 lên 1.08, logo bay vào từ bên trái trong nửa giây và dừng mềm, sau đó nhún nhẹ lên xuống tới hết cảnh.",
+    "hint": "Cho logo nhún bằng Ping Pong. Đặt chuyển động nhún trên Position Y, tách khỏi chuyển động bay vào.",
+    "self_check": [
+      "Logo chậm dần trước khi dừng, không khựng",
+      "Ảnh nền chuyển động đều, không giật",
+      "Keyframe Editor không có keyframe thừa cách nhau một khung"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Đường cong gần nằm ngang ở cuối nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chuyển động nhanh dần"
+        },
+        {
+          "id": "b",
+          "text": "Chuyển động chậm lại rồi dừng"
+        },
+        {
+          "id": "c",
+          "text": "Clip bị tắt"
+        },
+        {
+          "id": "d",
+          "text": "Keyframe bị khóa"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Giá trị gần như không đổi theo thời gian nghĩa là chuyển động rất chậm.",
+      "concept_ids": [
+        "c4",
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1262
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bạn chỉ dời logo sang góc khác nhưng nó lại trôi suốt cảnh. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Logo là file PNG"
+        },
+        {
+          "id": "b",
+          "text": "Đang bật Snapping"
+        },
+        {
+          "id": "c",
+          "text": "Transform bị tắt"
+        },
+        {
+          "id": "d",
+          "text": "Position đang có keyframe nên thao tác tạo thêm một mốc"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Khi đã có keyframe, mỗi thay đổi ở khung khác tự thành keyframe mới.",
+      "concept_ids": [
+        "c2",
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1251
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn mũi tên nảy lên xuống đều trong cả clip, cách nhanh nhất là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hai keyframe rồi chọn Ping Pong"
+        },
+        {
+          "id": "b",
+          "text": "Đặt keyframe cho từng nhịp"
+        },
+        {
+          "id": "c",
+          "text": "Dùng Step In"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Ping Pong tự chạy tới rồi chạy ngược nhóm keyframe đã chọn.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1267
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Các chấm trên motion path nằm thưa cho biết điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clip thiếu khung"
+        },
+        {
+          "id": "b",
+          "text": "Chuyển động chậm"
+        },
+        {
+          "id": "c",
+          "text": "Chuyển động nhanh"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Khoảng cách giữa các chấm càng lớn, clip đi càng xa trong mỗi khung.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1252
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m05-02",
+    "m05-03",
+    "m05-04",
+    "m08-07",
+    "m08-08"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,c3,c4,s1,s2",
+    "H03": "c5,s5",
+    "H04": "c6",
+    "H05": "skip: Đã đưa vào pro_tips",
+    "H06": "c6,s3",
+    "H07": "c6,s3",
+    "H08": "c7,s4",
+    "H09": "skip: Gán phím tắt riêng, thuộc bài m01-05",
+    "H10": "c10",
+    "H11": "c10",
+    "H12": "skip: Shape Box dành cho chuyển động nhiều keyframe, để người dùng nâng cao",
+    "H13": "c8,c9,s6",
+    "H14": "c10",
+    "H15": "c10"
+  },
+  "review_status": "draft"
+}

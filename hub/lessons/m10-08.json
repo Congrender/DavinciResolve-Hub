@@ -1,0 +1,590 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m10-08",
+  "module_id": "m10",
+  "title_vi": "Metering và Loudness",
+  "title_en": "Audio Meters and Monitoring",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4049,
+      "end": 4061
+    }
+  ],
+  "summary": "Tai mệt sau một giờ, đồng hồ thì không. Bài này dạy đọc đồng hồ mức, hiểu LUFS và đưa bản mix về đúng độ to mà nền tảng yêu cầu.",
+  "objectives": [
+    "Đọc được đồng hồ mức và biết khi nào sắp vỡ tiếng",
+    "Phân biệt đỉnh với độ to cảm nhận",
+    "Đo Integrated Loudness của cả video đúng cách",
+    "Đặt mức đích cho YouTube và truyền hình"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Đồng hồ của track",
+      "term_en": "Track meters",
+      "explanation": "Mỗi track có số cột bằng số kênh. Cột đặc là mức trung bình (RMS), vạch mảnh phía trên giữ lại đỉnh gần nhất. Màu xanh là thấp tới vừa, vàng là khá cao, đỏ là rất cao. Đồng hồ track cho biết track nào đang góp tiếng, chưa cho biết bản mix đã đạt chuẩn hay chưa.",
+      "example": "Câu thoại nghe bình thường nhưng vạch đỉnh nhảy tới vùng đỏ mỗi khi có âm p: có tiếng bụp cần xử lý.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4051,
+          "section": "Track Meters and Monitoring Controls"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đỉnh khác độ to",
+      "term_en": "Peak, LUFS",
+      "explanation": "Đỉnh đo khoảnh khắc cao nhất, tính bằng dBFS; chạm 0 là vỡ tiếng. LUFS đo độ to trung bình theo thời gian, gần với tai người. Hai bản cùng đỉnh -1 dB có thể to nhỏ khác hẳn nhau. Số LUFS luôn âm: -14 to hơn -23.",
+      "analogy": "Đỉnh là con sóng cao nhất. LUFS là mực nước biển.",
+      "example": "Một tiếng gõ bàn và một câu hét cùng đỉnh -3 dBFS. Câu hét nghe to hơn nhiều vì nó kéo dài.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4054,
+          "section": "What Is LUFS?"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Bốn con số cần biết",
+      "term_en": "Integrated, Short, Momentary, Range",
+      "explanation": "Integrated là độ to của toàn đoạn đã phát; đây là số nền tảng hay hỏi. Momentary nhìn 400 ms gần nhất. Short nhìn vài giây gần nhất. Range là khoảng cách giữa đoạn êm và đoạn to, tính bằng LU. Cần kiểm lại: trang 4056 ghi cửa sổ Short là 30 giây, còn trang 4058 ghi 3 giây; chuẩn EBU dùng 3 giây.",
+      "example": "Phim tài liệu có Integrated đạt chuẩn nhưng Range rất lớn: người xem trên điện thoại phải vặn to vặn nhỏ liên tục.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4056,
+          "section": "Numeric Loudness Meters"
+        },
+        {
+          "source": "manual",
+          "page": 4058
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Mức đích",
+      "term_en": "Target Loudness Level",
+      "explanation": "Mỗi nơi nhận có một mức. Resolve mặc định -23 LUFS theo chuẩn châu Âu EBU R128. ATSC A/85 của Mỹ là -24. YouTube là -14. Đổi mức đích trong File > Project Settings > Fairlight; vạch 0 của Loudness meter sẽ dời theo. Trên bản 21.2.2, project mới cũng mặc định -23.",
+      "example": "Làm video YouTube mà để nguyên -23, bạn sẽ mix nhỏ hơn mức cần 9 LU. Đổi đích thành -14 trước khi bắt đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4060,
+          "section": "Target Loudness Level"
+        },
+        {
+          "source": "manual",
+          "page": 4055
+        },
+        {
+          "source": "manual",
+          "page": 4056
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chọn chuẩn và đọc màu",
+      "term_en": "Loudness standards",
+      "explanation": "Menu của Loudness meter cho chọn chuẩn: EBU R128, ATSC A/85, Netflix, YouTube và nhiều chuẩn khác. Số Integrated đổi màu theo dung sai của chuẩn: xanh dương là còn nhỏ, vàng là đạt, đỏ là quá to. Lưu ý vàng ở đây là tốt, khác với đồng hồ track.",
+      "example": "Đo xong thấy số Integrated màu xanh dương: bản mix còn nhỏ, nâng bus chính lên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4055,
+          "section": "Support for Multiple Loudness Standards"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Tương đối và tuyệt đối",
+      "term_en": "Relative, Absolute Scale",
+      "explanation": "Thang tương đối đặt mức đích ở vạch 0: +2 là to hơn đích 2 LU. Thang tuyệt đối hiện thẳng số LUFS, đích EBU nằm ở -23. Mặc định là tương đối. Bật Absolute Scale trong menu của đồng hồ nếu bạn muốn đọc thẳng con số để ghi vào phiếu giao hàng.",
+      "example": "Đồng hồ chỉ -4 và bạn hoảng vì tưởng to quá. Đó là thang tương đối, nghĩa là nhỏ hơn đích 4 LU.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4056,
+          "section": "Absolute Scales and Dialog"
+        },
+        {
+          "source": "manual",
+          "page": 4057
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Đo cho đúng",
+      "term_en": "Reset, Lock Metering to Transport",
+      "explanation": "Integrated cộng dồn theo đoạn đã phát, nên phải bấm Reset, về đầu video rồi phát hết. Phát nửa chừng thì số chỉ đúng cho nửa đó. Lock Metering to Transport tự đặt lại mỗi khi bạn dời playhead: tiện khi kiểm từng cảnh, nhưng hãy tắt nếu cần dừng rồi đo tiếp. Pause giữ số đang có.",
+      "example": "Dừng ở phút 3 để sửa một tiếng động rồi phát tiếp từ phút 2: số cuối không còn đúng cho cả phim. Đo lại từ đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4057,
+          "section": "Using the Loudness Meters"
+        },
+        {
+          "source": "manual",
+          "page": 4056
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Đo nhanh một file",
+      "term_en": "Analyze Audio Level",
+      "explanation": "Right-click vào clip trên Timeline, chọn Analyze Audio Level, chọn chuẩn rồi bấm Analyze. Không phải phát hết clip. Hợp để kiểm bản mix đã bounce, hoặc xem file nhạc tải về to cỡ nào trước khi dùng.",
+      "example": "Khách gửi file mix 40 phút, hỏi đạt chuẩn chưa. Đặt lên Timeline, phân tích, có số mà không phải ngồi nghe hết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4057,
+          "section": "Offline Loudness Analyzer"
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Đo trước hay sau fader",
+      "term_en": "Pre-fader metering",
+      "explanation": "Mặc định đồng hồ đo sau fader và Mute: kéo fader xuống thì đồng hồ xuống theo. Bật Pre-fader metering thì đồng hồ cho thấy mức gốc của track, fader ở đâu cũng vậy; chỉ gain của clip còn ảnh hưởng. Dân dựng hình quen kiểu sau fader, dân mix thường thích kiểu trước.",
+      "example": "Fader ở -10, đỉnh gốc -2: đo sau fader thấy -12, đo trước fader thấy -2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4059,
+          "section": "Pre-fader Metering"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Nghe đúng bus",
+      "term_en": "Bus monitoring menu",
+      "explanation": "Menu dưới Control Room chọn bus đang ra loa. Loudness meter đo chính bus đó. Chọn nhầm bus Nhạc thì số đo là của nhạc, không phải của phim. Menu bên cạnh chọn bộ loa; để Auto nếu bạn chỉ có một bộ. Loudness History vẽ độ to theo thời gian, hiện chỉ có cho Main 1.",
+      "example": "Phim có Bản Việt và Bản Anh ở hai bus: đổi menu này để nghe và đo từng bản.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4053,
+          "section": "Monitoring Menus"
+        },
+        {
+          "source": "manual",
+          "page": 4054
+        },
+        {
+          "source": "manual",
+          "page": 4058
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đặt mức đích",
+      "action": "File > Project Settings > Fairlight, đổi Target Loudness Level thành -14 nếu làm cho YouTube.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4059
+        },
+        {
+          "source": "manual",
+          "page": 4060
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chọn chuẩn đo",
+      "action": "Mở menu ba chấm của Loudness meter và chọn YouTube hoặc EBU R128.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4055
+        },
+        {
+          "source": "manual",
+          "page": 4057
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chọn đúng bus",
+      "action": "Trong menu dưới Control Room, chọn bus chính của phim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4053
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đo cả video",
+      "action": "Bấm Reset, bấm Home về đầu, phát tới hết và ghi lại số Integrated.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4056
+        },
+        {
+          "source": "manual",
+          "page": 4057
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Chỉnh và đo lại",
+      "action": "Lấy đích trừ số đo được, ra số LU cần thêm. Kéo fader bus chính theo số đó, xem đỉnh ở Control Room không chạm 0, rồi đo lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4054
+        },
+        {
+          "source": "manual",
+          "page": 4056
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Tìm đoạn lệch",
+      "action": "Bật Automation, hiện bus chính trong Index, bật Loudness History và tìm đoạn màu xanh dương hoặc đỏ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4058
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Right-click vào dãy đồng hồ để đổi một hàng thành hai hàng khi phim có nhiều track.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4050
+        }
+      ]
+    },
+    {
+      "text": "Đồng hồ kiểu Digital VU hiện cả đỉnh lẫn trung bình và hồi nhanh, hợp với việc mix. Đổi trong Project Settings > Fairlight.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4059
+        }
+      ]
+    },
+    {
+      "text": "Giữ đỉnh true peak dưới khoảng -1 dB trên video đưa lên mạng. Nền tảng nén lại lần nữa và đỉnh có thể nhích lên.",
+      "basis": "practice"
+    },
+    {
+      "text": "Cân bằng tai trước, đo sau. Con số đúng không cứu được bản mix mà lời bị nhạc che.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Integrated đạt chuẩn nhưng xuất ra vẫn sai.",
+      "why": "Đang đo bus khác với bus được chọn lúc render.",
+      "fix": "Kiểm menu bus dưới Control Room và Output Track trong Deliver phải trùng nhau.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4053
+        }
+      ]
+    },
+    {
+      "mistake": "Chỉ phát 30 giây rồi kết luận cả phim đạt.",
+      "why": "Integrated chỉ tính đoạn đã phát.",
+      "fix": "Reset và phát từ đầu tới cuối, hoặc bounce rồi dùng Analyze Audio Level.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4056
+        },
+        {
+          "source": "manual",
+          "page": 4057
+        }
+      ]
+    },
+    {
+      "mistake": "Tắt track mà đồng hồ vẫn nhảy nên tưởng Mute hỏng.",
+      "why": "Pre-fader metering đang bật, đồng hồ đo trước nút Mute.",
+      "fix": "Tắt Pre-fader metering trong Project Settings > Fairlight nếu muốn đồng hồ theo đúng thứ nghe được.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4059
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đưa bản mix về đích",
+      "brief": "Hai loại nội dung: lời đều và phim có đoạn nổ lớn, cùng một thanh kéo fader bus chính. Chọn đích EBU -23, ATSC -24, YouTube -14. Hiện cột Integrated và cột đỉnh, màu xanh dương, vàng, đỏ theo đích, và cảnh báo khi đỉnh chạm 0. Cho thấy phim có đỉnh cao không thể lên -14 chỉ bằng fader.",
+      "alt": "Mô phỏng kéo bus chính để Integrated đạt mức đích.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4054
+        },
+        {
+          "source": "manual",
+          "page": 4055
+        },
+        {
+          "source": "manual",
+          "page": 4060
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Trước fader, sau fader",
+      "brief": "Một fader kéo được, nút Mute, và hai đồng hồ cạnh nhau: đo trước fader và đo sau fader. File gốc có đỉnh -2 dBFS. Đồng hồ trước fader đứng yên khi kéo fader hoặc Mute.",
+      "alt": "So sánh đồng hồ đo trước và sau fader.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4059
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Về đầu Timeline trước khi đo",
+      "mac": "Home",
+      "windows": "Home",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4057
+        }
+      ]
+    },
+    {
+      "action": "Xem hình toàn màn hình",
+      "mac": "Command-F",
+      "windows": "Ctrl-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4061
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy bản mix 60 giây ở bài trước, đo Integrated theo chuẩn YouTube, chỉnh bus chính cho đạt -14 rồi đo lại. Sau đó đổi đích sang -23 và làm lần nữa.",
+    "hint": "Muốn lên thêm vài LU mà đỉnh đã sát 0 thì cần Limiter ở bus chính, không chỉ kéo fader.",
+    "self_check": [
+      "Số Integrated chuyển sang màu vàng",
+      "Đỉnh ở Control Room không chạm 0",
+      "Hai lần đo liên tiếp cho cùng kết quả"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bản nào nghe to hơn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "-23 LUFS"
+        },
+        {
+          "id": "b",
+          "text": "-14 LUFS"
+        },
+        {
+          "id": "c",
+          "text": "Như nhau nếu cùng đỉnh"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Số càng gần 0 càng to. Độ to cảm nhận đi theo LUFS, không theo đỉnh.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4054
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Số Integrated màu vàng trong Loudness meter nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gần vỡ tiếng"
+        },
+        {
+          "id": "b",
+          "text": "Chưa đo xong"
+        },
+        {
+          "id": "c",
+          "text": "Sai bus"
+        },
+        {
+          "id": "d",
+          "text": "Nằm trong dung sai của chuẩn"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Xanh dương là nhỏ, vàng là đạt, đỏ là quá to.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4055
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Đích là -14, đo được Integrated -18. Cần làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nâng khoảng 4 LU rồi kiểm đỉnh"
+        },
+        {
+          "id": "b",
+          "text": "Hạ 4 LU"
+        },
+        {
+          "id": "c",
+          "text": "Đổi sang thang tương đối"
+        },
+        {
+          "id": "d",
+          "text": "Không cần làm gì"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "-14 trừ -18 là +4. Khi nâng phải xem đỉnh có chạm 0 không.",
+      "concept_ids": [
+        "c4",
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4056
+        },
+        {
+          "source": "manual",
+          "page": 4060
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Fader kéo hết xuống mà đồng hồ track vẫn nhảy. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Track bị khóa"
+        },
+        {
+          "id": "b",
+          "text": "Đồng hồ hỏng"
+        },
+        {
+          "id": "c",
+          "text": "Đang bật Pre-fader metering"
+        },
+        {
+          "id": "d",
+          "text": "Track là stereo"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Đo trước fader thì mức gốc luôn hiện, bất kể fader.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4059
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m10-02",
+    "m10-05",
+    "m10-06",
+    "m10-09",
+    "m11-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c1",
+    "H04": "skip: Meter plugin thuộc bài m10-07",
+    "H05": "skip: Surround Analyzer thuộc bài m10-09",
+    "H06": "c10,s3",
+    "H07": "c10,s3",
+    "H08": "c2,c10",
+    "H09": "c2,c3,c4,c5,c6,c7,s2,s4",
+    "H10": "c8,c10,s6",
+    "H11": "skip: Đã đưa vào pro_tips",
+    "H12": "skip: Đã đưa vào pro_tips",
+    "H13": "c9",
+    "H14": "c4,s1",
+    "H15": "skip: Viewer của Fairlight đã có ở m10-01",
+    "H16": "skip: Viewer của Fairlight đã có ở m10-01"
+  },
+  "review_status": "draft"
+}

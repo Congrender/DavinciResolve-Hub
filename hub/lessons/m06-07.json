@@ -1,0 +1,656 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-07",
+  "module_id": "m06",
+  "title_vi": "Qualifier: tách vùng theo màu",
+  "title_en": "Secondary Qualifiers",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3238,
+      "end": 3264
+    }
+  ],
+  "summary": "Qualifier chọn một vùng theo màu hoặc độ sáng, để bạn chỉ chỉnh da, bầu trời hay chiếc áo mà không phải vẽ hay track. Bài này dạy cách lấy một key sạch, làm mịn nó, và kết hợp với Window khi màu bị trùng.",
+  "objectives": [
+    "Lấy key bằng HSL và 3D Qualifier",
+    "Kiểm tra key bằng Highlight",
+    "Làm sạch key bằng Matte Finesse",
+    "Kết hợp Qualifier với Window"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Key là gì",
+      "term_en": "Key, Matte",
+      "explanation": "Key là một ảnh đen trắng: chỗ trắng được chỉnh, chỗ đen giữ nguyên, chỗ xám chỉnh một phần. Qualifier tạo key từ màu, Power Window tạo key từ hình vẽ. Khi một node có key, mọi thứ trong node đó chỉ tác động lên vùng trắng. Lợi thế của Qualifier là chủ thể di chuyển thì key tự theo, không cần track.",
+      "analogy": "Như dán băng keo giấy trước khi sơn: chỗ dán không dính màu.",
+      "example": "Tách bầu trời xanh để tăng độ đậm; mây bay hay máy lia thì vùng chọn vẫn đúng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3238,
+          "section": "Secondary Qualifiers"
+        },
+        {
+          "source": "manual",
+          "page": 3239
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Luôn thêm node mới trước",
+      "term_en": "Secondary Node",
+      "explanation": "Lấy key trên node cân bằng thì phần cân bằng cũng bị giới hạn theo. Hãy thêm node mới rồi mới mở Qualifier. Key được lấy từ hình đi vào node đó, nên node phía trước ảnh hưởng tới chất lượng: hình còn nhiều màu và cân bằng thì dễ tách, hình đã ngả một màu thì khó.",
+      "example": "Node 1 cân bằng, node 2 tách da, node 3 làm phong cách. Đặt node tách da sau node phong cách thì da lẫn với tường.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3239,
+          "section": "Adding a Secondary Operation to the Node Editor"
+        },
+        {
+          "source": "manual",
+          "page": 3240
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Lấy mẫu bằng HSL",
+      "term_en": "HSL Qualifier",
+      "explanation": "Mở Qualifier, chọn ống hút, bấm hoặc kéo trên vùng cần chọn trong Viewer. Resolve đặt ba dải: Hue là sắc, Saturation là độ đậm, Luminance là độ sáng. Ống hút có dấu cộng thêm màu vào vùng chọn, dấu trừ bớt ra. Hai ống hút Softness làm viền chuyển mềm hơn.",
+      "example": "Kéo ống hút dọc má để lấy cả phần sáng và phần tối của da, rồi dùng dấu trừ kéo qua bức tường gỗ bị dính.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3247,
+          "section": "Basic Qualification Using the HSL Qualifier"
+        },
+        {
+          "source": "manual",
+          "page": 3248
+        },
+        {
+          "source": "manual",
+          "page": 3249
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Tắt bớt một thành phần",
+      "term_en": "Hue, Sat, Lum Toggles",
+      "explanation": "Cạnh tên mỗi dải có nút bật tắt. Tắt Hue và Lum, chỉ giữ Sat để chọn mọi màu quá đậm bất kể sắc nào. Chỉ giữ Hue để chọn mọi mức sáng của một màu. Kéo mép dải để nới rộng hoặc thu hẹp, giữ Option và kéo để đổi độ mềm.",
+      "example": "Một biển đèn đỏ quá chói: chỉ bật Sat, chọn mức cao nhất, giảm Saturation của vùng đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3253,
+          "section": "HSL Qualification Controls"
+        },
+        {
+          "source": "manual",
+          "page": 3254
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "3D Qualifier: vẽ nét để chọn",
+      "term_en": "3D Qualifier",
+      "explanation": "Chọn chế độ 3D rồi kéo một nét trên vùng cần chọn; nét xanh là thêm. Giữ Option và kéo để có nét đỏ, dùng để bớt. Hai hoặc ba nét dài là đủ; vẽ quá nhiều nét ngắn làm viền gắt và khó làm mịn. Mỗi nét nằm trong một danh sách, bấm vào ô màu để tắt thử, bấm thùng rác để xóa.",
+      "example": "Chiếc áo xanh nhiều nếp: một nét qua chỗ sáng, một nét qua nếp tối, xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3243,
+          "section": "Basic Qualification Using the 3D Qualifier"
+        },
+        {
+          "source": "manual",
+          "page": 3244
+        },
+        {
+          "source": "manual",
+          "page": 3245
+        },
+        {
+          "source": "manual",
+          "page": 3256
+        },
+        {
+          "source": "manual",
+          "page": 3257
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Chọn chế độ nào",
+      "term_en": "HSL, RGB, LUM, 3D",
+      "explanation": "Bắt đầu với 3D khi vật có màu rõ: áo, trời, da, lá. Chuyển sang HSL khi cần tinh chỉnh từng thành phần hoặc 3D cho kết quả không ổn. LUM khi chỉ cần chọn theo độ sáng, ví dụ mọi vùng tối. RGB ít dùng, để dành cho ca khó. Với video nén nhiều, LUM thường cho viền sạch nhất.",
+      "example": "Muốn làm mát riêng vùng bóng đổ: LUM, chọn dải tối, kéo màu về xanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3241,
+          "section": "Which Qualifier Do I Use?"
+        },
+        {
+          "source": "manual",
+          "page": 3242
+        },
+        {
+          "source": "manual",
+          "page": 3255
+        },
+        {
+          "source": "manual",
+          "page": 3256
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Nhìn thấy key bằng Highlight",
+      "term_en": "Highlight",
+      "explanation": "Bấm Shift-H để Viewer hiện vùng được chọn có màu, phần còn lại xám phẳng. Bấm Option-Shift-H để xem đúng ảnh đen trắng của key; kiểu này dễ thấy lỗ thủng và đốm nhiễu nhất. Phát clip khi đang bật Highlight: key tốt không nhấp nháy. Nhớ tắt đi trước khi chỉnh màu.",
+      "example": "Trên khung đứng yên key trông đẹp, phát lên thấy viền sôi. Bạn tăng Blur Radius một chút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3250,
+          "section": "Using Highlight to See What You’re Isolating"
+        },
+        {
+          "source": "manual",
+          "page": 3251
+        },
+        {
+          "source": "manual",
+          "page": 3252
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Làm sạch key",
+      "term_en": "Matte Finesse",
+      "explanation": "Ba thanh dùng nhiều nhất: Clean Black xóa đốm trắng ở phần nền, Clean White lấp lỗ đen trong phần đã chọn, Blur Radius làm mềm viền. In/Out Ratio quyết định viền mềm lan vào trong hay ra ngoài. Denoise dọn hạt nhiễu lẻ. Kéo từng chút và nhìn ở chế độ đen trắng. Blur quá nhiều tạo quầng sáng quanh chủ thể.",
+      "example": "Key da lỗ chỗ ở trán: Clean White tăng nhẹ cho kín, rồi Blur Radius nhỏ cho viền tóc êm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3259,
+          "section": "Matte Finesse Controls"
+        },
+        {
+          "source": "manual",
+          "page": 3260
+        },
+        {
+          "source": "manual",
+          "page": 3261
+        },
+        {
+          "source": "manual",
+          "page": 3262
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Màu trùng thì thêm Window",
+      "term_en": "Qualifier with Window",
+      "explanation": "Da người thường trùng màu với gỗ, cát, tường kem. Đừng cố ép Qualifier. Thêm một Power Window quanh khuôn mặt trong cùng node: Resolve chỉ giữ phần vừa đúng màu vừa nằm trong Window. Window có thể vẽ rộng và mềm, vì viền chính xác đã do Qualifier lo.",
+      "example": "Mặt diễn viên trước tủ gỗ: Qualifier bắt cả hai, một Window tròn loại bỏ cái tủ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3263,
+          "section": "Combining Qualifiers and Windows"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Đảo vùng chọn",
+      "term_en": "Invert, Outside Node",
+      "explanation": "Đôi khi chọn thứ cần giữ dễ hơn chọn thứ cần đổi. Nút Invert trong Qualifier đảo key của Qualifier. Output Invert trong Key palette đảo cả Qualifier lẫn Window gộp lại. Muốn chỉnh cả bên trong và bên ngoài theo hai cách khác nhau thì thêm Outside Node: nó nhận đúng vùng ngược lại.",
+      "example": "Giữ màu chiếc váy đỏ, mọi thứ khác thành đen trắng: chọn váy, đảo key, giảm Saturation về 0.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3263,
+          "section": "The Many Ways to Invert a Key"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Thêm node và lấy mẫu",
+      "action": "Trên một clip đã cân bằng, bấm Option-S (Alt-S trên Windows), mở Qualifier, chọn ống hút và kéo trên bầu trời.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3240
+        },
+        {
+          "source": "manual",
+          "page": 3248
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Xem key",
+      "action": "Bấm Shift-H, sau đó Option-Shift-H. Tìm lỗ thủng trong vùng trắng và đốm trong vùng đen.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3251
+        },
+        {
+          "source": "manual",
+          "page": 3252
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sửa vùng chọn",
+      "action": "Dùng ống hút trừ để bỏ chỗ bị dính, ống hút Softness cộng để viền mềm hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3249
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Làm sạch",
+      "action": "Tăng Clean Black, Clean White và Blur Radius từng chút ở chế độ đen trắng. Phát clip để kiểm tra nhấp nháy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3249
+        },
+        {
+          "source": "manual",
+          "page": 3259
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Chỉnh vùng đã chọn",
+      "action": "Tắt Highlight, đổi Hue hoặc Saturation của bầu trời. Bật tắt node để so.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3249
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thử 3D và Window",
+      "action": "Thêm node khác, chọn 3D, kéo một nét trên khuôn mặt. Nếu nền bị dính, mở Window palette và thêm hình tròn quanh mặt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3243
+        },
+        {
+          "source": "manual",
+          "page": 3263
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Trong lúc lấy key, đẩy tạm Saturation hoặc Hue của node lên mức vô lý. Bạn thấy ngay vùng nào bị ảnh hưởng, xong thì đặt lại.",
+      "basis": "practice"
+    },
+    {
+      "text": "Đặt chế độ mặc định của Qualifier là 3D trong menu ba chấm nếu bạn dùng nó thường xuyên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3242
+        }
+      ]
+    },
+    {
+      "text": "Dùng Highlight khi chọn một node không có key để xem riêng kết quả của node đó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3252
+        }
+      ]
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Bấm vào Viewer mà không lấy được mẫu.",
+      "why": "Chưa chọn ống hút, hoặc Viewer đang ở chế độ điều khiển khác.",
+      "fix": "Mở Qualifier và bấm lại vào ống hút trước khi bấm lên hình.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3247
+        }
+      ]
+    },
+    {
+      "mistake": "Da đẹp trên khung đứng yên nhưng nhấp nháy khi phát.",
+      "why": "Key quá hẹp nên hạt nhiễu thay đổi từng khung.",
+      "fix": "Nới dải, thêm Softness, tăng Denoise hoặc Blur Radius nhẹ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3251
+        },
+        {
+          "source": "manual",
+          "page": 3262
+        }
+      ]
+    },
+    {
+      "mistake": "Có quầng sáng quanh chủ thể sau khi chỉnh.",
+      "why": "Blur Radius đẩy viền key ra ngoài chủ thể.",
+      "fix": "Giảm Blur Radius hoặc hạ In/Out Ratio xuống dưới 0.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3261
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Lấy key trên một cảnh",
+      "brief": "Cảnh vẽ sẵn có bầu trời, khuôn mặt và bãi cát gần màu da. Chọn mẫu Trời, Da hoặc Áo; thanh trượt Độ rộng và Độ mềm; nút bật tắt Hue, Sat, Lum; công tắc thêm Window. Xem ở ba chế độ: Highlight, Đen trắng, Kết quả.",
+      "alt": "Mô phỏng HSL Qualifier với Highlight và Window.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3248
+        },
+        {
+          "source": "manual",
+          "page": 3251
+        },
+        {
+          "source": "manual",
+          "page": 3254
+        },
+        {
+          "source": "manual",
+          "page": 3263
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Chọn chế độ Qualifier",
+      "brief": "Bốn cột 3D, HSL, LUM, RGB. Mỗi cột ghi trường hợp hợp nhất và điểm yếu.",
+      "alt": "So sánh bốn chế độ của Qualifier.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3241
+        },
+        {
+          "source": "manual",
+          "page": 3242
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Bật hoặc tắt Highlight",
+      "mac": "Shift-H",
+      "windows": "Shift-H",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3252
+        }
+      ]
+    },
+    {
+      "action": "Highlight đen trắng",
+      "mac": "Option-Shift-H",
+      "windows": "Alt-Shift-H",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3252
+        }
+      ]
+    },
+    {
+      "action": "Bớt màu khỏi key ở chế độ 3D",
+      "mac": "Option-drag",
+      "windows": "Alt-drag",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3244
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Trên một clip ngoài trời có người: tách bầu trời và làm nó đậm hơn, tách da và thêm ấm nhẹ, mỗi việc một node. Sau đó làm một bản khác giữ màu một vật duy nhất, còn lại đen trắng.",
+    "hint": "Bản thứ hai: chọn vật cần giữ, bấm Invert, rồi giảm Saturation về 0.",
+    "self_check": [
+      "Phát cả clip ở Highlight đen trắng mà viền không nhấp nháy",
+      "Chỉnh trời không làm đổi màu áo xanh hoặc vật khác",
+      "Tắt từng node thì chỉ đúng vùng đó đổi"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Khuôn mặt và tủ gỗ phía sau cùng lọt vào key. Cách gọn nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng Blur Radius"
+        },
+        {
+          "id": "b",
+          "text": "Chuyển sang RGB"
+        },
+        {
+          "id": "c",
+          "text": "Thu hẹp Hue tới khi mất cả mặt"
+        },
+        {
+          "id": "d",
+          "text": "Thêm Window quanh mặt trong cùng node"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Khi có cả Qualifier và Window, chỉ phần giao nhau được giữ.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3263
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn thấy rõ lỗ thủng trong key, xem ở chế độ nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Highlight màu"
+        },
+        {
+          "id": "b",
+          "text": "Highlight đen trắng"
+        },
+        {
+          "id": "c",
+          "text": "Split Screen"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Chế độ đen trắng hiện đúng ảnh key nên lỗ và đốm lộ rõ.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3251
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Trong vùng trắng của key có nhiều lỗ đen nhỏ. Kéo thanh nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean White"
+        },
+        {
+          "id": "b",
+          "text": "Clean Black"
+        },
+        {
+          "id": "c",
+          "text": "Black Clip"
+        },
+        {
+          "id": "d",
+          "text": "Hue Width"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Clean White lấp lỗ trong phần được chọn; Clean Black dọn phần nền.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3260
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Vì sao nên thêm node mới trước khi lấy key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Qualifier không chạy ở node 1"
+        },
+        {
+          "id": "b",
+          "text": "Để render nhanh hơn"
+        },
+        {
+          "id": "c",
+          "text": "Để phần cân bằng ở node trước không bị giới hạn theo key"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Key giới hạn mọi chỉnh sửa trong chính node đó.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3239
+        },
+        {
+          "source": "manual",
+          "page": 3240
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-04",
+    "m06-08",
+    "m06-09",
+    "m07-05",
+    "m07-08"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,s1",
+    "H03": "c3",
+    "H04": "c6",
+    "H05": "skip: Đã đưa vào pro_tips",
+    "H06": "c5,s6",
+    "H07": "c3,s3",
+    "H08": "skip: Preset sáu dải màu, ít dùng vì lấy mẫu nhanh hơn",
+    "H09": "c7,s2",
+    "H10": "skip: Đã đưa vào pro_tips",
+    "H11": "skip: Hiện giá trị RGB dưới con trỏ, tự khám phá được",
+    "H12": "c4",
+    "H13": "c4",
+    "H14": "c6",
+    "H15": "c6",
+    "H16": "c5",
+    "H17": "c8,s4",
+    "H18": "c10",
+    "H19": "c9,s6",
+    "H20": "skip: Xử lý key bằng node khác, thuộc bài m07-08"
+  },
+  "review_status": "draft"
+}

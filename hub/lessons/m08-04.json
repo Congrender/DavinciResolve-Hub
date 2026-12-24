@@ -1,0 +1,753 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m08-04",
+  "module_id": "m08",
+  "title_vi": "Viewer và Inspector trong Fusion",
+  "title_en": "Viewers & Inspector",
+  "level": "trung_binh",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1450,
+      "end": 1517
+    }
+  ],
+  "summary": "Viewer cho bạn thấy đúng thứ cần thấy, Inspector cho bạn chỉnh nhanh mà không rối. Bài này gom những thao tác dùng hằng ngày: xem kênh alpha, so hai node, khoanh vùng tính, ghim node, lưu phiên bản và nối thông số.",
+  "objectives": [
+    "Đưa node lên Viewer và so sánh hai node",
+    "Đọc từng kênh màu và alpha",
+    "Tăng tốc bằng RoI và Preview",
+    "Ghim, đánh version và nối thông số trong Inspector"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Viewer hiện node nào, Inspector chỉnh node nào",
+      "term_en": "View vs select",
+      "explanation": "Đây là hai việc tách rời. Chọn node và bấm 1 hoặc 2 để đưa nó lên Viewer trái hoặc phải. Sau đó chọn node khác để chỉnh, Viewer vẫn hiện node cũ. Nhờ vậy bạn chỉnh mask mà nhìn thấy kết quả cuối. Nút điều khiển trên Viewer là của node đang chọn, không phải node đang xem.",
+      "example": "Đưa MediaOut lên Viewer phải, chọn node Blur ở giữa cây và kéo, thấy ngay kết quả cuối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1453,
+          "section": "Loading Nodes into Viewers"
+        },
+        {
+          "source": "manual",
+          "page": 1454
+        },
+        {
+          "source": "manual",
+          "page": 1460
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Xem riêng từng kênh",
+      "term_en": "C, R, G, B, A, Z",
+      "explanation": "Bấm vào Viewer rồi bấm A để xem alpha, C để về màu. R, G, B xem từng kênh màu, Z xem độ sâu. Alpha trắng là đặc, đen là trong suốt, xám là mờ một phần. Tách phông xong mà chưa xem alpha thì chưa biết có lỗ hay không. Kênh nhiễu nhất thường là B.",
+      "example": "Hình ghép nhìn ổn, bấm A mới thấy áo có đốm xám: nền sẽ lọt qua áo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1468,
+          "section": "Viewing Color Channels"
+        },
+        {
+          "source": "manual",
+          "page": 1469
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "So hai node trong một Viewer",
+      "term_en": "A/B Buffer, Split Wipe",
+      "explanation": "Mỗi Viewer có hai ngăn A và B. Bấm dấu phẩy để xem A, dấu chấm để xem B, mỗi ngăn chứa một node. Bấm / để chia đôi màn hình bằng một vạch kéo được. Nhanh hơn tắt bật node, và so được hai nhánh khác nhau.",
+      "example": "Ngăn A là hình gốc, ngăn B là hình đã khử răng cưa: bấm / và kéo vạch qua mép tóc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1462,
+          "section": "A/B Buffers"
+        },
+        {
+          "source": "manual",
+          "page": 1463
+        },
+        {
+          "source": "manual",
+          "page": 1464
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Subview và LUT để xem",
+      "term_en": "Subview, Viewer LUT",
+      "explanation": "Bấm V để hiện khung nhỏ ở góc Viewer: histogram, waveform, kính lúp hoặc bảng số màu. LUT trên Viewer chỉ đổi cách nhìn, không đổi hình xuất ra. Dùng khi bạn ghép ở linear nên hình trên Viewer trông tối và gắt.",
+      "example": "Làm việc ở linear: bật Viewer LUT sang Rec.709 để nhìn bình thường, xuất ra vẫn là dữ liệu gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1464,
+          "section": "Subviews"
+        },
+        {
+          "source": "manual",
+          "page": 1465
+        },
+        {
+          "source": "manual",
+          "page": 1466
+        },
+        {
+          "source": "manual",
+          "page": 1467
+        },
+        {
+          "source": "manual",
+          "page": 1482
+        },
+        {
+          "source": "manual",
+          "page": 1484
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chỉ tính phần đang nhìn",
+      "term_en": "Region of Interest, Proxy, HiQ",
+      "explanation": "Bật RoI rồi vẽ khung quanh chỗ đang sửa: Fusion chỉ tính trong khung đó, nhẹ hơn nhiều. MediaOut luôn tính đủ cả khung nên không lo xuất thiếu. Domain of Definition là chuyện khác: đó là vùng thực sự có dữ liệu, Fusion tự lo.",
+      "analogy": "Như chỉ bật đèn ở bàn làm việc thay vì cả nhà.",
+      "example": "Sửa mắt trên hình 6K: RoI quanh mắt, từ 4 giây mỗi khung xuống nửa giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1480,
+          "section": "Region of Interest (RoI)"
+        },
+        {
+          "source": "manual",
+          "page": 1479
+        },
+        {
+          "source": "manual",
+          "page": 1481
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Phát thử một nhánh",
+      "term_en": "Flipbook Preview",
+      "explanation": "Giữ Option và kéo node lên Viewer, chọn chất lượng, bấm Start Render. Fusion tính sẵn vào RAM rồi phát mượt nhánh đó. Tắt HiQ và Motion Blur để xem chuyển động cho nhanh. Đổi node thì phải làm lại Preview, hoặc bật Update.",
+      "example": "Chỉ cần xem đường bay của logo: Preview riêng nhánh logo ở nửa độ phân giải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1457,
+          "section": "Flipbook Previews"
+        },
+        {
+          "source": "manual",
+          "page": 1458
+        },
+        {
+          "source": "manual",
+          "page": 1459
+        },
+        {
+          "source": "manual",
+          "page": 1460
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Đầu bảng của mỗi node trong Inspector",
+      "term_en": "Pin, Lock, Versions",
+      "explanation": "Trên tên node có dãy nút. Pin giữ bảng thông số mở dù bạn chọn node khác. Lock khóa để không sửa nhầm. Versions cho sáu bộ thông số trong cùng một node, bấm số để chuyển. Nút cuối là reset cả node. Công tắc bên trái tắt node tạm thời.",
+      "example": "Ba kiểu glow cho khách chọn: lưu ở version 1, 2, 3 của một node, bấm qua lại khi họp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1498,
+          "section": "Using the Inspector Header"
+        },
+        {
+          "source": "manual",
+          "page": 1497
+        },
+        {
+          "source": "manual",
+          "page": 1499
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Tab Settings: Blend, kênh, mask",
+      "term_en": "Settings tab",
+      "explanation": "Gần như node nào cũng có tab Settings. Blend trộn kết quả với hình vào, giống độ mạnh của cả node. Bốn ô RGBA chọn kênh nào bị tác động. Apply Mask Inverted đảo mask. Motion Blur thêm nhòe cho node có chuyển động, Quality càng cao càng mịn và càng chậm.",
+      "example": "Glow hơi gắt: Blend 0.6 thay vì chỉnh lại năm thông số.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1500,
+          "section": "The Settings Tab"
+        },
+        {
+          "source": "manual",
+          "page": 1501
+        },
+        {
+          "source": "manual",
+          "page": 1502
+        },
+        {
+          "source": "manual",
+          "page": 1503
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Mẹo với thanh số",
+      "term_en": "Sliders, Multi-Inspector",
+      "explanation": "Gõ số vượt quá thanh trượt vẫn nhận, thanh tự dài ra. Chấm tròn dưới thanh là reset riêng thông số đó. Command khi bấm vào rãnh thì nhích nhỏ, Shift thì nhích lớn. Chọn nhiều node cùng loại rồi bấm nút Combine ở đầu Inspector để chỉnh chung một lần.",
+      "example": "Tám node Text cùng cần màu vàng: chọn cả tám, Combine, đổi màu một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1504,
+          "section": "Inspector Controls Explained"
+        },
+        {
+          "source": "manual",
+          "page": 1505
+        },
+        {
+          "source": "manual",
+          "page": 1514
+        },
+        {
+          "source": "manual",
+          "page": 1515
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tách xem và chỉnh",
+      "action": "Chọn MediaOut1 bấm 2. Chọn một node ở giữa cây bấm 1. Đổi thông số và nhìn cả hai Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1454
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Xem alpha",
+      "action": "Bấm vào Viewer trái, bấm A, rồi C để về màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1469
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "So bằng vạch chia",
+      "action": "Bấm dấu chấm để sang ngăn B, kéo node khác vào, rồi bấm /.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1462
+        },
+        {
+          "source": "manual",
+          "page": 1463
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Khoanh RoI",
+      "action": "Bấm nút RoI, chọn Set trong menu cạnh nút, vẽ khung quanh chỗ đang sửa. Xong thì Reset.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1480
+        },
+        {
+          "source": "manual",
+          "page": 1481
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Lưu hai phiên bản",
+      "action": "Bật Versions ở đầu bảng thông số, chỉnh, chuyển sang số 2, chỉnh kiểu khác, rồi bấm qua lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1499
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Ghim hai node",
+      "action": "Bấm Pin ở node thứ nhất rồi chọn node thứ hai để chỉnh song song.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1497
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Command-K ẩn các nút điều khiển trên Viewer khi muốn nhìn hình cho rõ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1461
+        },
+        {
+          "source": "manual",
+          "page": 1490
+        }
+      ]
+    },
+    {
+      "text": "Bật Gain/Gamma trong menu của Viewer rồi kéo Gamma lên cao. Mép ghép bẩn trong vùng tối sẽ lộ ra.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1490
+        }
+      ]
+    },
+    {
+      "text": "Ghi chú vào ô Comments ở tab Settings cho các node khó hiểu. Ghi lý do, đừng ghi việc nó làm.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Kéo thông số mà Viewer không đổi.",
+      "why": "Viewer đang hiện node nằm trước node bạn chỉnh, hoặc Viewer đang bị khóa.",
+      "fix": "Đưa node phía sau lên Viewer. Kiểm khóa bằng Command-L.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1454
+        },
+        {
+          "source": "manual",
+          "page": 1491
+        }
+      ]
+    },
+    {
+      "mistake": "Hình trên Viewer chỉ có một mảng nhỏ được cập nhật.",
+      "why": "RoI đang bật.",
+      "fix": "Bấm Reset trong menu RoI hoặc tắt RoI.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1481
+        }
+      ]
+    },
+    {
+      "mistake": "Hình trên Viewer trông xám hoàn toàn hoặc đen trắng.",
+      "why": "Lỡ bấm phím xem kênh.",
+      "fix": "Bấm vào Viewer rồi bấm C.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1469
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cùng một hình, năm kênh",
+      "brief": "Người đã tách phông trên nền ca rô. Nút C, R, G, B, A như phím tắt. Alpha có hai lỗi giấu: lỗ xám trên áo và đốm ở nền. Có công tắc sửa lỗi để thấy khác biệt.",
+      "alt": "Xem riêng từng kênh để tìm lỗi trong alpha.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1468
+        },
+        {
+          "source": "manual",
+          "page": 1469
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Các nút ở đầu bảng thông số",
+      "brief": "Bảng node Blur giả lập. Bấm từng nút: công tắc, tên, Versions, Pin, Lock, Reset. Mỗi nút có tác dụng thật lên bảng và hình mờ bên cạnh.",
+      "alt": "Mô phỏng phần đầu Inspector của Fusion.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1498
+        },
+        {
+          "source": "manual",
+          "page": 1499
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đưa node lên Viewer trái / phải",
+      "mac": "1 / 2",
+      "windows": "1 / 2",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1454
+        }
+      ]
+    },
+    {
+      "action": "Xem màu / alpha",
+      "mac": "C / A",
+      "windows": "C / A",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1469
+        }
+      ]
+    },
+    {
+      "action": "Ngăn A / B",
+      "mac": ", / .",
+      "windows": ", / .",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1462
+        }
+      ]
+    },
+    {
+      "action": "Split Wipe",
+      "mac": "/",
+      "windows": "/",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1463
+        }
+      ]
+    },
+    {
+      "action": "Bật tắt Subview",
+      "mac": "V",
+      "windows": "V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1464
+        }
+      ]
+    },
+    {
+      "action": "Ẩn nút điều khiển",
+      "mac": "Command-K",
+      "windows": "Ctrl-K",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1461
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Mở một comp có Text+ và một nền. Tìm bằng Viewer: alpha của chữ, độ sáng nhất của nền, và so chữ có glow với chữ không glow bằng Split Wipe.",
+    "hint": "Subview Color Inspector đọc số tại con trỏ.",
+    "self_check": [
+      "Bạn biết đang xem ngăn A hay B",
+      "Đã trả RoI và kênh về bình thường",
+      "Một node có ít nhất hai version"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bấm phím nào để kiểm lỗ thủng sau khi tách phông?",
+      "options": [
+        {
+          "id": "a",
+          "text": "C"
+        },
+        {
+          "id": "b",
+          "text": "A"
+        },
+        {
+          "id": "c",
+          "text": "Z"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Alpha cho thấy chỗ nào trong suốt.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1469
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "RoI đang bật, xuất phim có bị thiếu hình không?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có, chỉ xuất trong khung"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ khi tắt HiQ"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ với clip 4K"
+        },
+        {
+          "id": "d",
+          "text": "Không, MediaOut luôn tính đủ khung"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "RoI chỉ phục vụ lúc xem.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1481
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn chỉnh hai node cùng lúc mà bảng không đóng lại?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pin"
+        },
+        {
+          "id": "b",
+          "text": "Lock"
+        },
+        {
+          "id": "c",
+          "text": "Versions"
+        },
+        {
+          "id": "d",
+          "text": "Reset"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Pin giữ bảng thông số mở.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1497
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Viewer LUT ảnh hưởng tới gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "File xuất ra"
+        },
+        {
+          "id": "b",
+          "text": "Mọi node phía sau"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ cách hiện trên Viewer"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Dữ liệu hình không đổi.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1482
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-01",
+    "m08-02",
+    "m08-05",
+    "m08-07",
+    "m08-08",
+    "m09-03"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "skip: Đã học ở m08-01",
+    "H03": "skip: Xem trên màn hình thứ hai, tùy phần cứng",
+    "H04": "skip: Xem trên màn hình thứ hai, tùy phần cứng",
+    "H05": "skip: Xem trên màn hình thứ hai, tùy phần cứng",
+    "H06": "c1,s1",
+    "H07": "skip: Xóa hình khỏi Viewer",
+    "H08": "skip: Đổi cỡ Viewer, tự thấy khi dùng",
+    "H09": "skip: Đổi cỡ Viewer, tự thấy khi dùng",
+    "H10": "skip: Phóng và dời Viewer, đã học ở m08-01",
+    "H100": "skip: Tự làm thông số riêng, học ở m09-08",
+    "H101": "skip: Tự làm thông số riêng, học ở m09-08",
+    "H11": "skip: Đường gióng, tự thấy khi dùng",
+    "H12": "skip: Đường gióng, tự thấy khi dùng",
+    "H13": "c6",
+    "H14": "c6",
+    "H15": "c6",
+    "H16": "c6",
+    "H17": "c6",
+    "H18": "c1",
+    "H19": "skip: Đã đưa vào pro_tips",
+    "H20": "skip: Thanh công cụ của Viewer",
+    "H21": "skip: Thanh công cụ của Viewer",
+    "H22": "skip: Thanh công cụ của Viewer",
+    "H23": "skip: Thanh công cụ của Viewer",
+    "H24": "c3,s3",
+    "H25": "c3,s3",
+    "H26": "c3,s3",
+    "H27": "c3,s3",
+    "H28": "c4",
+    "H29": "c4",
+    "H30": "c4",
+    "H31": "c4",
+    "H32": "c4",
+    "H33": "c2,s2",
+    "H34": "c2,s2",
+    "H35": "skip: Kênh phụ và file nhiều lớp, học ở m09-03",
+    "H36": "skip: Kênh phụ và file nhiều lớp, học ở m09-03",
+    "H37": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H38": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H39": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H40": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H41": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H42": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H43": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H44": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H45": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H46": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H47": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H48": "skip: Viewer 3D và Quad View, học ở m09-05",
+    "H49": "skip: Khung an toàn, tự thấy khi dùng",
+    "H50": "skip: Khung an toàn, tự thấy khi dùng",
+    "H51": "c5",
+    "H52": "c5",
+    "H53": "c5,s4",
+    "H54": "c4",
+    "H55": "c4",
+    "H56": "skip: Tự làm và chồng nhiều LUT cho Viewer, ít dùng",
+    "H57": "skip: Tự làm và chồng nhiều LUT cho Viewer, ít dùng",
+    "H58": "skip: Tự làm và chồng nhiều LUT cho Viewer, ít dùng",
+    "H59": "skip: Tự làm và chồng nhiều LUT cho Viewer, ít dùng",
+    "H60": "skip: Tự làm và chồng nhiều LUT cho Viewer, ít dùng",
+    "H61": "skip: Tự làm và chồng nhiều LUT cho Viewer, ít dùng",
+    "H62": "skip: Tùy chọn Viewer, ý cần thiết đã đưa vào mẹo và lỗi",
+    "H63": "skip: Tùy chọn Viewer, ý cần thiết đã đưa vào mẹo và lỗi",
+    "H64": "skip: Tùy chọn Viewer, ý cần thiết đã đưa vào mẹo và lỗi",
+    "H65": "skip: Tùy chọn Viewer, ý cần thiết đã đưa vào mẹo và lỗi",
+    "H66": "skip: Tùy chọn Viewer, ý cần thiết đã đưa vào mẹo và lỗi",
+    "H67": "c1",
+    "H68": "skip: Tools và Modifiers đã học ở m08-01 và m08-08",
+    "H69": "skip: Tùy chỉnh cách hiện Inspector",
+    "H70": "skip: Tùy chỉnh cách hiện Inspector",
+    "H71": "skip: Tùy chỉnh cách hiện Inspector",
+    "H72": "c1",
+    "H73": "c7,s6",
+    "H74": "skip: Ẩn thông số của một node, ít dùng",
+    "H75": "c7",
+    "H76": "c7",
+    "H77": "c7",
+    "H78": "c7,s5",
+    "H79": "c8",
+    "H80": "c8",
+    "H81": "skip: Học ở m08-08",
+    "H82": "c9",
+    "H83": "c9",
+    "H84": "c9",
+    "H85": "c9",
+    "H86": "c9",
+    "H87": "c9",
+    "H88": "c9",
+    "H89": "skip: Bảng chọn màu, tự thấy khi dùng",
+    "H90": "skip: Học ở m08-08",
+    "H91": "skip: Keyframe đã học ở m08-07",
+    "H92": "skip: Keyframe đã học ở m08-07",
+    "H93": "skip: Nối thông số, học ở m08-08",
+    "H94": "skip: Nối thông số, học ở m08-08",
+    "H95": "skip: Nối thông số, học ở m08-08",
+    "H96": "skip: Nối thông số, học ở m08-08",
+    "H97": "skip: Menu chuột phải",
+    "H98": "c9",
+    "H99": "c9"
+  },
+  "review_status": "draft"
+}

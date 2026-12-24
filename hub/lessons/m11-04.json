@@ -1,0 +1,537 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m11-04",
+  "module_id": "m11",
+  "title_vi": "Xuất XML, AAF, EDL và OTIO",
+  "title_en": "Exporting Timelines",
+  "level": "nang_cao",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4159,
+      "end": 4169
+    }
+  ],
+  "summary": "Mỗi phần mềm nói một thứ tiếng. EDL, XML, AAF, OTIO là các bản dịch của cùng một timeline, bản nào cũng rơi rụng đôi chút. Bài này giúp bạn chọn đúng bản, biết trước cái gì mất và gửi kèm thứ gì.",
+  "objectives": [
+    "Chọn định dạng theo nơi nhận",
+    "Kể được EDL bỏ mất những gì",
+    "Xuất marker và metadata cho người khác đọc",
+    "Gửi màu cơ bản bằng CDL"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Chọn theo nơi nhận",
+      "term_en": "DRT, OTIO, XML, AAF, EDL",
+      "explanation": "Sang Resolve khác: .drt, giữ được nhiều nhất. Sang phần mềm khác: OTIO nếu nó đọc được. Không thì XML cho Premiere và Final Cut, AAF cho Avid và Pro Tools. EDL là lựa chọn cuối, khi mọi thứ khác không mở được.",
+      "analogy": "Như gửi thư: cùng tiếng mẹ đẻ thì viết thoải mái, khác tiếng thì phải qua người dịch.",
+      "example": "Gửi người làm âm thanh dùng Pro Tools: AAF kèm file âm thanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4160,
+          "section": "Exporting Timelines from DaVinci Resolve"
+        },
+        {
+          "source": "manual",
+          "page": 4161
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": ".otio và .otioz",
+      "term_en": "OpenTimelineIO",
+      "explanation": "OTIO là định dạng mở, không thuộc hãng nào. File .otio chỉ có danh sách cắt, rất nhẹ, người nhận phải tự có footage. File .otioz là gói gồm cả media nguyên độ dài, nên rất nặng nhưng mở ra là chạy.",
+      "example": "Gửi trợ lý có sẵn ổ footage: .otio. Gửi người chưa có gì: .otioz.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4160,
+          "section": "Exporting to OTIO"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "XML và AAF giữ được gì?",
+      "term_en": "Unsupported effects",
+      "explanation": "Cắt, thứ tự, track, tốc độ đều, cỡ hình và opacity thường qua được. Hiệu ứng riêng của Resolve, màu và Fusion thì không. Với XML, hiệu ứng lạ của phần mềm gốc được giữ kèm và trả lại khi về nhà. Với AAF, chỉ giữ được nếu bạn chưa sửa gì.",
+      "example": "Glow từ Premiere không hiện trong Resolve nhưng còn nguyên khi XML quay về.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4161,
+          "section": "Exporting to AAF/XML"
+        },
+        {
+          "source": "manual",
+          "page": 4162
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "EDL: một track, chỉ có điểm cắt",
+      "term_en": "Edit Decision List",
+      "explanation": "EDL là file chữ. Mỗi dòng ghi số thứ tự, tên cuộn, timecode nguồn và timecode trên timeline. Chỉ xuất một track video, là track đang giữ nút điều khiển đích. Bù lại, phần mềm nào cũng đọc được và mở bằng Notepad cũng hiểu.",
+      "example": "Phim ba track video: phải xuất ba file EDL, mỗi lần đổi đích.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4162,
+          "section": "Exporting an EDL"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Có màu thì phải render trước",
+      "term_en": "Round-trip rendering",
+      "explanation": "File trao đổi không mang màu. Muốn phần mềm kia nhận hình đã chỉnh, vào Deliver và render Individual clips, rồi mới xuất XML hoặc AAF. Tên và timecode của file render được ghi khớp trong file trao đổi. Preset round trip làm cả hai việc cùng lúc.",
+      "example": "Chỉnh màu xong trả về Premiere: preset Premiere, ra thư mục clip và một XML.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4159,
+          "section": "Exporting Timelines to Other Applications"
+        },
+        {
+          "source": "manual",
+          "page": 4161
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "CDL: gửi màu cơ bản",
+      "term_en": "Color Decision List",
+      "explanation": "CDL ghi mỗi shot mười con số: slope, offset, power cho ba kênh và một saturation. Chỉ lấy chỉnh màu chính ở node đầu tiên. Window, qualifier, keyframe, group đều bị bỏ. Để Lum Mix bằng 0 thì kết quả mới khớp.",
+      "example": "Màu làm trên trường quay gửi về phòng dựng: mỗi shot một dòng CDL.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4164,
+          "section": "Exporting to CDL"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Danh sách cho người, không cho máy",
+      "term_en": "Marker EDL, Edit Index CSV, Missing Clips EDL",
+      "explanation": "Marker trên Timeline xuất thành danh sách kèm ghi chú. Edit Index xuất ra .csv để mở bằng Excel. Missing Clips EDL liệt kê clip bị mất để gửi người giữ ổ đi tìm. Marker trên clip không được xuất, chỉ marker trên Timeline.",
+      "example": "Họp xong có 14 marker ghi chú: xuất danh sách gửi cả nhóm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4163,
+          "section": "Exporting Timeline Markers to EDL"
+        },
+        {
+          "source": "manual",
+          "page": 4165
+        },
+        {
+          "source": "manual",
+          "page": 4168
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Chuyển metadata giữa hai project",
+      "term_en": "Metadata CSV, ALE",
+      "explanation": "Trợ lý đã gõ cảnh, take, từ khóa trong project khác. Export Metadata From > Media Pool ra .csv, sang project của bạn thì Import Metadata To. Resolve khớp theo tên file và timecode. Avid thì dùng ALE.",
+      "example": "Không phải gõ lại 300 dòng Scene và Take.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4168,
+          "section": "Exporting and Importing Media Pool Metadata"
+        },
+        {
+          "source": "manual",
+          "page": 4169
+        },
+        {
+          "source": "manual",
+          "page": 4165
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Hỏi bên nhận",
+      "action": "Hỏi: dùng phần mềm gì, bản mấy, đọc OTIO được không, cần màu hay không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4160
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Dọn một bản timeline riêng",
+      "action": "Nhân đôi timeline, bỏ track tắt, đặt tên có chữ XUAT.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4161
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Xuất",
+      "action": "Chọn File > Export > Timeline, bấm Ctrl-Shift-O, chọn định dạng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4160
+        },
+        {
+          "source": "manual",
+          "page": 4161
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Xuất EDL từng track",
+      "action": "Đặt nút đích vào V1, right-click timeline > Timelines > Export > AAF/XML/EDL, chọn EDL Files. Lặp lại cho V2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4162
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Gửi kèm bản tham chiếu",
+      "action": "Render một file H.264 nhỏ có timecode để bên kia so.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4159
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Nhập lại để kiểm",
+      "action": "Nhập chính file vừa xuất vào project trống và so với bản gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4161
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Resolve làm được việc phiên dịch: nhập XML, xuất AAF, không cần sửa gì.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4159
+        },
+        {
+          "source": "manual",
+          "page": 4161
+        }
+      ]
+    },
+    {
+      "text": "Bật Luminance Mixer defaults to zero trong Project Settings nếu hay phải gửi CDL.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4164
+        }
+      ]
+    },
+    {
+      "text": "Luôn gửi ba thứ: file trao đổi, bản xem tham chiếu, và một ghi chú ngắn liệt kê những gì sẽ mất.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Bên kia mở EDL thấy thiếu nửa số shot.",
+      "why": "EDL chỉ có một track video.",
+      "fix": "Xuất mỗi track một EDL, hoặc dồn về V1, hoặc dùng XML.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4162
+        }
+      ]
+    },
+    {
+      "mistake": "Mở XML ra màu trở về hình gốc.",
+      "why": "File trao đổi không mang màu của Resolve.",
+      "fix": "Render Individual clips trước, rồi xuất XML.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4159
+        }
+      ]
+    },
+    {
+      "mistake": "CDL sang máy khác lệch màu.",
+      "why": "Có Lum Mix, hoặc màu nằm ở node thứ hai trở đi.",
+      "fix": "Dồn chỉnh màu chính vào node 1, Lum Mix bằng 0.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4164
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Gửi đi còn lại gì?",
+      "brief": "Chọn nơi nhận: Resolve, Premiere, Avid, Pro Tools, phần mềm cũ. Hiện định dạng nên dùng và danh sách thứ qua được, thứ mất, thứ phải gửi kèm.",
+      "alt": "Tra nhanh định dạng và phần bị mất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4160
+        },
+        {
+          "source": "manual",
+          "page": 4161
+        },
+        {
+          "source": "manual",
+          "page": 4162
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đọc một dòng EDL",
+      "brief": "Timeline nhỏ có hai track. Chọn track đích, EDL dạng chữ đổi theo. Rê hoặc bấm từng cột để biết nghĩa. Shot tương ứng sáng lên.",
+      "alt": "Hiểu cấu trúc EDL và giới hạn một track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4162
+        },
+        {
+          "source": "manual",
+          "page": 4163
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Xuất timeline",
+      "mac": "Shift-Command-O",
+      "windows": "Ctrl-Shift-O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4160
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Xuất cùng một timeline ra .drt, .otio, XML và EDL. Nhập lại từng file vào project trống và ghi bảng: cái gì còn, cái gì mất.",
+    "hint": "Chọn timeline có đủ: hai track, đổi tốc độ, transition, chữ, phóng to.",
+    "self_check": [
+      "Có bảng so sánh của riêng bạn",
+      "Đọc được một dòng EDL bằng mắt",
+      "Biết gửi gì cho người dùng Premiere"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Chuyển timeline sang một máy Resolve khác, tốt nhất dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "EDL"
+        },
+        {
+          "id": "b",
+          "text": ".drt"
+        },
+        {
+          "id": "c",
+          "text": "AAF"
+        },
+        {
+          "id": "d",
+          "text": ".csv"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Đó là định dạng riêng của Resolve.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4160
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "EDL xuất được bao nhiêu track video một lần?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tất cả"
+        },
+        {
+          "id": "b",
+          "text": "Hai"
+        },
+        {
+          "id": "c",
+          "text": "Tối đa tám"
+        },
+        {
+          "id": "d",
+          "text": "Một"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Là track đang giữ nút đích.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4162
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": ".otioz khác .otio ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có kèm cả media"
+        },
+        {
+          "id": "b",
+          "text": "Có kèm màu"
+        },
+        {
+          "id": "c",
+          "text": "Nén nhỏ hơn"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Vì vậy nó rất nặng nhưng mở là chạy.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4160
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "CDL giữ được gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Power Window"
+        },
+        {
+          "id": "b",
+          "text": "Keyframe"
+        },
+        {
+          "id": "c",
+          "text": "Chỉnh màu chính ở node đầu và saturation"
+        },
+        {
+          "id": "d",
+          "text": "Mọi node"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Chỉ slope, offset, power và saturation.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4164
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m11-01",
+    "m12-03",
+    "m12-04",
+    "m11-03",
+    "m04-09"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,s3",
+    "H03": "c3,c5",
+    "H04": "c3",
+    "H05": "c4,s4",
+    "H06": "c7",
+    "H07": "c7",
+    "H08": "c6",
+    "H09": "c7",
+    "H10": "c8",
+    "H11": "skip: ALE kèm CDL, chỉ dùng với Avid",
+    "H12": "c7",
+    "H13": "c8"
+  },
+  "review_status": "draft"
+}

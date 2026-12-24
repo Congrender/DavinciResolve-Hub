@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m09-06",
+  "module_id": "m09",
+  "title_vi": "3D Camera Tracking",
+  "title_en": "3D Camera Tracking",
+  "level": "nang_cao",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1872,
+      "end": 1889
+    }
+  ],
+  "summary": "Camera Tracker tính ngược từ đoạn phim ra đường đi của máy quay thật. Có đường đi đó, chữ hay vật 3D đặt vào sẽ đứng yên trên mặt đất như thật. Bài này đi qua bốn chặng: track, khai báo máy quay, solve, xuất cảnh.",
+  "objectives": [
+    "Nhận ra cảnh nào track được và cảnh nào không",
+    "Track và loại các điểm xấu",
+    "Đưa Solve Error xuống dưới 1.0",
+    "Đặt mặt đất, gốc tọa độ và thả vật vào"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Nó đoán chiều sâu nhờ thị sai",
+      "term_en": "Parallax, solve",
+      "explanation": "Khi máy quay di chuyển, vật gần trượt nhanh, vật xa trượt chậm. Camera Tracker theo dõi hàng trăm điểm, so tốc độ của chúng rồi tính ra máy quay ở đâu và mỗi điểm cách bao xa. Kết quả là một Camera3D có chuyển động và một đám điểm 3D.",
+      "example": "Quay từ cửa xe: cột điện vụt qua, núi gần như đứng yên. Từ đó tính được khoảng cách.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1873,
+          "section": "What Is 3D Camera Tracking?"
+        },
+        {
+          "source": "manual",
+          "page": 1874
+        },
+        {
+          "source": "manual",
+          "page": 1881
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Cảnh nào chịu thua?",
+      "term_en": "Untrackable shots",
+      "explanation": "Máy đứng yên, hoặc chỉ xoay trên chân máy, thì không có thị sai nên không tính được. Tường xanh trơn thì không có điểm để bám. Nhòe mạnh và méo do cảm biến quét cũng dễ hỏng. Gặp máy chỉ xoay thì dùng Tracker hoặc PlanarTracker.",
+      "example": "Lia máy trên tripod qua thành phố: bỏ Camera Tracker, dùng Planar Tracker.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1875,
+          "section": "Clips That Don’t Work Well for Camera Tracking"
+        },
+        {
+          "source": "manual",
+          "page": 1882
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Chặng 1, Track: chỉ bám thứ đứng yên",
+      "term_en": "Track, Track Mask",
+      "explanation": "Ở tab Track, bật Bidirectional Tracking rồi bấm Auto Track. Người, xe, mây, sóng nước chuyển động riêng nên phải che lại. Nối mask vào Track Mask: trắng là vùng được dùng, đen là vùng bỏ. Mask vẽ thô cũng được.",
+      "example": "Cảnh phố: che dòng xe và người đi bộ, giữ mặt đường và nhà.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1878,
+          "section": "Auto-Tracking in the Camera Tracker"
+        },
+        {
+          "source": "manual",
+          "page": 1879
+        },
+        {
+          "source": "manual",
+          "page": 1880
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chặng 2, Camera: cho nó biết ống kính",
+      "term_en": "Focal length, film gate",
+      "explanation": "Ở tab Camera, chọn đúng máy quay ở Film Gate và nhập tiêu cự. Tìm trong metadata của clip, hoặc hỏi người quay. Không biết thì đoán gần đúng. Sai cảm biến thì gần như không tính đúng tiêu cự.",
+      "example": "Điện thoại ghi 26mm là số quy đổi, nên phải đi cùng Film Gate full frame. Nhập tiêu cự thật thì đi cùng cỡ cảm biến thật.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1880,
+          "section": "Matching the Live-Action Camera"
+        },
+        {
+          "source": "manual",
+          "page": 1881
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chặng 3, Solve: tính, bỏ điểm xấu, tính lại",
+      "term_en": "Average Solve Error",
+      "explanation": "Bấm Solve rồi đọc Average Solve Error. Dưới 1.0 là tốt cho HD, dưới 0.5 cho 4K. Điểm xanh là tốt, vàng là được, cam đáng ngờ, đỏ phải xóa. Xóa từng nhóm nhỏ rồi Solve lại. Còn ít hơn 8 điểm ở một frame nào đó là không tính được.",
+      "example": "Lần một 2.4, xóa điểm đỏ và điểm trên người đi bộ, lần hai 0.8.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1881,
+          "section": "Running the Solver"
+        },
+        {
+          "source": "manual",
+          "page": 1882
+        },
+        {
+          "source": "manual",
+          "page": 1883
+        },
+        {
+          "source": "manual",
+          "page": 1884
+        },
+        {
+          "source": "manual",
+          "page": 1885
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Đừng xóa quá tay",
+      "term_en": "Track cleanup",
+      "explanation": "Xóa nhiều quá thì sai số lại tăng, vì thiếu dữ liệu. Ưu tiên xóa điểm trên vật chuyển động, trên hình phản chiếu, trên đốm sáng trượt theo bề mặt, và góc giả do hai vật ở xa nhau chồng lên. Bộ lọc Minimum Track Length bỏ được các điểm quá ngắn.",
+      "example": "Điểm nằm chỗ mép nhà cắt ngang đường chân trời: góc giả, xóa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1883,
+          "section": "Cleaning Up Camera Solves"
+        },
+        {
+          "source": "manual",
+          "page": 1884
+        },
+        {
+          "source": "manual",
+          "page": 1885
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Chặng 4, Export: đặt mặt đất",
+      "term_en": "Ground plane, origin, Export",
+      "explanation": "Máy không biết đâu là mặt đất. Ở tab Export đổi 3D Scene Transform sang Unaligned. Khoanh các điểm nằm trên đất, bấm Set from Selection ở Orientation. Chọn điểm làm gốc, bấm ở Origin. Đổi lại Aligned rồi bấm Export. Bạn có năm node: camera, đám điểm, mặt đất, Merge3D và renderer.",
+      "example": "Chọn 12 điểm trên vỉa hè làm mặt đất, chọn gốc cây làm gốc tọa độ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1885,
+          "section": "Exporting a 3D Scene for Efficiency"
+        },
+        {
+          "source": "manual",
+          "page": 1886
+        },
+        {
+          "source": "manual",
+          "page": 1887
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Kiểm bằng vật thử rồi mới làm thật",
+      "term_en": "Test geometry",
+      "explanation": "Thả một khối hộp vào Merge3D, đặt lên mặt đất, phát lại. Hộp phải dính chặt, không trôi. Trôi thì quay lại chặng Solve. Ổn thì thay bằng vật thật và xóa node CameraTracker cho nhẹ comp, vì nó lưu mọi điểm và rất nặng.",
+      "example": "Hộp thử trượt 5 pixel ở cuối clip: các điểm cuối clip quá ít.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1887,
+          "section": "Viewing the Exported Results"
+        },
+        {
+          "source": "manual",
+          "page": 1888
+        },
+        {
+          "source": "manual",
+          "page": 1889
+        },
+        {
+          "source": "manual",
+          "page": 1885
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Chọn cảnh phù hợp",
+      "action": "Tìm clip có máy quay di chuyển ngang hoặc tiến, có vật gần và xa, ít người.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1875
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Track",
+      "action": "Nối CameraTracker sau MediaIn1. Che vật chuyển động bằng mask nối vào Track Mask. Bật Bidirectional, bấm Auto Track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1878
+        },
+        {
+          "source": "manual",
+          "page": 1879
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Khai báo máy quay",
+      "action": "Mở tab Camera, chọn Film Gate và nhập Focal Length.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1880
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Solve và dọn",
+      "action": "Bấm Solve, xóa điểm đỏ, Solve lại tới khi dưới 1.0.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1881
+        },
+        {
+          "source": "manual",
+          "page": 1883
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Đặt mặt đất",
+      "action": "Tab Export: Unaligned, khoanh điểm trên đất, Set from Selection. Đặt Origin. Đổi lại Aligned.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1886
+        },
+        {
+          "source": "manual",
+          "page": 1887
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xuất và thử",
+      "action": "Bấm Export, thêm Cube3D vào Merge3D, phát lại xem có trôi không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1887
+        },
+        {
+          "source": "manual",
+          "page": 1888
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Preview AutoTrack Locations trước khi track để biết có đủ điểm không. Ít quá thì hạ Detection Threshold.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1878
+        }
+      ]
+    },
+    {
+      "text": "Cần điểm rải đều khắp khung và ở nhiều độ sâu. Trăm điểm dồn vào một bức tường không bằng ba mươi điểm rải đều.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1882
+        }
+      ]
+    },
+    {
+      "text": "Tự quay cảnh để tập: đi ngang chậm 5 giây qua một bàn có nhiều đồ, tốc độ màn trập nhanh để ít nhòe.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Solve báo sai số hàng chục pixel.",
+      "why": "Có nhiều điểm bám vào người, xe hoặc mây.",
+      "fix": "Che lại bằng Track Mask và track lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1879
+        },
+        {
+          "source": "manual",
+          "page": 1884
+        }
+      ]
+    },
+    {
+      "mistake": "Vật 3D trôi hoặc nghiêng so với mặt đất.",
+      "why": "Mặt đất chọn sai điểm, hoặc chưa đặt.",
+      "fix": "Chọn lại nhiều điểm cùng nằm trên đất, trải rộng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1886
+        },
+        {
+          "source": "manual",
+          "page": 1887
+        }
+      ]
+    },
+    {
+      "mistake": "Comp nặng hẳn và mở rất lâu.",
+      "why": "Node CameraTracker giữ toàn bộ điểm track trong comp.",
+      "fix": "Export xong thì xóa hoặc ngắt CameraTracker.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1885
+        },
+        {
+          "source": "manual",
+          "page": 1889
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Trượt ngang hay xoay tại chỗ?",
+      "brief": "Cảnh có cột gần, nhà ở giữa, núi xa. Chọn máy trượt ngang, xoay trên chân máy, đứng yên. Thanh kéo vị trí. Mũi tên cho thấy mỗi vật trượt bao nhiêu và có tính được độ sâu không.",
+      "alt": "Cho thấy vì sao cần thị sai.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1875
+        },
+        {
+          "source": "manual",
+          "page": 1881
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Dọn điểm cho tới khi đạt",
+      "brief": "Khung hình với 40 điểm màu xanh, vàng, cam, đỏ nằm trên nhà, đường, người, cửa kính. Bấm vào điểm để xóa, bấm Solve để tính lại sai số. Xóa quá nhiều thì sai số tăng.",
+      "alt": "Tập chọn điểm giữ và điểm bỏ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1883
+        },
+        {
+          "source": "manual",
+          "page": 1884
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Xóa điểm đã chọn",
+      "mac": "Command-Delete",
+      "windows": "Ctrl-Delete",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1885
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay một clip 5 giây đi ngang qua một góc sân. Track, solve dưới 1.0, đặt một dòng chữ 3D đứng trên mặt đất.",
+    "hint": "Quay chậm, nhiều đồ vật ở xa gần khác nhau, không có người.",
+    "self_check": [
+      "Average Solve Error dưới 1.0",
+      "Hộp thử không trôi từ đầu tới cuối",
+      "Đã xóa node CameraTracker sau khi Export"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Cảnh nào không thể solve?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đi ngang qua phố"
+        },
+        {
+          "id": "b",
+          "text": "Máy xoay trên chân máy"
+        },
+        {
+          "id": "c",
+          "text": "Flycam bay tới"
+        },
+        {
+          "id": "d",
+          "text": "Đi quanh một tượng"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Xoay tại chỗ không tạo thị sai.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1875
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Sai số bao nhiêu là tốt với clip HD?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dưới 10"
+        },
+        {
+          "id": "b",
+          "text": "Đúng bằng 0"
+        },
+        {
+          "id": "c",
+          "text": "Dưới 5"
+        },
+        {
+          "id": "d",
+          "text": "Dưới 1.0"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Với 4K nên dưới 0.5.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1882
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Track Mask vùng trắng nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vùng được phân tích"
+        },
+        {
+          "id": "b",
+          "text": "Vùng bỏ qua"
+        },
+        {
+          "id": "c",
+          "text": "Vùng trong suốt"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Vật chuyển động để ở vùng đen.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1879
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Xóa thêm điểm mà sai số lại tăng. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Máy bị nóng"
+        },
+        {
+          "id": "b",
+          "text": "Sai Film Gate"
+        },
+        {
+          "id": "c",
+          "text": "Còn quá ít dữ liệu để tính"
+        },
+        {
+          "id": "d",
+          "text": "Chưa Export"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Dưới 8 điểm mỗi frame là không tính được.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1883
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m09-01",
+    "m09-05",
+    "m08-06",
+    "m09-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c1",
+    "H04": "c3,c5",
+    "H05": "c2,s1",
+    "H06": "skip: Hai đầu ra của node, xem hình 3D sau khi solve",
+    "H07": "skip: Thanh công cụ 2D, tự thấy khi dùng",
+    "H08": "skip: Xem đám điểm trong 3D",
+    "H09": "c3",
+    "H10": "c3,s2",
+    "H11": "c3",
+    "H12": "c4,s3",
+    "H13": "c5,s4",
+    "H14": "c5",
+    "H15": "skip: Đã đưa vào pro_tips",
+    "H16": "skip: Tự chọn Seed Frame, dành cho cảnh khó",
+    "H17": "c5,c6",
+    "H18": "c7,c8",
+    "H19": "c7",
+    "H20": "c7,s5",
+    "H21": "c7",
+    "H22": "skip: Đặt tỷ lệ, chỉ cần khi ghép nhiều clip",
+    "H23": "c7",
+    "H24": "c8,s6"
+  },
+  "review_status": "draft"
+}

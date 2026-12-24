@@ -1,0 +1,740 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m03-01",
+  "module_id": "m03",
+  "title_vi": "Làm quen Cut Page",
+  "title_en": "Using the Cut Page",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 635,
+      "end": 675
+    }
+  ],
+  "summary": "Cut Page là nơi tốt nhất để bắt đầu học dựng: ít panel, lệnh nhanh và Timeline không cần zoom. Bài này giúp bạn hiểu hai tầng Timeline, vì sao Track 1 tự dồn clip còn các track trên thì không, và cách nhập, xem, sắp xếp footage ngay tại đây.",
+  "objectives": [
+    "Dùng Upper Timeline và Lower Timeline phối hợp",
+    "Đoán đúng Timeline sẽ dồn hay đứng yên khi sửa clip",
+    "Nhập và sắp xếp media ngay trong Cut Page",
+    "Đọc audio meter và tránh lỗi Mute khi xuất"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Khi nào chọn Cut Page",
+      "term_en": "Cut Page",
+      "explanation": "Cut Page và Edit Page cùng làm việc trên một timeline, chỉ khác công cụ. Cut Page hợp với tin tức, video mạng xã hội, bản dựng đầu tiên và người mới học. Mặc định chỉ có Media Pool, một Viewer và Timeline. Các tab trên cùng thay Media Pool bằng Sync Bin, Transitions, Titles hoặc Effects khi cần. Nút Quick Export cũng nằm ở đây.",
+      "example": "Bạn ráp thô ở Cut Page trong 15 phút, sau đó sang Edit Page để tinh chỉnh âm thanh. Không phải chuyển đổi gì cả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 636,
+          "section": "Overview of the Cut Page"
+        },
+        {
+          "source": "manual",
+          "page": 635
+        },
+        {
+          "source": "manual",
+          "page": 637
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Hai tầng Timeline",
+      "term_en": "Upper Timeline, Lower Timeline",
+      "explanation": "Upper Timeline luôn hiện toàn bộ chương trình, vừa đủ chiều ngang màn hình. Lower Timeline phóng to đoạn quanh playhead với mức zoom cố định. Bạn dùng tầng trên để nhảy tới chỗ cần sửa và tầng dưới để cắt chi tiết. Bạn kéo được clip từ tầng này sang tầng kia để dời nó đi xa.",
+      "analogy": "Upper Timeline là bản đồ cả thành phố, Lower Timeline là con phố bạn đang đứng.",
+      "example": "Muốn đưa một câu ở phút 8 lên đầu video: kéo clip từ Lower Timeline thả vào đầu Upper Timeline, không phải cuộn suốt 8 phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 643,
+          "section": "The Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 644
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Track 1 tự dồn, track trên thì không",
+      "term_en": "Track 1, Ripple",
+      "explanation": "Track 1 dành cho mạch chính của video. Thêm, xóa hay cắt ngắn clip ở đây thì phần phía sau tự dồn lại hoặc giãn ra, không để lại khoảng trống, và clip nằm phía trên đi theo để giữ khớp. Track 2 trở lên dành cho cảnh minh họa: dời hay cắt một clip chỉ ảnh hưởng chính nó. Khi clip chồng nhau, track cao nhất che các track dưới. Ở mỗi track, hình và tiếng của clip nằm chung một item; nhạc và lời bình riêng thì đặt ở track âm thanh phía dưới.",
+      "analogy": "Track 1 như đoàn tàu: bỏ một toa thì các toa sau nối lên. Track 2 như chim đậu trên nóc: con này bay không kéo con kia theo.",
+      "example": "Phỏng vấn nằm ở Track 1, cảnh sản phẩm ở Track 2. Bạn cắt bỏ một câu nói ở Track 1, mọi thứ phía sau dồn lên và cảnh sản phẩm vẫn khớp với lời nói.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 646,
+          "section": "Tracks"
+        },
+        {
+          "source": "manual",
+          "page": 647
+        },
+        {
+          "source": "manual",
+          "page": 648
+        },
+        {
+          "source": "manual",
+          "page": 649,
+          "section": "Gaps"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Một Viewer, bốn chế độ",
+      "term_en": "Source Clip, Source Tape, Timeline, Multi Source",
+      "explanation": "Viewer tự đổi chế độ theo việc bạn làm. Double-click vào clip thì vào Source Clip. Source Tape nối mọi clip trong bin thành một dải để xem liền mạch. Bấm vào Timeline thì Viewer hiện kết quả dựng. Multi Source hiện các góc máy đã sync cạnh nhau. Nút Tools dưới Viewer mở nhanh các chỉnh sửa zoom, crop, âm lượng, tốc độ mà không cần Inspector.",
+      "example": "Bạn vừa bấm vào Timeline nên Viewer không còn hiện clip nguồn. Bấm nút Source Clip ở góc trên bên trái để quay lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 639,
+          "section": "The Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 640
+        },
+        {
+          "source": "manual",
+          "page": 641
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Ba menu công cụ của Timeline",
+      "term_en": "Timeline Options, Timeline Actions, Edit Actions",
+      "explanation": "Timeline Options đổi cách hiển thị và bật các chế độ như Ripple, Snap, Fixed Playhead. Timeline Actions thêm track, marker, transition hàng loạt và các công cụ AI. Edit Actions sửa clip đang ở playhead, ví dụ Trim Start to Playhead. Các nút bên cạnh cho phép split clip, đặt marker và mở Keyframe Editor.",
+      "example": "Clip bắt đầu sớm hơn mong muốn: đặt playhead đúng lúc nhân vật mở miệng rồi chọn Trim Start to Playhead.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 644,
+          "section": "Lower Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 645
+        },
+        {
+          "source": "manual",
+          "page": 646
+        },
+        {
+          "source": "manual",
+          "page": 649
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Nhập và xếp media tại chỗ",
+      "term_en": "Import Media, Import Media Folder",
+      "explanation": "Hai nút trên Media Pool cho phép nhập từng file hoặc cả thư mục thành bin. Nếu Resolve hỏi về frame rate khi project còn trống, chọn Change để theo footage. Double-click vào bin để mở; đường dẫn phía trên giúp quay lại. Bin Master của Cut Page luôn hiện mọi timeline của project. Xóa clip khỏi Media Pool không xóa file trên ổ đĩa.",
+      "example": "Bạn tạo bin tên Bỏ và chuyển các take hỏng vào đó, để Source Tape của bin chính chỉ còn cảnh dùng được.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 654,
+          "section": "Importing Media"
+        },
+        {
+          "source": "manual",
+          "page": 655
+        },
+        {
+          "source": "manual",
+          "page": 656
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Tìm nhanh trong Media Pool",
+      "term_en": "Filmstrip View, Sort Media By, Clip Color",
+      "explanation": "Cut Page có bốn kiểu xem: Metadata, Thumbnail, Filmstrip và List. Filmstrip trải khung hình của clip theo chiều ngang, tiện để chọn đoạn. Rê chuột trên clip và bấm I, O để đánh dấu ngay tại chỗ. Sort Media By sắp theo timecode, máy quay, scene và các tiêu chí khác; thứ tự này cũng là thứ tự trong Source Tape. Clip Color gắn màu cho clip và màu đó hiện cả trên Timeline.",
+      "example": "Bạn tô xanh mọi clip phỏng vấn, tô cam cảnh minh họa. Nhìn Timeline là biết đoạn nào thiếu cảnh minh họa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 638
+        },
+        {
+          "source": "manual",
+          "page": 661,
+          "section": "Media Pool Views"
+        },
+        {
+          "source": "manual",
+          "page": 662
+        },
+        {
+          "source": "manual",
+          "page": 664
+        },
+        {
+          "source": "manual",
+          "page": 665
+        },
+        {
+          "source": "manual",
+          "page": 666
+        },
+        {
+          "source": "manual",
+          "page": 667
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Độ phân giải và video dọc",
+      "term_en": "Timeline Resolution",
+      "explanation": "Menu ở góc trên bên phải Viewer đổi nhanh độ phân giải timeline, không cần mở Project Settings. Khi timeline là khung dọc, giao diện tự chuyển sang bố cục có Viewer dọc; mở lại timeline ngang thì trở về như cũ. Bạn tắt được hành vi này trong User Preferences, mục UI Settings.",
+      "example": "Bạn chuyển timeline sang khung dọc để làm video ngắn. Viewer đổi thành khung dọc lớn, dễ căn khuôn mặt hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 637,
+          "section": "Choose Settings Before You Start"
+        },
+        {
+          "source": "manual",
+          "page": 641
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Nghe bằng tai, kiểm bằng meter",
+      "term_en": "Audio Meter, Mixer",
+      "explanation": "Audio meter cạnh Viewer có ba màu: xanh là an toàn, vàng là đỉnh ở mức tạm ổn, đỏ là có nguy cơ vỡ tiếng. Tab Mixer mở bảng trộn cho từng track với fader, Pan, EQ, Mute và Solo. Mute và Solo trong Mixer ảnh hưởng cả khi xuất, không chỉ khi nghe.",
+      "example": "Bạn Solo track lời nói để nghe kỹ, quên tắt rồi xuất: file giao cho khách không có nhạc nền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 642,
+          "section": "Audio Meter"
+        },
+        {
+          "source": "manual",
+          "page": 649
+        },
+        {
+          "source": "manual",
+          "page": 650
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Thu lời bình ngay trên Timeline",
+      "term_en": "Voiceover Tool",
+      "explanation": "Nút Voiceover dưới Viewer mở công cụ thu âm thẳng vào Timeline. Chọn micro, chọn track, đặt playhead hoặc In point rồi bấm Record. Bạn có thể nạp file kịch bản .txt để chữ chạy trên hình như máy nhắc chữ, và bật Voice Isolation nếu phòng ồn. Mỗi lần thu lại sẽ đè lên Timeline, nhưng các bản thu cũ vẫn còn trong Media Pool.",
+      "example": "Khách đổi một câu lời bình vào phút chót. Bạn đặt In point ở câu đó, thu lại, và nghe thử ngay với hình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 670,
+          "section": "Voiceover Tool"
+        },
+        {
+          "source": "manual",
+          "page": 671
+        },
+        {
+          "source": "manual",
+          "page": 672
+        },
+        {
+          "source": "manual",
+          "page": 673
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Nhập một thư mục footage",
+      "action": "Bấm Import Media Folder trên Media Pool, chọn thư mục rồi bấm Open. Nếu được hỏi về frame rate, chọn Change.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 654
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chọn kiểu xem",
+      "action": "Double-click vào bin vừa nhập, đổi sang Filmstrip View và rê chuột để lướt vài clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 638
+        },
+        {
+          "source": "manual",
+          "page": 655
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đặt ba clip lên Timeline",
+      "action": "Kéo ba clip vào Track 1. Timeline sẽ được tạo tự động và xuất hiện trong Media Pool.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 638
+        },
+        {
+          "source": "manual",
+          "page": 643
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thử tính tự dồn",
+      "action": "Xóa clip ở giữa Track 1 và xem clip sau dồn lên. Hoàn tác bằng Undo, kéo một clip khác lên Track 2, xóa nó và so sánh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 647
+        },
+        {
+          "source": "manual",
+          "page": 649
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Dùng hai tầng Timeline",
+      "action": "Bấm vào cuối Upper Timeline để nhảy tới đó, rồi kéo một clip từ Lower Timeline thả lên đầu Upper Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 643
+        },
+        {
+          "source": "manual",
+          "page": 644
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Đổi màu clip",
+      "action": "Right-click vào một clip, chọn Clip Color và chọn một màu. Xem màu xuất hiện ở cả Media Pool lẫn Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 667
+        },
+        {
+          "source": "manual",
+          "page": 668
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Máy phát giật vì có nhiều grade hoặc hiệu ứng Fusion? Bấm Shift-D để tạm tắt chúng trong lúc dựng, bấm lại để bật.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 642
+        }
+      ]
+    },
+    {
+      "text": "Bật Display Clip Names trong Timeline Options khi nhiều clip trông giống nhau.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 645
+        }
+      ]
+    },
+    {
+      "text": "Chỉ dùng hai track hình khi mới học: Track 1 cho mạch chính, Track 2 cho cảnh minh họa. Thêm track khi thật sự cần.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Xuất file xong thấy thiếu nhạc hoặc thiếu lời.",
+      "why": "Mute và Solo trong Mixer có hiệu lực cả khi xuất.",
+      "fix": "Trước khi xuất, mở Mixer và kiểm tra không track nào còn bật Mute hoặc Solo ngoài ý muốn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 650
+        }
+      ]
+    },
+    {
+      "mistake": "Đặt nhạc hoặc cảnh minh họa vào Track 1 và cả Timeline bị đẩy lệch.",
+      "why": "Track 1 tự dồn và giãn theo mọi clip được thêm vào.",
+      "fix": "Đặt cảnh minh họa ở Track 2 trở lên; kéo nhạc xuống vùng trống dưới các track để tạo track âm thanh riêng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 647
+        },
+        {
+          "source": "manual",
+          "page": 648
+        }
+      ]
+    },
+    {
+      "mistake": "Tìm cách zoom Lower Timeline nhưng không được.",
+      "why": "Mức zoom của Lower Timeline là cố định.",
+      "fix": "Dùng Upper Timeline để di chuyển xa; nếu cần zoom tự do thì sang Edit Page.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 644
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "ui_screenshot",
+      "title": "Hai tầng Timeline",
+      "brief": "Chụp Cut Page có timeline khoảng mười clip. Khoanh Upper Timeline và ghi toàn bộ chương trình; khoanh Lower Timeline và ghi đoạn quanh playhead. Vẽ mũi tên thể hiện một clip được kéo từ tầng dưới lên tầng trên.",
+      "alt": "Upper Timeline hiện toàn bộ video, Lower Timeline phóng to quanh playhead.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 643
+        },
+        {
+          "source": "manual",
+          "page": 644
+        }
+      ],
+      "asset": "assets/shots/m03-01-hai-tang.jpg",
+      "callouts": [
+        "Upper Timeline: toàn bộ chương trình, 12 clip nằm gọn một hàng.",
+        "Lower Timeline: đoạn quanh playhead, đủ to để thấy hình và sóng tiếng.",
+        "Kéo một clip từ tầng dưới lên tầng trên để đưa nó tới chỗ xa trong chương trình."
+      ]
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Track 1 và Track 2",
+      "brief": "Timeline mô phỏng: Track 1 có bốn clip liền nhau, Track 2 có hai clip rời nằm phía trên. Người học bấm xóa một clip ở Track 1 thì các clip sau dồn lên kèm clip phía trên; xóa một clip ở Track 2 thì chỉ để lại khoảng trống. Có nút hoàn tác.",
+      "alt": "Xóa clip ở Track 1 làm Timeline dồn lại, xóa clip ở Track 2 để lại khoảng trống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 647
+        },
+        {
+          "source": "manual",
+          "page": 649
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Import Media",
+      "mac": "Command-I",
+      "windows": "Ctrl-I",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 654
+        }
+      ]
+    },
+    {
+      "action": "Tạo bin mới",
+      "mac": "Shift-Command-N",
+      "windows": "Ctrl-Shift-N",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 655
+        }
+      ]
+    },
+    {
+      "action": "Đánh dấu In và Out",
+      "mac": "I và O",
+      "windows": "I và O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 638
+        }
+      ]
+    },
+    {
+      "action": "Tắt hoặc bật grade và hiệu ứng Fusion",
+      "mac": "Shift-D",
+      "windows": "Shift-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 642
+        }
+      ]
+    },
+    {
+      "action": "Phát hoặc dừng",
+      "mac": "Spacebar",
+      "windows": "Spacebar",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 640
+        }
+      ]
+    },
+    {
+      "action": "Nhảy tới điểm cắt trước hoặc sau",
+      "mac": "Up Arrow, Down Arrow",
+      "windows": "Up Arrow, Down Arrow",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 640
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Dựng một đoạn 30 giây: ba clip chính ở Track 1, hai clip minh họa ở Track 2 và một bản nhạc ở track âm thanh riêng. Sau đó cắt bỏ clip thứ hai ở Track 1 và quan sát điều gì xảy ra với phần còn lại.",
+    "hint": "Kéo nhạc xuống vùng xám trống dưới các track để tạo track âm thanh mới.",
+    "self_check": [
+      "Sau khi xóa, Track 1 không có khoảng trống",
+      "Bạn giải thích được vì sao clip ở Track 2 đổi vị trí",
+      "Audio meter không chạm mức đỏ khi phát hết đoạn"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn cắt ngắn một clip ở Track 1. Điều gì xảy ra với các clip phía sau?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đứng yên và để lại khoảng trống"
+        },
+        {
+          "id": "b",
+          "text": "Bị đè lên nhau"
+        },
+        {
+          "id": "c",
+          "text": "Chuyển sang Track 2"
+        },
+        {
+          "id": "d",
+          "text": "Tự dồn lên lấp chỗ trống"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Track 1 luôn ripple để mạch chính không bị hở.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 647
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Cảnh minh họa che lên lời phỏng vấn nên đặt ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Track 2, phía trên clip phỏng vấn"
+        },
+        {
+          "id": "b",
+          "text": "Track 1, ngay sau clip phỏng vấn"
+        },
+        {
+          "id": "c",
+          "text": "Track âm thanh A1"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Track cao hơn che track dưới, và clip ở Track 2 dời được tự do.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 647
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Vì sao Upper Timeline hữu ích?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nó cho phép zoom vào từng frame"
+        },
+        {
+          "id": "b",
+          "text": "Nó chỉ hiện track âm thanh"
+        },
+        {
+          "id": "c",
+          "text": "Nó luôn hiện toàn bộ chương trình để di chuyển nhanh"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Upper Timeline luôn vừa khít màn hình, giúp nhảy tới bất kỳ đoạn nào.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 643
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Bạn Solo track lời nói rồi xuất file. Kết quả ra sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "File có đủ mọi track"
+        },
+        {
+          "id": "b",
+          "text": "File chỉ có track lời nói"
+        },
+        {
+          "id": "c",
+          "text": "Resolve tự tắt Solo trước khi xuất"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Mute và Solo tác động cả khi phát lẫn khi xuất.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 650
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-01",
+    "m03-02",
+    "m03-03",
+    "m03-04",
+    "m04-01"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c1",
+    "H04": "c8",
+    "H05": "c8",
+    "H06": "c6,c7",
+    "H07": "c4",
+    "H08": "c4",
+    "H09": "c8",
+    "H10": "c4",
+    "H11": "skip: Đã đưa vào pro_tips và bảng phím tắt",
+    "H12": "skip: Đã nói ở bài m02-01",
+    "H13": "c9",
+    "H14": "c2",
+    "H15": "c2",
+    "H16": "c2",
+    "H17": "c3",
+    "H18": "c3",
+    "H19": "c5",
+    "H20": "c9",
+    "H21": "c9",
+    "H22": "c9",
+    "H23": "skip: Replay cần phần cứng riêng và có manual riêng",
+    "H24": "skip: Undo đã có trong bài m01-02",
+    "H25": "c6",
+    "H26": "c6",
+    "H27": "c6",
+    "H28": "c6",
+    "H29": "c6",
+    "H30": "c6",
+    "H31": "c6",
+    "H32": "c6",
+    "H33": "skip: File .drb, .drt và đồng bộ thư mục đã có ở bài m02-01",
+    "H34": "skip: File .drb, .drt và đồng bộ thư mục đã có ở bài m02-01",
+    "H35": "skip: File .drb, .drt và đồng bộ thư mục đã có ở bài m02-01",
+    "H36": "skip: Thư mục Blackmagic Cloud, thuộc bài m12-08",
+    "H37": "c7",
+    "H38": "c7",
+    "H39": "c7",
+    "H40": "c7",
+    "H41": "c7",
+    "H42": "c7",
+    "H43": "c7",
+    "H44": "c7",
+    "H45": "c7",
+    "H46": "c7",
+    "H47": "skip: Find in Media Pool đã có ở bài m02-02",
+    "H48": "c7,s6",
+    "H49": "skip: Relink đã có ở bài m02-02",
+    "H50": "skip: Relink đã có ở bài m02-02",
+    "H51": "skip: Relink đã có ở bài m02-02",
+    "H52": "c10",
+    "H53": "c10",
+    "H54": "skip: Chỉ dùng với ATEM Switcher",
+    "H55": "skip: Chỉ dùng với ATEM Switcher",
+    "H56": "skip: Chỉ dùng với ATEM Switcher"
+  },
+  "review_status": "draft"
+}

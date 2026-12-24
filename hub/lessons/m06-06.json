@@ -1,0 +1,585 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-06",
+  "module_id": "m06",
+  "title_vi": "Curves",
+  "title_en": "Curves",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3189,
+      "end": 3208
+    }
+  ],
+  "summary": "Curves cho bạn chỉnh đúng một vùng sáng, hoặc đúng một màu, mà không cần tách mask. Bài này dạy vẽ đường cong tương phản, khóa vùng không muốn đổi, và sáu đường cong Hue, Sat, Lum giải quyết việc gì.",
+  "objectives": [
+    "Vẽ S-curve có kiểm soát",
+    "Khóa một vùng bằng điểm neo",
+    "Chọn đúng curve cho từng vấn đề màu",
+    "Dùng Soft Clip mà không mất chi tiết"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Đọc đường cong",
+      "term_en": "Custom curves",
+      "explanation": "Trục ngang là sáng tối lúc vào, trục dọc là lúc ra. Đường chéo thẳng là không đổi gì. Kéo điểm lên thì vùng sáng tối đó sáng hơn, kéo xuống thì tối hơn. Bên trái là vùng tối, bên phải là vùng sáng.",
+      "analogy": "Như bàn mixer cho ánh sáng: mỗi khúc của đường là một cần gạt.",
+      "example": "Kéo giữa đường lên một chút: mặt người sáng, trời gần như không đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3193,
+          "section": "Custom Curves"
+        },
+        {
+          "source": "manual",
+          "page": 3194
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "S-curve: tương phản có kiểm soát",
+      "term_en": "S curve",
+      "explanation": "Kéo vùng tối xuống một chút, vùng sáng lên một chút, đường thành chữ S. Khác nút Contrast ở chỗ bạn chọn được từng bên bao nhiêu. Khi các kênh còn gang, tăng tương phản cũng làm màu đậm lên.",
+      "example": "Cảnh ngoài trời nhạt: chỉ hạ vùng tối, giữ nguyên trời.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3193,
+          "section": "Custom Curves"
+        },
+        {
+          "source": "manual",
+          "page": 3196
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Điểm neo để khóa vùng",
+      "term_en": "Lock off with control points",
+      "explanation": "Một điểm ảnh hưởng tới hai điểm bên cạnh nó. Muốn vùng nào đứng yên thì đặt thêm điểm ở đó. Shift-bấm để thêm điểm mà đường không đổi. Giữ Alt khi kéo để hút về đường chéo. Right-click để xóa.",
+      "example": "Neo ở giữa rồi mới hạ vùng tối: da không tối theo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3190,
+          "section": "Adjusting Curves Using the Mouse"
+        },
+        {
+          "source": "manual",
+          "page": 3191
+        },
+        {
+          "source": "manual",
+          "page": 3195
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Lấy điểm từ hình",
+      "term_en": "Image sampling",
+      "explanation": "Bấm vào mặt người trong Viewer, một điểm hiện trên curve đúng chỗ độ sáng đó. Với Hue curve thì hiện ba điểm: hai điểm giữ hai bên, điểm giữa để kéo. Không phải đoán.",
+      "example": "Bấm vào áo khoác cam: ba điểm hiện đúng dải cam.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3192,
+          "section": "Sampling Images to Place Control Points on Curves"
+        },
+        {
+          "source": "manual",
+          "page": 3203
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Tách kênh màu",
+      "term_en": "Unganged curves",
+      "explanation": "Bấm nút R, G hoặc B để sửa riêng một kênh. Nâng B ở vùng tối và hạ B ở vùng sáng cho bóng xanh, sáng vàng. Sửa riêng Y thì chỉ đổi độ sáng, màu có cảm giác nhạt đi. Thanh Intensity bên phải để giảm bớt.",
+      "example": "Look phim cũ: kéo điểm đen của kênh B lên một chút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3196,
+          "section": "Ganging and Unganging Custom Curves"
+        },
+        {
+          "source": "manual",
+          "page": 3197
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Ba curve theo màu",
+      "term_en": "Hue vs Hue, Hue vs Sat, Hue vs Lum",
+      "explanation": "Tên đọc là: chọn theo cái trước, đổi cái sau. Hue vs Hue đổi màu này thành màu khác. Hue vs Sat làm một màu đậm hoặc nhạt. Hue vs Lum làm một màu sáng hoặc tối. Đường nằm ngang là không đổi. Mượt hơn qualifier vì không có viền mask.",
+      "example": "Trời hơi lục: Hue vs Hue kéo dải cyan về xanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3202,
+          "section": "The HSL Curves"
+        },
+        {
+          "source": "manual",
+          "page": 3204
+        },
+        {
+          "source": "manual",
+          "page": 3205
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Ba curve theo độ sáng và độ đậm",
+      "term_en": "Lum vs Sat, Sat vs Sat, Sat vs Lum",
+      "explanation": "Lum vs Sat bỏ màu ở vùng rất tối và rất sáng, hình sạch hẳn. Sat vs Sat hạ chỗ quá đậm hoặc nâng chỗ nhạt. Sat vs Lum làm chỗ màu đậm tối đi, giống phim nhựa.",
+      "example": "Bóng đổ ám tím: Lum vs Sat, hạ đầu bên trái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3205,
+          "section": "Lum vs. Sat"
+        },
+        {
+          "source": "manual",
+          "page": 3206
+        },
+        {
+          "source": "manual",
+          "page": 3207
+        },
+        {
+          "source": "manual",
+          "page": 3208
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Soft Clip",
+      "term_en": "Soft Clip",
+      "explanation": "High Soft uốn vùng sáng gần cháy cho êm, Low Soft làm tương tự ở vùng tối. Nhưng thanh High là ngưỡng cắt: hạ nó một chút là mọi chi tiết phía trên mất hẳn, node sau không lấy lại được. Chỗ máy quay đã cháy sẵn thì Soft Clip cũng không cứu được.",
+      "example": "Cửa sổ gắt sau khi tăng Gain: kéo High Soft khoảng 20.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3198,
+          "section": "Soft Clip"
+        },
+        {
+          "source": "manual",
+          "page": 3199
+        },
+        {
+          "source": "manual",
+          "page": 3200
+        },
+        {
+          "source": "manual",
+          "page": 3201
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Vẽ S-curve",
+      "action": "Mở Curves, thêm điểm ở một phần tư và ba phần tư. Hạ điểm trái, nâng điểm phải, rất ít.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3193
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Neo vùng da",
+      "action": "Bấm vào má trong Viewer để có điểm, giữ Alt để đưa nó về đường chéo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3190
+        },
+        {
+          "source": "manual",
+          "page": 3192
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Giảm bớt",
+      "action": "Kéo thanh Intensity xuống 70 nếu thấy quá tay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3197
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đổi một màu",
+      "action": "Mở Hue vs Sat, bấm vào bầu trời trong Viewer, kéo điểm giữa lên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3203
+        },
+        {
+          "source": "manual",
+          "page": 3204
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Dọn vùng tối",
+      "action": "Mở Lum vs Sat, hạ đầu bên trái về gần 0.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3205
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Kiểm waveform",
+      "action": "Bật tắt node bằng Ctrl-D, nhìn waveform xem có bị bẹt ở trên hoặc dưới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3199
+        },
+        {
+          "source": "manual",
+          "page": 3200
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Các Hue curve luôn đọc màu ở đầu vào của node. Đã đổi áo xanh thành đỏ bằng Hue vs Hue thì trong cùng node vẫn phải chọn dải xanh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3203
+        }
+      ]
+    },
+    {
+      "text": "Muốn đường mượt hơn thì bật Editable Splines trong menu ba chấm.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3195
+        }
+      ]
+    },
+    {
+      "text": "Đặt mỗi curve ở một node riêng và đặt tên. Sau hai ngày bạn vẫn biết node nào làm gì.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Trời hoặc da nổi vệt như bản đồ.",
+      "why": "Đường cong quá gãy, các điểm quá gần nhau.",
+      "fix": "Bớt điểm, kéo nhẹ lại, dùng Editable Splines.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3196
+        }
+      ]
+    },
+    {
+      "mistake": "Sửa vùng tối mà cả hình đổi.",
+      "why": "Không có điểm neo ở vùng giữa.",
+      "fix": "Shift-bấm thêm điểm ở giữa trước rồi mới kéo.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3190
+        },
+        {
+          "source": "manual",
+          "page": 3191
+        }
+      ]
+    },
+    {
+      "mistake": "Chi tiết trời mất dù node sau đã hạ sáng.",
+      "why": "Thanh High của Soft Clip bị hạ ở node trước.",
+      "fix": "Trả High về mặc định, dùng High Soft thay thế.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3201
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Vẽ đường cong",
+      "brief": "Ô curve kéo được ba điểm, công tắc neo giữa, thanh Intensity, chọn kênh YRGB, R, G hoặc B. Hình và histogram đổi theo. Có mẫu S-curve và phim cũ.",
+      "alt": "Tập Custom Curves.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3193
+        },
+        {
+          "source": "manual",
+          "page": 3194
+        },
+        {
+          "source": "manual",
+          "page": 3196
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Curve nào cho việc này?",
+      "brief": "Hình phố có trời, da, áo cam, bóng tím. Chọn vấn đề: trời lục, áo quá gắt, bóng ám màu, muốn màu đậm tối đi. Tự mở đúng curve với dải đã chọn, thanh kéo để chỉnh, hình đổi thật.",
+      "alt": "Ghép vấn đề với loại curve.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3204
+        },
+        {
+          "source": "manual",
+          "page": 3205
+        },
+        {
+          "source": "manual",
+          "page": 3206
+        },
+        {
+          "source": "manual",
+          "page": 3208
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Chọn một cảnh ngoài trời nhạt. Chỉ dùng Curves để có tương phản tốt, trời xanh hơn, bóng sạch, da không đổi.",
+    "hint": "Dùng ba node: Custom, Hue vs Sat, Lum vs Sat.",
+    "self_check": [
+      "Waveform không bẹt ở hai đầu",
+      "Bật tắt node thấy da gần như giữ nguyên",
+      "Trời không có vệt"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Muốn vùng giữa không đổi khi kéo vùng tối?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng Intensity"
+        },
+        {
+          "id": "b",
+          "text": "Đặt thêm điểm neo ở giữa"
+        },
+        {
+          "id": "c",
+          "text": "Bật YSFX"
+        },
+        {
+          "id": "d",
+          "text": "Đổi LUT"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Điểm neo chặn ảnh hưởng lan sang.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3191
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Hue vs Sat làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đổi màu theo độ sáng"
+        },
+        {
+          "id": "b",
+          "text": "Đổi độ sáng theo màu"
+        },
+        {
+          "id": "c",
+          "text": "Đổi độ đậm của một màu bạn chọn"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Chọn theo cái trước, đổi cái sau.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3204
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bóng đổ bị ám màu. Curve nào nhanh nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lum vs Sat"
+        },
+        {
+          "id": "b",
+          "text": "Hue vs Lum"
+        },
+        {
+          "id": "c",
+          "text": "Sat vs Lum"
+        },
+        {
+          "id": "d",
+          "text": "Custom R"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Hạ độ đậm ở vùng tối, bên trái đường cong.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3205
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Hạ thanh High của Soft Clip ở node 1 thì node 2 có cứu lại được không?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có, bằng Gain"
+        },
+        {
+          "id": "b",
+          "text": "Có, bằng Offset"
+        },
+        {
+          "id": "c",
+          "text": "Có, nếu bật HDR"
+        },
+        {
+          "id": "d",
+          "text": "Không, dữ liệu đã bị bỏ"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Vì vậy nên dùng High Soft.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3201
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-05",
+    "m06-07",
+    "m07-04",
+    "m06-03",
+    "m07-11"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c3",
+    "H03": "c4,s2",
+    "H04": "skip: Hiện số RGB dưới con trỏ, học ở m06-03",
+    "H05": "skip: Histogram sau curve, tự thấy khi dùng",
+    "H06": "c1,c2,s1",
+    "H07": "c1",
+    "H08": "skip: Chế độ HDR của node, học ở m07-12",
+    "H09": "skip: Đã đưa vào pro_tips",
+    "H10": "skip: Năm điểm có sẵn trong menu, tự thấy khi dùng",
+    "H11": "c5",
+    "H12": "skip: Copy curve sang kênh khác, ít dùng",
+    "H13": "c5,s3",
+    "H14": "skip: Đảo kênh để làm hiệu ứng lạ, ít dùng",
+    "H15": "c8",
+    "H16": "c8",
+    "H17": "c8",
+    "H18": "c6",
+    "H19": "c4,s4",
+    "H20": "c6",
+    "H21": "c6",
+    "H22": "c6,s4",
+    "H23": "c6",
+    "H24": "c7,s5",
+    "H25": "c7",
+    "H26": "c7"
+  },
+  "review_status": "draft"
+}

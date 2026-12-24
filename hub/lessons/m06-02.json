@@ -1,0 +1,724 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-02",
+  "module_id": "m06",
+  "title_vi": "Giao diện Color Page và Lightbox",
+  "title_en": "Using the Color Page",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3045,
+      "end": 3062
+    },
+    {
+      "source": "manual",
+      "start": 3105,
+      "end": 3120
+    }
+  ],
+  "summary": "Color Page trông rối vì có rất nhiều palette, nhưng luồng làm việc chỉ gồm: chọn clip ở dãy thumbnail, chọn node, kéo palette, nhìn Viewer và scopes. Bài này giúp bạn biết mỗi vùng dùng khi nào và tìm nhanh clip cần chỉnh.",
+  "objectives": [
+    "Chỉ ra bảy vùng của Color Page",
+    "Tìm đúng palette cho việc cần làm",
+    "Đọc ký hiệu trên thumbnail để biết clip nào đã chỉnh",
+    "Lọc clip và dùng Lightbox để nhìn toàn bộ"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Luồng nhìn trên Color Page",
+      "term_en": "Color Page",
+      "explanation": "Viewer ở giữa phía trên cho thấy kết quả. Bên trái Viewer là Gallery, LUT hoặc Media Pool. Bên phải là Node Editor, nơi các bước chỉnh nối với nhau. Dưới Viewer là dãy thumbnail và Mini-Timeline để chọn clip. Dưới cùng là các palette để chỉnh. Hầu hết thời gian mắt bạn đi vòng giữa Viewer, node và palette.",
+      "analogy": "Như bàn làm việc của thợ kim hoàn: vật ở giữa, dụng cụ ngay dưới tay, mẫu tham khảo bên cạnh.",
+      "example": "Bạn bấm thumbnail số 12, chọn node 1, kéo Gain trong Primaries và nhìn Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3046,
+          "section": "The Color Page Interface"
+        },
+        {
+          "source": "manual",
+          "page": 3047
+        },
+        {
+          "source": "manual",
+          "page": 3053
+        },
+        {
+          "source": "manual",
+          "page": 3055
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Thanh nút trên cùng",
+      "term_en": "Interface Toolbar",
+      "explanation": "Bên trái là Gallery, LUTs, Media Pool và Clips. Bên phải là Quick Export, Timeline, Nodes, Open FX và Lightbox. Mỗi nút bật tắt một vùng. Màn hình nhỏ thì tắt bớt Gallery và Timeline để Viewer lớn hơn. Lỡ mất vùng nào, bấm lại đúng nút của nó hoặc chọn Workspace > Reset UI Layout.",
+      "example": "Đang chỉnh màu trên laptop: tắt Gallery và Mini-Timeline, Viewer rộng thêm đáng kể.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3046,
+          "section": "The Interface Toolbar"
+        },
+        {
+          "source": "manual",
+          "page": 3047
+        },
+        {
+          "source": "manual",
+          "page": 3061
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Tìm đúng palette",
+      "term_en": "Palettes",
+      "explanation": "Nhóm bên trái lo màu và tương phản chung: Camera Raw, Color Match, Primaries, HDR, RGB Mixer, Motion Effects. Nhóm giữa lo chỉnh cụ thể: Curves, ColorSlice, Color Warper, Qualifier, Window, Tracker, Magic Mask, Blur, Key, Sizing. Màn hình nhỏ thì hai nhóm gộp làm một. Chấm nhỏ trên biểu tượng cho biết node đang chọn có chỉnh gì trong palette đó.",
+      "example": "Hình lạ mà không nhớ đã chỉnh gì: nhìn hàng biểu tượng, cái nào có chấm thì mở cái đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3055,
+          "section": "Palette Area"
+        },
+        {
+          "source": "manual",
+          "page": 3056
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Góc phải: keyframe, scopes, thông tin",
+      "term_en": "Keyframe Editor, Scopes, Info",
+      "explanation": "Góc dưới bên phải đổi giữa ba thứ. Keyframe Editor cho màu thay đổi theo thời gian. Scopes cho biết mức sáng và màu chính xác. Info cho biết codec, độ phân giải, frame rate của clip và trạng thái cache. Khi học, hãy để Scopes mở thường xuyên.",
+      "example": "Nghi ngờ một clip quay ở frame rate khác: mở Info và đọc dòng Frame Rate.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3057,
+          "section": "Palette Area"
+        },
+        {
+          "source": "manual",
+          "page": 3059,
+          "section": "The Info Palette and Clip Information"
+        },
+        {
+          "source": "manual",
+          "page": 3060
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Dãy thumbnail: mỗi clip một ô",
+      "term_en": "Thumbnail Timeline",
+      "explanation": "Mỗi clip là một ô, dài hay ngắn đều bằng nhau. Bấm để chọn, phím mũi tên lên xuống để đi từng clip. Viền cầu vồng quanh số thứ tự nghĩa là clip đã được chỉnh. Dưới ô có biểu tượng nếu clip đã track hoặc thuộc một nhóm. Rê chuột trên ô để đổi khung đại diện nếu ô đang hiện một khung đen.",
+      "example": "Lướt dãy thumbnail, thấy ba ô không có viền cầu vồng: ba clip này chưa chỉnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3053,
+          "section": "Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 3054
+        },
+        {
+          "source": "manual",
+          "page": 3106,
+          "section": "Thumbnail Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 3109
+        },
+        {
+          "source": "manual",
+          "page": 3110
+        },
+        {
+          "source": "manual",
+          "page": 3111
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Mini-Timeline: cấu trúc thật",
+      "term_en": "Mini-Timeline",
+      "explanation": "Mini-Timeline vẽ clip theo đúng độ dài và đúng track, nên bạn thấy clip nào nằm chồng lên clip nào. Lăn con lăn để zoom. Bấm số track để tắt track đó; Option-click để dãy thumbnail bỏ qua track mà hình vẫn hiện. Cách này rất tiện để bỏ qua các title ở track trên.",
+      "example": "Track V3 toàn title. Option-click số 3, từ đó phím mũi tên không dừng ở title nữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3106,
+          "section": "Mini-Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 3107
+        },
+        {
+          "source": "manual",
+          "page": 3054
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Lọc clip cần làm",
+      "term_en": "Timeline Filtering",
+      "explanation": "Mũi tên cạnh nút Clips mở danh sách bộ lọc: Ungraded Clips, Graded Clips, theo màu clip, theo cờ, theo từ khóa, theo người. Lọc chỉ ẩn clip khỏi dãy thumbnail, không thay đổi bản dựng. Khi đang lọc, có một vạch dưới nút Clips; chọn All Clips để trở lại. Nếu cần điều kiện riêng, tạo Smart Filter giống cách tạo Smart Bin.",
+      "example": "Gần tới hạn giao, bạn lọc Ungraded Clips và thấy còn bốn clip bị sót.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3114,
+          "section": "Timeline Filtering"
+        },
+        {
+          "source": "manual",
+          "page": 3115
+        },
+        {
+          "source": "manual",
+          "page": 3116
+        },
+        {
+          "source": "manual",
+          "page": 3117
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Đánh dấu bằng cờ, màu và marker",
+      "term_en": "Flags, Clip Colors, Markers",
+      "explanation": "Cờ gắn với file gốc: cắm cờ một clip thì mọi clip lấy từ cùng file đó cũng có cờ. Màu clip chỉ thuộc về riêng clip đó trên timeline. Marker nằm ở một khung cụ thể. Dùng chung với bộ lọc, chúng thành danh sách việc cần làm.",
+      "example": "Mọi cận cảnh diễn viên có vết trầy cần sửa: cắm cờ xanh, sửa sau bằng cách lọc cờ xanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3113,
+          "section": "Flags, Clip Colors, and Markers"
+        },
+        {
+          "source": "manual",
+          "page": 3114
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Sắp theo nguồn để chép màu nhanh",
+      "term_en": "A Mode, C Mode",
+      "explanation": "Mặc định thumbnail xếp theo thứ tự trong phim, gọi là A mode. C mode xếp theo timecode của file gốc, nên các clip từ cùng một góc máy nằm cạnh nhau. Khi đó bạn chỉnh một clip rồi chép cho cả nhóm. Đổi qua lại bằng View > Timeline Thumbnail Mode; bản dựng không đổi.",
+      "example": "Phỏng vấn cắt thành 30 đoạn xen cảnh minh họa. Sang C mode, 30 đoạn đứng liền nhau, chép màu một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3112,
+          "section": "A and C Mode Sorting"
+        },
+        {
+          "source": "manual",
+          "page": 3113
+        },
+        {
+          "source": "manual",
+          "page": 3111
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Lightbox: nhìn cả phim một lúc",
+      "term_en": "Lightbox",
+      "explanation": "Lightbox hiện mọi clip thành lưới thumbnail. Dùng nó để thấy cảnh nào lệch tông, chọn nhiều clip để gom nhóm, hoặc kiểm tra lần cuối. Kéo thanh Zoom để đổi cỡ ô, mở sidebar để lọc. Bạn còn hiện được palette để chỉnh ngay tại đây.",
+      "example": "Nhìn Lightbox thấy cảnh trong bếp có một ô xanh hẳn so với xung quanh, bạn bấm vào và sửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3118,
+          "section": "Using the Lightbox"
+        },
+        {
+          "source": "manual",
+          "page": 3119
+        },
+        {
+          "source": "manual",
+          "page": 3120
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Nhận diện các vùng",
+      "action": "Mở Color Page. Chỉ ra Viewer, Gallery, Node Editor, dãy thumbnail, Mini-Timeline, palette bên trái và palette giữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3046
+        },
+        {
+          "source": "manual",
+          "page": 3055
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Dọn chỗ cho Viewer",
+      "action": "Tắt Gallery và Timeline bằng thanh nút trên cùng. Bấm Option-F (Alt-F trên Windows) để phóng Viewer, bấm lại để trở về.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3047
+        },
+        {
+          "source": "manual",
+          "page": 3048
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đi qua các clip",
+      "action": "Dùng phím mũi tên lên xuống để đi từng clip. Double-click vào dòng chữ dưới thumbnail để đổi giữa codec, tên clip và version.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3106
+        },
+        {
+          "source": "manual",
+          "page": 3110
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tìm palette đã chỉnh",
+      "action": "Đổi Gain ở Primaries, sau đó nhìn chấm trên biểu tượng Primaries. Đặt lại và xem chấm biến mất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3055
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Lọc clip chưa chỉnh",
+      "action": "Mở menu cạnh nút Clips, chọn Ungraded Clips, rồi chọn All Clips để trở lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3114
+        },
+        {
+          "source": "manual",
+          "page": 3115
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xem Lightbox",
+      "action": "Bấm nút Lightbox, kéo Zoom nhỏ lại và tìm clip lệch tông nhất trong một cảnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3118
+        },
+        {
+          "source": "manual",
+          "page": 3119
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Undo ở Color Page tính riêng cho từng clip. Hãy chọn đúng clip trước khi Undo.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3062
+        }
+      ]
+    },
+    {
+      "text": "Cần xem Viewer lớn mà vẫn giữ palette thì dùng Enhanced Viewer. Full Screen Viewer lớn hơn nhưng ẩn palette.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3048
+        },
+        {
+          "source": "manual",
+          "page": 3049
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên track trước khi sang Color Page. Rê chuột trên số track ở Mini-Timeline sẽ hiện tên đó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3107
+        }
+      ]
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Dãy thumbnail thiếu nhiều clip.",
+      "why": "Đang bật bộ lọc, hoặc track chứa chúng đang tắt.",
+      "fix": "Chọn All Clips trong menu cạnh nút Clips, rồi kiểm tra số track ở Mini-Timeline.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3114
+        },
+        {
+          "source": "manual",
+          "page": 3107
+        }
+      ]
+    },
+    {
+      "mistake": "Chỉnh màu mà clip khác thay đổi.",
+      "why": "Dãy thumbnail đang chọn clip khác với clip bạn nhìn, hoặc clip dùng chung màu với clip khác.",
+      "fix": "Nhìn ô có viền sáng là clip đang chọn. Biểu tượng mắt xích dưới ô nghĩa là grade đang dùng chung.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3106
+        },
+        {
+          "source": "manual",
+          "page": 3110
+        }
+      ]
+    },
+    {
+      "mistake": "Mất hẳn hàng palette giữa.",
+      "why": "Ở màn hình độ phân giải thấp, hai nhóm được gộp lại.",
+      "fix": "Tìm trong nhóm bên trái, hoặc làm việc ở màn hình 1920 x 1080 trở lên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3056
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bản đồ Color Page",
+      "brief": "Khung Color Page thu nhỏ gồm thanh nút, Gallery, Viewer, Node Editor, dãy thumbnail, Mini-Timeline, palette trái, palette giữa, scopes. Bấm vào một vùng thì hiện công dụng và lúc cần dùng.",
+      "alt": "Sơ đồ các vùng của Color Page, bấm từng vùng để xem.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3046
+        },
+        {
+          "source": "manual",
+          "page": 3055
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Cần gì thì mở palette nào",
+      "brief": "Ba cột: chỉnh cả khung hình (Primaries, HDR, Curves), chỉnh một vùng (Qualifier, Window, Tracker, Magic Mask), sửa hình ảnh (Motion Effects, Blur, Sizing). Mỗi dòng là tên palette và một việc cụ thể.",
+      "alt": "Palette xếp theo việc cần làm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3055
+        },
+        {
+          "source": "manual",
+          "page": 3056
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Clip trước, clip sau",
+      "mac": "Up Arrow, Down Arrow",
+      "windows": "Up Arrow, Down Arrow",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3106
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Enhanced Viewer",
+      "mac": "Option-F",
+      "windows": "Alt-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3048
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Full Screen Viewer",
+      "mac": "Shift-F",
+      "windows": "Shift-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3049
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Cinema Viewer",
+      "mac": "P",
+      "windows": "P, Ctrl-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3049
+        }
+      ]
+    },
+    {
+      "action": "Đổi A mode, C mode",
+      "mac": "Command-Page Down",
+      "windows": "Ctrl-Page Down",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3112
+        }
+      ]
+    },
+    {
+      "action": "Undo cho clip đang chọn",
+      "mac": "Command-Z",
+      "windows": "Ctrl-Z",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3062
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Mở timeline của một dự án thật. Trong năm phút: cắm cờ cho mọi cận cảnh của một người, sang C mode xem chúng có đứng gần nhau không, rồi lọc Ungraded Clips và ghi lại số clip chưa chỉnh.",
+    "hint": "Right-click vào thumbnail để cắm cờ. Clip cùng file gốc sẽ tự có cờ theo.",
+    "self_check": [
+      "Bạn lọc theo cờ và chỉ còn đúng nhóm clip đó",
+      "Bạn đã trở về All Clips và A mode",
+      "Bạn biết còn bao nhiêu clip chưa chỉnh"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Viền cầu vồng quanh số của một thumbnail cho biết gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clip đã được chỉnh màu"
+        },
+        {
+          "id": "b",
+          "text": "Clip bị offline"
+        },
+        {
+          "id": "c",
+          "text": "Clip có hiệu ứng Fusion"
+        },
+        {
+          "id": "d",
+          "text": "Clip đang được cache"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Viền này xuất hiện khi clip có grade.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3110
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bạn muốn phím mũi tên bỏ qua các title ở V3 mà title vẫn hiện trong Viewer. Làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bấm số 3 để tắt track"
+        },
+        {
+          "id": "b",
+          "text": "Xóa track V3"
+        },
+        {
+          "id": "c",
+          "text": "Option-click số 3 ở Mini-Timeline"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Bấm thường sẽ tắt track nên title biến mất; Option-click chỉ khiến playhead bỏ qua.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3107
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "30 đoạn từ một cuộc phỏng vấn nằm rải rác trong phim. Cách nào gom chúng cạnh nhau để chép màu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dựng lại timeline"
+        },
+        {
+          "id": "b",
+          "text": "Đổi sang C mode"
+        },
+        {
+          "id": "c",
+          "text": "Bật Lightbox"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "C mode xếp theo timecode nguồn nên các đoạn từ cùng file đứng liền nhau.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3112
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Cắm cờ xanh cho một clip, nhiều clip khác cũng có cờ. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bộ lọc đang bật"
+        },
+        {
+          "id": "b",
+          "text": "Lỗi hiển thị"
+        },
+        {
+          "id": "c",
+          "text": "Chúng cùng một nhóm"
+        },
+        {
+          "id": "d",
+          "text": "Chúng dùng chung file gốc"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Cờ gắn với media gốc trong Media Pool, không riêng cho một đoạn cắt.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3113
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-01",
+    "m06-03",
+    "m06-04",
+    "m06-10",
+    "m01-02"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "c2,s2",
+    "H03": "skip: Focus đã có ở bài m01-02",
+    "H04": "c1",
+    "H05": "skip: Gallery thuộc bài m06-10",
+    "H06": "skip: LUT Browser thuộc bài m07-07",
+    "H07": "skip: Media Pool trong Color dùng cho matte, thuộc bài m07-08",
+    "H08": "c1",
+    "H09": "c5,c6",
+    "H10": "c3,s4",
+    "H11": "skip: Hai màn hình đã nói ở bài m04-01",
+    "H12": "c4",
+    "H13": "c4",
+    "H14": "c4",
+    "H15": "c4",
+    "H16": "c2",
+    "H17": "skip: Đã đưa vào pro_tips",
+    "H18": "c5,c6,s3",
+    "H19": "c5,c6,s3",
+    "H20": "c5,c6,s3",
+    "H21": "skip: Nhiều playhead, để người dùng nâng cao",
+    "H22": "skip: Hiện handle khi round trip, thuộc bài m12-04",
+    "H23": "c5",
+    "H24": "skip: Danh sách lệnh menu, đã học rải rác ở các bài khác",
+    "H25": "c7",
+    "H26": "skip: Đổi timeline đã có ở bài m04-02",
+    "H27": "c9",
+    "H28": "c8",
+    "H29": "c7,s5",
+    "H30": "c10,s6"
+  },
+  "review_status": "draft"
+}

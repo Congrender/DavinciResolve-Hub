@@ -1,0 +1,577 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m05-06",
+  "module_id": "m05",
+  "title_vi": "Phụ đề và Closed Caption",
+  "title_en": "Subtitles and Closed Captioning",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1227,
+      "end": 1248
+    }
+  ],
+  "summary": "Phần lớn người xem điện thoại tắt tiếng, nên phụ đề quyết định họ có ở lại hay không. Bài này dạy tạo phụ đề bằng tay và bằng AI, định dạng cả track một lần, sửa lỗi hàng loạt và xuất đúng kiểu.",
+  "objectives": [
+    "Nhập hoặc tạo phụ đề",
+    "Giữ phụ đề đủ thời gian để đọc",
+    "Định dạng cả track một lần",
+    "Chọn burn-in, file riêng hay nhúng"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Phụ đề là một track riêng",
+      "term_en": "Subtitle track",
+      "explanation": "Phụ đề nằm trên track riêng ở trên cùng timeline. Có thể tạo nhiều track cho nhiều ngôn ngữ, nhưng mỗi lúc chỉ hiện một track. Bấm biểu tượng con mắt để chọn track nào hiện.",
+      "example": "ST1 tiếng Việt, ST2 tiếng Anh, bấm mắt để đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1228,
+          "section": "Subtitles and Closed Captioning Support"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đọc có kịp không?",
+      "term_en": "QC thresholds, CPS",
+      "explanation": "CPS là số ký tự mỗi giây. Quá nhanh thì dòng phụ đề hiện đỏ. Ngưỡng đặt trong Project Settings. Người Việt đọc thoải mái ở khoảng 15 tới 17 ký tự mỗi giây. Cách sửa: kéo dài thời gian hiện hoặc viết ngắn lại.",
+      "analogy": "Như biển chỉ đường: xe chạy nhanh thì chữ phải ít.",
+      "example": "34 ký tự trong 1 giây là 34 CPS, đọc không kịp. Kéo thành 2 giây còn 17.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1228,
+          "section": "Adjusting QC Thresholds For Subtitle/Caption Timing"
+        },
+        {
+          "source": "manual",
+          "page": 1229
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Nhập file có sẵn",
+      "term_en": "Import .srt, .vtt",
+      "explanation": "Kéo file .srt, .vtt, .ttml hoặc .xml vào Media Pool rồi đặt lên timeline. Chữ có dấu bị lỗi thì mở file bằng Notepad và lưu lại dạng UTF-8. Lệch giờ thì chọn hết cả track rồi dời.",
+      "example": "Khách gửi bản dịch .srt: kéo vào là có đủ giờ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1230,
+          "section": "Importing Subtitles and Captions"
+        },
+        {
+          "source": "manual",
+          "page": 1231
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Tạo tay và tạo bằng AI",
+      "term_en": "Create Subtitles from Audio, Studio",
+      "explanation": "Tạo tay: thêm từng dòng, gõ chữ, kéo mép cho khớp lời. Tạo bằng AI: Timeline > AI Tools > Create Subtitles from Audio, cần Studio. Tiếng Việt phải tải thêm gói Extended AI Transcription trong Extras Download Manager. AI luôn sai tên riêng, nên phải soát lại.",
+      "example": "Video 10 phút: AI chép trong vài phút, bạn soát 15 phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1232,
+          "section": "Adding Subtitles and Captions Manually"
+        },
+        {
+          "source": "manual",
+          "page": 1233
+        },
+        {
+          "source": "manual",
+          "page": 1234
+        },
+        {
+          "source": "manual",
+          "page": 1235
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Sửa hàng loạt",
+      "term_en": "Find and Replace",
+      "explanation": "Bảng phụ đề trong Inspector liệt kê mọi dòng. Tìm và thay một từ sai ở cả phim. Gộp hoặc tách dòng, dời sang dòng trước hoặc sau. Sửa chính tả trước, rồi mới chỉnh giờ.",
+      "example": "AI viết Đa Vin Xi 23 lần: thay một lần là hết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1236,
+          "section": "Find and Replace Subtitles"
+        },
+        {
+          "source": "manual",
+          "page": 1237
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Định dạng cả track một lần",
+      "term_en": "Track Style",
+      "explanation": "Bấm vào tiêu đề track, chọn tab Track trong Inspector: phông, cỡ, màu, viền, nền. Mọi dòng đổi theo. Dòng nào cần khác thì bỏ Use Track Style ở dòng đó. Lưu preset để dùng cho phim sau.",
+      "example": "Video dọc: chữ to, viền đen, đặt cao hơn mép dưới để không bị nút bấm che.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1237,
+          "section": "Styling Subtitles and Captions"
+        },
+        {
+          "source": "manual",
+          "page": 1238
+        },
+        {
+          "source": "manual",
+          "page": 1239
+        },
+        {
+          "source": "manual",
+          "page": 1240
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Phụ đề nhảy theo từng chữ",
+      "term_en": "AI Animated Subtitles, Studio",
+      "explanation": "Kéo một mẫu Animated vào tiêu đề track phụ đề, chữ sáng lên theo lời nói. Cần thời gian của từng chữ: phụ đề do AI tạo thì có sẵn, phụ đề nhập từ ngoài thì chạy Update Word Timings trước. Cần bản Studio.",
+      "example": "Reels: chữ đang nói màu vàng, chữ khác màu trắng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1240,
+          "section": "AI Animated Subtitles (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 1241
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Xuất kiểu nào?",
+      "term_en": "Burn into video, separate file, embedded",
+      "explanation": "File riêng .srt cho YouTube và Facebook: người xem tắt bật được, máy tìm đọc được. Burn into video cho TikTok, Reels: chữ dính vào hình, tắt không được. Embedded là nhúng vào file, dùng khi nơi nhận yêu cầu. Đặt tên track bằng mã ngôn ngữ vi hoặc en.",
+      "example": "YouTube: tải video sạch và file .srt tiếng Việt, tiếng Anh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1247,
+          "section": "Exporting Subtitles and Closed Captions"
+        },
+        {
+          "source": "manual",
+          "page": 1245
+        },
+        {
+          "source": "manual",
+          "page": 1246
+        },
+        {
+          "source": "manual",
+          "page": 1248
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo track",
+      "action": "Right-click tiêu đề track > Add Subtitle Track, hoặc kéo file .srt vào timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1232
+        },
+        {
+          "source": "manual",
+          "page": 1230
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Để AI chép lời",
+      "action": "Timeline > AI Tools > Create Subtitles from Audio, chọn ngôn ngữ, số ký tự tối đa mỗi dòng, một hoặc hai dòng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1234
+        },
+        {
+          "source": "manual",
+          "page": 1235
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sửa tên riêng",
+      "action": "Dùng Find and Replace cho từng tên người và địa danh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1236
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm tốc độ đọc",
+      "action": "Tìm các dòng đỏ, kéo dài hoặc viết ngắn lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1228
+        },
+        {
+          "source": "manual",
+          "page": 1229
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Định dạng",
+      "action": "Chọn tab Track, đặt phông có đủ dấu, viền đen, vị trí. Lưu preset.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1237
+        },
+        {
+          "source": "manual",
+          "page": 1238
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xuất",
+      "action": "Deliver > Subtitle Settings, bật Export Subtitle, chọn As a separate file hoặc Burn into video.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1247
+        },
+        {
+          "source": "manual",
+          "page": 1248
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Nối phụ đề với clip bằng Link, để khi dời clip thì phụ đề đi cùng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1242
+        }
+      ]
+    },
+    {
+      "text": "Dùng Region để đặt một số dòng lên đầu hình khi phía dưới có chữ, tối đa ba vùng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1243
+        },
+        {
+          "source": "manual",
+          "page": 1244
+        }
+      ]
+    },
+    {
+      "text": "Ngắt dòng theo nghĩa, đừng ngắt theo số chữ. 'Hôm qua tôi / đi Huế' dễ đọc hơn 'Hôm qua / tôi đi Huế'.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Tạo phụ đề AI không thấy tiếng Việt.",
+      "why": "Chưa tải gói ngôn ngữ mở rộng.",
+      "fix": "Mở Extras Download Manager, tải Extended AI Transcription Support.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1235
+        }
+      ]
+    },
+    {
+      "mistake": "Đổi màu mà chỉ một dòng đổi.",
+      "why": "Đang chỉnh tab Caption, không phải tab Track.",
+      "fix": "Chuyển sang tab Track.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1237
+        },
+        {
+          "source": "manual",
+          "page": 1238
+        }
+      ]
+    },
+    {
+      "mistake": "Xuất phim không có phụ đề.",
+      "why": "Chưa bật Export Subtitle hoặc track đang tắt mắt.",
+      "fix": "Bật Export Subtitle, chọn Burn into video hoặc file riêng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1247
+        },
+        {
+          "source": "manual",
+          "page": 1248
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đọc có kịp không?",
+      "brief": "Khung hình có dòng phụ đề. Gõ câu của bạn, kéo thời gian hiện và ngưỡng CPS. Hiện CPS, đỏ khi quá nhanh, gợi ý thời gian tối thiểu. Nút phát thử đúng thời gian đó.",
+      "alt": "Cảm nhận tốc độ đọc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1228
+        },
+        {
+          "source": "manual",
+          "page": 1229
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Nên xuất kiểu nào?",
+      "brief": "Chọn nơi đăng: YouTube, TikTok, chiếu ở hội nghị, đài truyền hình, gửi người dịch. Hiện kiểu xuất, lý do và ảnh minh họa có nút bật tắt phụ đề.",
+      "alt": "Chọn giữa burn-in, file riêng và nhúng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1247
+        },
+        {
+          "source": "manual",
+          "page": 1248
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Làm phụ đề tiếng Việt cho một video 60 giây. Xuất hai bản: bản dọc burn-in và bản ngang kèm file .srt.",
+    "hint": "Soát chữ xong mới chỉnh giờ.",
+    "self_check": [
+      "Không còn dòng đỏ",
+      "Đọc hiểu khi tắt tiếng",
+      "File .srt mở lên có đủ dấu",
+      "Chữ không bị nút của TikTok che"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Dòng phụ đề hiện đỏ. Lý do thường gặp?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quá nhiều ký tự trong thời gian ngắn"
+        },
+        {
+          "id": "b",
+          "text": "Sai phông"
+        },
+        {
+          "id": "c",
+          "text": "Track bị khóa"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "CPS vượt ngưỡng đã đặt.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1229
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Đăng YouTube, muốn người xem tự tắt bật phụ đề?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Burn into video"
+        },
+        {
+          "id": "b",
+          "text": "Dùng Text+"
+        },
+        {
+          "id": "c",
+          "text": "Xuất file .srt riêng"
+        },
+        {
+          "id": "d",
+          "text": "Vẽ chữ ở Fusion"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Chữ dính vào hình thì không tắt được.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1247
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Đổi phông cho cả 200 dòng nhanh nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sửa từng dòng"
+        },
+        {
+          "id": "b",
+          "text": "Tab Track trong Inspector"
+        },
+        {
+          "id": "c",
+          "text": "Copy và paste"
+        },
+        {
+          "id": "d",
+          "text": "Nhập lại file"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Mọi dòng dùng Track Style sẽ đổi theo.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1237
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn AI chép tiếng Việt cần gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đổi giao diện sang tiếng Việt"
+        },
+        {
+          "id": "b",
+          "text": "Quay 4K"
+        },
+        {
+          "id": "c",
+          "text": "Nhập file .srt trước"
+        },
+        {
+          "id": "d",
+          "text": "Studio và gói ngôn ngữ mở rộng"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Tải trong Extras Download Manager.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1235
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m05-02",
+    "m04-10",
+    "m11-01",
+    "m14-02"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c2,s4",
+    "H04": "c3",
+    "H05": "c4,s1",
+    "H06": "c4,s2",
+    "H07": "c4",
+    "H08": "c5,s3",
+    "H09": "c5",
+    "H10": "c6,s5",
+    "H11": "skip: Mờ dần cho phụ đề, tự thấy trong Inspector",
+    "H12": "c7",
+    "H13": "c7",
+    "H14": "c7",
+    "H15": "skip: Đã đưa vào pro_tips",
+    "H16": "skip: Phụ đề trong timeline lồng, học ở m04-12",
+    "H17": "skip: Đã đưa vào pro_tips",
+    "H18": "skip: Tạo và xóa vùng, xem pro_tips",
+    "H19": "skip: Dùng vùng, xem pro_tips",
+    "H20": "c8",
+    "H21": "c8",
+    "H22": "skip: Xuất nhanh từ menu File",
+    "H23": "skip: Xuất từ tiêu đề track",
+    "H24": "c8,s6"
+  },
+  "review_status": "draft"
+}

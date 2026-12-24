@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m02-04",
+  "module_id": "m02",
+  "title_vi": "Sync âm thanh và Clip Attributes",
+  "title_en": "Syncing Audio & Clip Attributes",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 427,
+      "end": 462
+    }
+  ],
+  "summary": "Tiếng thu bằng máy riêng phải ghép khớp với hình trước khi dựng. Bài này dạy ghép tự động bằng timecode hoặc dạng sóng, và cách sửa thuộc tính clip khi máy quay ghi sai fps, sai kênh, sai chiều.",
+  "objectives": [
+    "Ghép tiếng với hình cho cả bin",
+    "Chọn đúng cách ghép theo điều kiện quay",
+    "Mở đúng số track tiếng khi kéo vào timeline",
+    "Sửa fps, chiều hình và tách subclip"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Vì sao phải ghép?",
+      "term_en": "Dual-system recording",
+      "explanation": "Micro trên máy quay ở xa miệng nên tiếng kém. Người ta thu bằng máy riêng gần người nói. Kết quả là hai file: hình có tiếng tạm, và tiếng sạch. Ghép xong, clip hình mang theo tiếng sạch đi khắp nơi.",
+      "example": "Quay cưới: máy quay cách 5 mét, micro cài áo chú rể ghi vào điện thoại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 442,
+          "section": "Syncing Audio to Video"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Chọn cách ghép nào?",
+      "term_en": "Timecode, Waveform, In/Out, Marker",
+      "explanation": "Có timecode chung thì chọn Timecode: nhanh và chắc nhất. Không có thì chọn Waveform, với điều kiện máy quay cũng thu tiếng. Máy quay không có tiếng thì đánh dấu lúc vỗ tay ở cả hai clip rồi ghép từng cặp bằng In, Out hoặc Marker.",
+      "example": "Quay điện thoại và máy ghi âm: Waveform là đủ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 442,
+          "section": "Auto Sync Audio to Video Using Timecode"
+        },
+        {
+          "source": "manual",
+          "page": 443
+        },
+        {
+          "source": "manual",
+          "page": 444
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Hai ô tích khi ghép",
+      "term_en": "Retain embedded audio, Retain video metadata",
+      "explanation": "Retain embedded audio giữ thêm tiếng máy quay trên một track riêng, để phòng khi tiếng sạch hỏng. Retain Video Metadata giữ Scene, Take của hình. Không tích thì metadata của file tiếng sẽ thay vào.",
+      "example": "Giữ tiếng máy quay một thời gian, dựng xong mới xóa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 443,
+          "section": "Auto Sync Audio to Video by Matching Waveforms"
+        },
+        {
+          "source": "manual",
+          "page": 442
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Ghép tay và chỉnh lại",
+      "term_en": "Manual sync, Slip Audio",
+      "explanation": "Trong bảng Audio chọn Waveform, tìm lúc clapper chạm trên hình và cú nhọn trên sóng, bấm nút xích. Lệch nhẹ thì dùng Alt-dấu phẩy và Alt-dấu chấm để trượt tiếng một frame, Alt-mũi tên để trượt một phần mười frame.",
+      "analogy": "Vỗ tay một cái trước ống kính là cây kim chỉ giờ cho cả hai máy.",
+      "example": "Môi mấp máy sớm hơn tiếng 2 frame: bấm hai lần là khớp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 445,
+          "section": "Manually Syncing Audio to Video"
+        },
+        {
+          "source": "manual",
+          "page": 446
+        },
+        {
+          "source": "manual",
+          "page": 447
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Kênh tiếng: mấy track sẽ ra timeline?",
+      "term_en": "Audio attributes, Audio Configuration",
+      "explanation": "Clip có 4 micro có thể ra timeline thành một track 4 kênh hoặc 4 track mono. Chỉnh trong Clip Attributes > Audio, hoặc trong Inspector > File. Tắt kênh không dùng thì kéo vào không còn nó. Phải chỉnh trước khi kéo vào timeline.",
+      "example": "Phỏng vấn hai người: Mono, 2 track, mỗi micro một track để chỉnh riêng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 453,
+          "section": "Audio Attributes"
+        },
+        {
+          "source": "manual",
+          "page": 454
+        },
+        {
+          "source": "manual",
+          "page": 437
+        },
+        {
+          "source": "manual",
+          "page": 438
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Sửa fps và chiều hình",
+      "term_en": "Video attributes",
+      "explanation": "Clip Attributes > Video. Đổi Video Frame Rate từ 60 xuống 24 là hình chậm lại 2,5 lần và mượt, nhưng tiếng không đổi theo. Image Orientation xoay hình bị nằm ngang. Alpha Mode dành cho clip có nền trong suốt.",
+      "example": "Quay 120 fps, đổi thành 24: chậm 5 lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 450,
+          "section": "Video Attributes"
+        },
+        {
+          "source": "manual",
+          "page": 451
+        },
+        {
+          "source": "manual",
+          "page": 449
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Chỉnh clip nguồn trước khi dựng",
+      "term_en": "Media Pool Inspector",
+      "explanation": "Chọn clip trong Media Pool, chỉnh ở Inspector: âm lượng, EQ, cắt viền, sửa méo ống kính. Mọi đoạn kéo vào timeline sau đó đều có sẵn chỉnh này. Sửa ở timeline thì không ảnh hưởng ngược về nguồn.",
+      "example": "Máy số 2 luôn nhỏ tiếng: chỉnh một lần ở Media Pool.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 428,
+          "section": "Adjusting Media Pool Clips in the Inspector"
+        },
+        {
+          "source": "manual",
+          "page": 449
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Cắt clip dài thành subclip",
+      "term_en": "Subclips",
+      "explanation": "Đạo diễn hay quay một lèo nhiều take. Đặt In Out quanh một take, right-click thanh thời gian > Make Subclip, đặt tên. Subclip dùng như clip thường. Cần dài thêm thì Edit Subclip và cho dùng hết độ dài.",
+      "example": "Clip 22 phút thành 7 subclip: TAKE_1 tới TAKE_7.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 460,
+          "section": "Creating Subclips"
+        },
+        {
+          "source": "manual",
+          "page": 461
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Gom đúng clip",
+      "action": "Bỏ hình và tiếng của một buổi vào một bin. Để B-roll và tiếng nền riêng ra ngoài.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 442
+        },
+        {
+          "source": "manual",
+          "page": 443
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Ghép cả bin",
+      "action": "Right-click bin > Auto Sync Audio. Chọn Waveform, tích Retain embedded audio, bấm Sync.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 443
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Kiểm từng clip",
+      "action": "Mở mỗi clip đã ghép, nhìn miệng và nghe chữ có âm b, p.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 443
+        },
+        {
+          "source": "manual",
+          "page": 444
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chọn kênh",
+      "action": "Chọn các clip, Clip Attributes > Audio, đặt Mono và đúng số track, tắt kênh trống.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 453
+        },
+        {
+          "source": "manual",
+          "page": 454
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Sửa thuộc tính hình",
+      "action": "Clip bị xoay hoặc sai fps thì sửa ở tab Video.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 450
+        },
+        {
+          "source": "manual",
+          "page": 451
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Tách take",
+      "action": "Đặt In Out, right-click thanh thời gian > Make Subclip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 460
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Tìm lại file tiếng gốc: right-click clip > Audio Sync > Reveal synced audio in Media Pool.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 447
+        }
+      ]
+    },
+    {
+      "text": "Ghép theo từng ngày hoặc từng cảnh, Waveform sẽ nhanh và ít nhầm hơn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 443
+        }
+      ]
+    },
+    {
+      "text": "Quy tắc hiện trường: bật máy ghi, bật máy quay, vỗ tay một cái trong khung. Mười giây này tiết kiệm cả buổi tối.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Ghép Waveform báo có clip không khớp.",
+      "why": "Tiếng máy quay quá ồn, hoặc hai file không cùng lúc.",
+      "fix": "Ghép riêng cặp đó, đổi Use channel number, hoặc dùng Marker ở chỗ vỗ tay.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 443
+        },
+        {
+          "source": "manual",
+          "page": 444
+        }
+      ]
+    },
+    {
+      "mistake": "Đã đổi kênh tiếng mà clip trên timeline vẫn cũ.",
+      "why": "Chỉnh ở Media Pool chỉ có tác dụng cho lần kéo vào sau.",
+      "fix": "Chỉnh trước khi dựng, hoặc chọn clip trên timeline rồi mở Clip Attributes.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 449
+        },
+        {
+          "source": "manual",
+          "page": 453
+        }
+      ]
+    },
+    {
+      "mistake": "Đổi fps xong tiếng không khớp hình nữa.",
+      "why": "Video Frame Rate chỉ đổi hình.",
+      "fix": "Dùng cách này cho cảnh slow motion không cần tiếng. Cần cả tiếng thì dùng Change Clip Speed.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 450
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Ghép tiếng vỗ tay",
+      "brief": "Phim có hai bàn tay vỗ, dưới là hai dạng sóng: tiếng máy quay và tiếng sạch. Kéo để trượt tiếng sạch, báo lệch bao nhiêu frame. Nút ghép tự động, nút nghe.",
+      "alt": "Hiểu Waveform sync và slip audio.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 443
+        },
+        {
+          "source": "manual",
+          "page": 445
+        },
+        {
+          "source": "manual",
+          "page": 446
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Clip này ra timeline thế nào?",
+      "brief": "Chọn định dạng Mono, Stereo hoặc Adaptive và bật tắt từng micro. Vẽ các track sẽ xuất hiện trên timeline.",
+      "alt": "Hiểu Audio Attributes.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 453
+        },
+        {
+          "source": "manual",
+          "page": 454
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Trượt tiếng một frame",
+      "mac": "Option-, / Option-.",
+      "windows": "Alt-, / Alt-.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 446
+        }
+      ]
+    },
+    {
+      "action": "Trượt tiếng một phần mười frame",
+      "mac": "Option-Left / Option-Right",
+      "windows": "Alt-Left / Alt-Right",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 447
+        }
+      ]
+    },
+    {
+      "action": "Đặt ảnh đại diện clip",
+      "mac": "Command-P",
+      "windows": "Ctrl-P",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 460
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay ba clip ngắn bằng điện thoại, cùng lúc thu tiếng bằng máy khác. Ghép bằng Waveform, rồi ghép lại một clip bằng Marker.",
+    "hint": "Nhớ vỗ tay trong khung hình.",
+    "self_check": [
+      "Miệng và tiếng khớp ở đầu và cuối clip",
+      "Tiếng máy quay vẫn còn trên track riêng",
+      "Kéo vào timeline ra đúng số track"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Máy quay và máy ghi âm có timecode chung. Ghép bằng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Timecode"
+        },
+        {
+          "id": "b",
+          "text": "Marker"
+        },
+        {
+          "id": "c",
+          "text": "Ghép tay"
+        },
+        {
+          "id": "d",
+          "text": "Waveform"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Nhanh và chắc nhất khi có timecode chung.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 442
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Waveform cần điều kiện gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có clapper"
+        },
+        {
+          "id": "b",
+          "text": "Máy quay cũng thu tiếng"
+        },
+        {
+          "id": "c",
+          "text": "Cùng fps"
+        },
+        {
+          "id": "d",
+          "text": "Bản Studio"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Không có tiếng máy quay thì không có gì để so sánh.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 443
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bốn micro mà timeline chỉ có một track. Sửa ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Track Height"
+        },
+        {
+          "id": "b",
+          "text": "Fairlight Mixer"
+        },
+        {
+          "id": "c",
+          "text": "Project Settings"
+        },
+        {
+          "id": "d",
+          "text": "Clip Attributes > Audio, trước khi kéo vào"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Đặt Mono và 4 track.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 454
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Clip quay 120 fps, đặt Video Frame Rate thành 24. Kết quả?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhanh 5 lần"
+        },
+        {
+          "id": "b",
+          "text": "Không đổi"
+        },
+        {
+          "id": "c",
+          "text": "Chậm 5 lần"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Lấy 120 chia 24 được 5, nên hình dài gấp năm lần.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 450
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-02",
+    "m02-03",
+    "m04-08",
+    "m10-03",
+    "m05-04"
+  ],
+  "coverage": {
+    "H01": "c7",
+    "H02": "c7",
+    "H03": "skip: Bảng Video của Inspector, học ở m05-03",
+    "H04": "skip: Bảng Audio của Inspector, học ở m04-08",
+    "H05": "skip: Bảng Image cho RAW, học ở m07-02",
+    "H06": "c5",
+    "H07": "c1",
+    "H08": "c2,s1,s2",
+    "H09": "c2,c3",
+    "H10": "c2,c3,s2",
+    "H11": "c2",
+    "H12": "c4",
+    "H13": "c3",
+    "H14": "c4",
+    "H15": "skip: Đã đưa vào pro_tips",
+    "H16": "skip: Hiện tên file tiếng trên timeline",
+    "H17": "skip: Tách tiếng đã ghép, dùng khi giao cho phòng tiếng",
+    "H18": "c7",
+    "H19": "c6",
+    "H20": "c6,s5",
+    "H21": "skip: Khôi phục phim nhựa chuyển sang NTSC, hiếm gặp",
+    "H22": "c5,s4",
+    "H23": "skip: Sửa timecode nguồn, học khi conform ở m12-03",
+    "H24": "skip: Reel name, học ở m12-03",
+    "H25": "skip: Motion DeBlur, học ở m14-01",
+    "H26": "skip: Timecode ghi trên track tiếng, chỉ khi có thiết bị",
+    "H27": "skip: Ảnh đại diện clip, có ở shortcuts",
+    "H28": "c8,s6",
+    "H29": "c8",
+    "H30": "skip: Hình 3D lập thể, nâng cao",
+    "H31": "skip: Camera Raw, học ở m07-02"
+  },
+  "review_status": "draft"
+}

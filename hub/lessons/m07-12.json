@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-12",
+  "module_id": "m07",
+  "title_vi": "Quy trình HDR và Dolby Vision",
+  "title_en": "HDR Setup and Grading",
+  "level": "nang_cao",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 252,
+      "end": 282
+    }
+  ],
+  "summary": "HDR cho phép vùng sáng thật sự sáng, không chỉ trắng. Bài này giải thích nit, các chuẩn HDR đang dùng, cách dựng project và cách làm thêm bản SDR từ bản HDR. Phần làm bản giao HDR cần bản Studio và một màn hình HDR thật.",
+  "objectives": [
+    "Đọc độ sáng theo nit trên scope",
+    "Phân biệt PQ, HLG, HDR10, HDR10+ và Dolby Vision",
+    "Dựng project HDR bằng Color Management",
+    "Làm bản SDR từ bản HDR bằng trim"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "HDR là thêm trần, không phải sáng hơn",
+      "term_en": "High Dynamic Range, nit",
+      "explanation": "Màn hình SDR chuẩn sáng tối đa 100 nit. Màn hình HDR lên 700, 1000 hoặc 4000 nit. Da người, tường, bóng tối vẫn nằm gần mức cũ. Phần dư chỉ dành cho thứ thật sự chói: lửa, nắng, phản chiếu kim loại. Đẩy cả hình lên sáng là lỗi người mới, vừa mỏi mắt vừa bị TV tự hạ sáng.",
+      "analogy": "Như nhà có trần cao hơn: bàn ghế vẫn để dưới sàn, chỉ đèn chùm treo lên cao.",
+      "example": "Cảnh nến: mặt người 40 nit, ngọn nến 600 nit.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 254,
+          "section": "High Dynamic Range (HDR) Grading in DaVinci Resolve"
+        },
+        {
+          "source": "manual",
+          "page": 255
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "PQ: mỗi mã là một độ sáng cố định",
+      "term_en": "ST.2084 PQ",
+      "explanation": "PQ gắn từng giá trị tín hiệu với số nit tuyệt đối. Trên thang 10-bit, 520 là 100 nit, 767 là 1000 nit, 920 là 4000 nit. Vì vậy hơn nửa thang dành cho vùng dưới 100 nit. TV chỉ sáng 500 nit thì phần trên 500 bị cắt nếu không có metadata. Mở Scopes, chọn thang HDR (ST.2084/HLG) để đọc theo nit.",
+      "example": "Đỉnh Waveform ở 767 nghĩa là 1000 nit, không phải 75%.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 256,
+          "section": "Analyzing HDR Signals Using Video Scopes"
+        },
+        {
+          "source": "manual",
+          "page": 257
+        },
+        {
+          "source": "manual",
+          "page": 273
+        },
+        {
+          "source": "manual",
+          "page": 274
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Các chuẩn HDR khác nhau ở metadata",
+      "term_en": "HDR10, HDR10+, Dolby Vision, HDR Vivid",
+      "explanation": "Tất cả đều dùng PQ, khác nhau ở phần chỉ dẫn cho TV. HDR10 có một chỉ dẫn chung, phần vượt sức TV bị cắt. HDR10+, Dolby Vision và HDR Vivid có chỉ dẫn riêng cho từng cảnh, để TV yếu tự ép vùng sáng lại cho hợp. Dolby Vision phân tích miễn phí trong bản Studio, nhưng chỉnh tay phần trim cần giấy phép của Dolby.",
+      "example": "Cùng một phim 1000 nit trên TV 600 nit: HDR10 mất chi tiết ở mây, Dolby Vision thì còn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 255,
+          "section": "The Different Ways of Mastering HDR"
+        },
+        {
+          "source": "manual",
+          "page": 259
+        },
+        {
+          "source": "manual",
+          "page": 260
+        },
+        {
+          "source": "manual",
+          "page": 274
+        },
+        {
+          "source": "manual",
+          "page": 275
+        },
+        {
+          "source": "manual",
+          "page": 278
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "HLG: một luồng cho cả hai loại TV",
+      "term_en": "Hybrid Log-Gamma",
+      "explanation": "HLG do BBC và NHK làm cho truyền hình. Nửa dưới tín hiệu giống SDR, phần trên nén theo log. TV thường xem được ngay, TV HDR kéo giãn phần sáng ra. Không cần metadata, bù lại bạn không điều khiển được TV sẽ ép sáng thế nào.",
+      "example": "Truyền hình trực tiếp thể thao: một luồng HLG cho mọi nhà.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 281,
+          "section": "Hybrid Log-Gamma (HLG)"
+        },
+        {
+          "source": "manual",
+          "page": 282
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Dựng project HDR",
+      "term_en": "Resolve Color Management for HDR",
+      "explanation": "Project Settings > Color Management: chọn DaVinci YRGB Color Managed, đặt Output Color Space theo chuẩn cần giao và mức nit của màn hình, ví dụ ST.2084 1000 nit. Mức này cũng là trần cắt cứng. Đặt Timeline resolution đúng từ đầu vì nó được ghi vào metadata của Dolby Vision.",
+      "example": "Màn hình 1000 nit thì chọn 1000. Chọn 4000 là chỉnh những thứ bạn không nhìn thấy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 270,
+          "section": "Setting Up Resolve Color Management for Grading HDR"
+        },
+        {
+          "source": "manual",
+          "page": 271
+        },
+        {
+          "source": "manual",
+          "page": 275
+        },
+        {
+          "source": "manual",
+          "page": 276
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Màn hình quyết định tất cả",
+      "term_en": "HDR monitoring",
+      "explanation": "Xem tín hiệu PQ trên màn hình thường thì hình xám và nhạt, không chỉnh theo được. Cần màn hình HDR đạt ít nhất 1000 nit theo khuyến nghị của Dolby, nối qua DeckLink hoặc UltraStudio. Viewer của Resolve cũng hiện HDR được nếu bật HDR trong Windows và bật 10-bit viewers trong Preferences; dùng để xem thử, đừng để duyệt cuối.",
+      "example": "Laptop có màn hình OLED 600 nit: đủ để học, chưa đủ để giao Netflix.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 262,
+          "section": "Choosing Mastering Displays for Dolby Vision"
+        },
+        {
+          "source": "manual",
+          "page": 257
+        },
+        {
+          "source": "manual",
+          "page": 254
+        },
+        {
+          "source": "manual",
+          "page": 275
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Chỉnh HDR trước, trim SDR sau",
+      "term_en": "Analyze, trim, Dolby Vision palette",
+      "explanation": "Chỉnh bản HDR cho đẹp trước. Bấm Analyze để máy đo từng shot, rồi bật Enable Tone Mapping Preview xem bản 100 nit. Shot nào đẹp thì bỏ qua, shot nào hỏng thì trim. Clip cần phân tích phải nằm trên V1, clip chồng lớp phải gộp thành compound clip. MultiMaster Trim Manager giữ nhiều bản trim trong một Timeline.",
+      "example": "120 shot, Analyze xong chỉ 15 shot cần trim tay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 271,
+          "section": "DaVinci Resolve Grading Workflow For Dolby Vision"
+        },
+        {
+          "source": "manual",
+          "page": 261
+        },
+        {
+          "source": "manual",
+          "page": 265
+        },
+        {
+          "source": "manual",
+          "page": 266
+        },
+        {
+          "source": "manual",
+          "page": 257
+        },
+        {
+          "source": "manual",
+          "page": 258
+        },
+        {
+          "source": "manual",
+          "page": 259
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Xuất và kiểm",
+      "term_en": "H.265 Main10, HDR report",
+      "explanation": "Bản để xem trên TV: MP4 hoặc QuickTime, codec H.265, Main10, chọn Dolby Vision Profile hoặc tích Embed HDR10+ Metadata. Bản giao cho nhà phát hành thì theo yêu cầu của họ, thường là IMF. Muốn bản SDR thì chọn Tone Mapping ở Advanced Settings. Right-click file đã xuất trong Media Pool > Generate HDR Report để có số MaxCLL và MaxFALL.",
+      "example": "Xuất HDR10+, chép vào USB, cắm TV, bấm nút giữa trên điều khiển để thấy logo HDR10+.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 272,
+          "section": "Delivering Dolby Vision"
+        },
+        {
+          "source": "manual",
+          "page": 273
+        },
+        {
+          "source": "manual",
+          "page": 277
+        },
+        {
+          "source": "manual",
+          "page": 278
+        },
+        {
+          "source": "manual",
+          "page": 280
+        },
+        {
+          "source": "manual",
+          "page": 282
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đổi scope sang nit",
+      "action": "Mở Scopes > Waveform, trong menu chọn Waveform Scale Style > HDR (ST.2084/HLG).",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 256
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Dựng project thử",
+      "action": "Tạo project mới, Color Management > DaVinci YRGB Color Managed, Output là HDR ST.2084 1000 nit.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 270
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chỉnh nền",
+      "action": "Ở HDR Palette, đặt da quanh 30 tới 100 nit, bóng tối giữ như bản SDR.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 254
+        },
+        {
+          "source": "manual",
+          "page": 271
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đẩy vùng chói",
+      "action": "Tăng Highlight và Specular cho đèn, nắng, phản chiếu. Kiểm trên Waveform không vượt trần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 255
+        },
+        {
+          "source": "manual",
+          "page": 256
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Phân tích và xem bản SDR",
+      "action": "Bật Enable Dolby Vision trong Color Management. Mở palette Dolby Vision, bấm Analyze All, bật Enable Tone Mapping Preview.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 265
+        },
+        {
+          "source": "manual",
+          "page": 266
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "SDR nằm trong chương trình HDR thì đặt trắng thường ở khoảng 203 nit, theo khuyến nghị BT.2408.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 256
+        }
+      ]
+    },
+    {
+      "text": "Nhóm Blend trong Dolby Vision phân tích nhiều shot như một, giữ cho các góc máy trong cùng cảnh không lệch sáng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 265
+        },
+        {
+          "source": "manual",
+          "page": 266
+        }
+      ]
+    },
+    {
+      "text": "Chưa có màn hình HDR thì cứ chỉnh SDR cho tốt với Color Management bật. Sau này đổi Output sang HDR, bạn chỉ phải làm lại vùng sáng.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Hình HDR trông xám và nhạt.",
+      "why": "Đang xem tín hiệu PQ trên màn hình SDR.",
+      "fix": "Dùng màn hình HDR, hoặc đổi Output về Rec.709 để xem SDR.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 254
+        },
+        {
+          "source": "manual",
+          "page": 271
+        }
+      ]
+    },
+    {
+      "mistake": "Mây trắng mất chi tiết khi xem trên TV ở nhà.",
+      "why": "Bản HDR10 vượt sức của TV nên bị cắt.",
+      "fix": "Giữ chi tiết quan trọng dưới mức TV phổ thông, hoặc giao Dolby Vision hay HDR10+.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 274
+        }
+      ]
+    },
+    {
+      "mistake": "Các thanh trim Dolby Vision bị mờ.",
+      "why": "Chưa Analyze, hoặc chưa có giấy phép của Dolby.",
+      "fix": "Bấm Analyze trước. Chưa có giấy phép thì sửa ở bản HDR rồi phân tích lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 266
+        },
+        {
+          "source": "manual",
+          "page": 267
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Một cảnh, bốn mức nit",
+      "brief": "Thước nit theo thang PQ, đánh dấu 100, 203, 1000, 4000. Kéo độ sáng của da, tường, cửa sổ, đèn. Hiện mã 10-bit của từng thứ và nhận xét chỗ nào quá sáng hoặc vượt trần màn hình đã chọn.",
+      "alt": "Đặt độ sáng của từng vật trên thang PQ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 254
+        },
+        {
+          "source": "manual",
+          "page": 256
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Phim 1000 nit trên TV yếu hơn",
+      "brief": "Chọn TV 300, 600, 1000 nit và chuẩn HDR10, Dolby Vision, HLG. Đồ thị cho thấy vùng sáng bị cắt hoặc bị ép. Hình minh họa mây sáng.",
+      "alt": "So sánh cách mỗi chuẩn xử lý phần vượt sức TV.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 274
+        },
+        {
+          "source": "manual",
+          "page": 260
+        },
+        {
+          "source": "manual",
+          "page": 281
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy một cảnh hoàng hôn hoặc đèn đêm. Làm một bản Output Rec.709 và một bản ST.2084 1000 nit. Ghi độ sáng của da, trời và nguồn sáng ở bản HDR theo nit.",
+    "hint": "Bật scope theo nit trước khi bắt đầu.",
+    "self_check": [
+      "Da ở hai bản gần như nhau",
+      "Chỉ nguồn sáng vượt 100 nit",
+      "Không có gì chạm trần 1000 nit ngoài đốm phản chiếu"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Trong bản HDR, da người nên ở mức nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1000 nit"
+        },
+        {
+          "id": "b",
+          "text": "4000 nit"
+        },
+        {
+          "id": "c",
+          "text": "203 nit trở lên"
+        },
+        {
+          "id": "d",
+          "text": "Gần giống bản SDR, dưới 100 nit"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Trần cao chỉ dành cho thứ chói.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 254
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Mã 10-bit nào ứng với 1000 nit trong PQ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "520"
+        },
+        {
+          "id": "b",
+          "text": "767"
+        },
+        {
+          "id": "c",
+          "text": "1019"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "520 là 100 nit, 1019 là 10000 nit.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 256
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "HDR10 thiếu gì so với Dolby Vision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chỉ dẫn riêng cho từng cảnh"
+        },
+        {
+          "id": "b",
+          "text": "Độ phân giải 4K"
+        },
+        {
+          "id": "c",
+          "text": "Đường cong PQ"
+        },
+        {
+          "id": "d",
+          "text": "Màu rộng"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Thiếu nó nên TV yếu chỉ còn cách cắt.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 260
+        },
+        {
+          "source": "manual",
+          "page": 274
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Vì sao truyền hình trực tiếp thích HLG?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sáng hơn PQ"
+        },
+        {
+          "id": "b",
+          "text": "Có trim tay"
+        },
+        {
+          "id": "c",
+          "text": "Một luồng xem được trên cả TV SDR và HDR"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "HLG không cần metadata và tương thích ngược.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 281
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m07-01",
+    "m07-03",
+    "m06-02",
+    "m11-02",
+    "m12-01"
+  ],
+  "coverage": {
+    "H01": "c1,s3",
+    "H02": "skip: Điện thoại cũng xem được HDR, ý chính ở c1",
+    "H03": "c3",
+    "H04": "c1,s4",
+    "H05": "c2,s1",
+    "H06": "c6",
+    "H07": "c7",
+    "H08": "c3",
+    "H09": "c7",
+    "H10": "skip: Viền đen trong Dolby Vision, tra khi giao bản",
+    "H11": "c5",
+    "H12": "c6",
+    "H13": "c7,s5",
+    "H14": "skip: Xuất hai màn hình cùng lúc, cần phần cứng phòng màu",
+    "H15": "skip: Xem Dolby Vision qua HDMI, cần card riêng",
+    "H16": "skip: Thiết bị ngoài của Dolby",
+    "H17": "c7,s5",
+    "H18": "c3",
+    "H19": "c7",
+    "H20": "skip: Trim nhiều mức, dành cho bản giao lớn",
+    "H21": "skip: Chép metadata giữa các clip",
+    "H22": "c5,s2",
+    "H23": "c7",
+    "H24": "c8",
+    "H25": "c2,c3",
+    "H26": "c5",
+    "H27": "c6",
+    "H28": "c3",
+    "H29": "c5",
+    "H30": "skip: Lặp lại cách dựng của PQ",
+    "H31": "skip: Lặp lại cách dựng của PQ",
+    "H32": "c7",
+    "H33": "c7",
+    "H34": "c8",
+    "H35": "c3",
+    "H36": "skip: HDR Vivid làm giống HDR10+, ít gặp ở Việt Nam",
+    "H37": "skip: HDR Vivid làm giống HDR10+, ít gặp ở Việt Nam",
+    "H38": "skip: HDR Vivid làm giống HDR10+, ít gặp ở Việt Nam",
+    "H39": "skip: HDR Vivid làm giống HDR10+, ít gặp ở Việt Nam",
+    "H40": "c8",
+    "H41": "c8",
+    "H42": "c4",
+    "H43": "c4",
+    "H44": "c4",
+    "H45": "skip: Nút reset",
+    "H46": "c8"
+  },
+  "review_status": "draft"
+}

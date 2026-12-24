@@ -1,0 +1,671 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-11",
+  "module_id": "m07",
+  "title_vi": "Resolve FX và look giả phim",
+  "title_en": "Resolve FX & Film Emulation",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3486,
+      "end": 3496
+    },
+    {
+      "source": "manual",
+      "start": 3525,
+      "end": 3527
+    },
+    {
+      "source": "manual",
+      "start": 3553,
+      "end": 3568
+    }
+  ],
+  "summary": "Resolve FX là các hiệu ứng có sẵn trong Color Page. Bài này dạy gắn hiệu ứng vào node, giới hạn và bám theo vật, rồi tháo look phim thành từng mảnh: đường cong, hạt, quầng sáng đỏ, sương, viền tối. Hiểu từng mảnh thì bạn mới biết tắt cái nào.",
+  "objectives": [
+    "Gắn, giới hạn và bám hiệu ứng theo vật",
+    "Dùng Film Look Creator và tắt phần không cần",
+    "Phân biệt Halation, Bloom và diffusion",
+    "Giữ look nhẹ và nhất quán"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Kéo hiệu ứng vào node",
+      "term_en": "Resolve FX, Open FX",
+      "explanation": "Mở Effects ở góc trên phải Color Page, kéo hiệu ứng thả lên node, hoặc thả vào chỗ trống để tạo node mới. Mỗi node chỉ chứa một hiệu ứng, thả cái thứ hai là đè cái cũ. Rê chuột qua biểu tượng để xem thử. Shift-Space mở ô tìm hiệu ứng. Resolve FX có sẵn, Open FX là của hãng khác.",
+      "example": "Cần hạt và halation: hai node, mỗi node một hiệu ứng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3489,
+          "section": "Using Resolve FX and Open FX in the Color Page"
+        },
+        {
+          "source": "manual",
+          "page": 3487
+        },
+        {
+          "source": "manual",
+          "page": 3488
+        },
+        {
+          "source": "manual",
+          "page": 3490
+        },
+        {
+          "source": "manual",
+          "page": 3526
+        },
+        {
+          "source": "manual",
+          "page": 3527
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Giới hạn hiệu ứng như mọi chỉnh sửa",
+      "term_en": "FX with windows and keys",
+      "explanation": "Hiệu ứng nằm trong node nên Power Window, Qualifier và Key Output Gain đều dùng được. Trong node, hiệu ứng chạy sau giảm nhiễu và trước các chỉnh màu. Mọi Resolve FX đều có thanh Blend ở cuối để trộn với hình gốc.",
+      "example": "Glow chỉ cho bảng hiệu neon: Power Window quanh bảng, Blend 0.6.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3490,
+          "section": "Adding a Plugin to an Existing Corrector Node"
+        },
+        {
+          "source": "manual",
+          "page": 3526
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Cho hiệu ứng bám theo vật",
+      "term_en": "FX tracker, IntelliTrack",
+      "explanation": "Các hiệu ứng có vị trí như Lens Flare hay Light Rays có thể bám theo vật. Mở Tracker, bấm biểu tượng fx, thêm một điểm, kéo vào chi tiết rõ, bấm Track Forward. Track xong vẫn dời hiệu ứng được, nó giữ khoảng cách. IntelliTrack ở bản Studio ít trượt hơn khi vật bị che thoáng qua.",
+      "example": "Lóa nắng sau vách đá: bám một tảng đá ở xa, rồi dời lóa lên trời.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3494,
+          "section": "Motion Tracking Resolve FX and Compatible OFX Plugins"
+        },
+        {
+          "source": "manual",
+          "page": 3495
+        },
+        {
+          "source": "manual",
+          "page": 3496
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Film Look Creator: một node đủ bộ",
+      "term_en": "Film Look Creator",
+      "explanation": "Chỉ có ở bản Studio. Gắn vào là có ngay màu phim nền, thêm các nhóm bật tắt được: Split Tone, Vignette, Halation, Bloom, Grain, Flicker, Gate Weave, Film Gate. Bắt đầu bằng preset, rồi hạ Color Blend cho phần màu và Effects Blend cho phần hiệu ứng. Nó tự khớp khi project bật Color Management; nếu không phải tự chọn Color Space.",
+      "example": "Chọn preset 35mm, hạ Effects Blend còn 40%, tắt Gate Weave và Flicker.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3560,
+          "section": "Film Look Creator (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 3561
+        },
+        {
+          "source": "manual",
+          "page": 3562
+        },
+        {
+          "source": "manual",
+          "page": 3563
+        },
+        {
+          "source": "manual",
+          "page": 3564
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Vì sao phim nhựa trông như vậy?",
+      "term_en": "Halation, Bloom, Grain",
+      "explanation": "Halation là quầng đỏ cam quanh chỗ rất sáng, do ánh sáng dội ngược qua lớp phim. Bloom là vầng sáng cùng màu với nguồn sáng. Diffusion là sương phủ cả vùng sáng do kính lọc trước ống kính. Grain là hạt, thấy rõ ở vùng trung tính. Ba thứ sáng mờ này khác nhau, đừng bật cả ba.",
+      "example": "Đèn đường ban đêm: Halation viền cam mảnh trông như phim. Bloom mạnh trông như game.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3565,
+          "section": "Halation (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 3566
+        },
+        {
+          "source": "manual",
+          "page": 3567
+        },
+        {
+          "source": "manual",
+          "page": 3563
+        },
+        {
+          "source": "manual",
+          "page": 3555
+        },
+        {
+          "source": "manual",
+          "page": 3556
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Grain thêm vào sau cùng",
+      "term_en": "Film Grain",
+      "explanation": "Chọn preset 35mm cho mịn, 16mm cho thô. Đặt ở node cuối hoặc ở Timeline node để mọi shot cùng một lớp hạt. Đặt trước khi chỉnh tương phản thì hạt bị phóng to. Hạt cũng giúp che vệt sọc ở trời. Xuất file nén thấp thì hạt dễ thành cục, tăng bitrate.",
+      "example": "Phim ngắn đăng YouTube: 35mm, Opacity 0.3, bitrate cao gấp rưỡi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3559,
+          "section": "Film Grain (Studio Version Only)"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Split Tone và Vignette",
+      "term_en": "Split Tone, Vignette",
+      "explanation": "Split Tone nhuộm vùng sáng một màu và vùng tối màu đối diện, thường là cam và xanh. Bật Protect Neutrals để xám không bị nhuộm. Vignette làm tối bốn góc để mắt nhìn vào giữa. Cả hai nên nhẹ tới mức chỉ thấy khi tắt đi.",
+      "example": "Strength vừa đủ để tường xám vẫn là xám, bóng áo hơi ngả xanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3567,
+          "section": "Split Tone Effect"
+        },
+        {
+          "source": "manual",
+          "page": 3568
+        },
+        {
+          "source": "manual",
+          "page": 3562
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Giả lập hỏng hóc và rung máy",
+      "term_en": "Film Damage, Flicker Addition, Camera Shake",
+      "explanation": "Film Damage thêm bụi, xước và ngả vàng cho cảnh hồi tưởng. Flicker Addition làm ánh sáng chập chờn như lửa, nên chỉ áp vào vùng sáng. Camera Shake thêm rung, chọn Zoom to Crop để không lộ mép hình. Đây là gia vị cho một vài cảnh, không phải cho cả phim.",
+      "example": "Mặt người bên lửa trại: Qualifier chọn vùng sáng, Flicker Addition kiểu Gain, Range nhỏ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3557,
+          "section": "Film Damage"
+        },
+        {
+          "source": "manual",
+          "page": 3554
+        },
+        {
+          "source": "manual",
+          "page": 3555
+        },
+        {
+          "source": "manual",
+          "page": 3558
+        },
+        {
+          "source": "manual",
+          "page": 3564
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Gắn hiệu ứng",
+      "action": "Thêm node cuối. Bấm Effects, tìm Film Look Creator, kéo vào node.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3489
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chọn preset và hạ bớt",
+      "action": "Chọn một preset, rồi kéo Color Blend và Effects Blend xuống khoảng một nửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3561
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tắt từng nhóm",
+      "action": "Bỏ tích Halation, Bloom, Grain, Vignette lần lượt để thấy từng cái góp gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3562
+        },
+        {
+          "source": "manual",
+          "page": 3563
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thử Halation riêng",
+      "action": "Thêm node với hiệu ứng Halation, bật View Isolated Regions và chỉnh Threshold để chỉ đèn được chọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3566
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Bám một Lens Flare",
+      "action": "Gắn Lens Flare vào node, mở Tracker, bấm fx, thêm điểm, Track Forward.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3494
+        },
+        {
+          "source": "manual",
+          "page": 3495
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật 3D LUT Compatible trong Film Look Creator để xuất look thành LUT. Các phần như hạt và quầng sáng sẽ bị tắt vì LUT không mang được.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3561
+        }
+      ]
+    },
+    {
+      "text": "Phím Shift-` ẩn hiện nhanh các nút điều khiển trên Viewer để nhìn hình cho rõ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3493
+        }
+      ]
+    },
+    {
+      "text": "Tắt cả look, nhìn một phút, rồi bật lại. Nếu thấy hiệu ứng trước khi thấy nhân vật thì đang quá tay.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Thả hiệu ứng thứ hai thì cái đầu mất.",
+      "why": "Mỗi node chỉ giữ một hiệu ứng.",
+      "fix": "Thêm node mới cho hiệu ứng thứ hai.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3489
+        },
+        {
+          "source": "manual",
+          "page": 3490
+        }
+      ]
+    },
+    {
+      "mistake": "Film Look Creator cho màu quá gắt hoặc xám.",
+      "why": "Project không dùng Color Management mà chưa chọn Color Space trong hiệu ứng.",
+      "fix": "Mở Color Space Overrides và chọn đúng đầu vào, đầu ra.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3560
+        },
+        {
+          "source": "manual",
+          "page": 3561
+        }
+      ]
+    },
+    {
+      "mistake": "Halation hiện cả ở viền áo trắng.",
+      "why": "Threshold quá thấp.",
+      "fix": "Bật View Isolated Regions, tăng Threshold tới khi chỉ còn nguồn sáng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3566
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Tháo look phim ra từng mảnh",
+      "brief": "Cảnh đêm có đèn. Sáu công tắc: đường cong phim, Split Tone, Halation, Bloom, Grain, Vignette. Thanh kéo Effects Blend. Ghi mảnh nào mang được vào LUT.",
+      "alt": "Bật tắt từng thành phần của look phim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3560
+        },
+        {
+          "source": "manual",
+          "page": 3561
+        },
+        {
+          "source": "manual",
+          "page": 3563
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Halation, Bloom hay sương?",
+      "brief": "Một ngọn đèn và một cửa sổ sáng phóng to. Ba kiểu cạnh nhau, chung thanh kéo cường độ. Mỗi kiểu có đồ thị sáng quanh nguồn và nguyên nhân thật.",
+      "alt": "Phân biệt ba kiểu sáng lan.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3555
+        },
+        {
+          "source": "manual",
+          "page": 3563
+        },
+        {
+          "source": "manual",
+          "page": 3565
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Effects Search",
+      "mac": "Shift-Space",
+      "windows": "Shift-Space",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3527
+        }
+      ]
+    },
+    {
+      "action": "Ẩn hiện nút trên Viewer",
+      "mac": "Shift-`",
+      "windows": "Shift-`",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3493
+        }
+      ]
+    },
+    {
+      "action": "Full Screen Viewer",
+      "mac": "Shift-F",
+      "windows": "Shift-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3491
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tự làm look phim không dùng Film Look Creator: đường cong, Split Tone, Halation, Grain, mỗi thứ một node. Sau đó so với một preset có sẵn.",
+    "hint": "Đặt Halation trước Grain.",
+    "self_check": [
+      "Tắt từng node thấy đúng một thay đổi",
+      "Tường xám không ám màu",
+      "Xem trên điện thoại vẫn thấy nhân vật trước, hiệu ứng sau"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Quầng đỏ cam mảnh quanh bóng đèn là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bloom"
+        },
+        {
+          "id": "b",
+          "text": "Vignette"
+        },
+        {
+          "id": "c",
+          "text": "Halation"
+        },
+        {
+          "id": "d",
+          "text": "Grain"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Ánh sáng dội qua lớp phim tạo màu đỏ cam.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3565
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Grain nên đặt ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Node cuối"
+        },
+        {
+          "id": "b",
+          "text": "Node đầu"
+        },
+        {
+          "id": "c",
+          "text": "Trước khi giảm nhiễu"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Đặt đầu thì các bước sau làm hạt to và gắt lên.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3559
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Phần nào không mang được vào LUT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đường cong tương phản"
+        },
+        {
+          "id": "b",
+          "text": "Split Tone"
+        },
+        {
+          "id": "c",
+          "text": "Saturation"
+        },
+        {
+          "id": "d",
+          "text": "Halation"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "LUT chỉ biết màu của từng điểm, không biết các điểm xung quanh.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3561
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn hiệu ứng nhẹ đi mà không chỉnh lại từng nút?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Áp thêm lần nữa"
+        },
+        {
+          "id": "b",
+          "text": "Hạ Blend hoặc Key Output Gain"
+        },
+        {
+          "id": "c",
+          "text": "Giảm độ phân giải"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Blend trộn hiệu ứng với hình gốc.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3526
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m07-07",
+    "m07-08",
+    "m07-10",
+    "m06-08",
+    "m06-09",
+    "m05-06"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "skip: Đường dẫn cài plugin, trình cài đặt tự lo",
+    "H04": "skip: Hiệu năng, đã học ở m12-01",
+    "H05": "c1",
+    "H06": "skip: Đánh dấu hiệu ứng hay dùng, tự thấy khi dùng",
+    "H07": "c1,s1",
+    "H08": "c1",
+    "H09": "c2",
+    "H10": "c1",
+    "H11": "skip: FX node kiểu cũ",
+    "H12": "c1",
+    "H13": "skip: Đã đưa vào shortcuts",
+    "H14": "skip: Đã đưa vào pro_tips",
+    "H15": "skip: Keyframe đã học ở m07-09",
+    "H16": "c3,s5",
+    "H17": "c3",
+    "H18": "c1,c2",
+    "H19": "c1",
+    "H20": "skip: Hiệu ứng cũ, chỉ cần khi mở project cũ",
+    "H21": "c8",
+    "H22": "c8",
+    "H23": "c8",
+    "H24": "c8",
+    "H25": "c8",
+    "H26": "c5",
+    "H27": "c8",
+    "H28": "c8",
+    "H29": "c8",
+    "H30": "c8",
+    "H31": "c8",
+    "H32": "c6",
+    "H33": "c6",
+    "H34": "skip: Tinh chỉnh hạt chi tiết, bắt đầu bằng preset",
+    "H35": "skip: Tinh chỉnh hạt chi tiết, bắt đầu bằng preset",
+    "H36": "c4",
+    "H37": "c4,s2",
+    "H38": "c4",
+    "H39": "c4",
+    "H40": "c4",
+    "H41": "c7",
+    "H42": "c7",
+    "H43": "c5",
+    "H44": "c5",
+    "H45": "c6",
+    "H46": "c4,s3",
+    "H47": "c4,s3",
+    "H48": "c4,s3",
+    "H49": "c8",
+    "H50": "c8",
+    "H51": "c8",
+    "H52": "c5,s4",
+    "H53": "skip: Chọn Color Space, mặc định theo Timeline",
+    "H54": "c5,s4",
+    "H55": "skip: Tinh chỉnh Halation chi tiết",
+    "H56": "skip: Tinh chỉnh Halation chi tiết",
+    "H57": "skip: Tinh chỉnh Halation chi tiết",
+    "H58": "skip: Tinh chỉnh Halation chi tiết",
+    "H59": "c7",
+    "H60": "c7"
+  },
+  "review_status": "draft"
+}

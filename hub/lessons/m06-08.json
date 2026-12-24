@@ -1,0 +1,734 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-08",
+  "module_id": "m06",
+  "title_vi": "Power Window và Tracking",
+  "title_en": "Power Windows & Motion Tracking",
+  "level": "trung_binh",
+  "estimated_minutes": 35,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3265,
+      "end": 3279
+    },
+    {
+      "source": "manual",
+      "start": 3307,
+      "end": 3331
+    }
+  ],
+  "summary": "Power Window khoanh một vùng bằng hình vẽ, Tracker làm hình đó đi theo chủ thể. Hai công cụ này đi với nhau trong hầu hết việc làm sáng mặt, làm tối nền hoặc sửa bầu trời. Bài này đi từ khoanh một hình tròn tới xử lý lúc track bị trượt.",
+  "objectives": [
+    "Tạo và làm mềm một Power Window",
+    "Cộng và trừ nhiều Window trong một node",
+    "Track Window theo chủ thể đang di chuyển",
+    "Sửa track khi chủ thể bị che"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Window khoanh vùng bằng hình",
+      "term_en": "Power Window",
+      "explanation": "Có năm kiểu: Linear là hình bốn cạnh, Circular là hình bầu dục, Polygonal nhiều góc, Curve vẽ tự do và Gradient chia khung làm hai nửa mềm. Dùng Window khi vùng cần chỉnh có hình dạng rõ, còn Qualifier khi nó có màu rõ. Window luôn sạch viền, đổi lại phải di chuyển theo chủ thể.",
+      "analogy": "Như chiếu đèn sân khấu: chỉ phần trong vòng sáng thay đổi, và người điều khiển phải lia theo diễn viên.",
+      "example": "Làm sáng mặt: Circular. Làm đậm nửa trên bầu trời: Gradient. Khoanh chiếc xe: Curve.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3266,
+          "section": "Power Windows"
+        },
+        {
+          "source": "manual",
+          "page": 3269
+        },
+        {
+          "source": "manual",
+          "page": 3270
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Tạo node kèm Window",
+      "term_en": "Add Serial Node + Window",
+      "explanation": "Window giới hạn cả node chứa nó, nên hãy tạo node riêng. Bấm Option-C để có ngay node mới với hình tròn, Option-G cho đa giác, Option-B cho đường cong, Option-Q cho hình chữ nhật. Palette Window tự mở ra.",
+      "example": "Đang ở node cân bằng, bấm Option-C, kéo hình tròn lên mặt, tăng Gamma nhẹ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3268,
+          "section": "Adding Nodes with Windows"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Chỉnh hình ngay trên Viewer",
+      "term_en": "Onscreen Controls",
+      "explanation": "Kéo bên trong hình để dời. Với hình tròn, kéo điểm góc để phóng to thu nhỏ, kéo điểm cạnh để bóp dẹt, kéo tay nắm phía trong để xoay. Với Curve, bấm để đặt điểm góc, bấm và kéo để có đường cong, bấm lại điểm đầu để khép hình. Middle-click vào một điểm để xóa nó.",
+      "example": "Đầu người nghiêng: xoay hình tròn theo hướng nghiêng của khuôn mặt cho khớp trước khi track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3271,
+          "section": "Window Transform Controls"
+        },
+        {
+          "source": "manual",
+          "page": 3272
+        },
+        {
+          "source": "manual",
+          "page": 3273,
+          "section": "Drawing Curves"
+        },
+        {
+          "source": "manual",
+          "page": 3274
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Viền mềm để không ai thấy",
+      "term_en": "Softness",
+      "explanation": "Kéo tay nắm màu hồng tím để làm mềm viền. Viền càng mềm thì phần chỉnh càng khó lộ. Hình tròn có một mức mềm chung, hình chữ nhật chỉnh được từng cạnh, Curve chỉnh được trong và ngoài tại từng điểm. Khi bật tắt node mà bạn nhìn thấy hình tròn thì viền còn quá cứng hoặc mức chỉnh quá mạnh.",
+      "example": "Làm tối nền bằng hình tròn đảo ngược: viền rất rộng, người xem chỉ thấy ánh sáng tập trung vào nhân vật.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3273,
+          "section": "Window Softness"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Cộng và trừ nhiều Window",
+      "term_en": "Mask, Invert",
+      "explanation": "Mặc định các Window trong cùng node cộng vào nhau. Tắt nút Mask của một Window thì nó thành hình trừ, khoét khỏi các hình còn lại. Nút Invert đảo trong thành ngoài. Hình trừ rất tiện để che vật đi ngang phía trước chủ thể.",
+      "example": "Gradient làm đậm bầu trời nhưng đè lên mặt: thêm hình tròn quanh mặt, tắt Mask, mặt được giữ nguyên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3276,
+          "section": "Combining Power Windows with the Mask Control"
+        },
+        {
+          "source": "manual",
+          "page": 3277
+        },
+        {
+          "source": "manual",
+          "page": 3269
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Track: cho Window đi theo",
+      "term_en": "Track Forward, Track Reverse",
+      "explanation": "Đưa playhead tới khung thấy chủ thể rõ nhất, không cần khung đầu. Đặt Window quanh chủ thể, bấm Command-T để track tới cuối clip, rồi quay lại khung đó và bấm Option-T để track ngược về đầu. Resolve theo dõi nhiều điểm bên trong Window, tự dời, đổi cỡ, xoay và nghiêng hình theo.",
+      "example": "Người quay mặt về máy ở giữa clip: bắt đầu từ đó, track tới rồi track lui.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3308,
+          "section": "Motion Tracking Windows"
+        },
+        {
+          "source": "manual",
+          "page": 3309
+        },
+        {
+          "source": "manual",
+          "page": 3313
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Chọn loại chuyển động trước khi track",
+      "term_en": "Pan, Tilt, Zoom, Rotate, Perspective 3D",
+      "explanation": "Năm ô chọn quyết định Window được phép làm gì. Perspective 3D hợp với mặt phẳng như biển hiệu hay tường, nhưng có thể làm hình tròn quanh mặt bị méo. Khi hình méo hoặc quay lung tung, tắt bớt ô rồi track lại. Tắt ô sau khi đã track không làm gì cả.",
+      "example": "Track mặt mà hình tròn nghiêng kỳ lạ: tắt Perspective 3D và Rotate, track lại từ đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3312,
+          "section": "Controls in the Window Tracker Palette"
+        },
+        {
+          "source": "manual",
+          "page": 3313
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Clip và Frame: sửa cả đoạn hay một khung",
+      "term_en": "Clip Mode, Frame Mode",
+      "explanation": "Sau khi track, ở chế độ Clip bạn dời Window thì cả đường đi dời theo; dùng khi hình lệch đều. Ở chế độ Frame, mỗi lần sửa tạo một keyframe tại khung đó; dùng khi chỉ vài khung bị trượt hoặc chủ thể đổi hình dạng. Đặt một keyframe ở khung cuối còn đúng trước khi sửa khung kế tiếp. Xong thì bấm Clip để khỏi tạo keyframe nhầm.",
+      "example": "Người quay đầu, khuôn mặt hẹp lại: vào Frame, bóp hẹp hình tròn ở khung quay hết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3313,
+          "section": "Controls in the Window Tracker Palette"
+        },
+        {
+          "source": "manual",
+          "page": 3327,
+          "section": "Rotoscoping Window Shapes After Tracking"
+        },
+        {
+          "source": "manual",
+          "page": 3328
+        },
+        {
+          "source": "manual",
+          "page": 3329
+        },
+        {
+          "source": "manual",
+          "page": 3330
+        },
+        {
+          "source": "manual",
+          "page": 3331
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Khi chủ thể bị che",
+      "term_en": "Occlusion",
+      "explanation": "Vật đi ngang phía trước làm track nhảy theo vật đó. Cách sửa: dừng track trước lúc bị che, bấm Frame, sang khung chủ thể hiện lại, đặt Window đúng chỗ rồi track tiếp. Kéo khung chọn đoạn hỏng trên đồ thị và chọn Clear Selected Track Data; Resolve nối thẳng qua khoảng đó.",
+      "example": "Người đi sau cột đèn trong 10 khung: xóa 10 khung đó, Window trượt mượt qua cột.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3320,
+          "section": "Dealing With Occlusions When Tracking"
+        },
+        {
+          "source": "manual",
+          "page": 3321
+        },
+        {
+          "source": "manual",
+          "page": 3322
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Khi Cloud Tracker không bám được",
+      "term_en": "Cloud Tracker, Point Tracker, IntelliTrack",
+      "explanation": "Cloud Tracker là mặc định và đủ cho đa số trường hợp. Nếu nó trượt, thử khoanh vùng nhỏ hơn có nhiều chi tiết, track xong rồi phóng to lại. Point Tracker cho bạn tự đặt chữ thập lên điểm tương phản cao như góc mắt, mép áo. IntelliTrack dùng AI, chịu được che khuất ngắn, chỉ có ở bản Studio.",
+      "example": "Áo trơn không có gì để bám: dùng Point Tracker đặt lên logo trên ngực áo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3310,
+          "section": "Tips for Better Tracking"
+        },
+        {
+          "source": "manual",
+          "page": 3312
+        },
+        {
+          "source": "manual",
+          "page": 3316,
+          "section": "IntelliTrack AI Point Tracker (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 3322
+        },
+        {
+          "source": "manual",
+          "page": 3323
+        },
+        {
+          "source": "manual",
+          "page": 3324
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Khoanh khuôn mặt",
+      "action": "Trên clip có người di chuyển, bấm Option-C (Alt-C trên Windows). Dời và bóp hình tròn cho vừa mặt, kéo viền mềm ra rộng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3268
+        },
+        {
+          "source": "manual",
+          "page": 3272
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chỉnh thử thật mạnh",
+      "action": "Tăng Gamma quá mức để thấy rõ vùng tác động. Đây chỉ là để kiểm tra track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3268
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Track hai chiều",
+      "action": "Đưa playhead tới khung mặt rõ nhất. Bấm Command-T, chờ xong, quay lại khung đó và bấm Option-T.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3309
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm tra và sửa",
+      "action": "Phát clip. Nếu lệch đều, sửa ở chế độ Clip. Nếu chỉ vài khung lệch, bấm Frame và sửa tại khung đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3313
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Khoét bớt bằng Window thứ hai",
+      "action": "Thêm một Gradient cho bầu trời ở node khác. Nếu nó đè lên mặt, thêm hình tròn trong cùng node và tắt Mask của hình tròn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3276
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Hạ mức chỉnh",
+      "action": "Đưa Gamma về mức vừa đủ. Bật tắt node; nếu thấy được hình tròn thì tăng độ mềm hoặc giảm mức chỉnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3273
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Track dữ liệu dùng lại được: Copy Track Data ở Window này, Paste Track Data sang Window khác cùng bám một chủ thể.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3311
+        }
+      ]
+    },
+    {
+      "text": "Lưu những hình hay dùng, ví dụ bầu dục cho cận cảnh và trung cảnh, bằng Save as New Preset trong menu của palette Window.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3278
+        }
+      ]
+    },
+    {
+      "text": "Làm sáng mặt chỉ nên vừa đủ để mắt tìm tới. Nếu người xem khen mặt sáng đẹp thì thường là hơi quá.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Track xong, Window đứng yên ở nửa sau clip.",
+      "why": "Chỉ track một đoạn, phần còn lại không có dữ liệu.",
+      "fix": "Đưa playhead tới khung cuối đã track và bấm Track Forward để làm tiếp.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3310
+        }
+      ]
+    },
+    {
+      "mistake": "Dời Window để sửa một khung mà cả clip lệch đi.",
+      "why": "Tracker đang ở chế độ Clip.",
+      "fix": "Undo, bấm Frame rồi mới sửa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3313
+        }
+      ]
+    },
+    {
+      "mistake": "Phần cân bằng của cả shot chỉ còn trong hình tròn.",
+      "why": "Window được bật trên node cân bằng.",
+      "fix": "Undo và tạo node mới bằng Option-C.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3268
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cộng, trừ và làm mềm Window",
+      "brief": "Cảnh vẽ sẵn với Gradient trên bầu trời và Circular quanh mặt. Chọn cho hình tròn: Tắt, Cộng, Trừ. Thanh trượt Độ mềm. Xem ở chế độ Kết quả hoặc Key đen trắng.",
+      "alt": "Mô phỏng kết hợp Gradient với Circular và nút Mask.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3273
+        },
+        {
+          "source": "manual",
+          "page": 3276
+        },
+        {
+          "source": "manual",
+          "page": 3277
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Window có và không có track",
+      "brief": "Người đi ngang khung hình, qua sau một cây cột. Thanh thời gian kéo được. Ba chế độ: Không track, Track bị vướng cột, Đã xóa đoạn hỏng. Dòng dưới nói Window đang bám hay lệch.",
+      "alt": "Mô phỏng Window khi track và khi chủ thể bị che.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3309
+        },
+        {
+          "source": "manual",
+          "page": 3320
+        },
+        {
+          "source": "manual",
+          "page": 3322
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Node mới kèm Window tròn",
+      "mac": "Option-C",
+      "windows": "Alt-C",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3268
+        }
+      ]
+    },
+    {
+      "action": "Node mới kèm Window chữ nhật",
+      "mac": "Option-Q",
+      "windows": "Alt-Q",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3268
+        }
+      ]
+    },
+    {
+      "action": "Node mới kèm Window đa giác",
+      "mac": "Option-G",
+      "windows": "Alt-G",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3268
+        }
+      ]
+    },
+    {
+      "action": "Node mới kèm Window đường cong",
+      "mac": "Option-B",
+      "windows": "Alt-B",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3268
+        }
+      ]
+    },
+    {
+      "action": "Track tới",
+      "mac": "Command-T",
+      "windows": "Ctrl-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3308
+        }
+      ]
+    },
+    {
+      "action": "Track lui",
+      "mac": "Option-T",
+      "windows": "Alt-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3308
+        }
+      ]
+    },
+    {
+      "action": "Dừng track",
+      "mac": "Command-Option-T",
+      "windows": "Ctrl-Alt-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3309
+        }
+      ]
+    },
+    {
+      "action": "Đổi cách hiện viền Window",
+      "mac": "Option-H",
+      "windows": "Alt-H",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3270
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay hoặc tìm một clip có người đi ngang và bị vật gì đó che trong chốc lát. Làm sáng khuôn mặt suốt clip, làm tối nhẹ phần còn lại bằng một node khác, và sửa đoạn bị che.",
+    "hint": "Làm tối phần còn lại: chép Window mặt sang node mới, bật Invert, viền thật mềm.",
+    "self_check": [
+      "Phát ở mức chỉnh mạnh, Window luôn nằm trên mặt",
+      "Qua chỗ bị che, Window trượt mượt chứ không nhảy",
+      "Ở mức chỉnh cuối, không ai nhìn ra hình tròn"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Một Window tròn cần khoét khuôn mặt ra khỏi vùng Gradient. Làm gì với hình tròn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bật Invert cho Gradient"
+        },
+        {
+          "id": "b",
+          "text": "Tắt Mask của hình tròn"
+        },
+        {
+          "id": "c",
+          "text": "Tăng Softness"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Tắt Mask biến Window thành hình trừ, khoét khỏi các Window còn lại.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3276
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Track lệch ở đúng ba khung giữa clip. Sửa ở chế độ nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Frame"
+        },
+        {
+          "id": "b",
+          "text": "Clip"
+        },
+        {
+          "id": "c",
+          "text": "Stabilizer"
+        },
+        {
+          "id": "d",
+          "text": "FX"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Frame tạo keyframe tại khung đang sửa, không dời cả đường đi.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3313
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Nên bắt đầu track từ khung nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Luôn là khung đầu"
+        },
+        {
+          "id": "b",
+          "text": "Luôn là khung cuối"
+        },
+        {
+          "id": "c",
+          "text": "Khung thấy chủ thể rõ nhất, rồi track cả hai chiều"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Bắt đầu ở đâu cũng được; khung rõ nhất cho kết quả tốt nhất.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3309
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Đã track xong mới tắt ô Rotate, Window vẫn xoay. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phải khởi động lại Resolve"
+        },
+        {
+          "id": "b",
+          "text": "Đang ở Frame mode"
+        },
+        {
+          "id": "c",
+          "text": "Window bị khóa"
+        },
+        {
+          "id": "d",
+          "text": "Các ô chỉ có tác dụng khi track, phải track lại"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Đổi các ô sau khi track không thay đổi dữ liệu đã có.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3313
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-04",
+    "m06-07",
+    "m06-09",
+    "m07-05",
+    "m09-01"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,s1",
+    "H03": "c1,c5",
+    "H04": "c1,c5",
+    "H05": "skip: Kiểu hiển thị viền Window, có trong bảng phím tắt",
+    "H06": "skip: Kiểu hiển thị viền Window, có trong bảng phím tắt",
+    "H07": "c3",
+    "H08": "c4,s6",
+    "H09": "c3",
+    "H10": "skip: Đổi hình sẵn thành Bezier, tự khám phá được trong menu",
+    "H11": "skip: Reset palette, giống các palette khác",
+    "H12": "c5,s5",
+    "H13": "skip: Preset và chép Window, đã đưa vào pro_tips",
+    "H14": "skip: Preset và chép Window, đã đưa vào pro_tips",
+    "H15": "skip: Kết hợp với Qualifier đã có ở bài m06-07",
+    "H16": "c6,s3",
+    "H17": "c6,s3",
+    "H18": "skip: Track dưới transition và handle, thuộc bài m12-04",
+    "H19": "skip: Track dưới transition và handle, thuộc bài m12-04",
+    "H20": "skip: Đã đưa vào common_pitfalls",
+    "H21": "c10",
+    "H22": "c8",
+    "H23": "skip: Đã đưa vào pro_tips",
+    "H24": "c7,c8,s4",
+    "H25": "c7,c8,s4",
+    "H26": "c10",
+    "H27": "skip: Interactive Mode, để người dùng nâng cao",
+    "H28": "skip: Interactive Mode, để người dùng nâng cao",
+    "H29": "c9",
+    "H30": "c10",
+    "H31": "c10",
+    "H32": "c10",
+    "H33": "skip: Dời điểm track ở Frame mode, để người dùng nâng cao",
+    "H34": "c8",
+    "H35": "c8",
+    "H36": "c8",
+    "H37": "c8",
+    "H38": "skip: Hiện đường đi của Window, tự khám phá được"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,698 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m05-01",
+  "module_id": "m05",
+  "title_vi": "Effects Library và Transition",
+  "title_en": "Effects & Transitions",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1143,
+      "end": 1174
+    }
+  ],
+  "summary": "Transition giúp chuyển từ cảnh này sang cảnh khác mềm hơn một nhát cắt. Bài này chỉ cách tìm và áp hiệu ứng trong Effects Library, vì sao transition cần phần footage dư gọi là handle, và cách chép một chỉnh sửa cho nhiều clip.",
+  "objectives": [
+    "Tìm, xem thử và áp một hiệu ứng lên clip",
+    "Thêm transition bằng phím và giải thích vai trò của handle",
+    "Chỉnh độ dài, vị trí và kiểu của một transition",
+    "Áp cùng một chỉnh sửa cho nhiều clip"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Tìm hiệu ứng",
+      "term_en": "Effects Library",
+      "explanation": "Panel Effects chứa mọi thứ bạn thêm được vào timeline, chia theo nhóm: Toolbox là phần đi kèm Resolve, Open FX gồm Resolve FX và plugin cài thêm, Audio FX dành cho âm thanh. Bật Hover Scrub Preview trong menu ba chấm rồi rê chuột trên thumbnail để xem thử ngay trong Viewer. Nhanh nhất là bấm Shift-Space, gõ tên, bấm vào kết quả.",
+      "example": "Bạn cần làm mờ nền: chọn clip, Shift-Space, gõ blur, bấm vào hiệu ứng mong muốn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1144,
+          "section": "Using the Effects Library"
+        },
+        {
+          "source": "manual",
+          "page": 1145
+        },
+        {
+          "source": "manual",
+          "page": 1146
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Áp và chỉnh hiệu ứng",
+      "term_en": "Effects Inspector",
+      "explanation": "Kéo hiệu ứng lên clip, hoặc chọn clip rồi double-click vào hiệu ứng. Thông số nằm ở tab Effects trong Inspector. Ở đó bạn tắt bật từng hiệu ứng để so trước và sau, đổi thứ tự, xóa bằng nút thùng rác hoặc đưa về mặc định bằng nút Reset. Clip có hiệu ứng sẽ sẫm màu hơn trên Timeline nên nhìn là biết.",
+      "example": "Clip có Blur và Film Grain. Nếu Blur nằm sau thì hạt phim cũng bị mờ, nên bạn đưa Film Grain xuống cuối.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1149,
+          "section": "Adding Filters to Video Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1147
+        },
+        {
+          "source": "manual",
+          "page": 1150
+        },
+        {
+          "source": "manual",
+          "page": 1151
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Transition cần handle",
+      "term_en": "Handles",
+      "explanation": "Trong lúc hòa hai cảnh, Resolve phải chiếu thêm phần footage nằm ngoài điểm cắt của mỗi clip. Phần dư đó gọi là handle. Transition 1 giây đặt giữa điểm cắt cần nửa giây dư ở đuôi clip trước và nửa giây dư ở đầu clip sau. Clip đã dùng hết footage thì không còn handle và transition không vừa.",
+      "analogy": "Như dán hai tờ giấy: phải có mép chồng lên nhau mới dán được.",
+      "example": "Clip dài 5 giây và bạn dùng đủ 5 giây: không có khung nào dư để hòa vào cảnh sau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1161,
+          "section": "Adding Transitions When There’s Not Enough Handles"
+        },
+        {
+          "source": "manual",
+          "page": 1145
+        },
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Thêm transition bằng phím",
+      "term_en": "Add Transition",
+      "explanation": "Đưa playhead tới gần điểm cắt, bấm V để chọn, rồi Command-T để thêm transition chuẩn cho cả hình lẫn tiếng. Option-T chỉ thêm cho hình, Shift-T chỉ thêm cho tiếng. Transition chuẩn mặc định dài 1 giây. Bấm U trước để chọn phía của điểm cắt thì transition sẽ nằm trước, giữa hoặc sau điểm cắt. Chọn nhiều điểm cắt thì thêm được cùng lúc.",
+      "example": "Hai câu phỏng vấn nối nhau nghe hơi gắt: chọn điểm cắt, Shift-T để tiếng hòa mượt mà hình vẫn cắt thẳng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1159,
+          "section": "Adding and Editing Transitions"
+        },
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Khi không đủ handle",
+      "term_en": "Trim Clips, Skip Clips",
+      "explanation": "Nếu bấm Command-T mà thiếu footage dư, Resolve hiện một hộp thoại. Trim Clips tự rút ngắn hai clip để tạo chỗ chồng, nên Timeline thay đổi. Skip Clips bỏ qua điểm cắt thiếu handle. Cancel thì không làm gì. Bạn cũng có thể giữ Option và Shift khi kéo một clip đè lên clip bên cạnh: phần chồng nhau tự thành transition.",
+      "example": "Chọn 12 điểm cắt cho slideshow, 2 điểm thiếu handle: chọn Skip Clips rồi xử lý riêng hai điểm đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1161,
+          "section": "Adding Transitions When There’s Not Enough Handles"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Chỉnh transition",
+      "term_en": "Transition Properties",
+      "explanation": "Kéo mép transition trên Timeline để đổi độ dài, giữ Command để chỉ đổi một phía. Double-click để mở Inspector: Transition Type đổi kiểu, Duration đổi độ dài, Alignment đổi vị trí so với điểm cắt, Ease làm chuyển động mềm ở đầu hoặc cuối. Kéo một transition khác từ Effects Library đè lên để thay thế. Giữ Option khi kéo để chép nó sang điểm cắt khác.",
+      "example": "Dissolve 1 giây làm nhịp chậm lại. Kéo mép còn khoảng 8 khung để đoạn dựng nhanh hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1162,
+          "section": "Transition Properties in the Inspector"
+        },
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Chọn kiểu nào",
+      "term_en": "Cross Dissolve, Dip to Color, Wipe",
+      "explanation": "Phần lớn điểm cắt không cần transition. Cross Dissolve báo thời gian hoặc nơi chốn đã đổi. Dip to Color đi qua một màu, thường là đen, hợp để kết một phần. Push, Slide và Wipe có chuyển động rõ nên hợp nội dung trẻ trung hoặc đồ họa. Nhóm Fusion Transitions có kiểu mạnh như Glitch, nên dùng thật ngắn.",
+      "example": "Video giới thiệu công ty: cắt thẳng trong từng phần, Dip to Color Dissolve giữa các phần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1165,
+          "section": "Video Transitions"
+        },
+        {
+          "source": "manual",
+          "page": 1167
+        },
+        {
+          "source": "manual",
+          "page": 1168
+        },
+        {
+          "source": "manual",
+          "page": 1169
+        },
+        {
+          "source": "manual",
+          "page": 1170
+        },
+        {
+          "source": "manual",
+          "page": 1171
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Smooth Cut che chỗ nhảy hình",
+      "term_en": "Smooth Cut",
+      "explanation": "Cắt bỏ một tiếng ừm giữa câu làm hình người nói bị giật. Smooth Cut tạo hình trung gian để nối hai bên. Nó hợp với cảnh ngồi nói, nền tĩnh, tư thế hai bên gần giống nhau. Hãy để rất ngắn, 2 đến 6 khung. Người nói cử động nhiều hoặc nền chuyển động thì kết quả dễ lộ; lúc đó nên phủ một cảnh minh họa.",
+      "example": "Bỏ một chữ à trong câu trả lời, thêm Smooth Cut 4 khung, người xem không nhận ra điểm cắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1165,
+          "section": "Dissolve"
+        },
+        {
+          "source": "manual",
+          "page": 1166
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Transition chuẩn, Favorite và preset",
+      "term_en": "Standard Transition, Transition Preset",
+      "explanation": "Command-T luôn dùng transition chuẩn. Đổi nó bằng cách right-click vào một transition và chọn Set as Standard Transition. Đổi độ dài chuẩn ở User Preferences, mục Editing. Nếu bạn chỉnh một transition theo ý riêng và muốn dùng lại, right-click vào nó trên Timeline và chọn Create Transition Preset; preset nằm trong nhóm User.",
+      "example": "Video ngắn nhịp nhanh: đặt độ dài chuẩn 6 khung để Command-T cho ra đúng ý ngay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1163,
+          "section": "Changing the Standard Transition"
+        },
+        {
+          "source": "manual",
+          "page": 1164
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Một chỉnh sửa cho nhiều clip",
+      "term_en": "Paste Attributes, Adjustment Clip",
+      "explanation": "Có ba cách. Chọn nhiều clip rồi đổi thông số trong Inspector: tất cả đổi theo. Chép clip mẫu bằng Command-C, chọn các clip khác, bấm Option-V rồi đánh dấu thuộc tính muốn dán. Hoặc đặt Adjustment Clip lên track phía trên: hiệu ứng trên nó tác động lên mọi clip bên dưới, và xóa nó là gỡ sạch. Remove Attributes gỡ từng loại hiệu ứng khỏi clip.",
+      "example": "Cả đoạn hồi tưởng cần viền tối và ngả vàng: đặt một Adjustment Clip phủ hết đoạn, chỉnh một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1153,
+          "section": "Adjusting Multiple Clips at the Same Time"
+        },
+        {
+          "source": "manual",
+          "page": 1154
+        },
+        {
+          "source": "manual",
+          "page": 1155
+        },
+        {
+          "source": "manual",
+          "page": 1156
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xem thử và áp một hiệu ứng",
+      "action": "Chọn một clip, bấm Shift-Space, gõ blur và bấm vào một kết quả. Mở Inspector, tab Effects, đổi một thông số.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1144
+        },
+        {
+          "source": "manual",
+          "page": 1150
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Thêm transition cho hình và tiếng",
+      "action": "Đưa playhead tới một điểm cắt, bấm V rồi Command-T (Ctrl-T trên Windows). Phát lại đoạn đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chỉnh độ dài và vị trí",
+      "action": "Kéo mép transition cho ngắn lại. Double-click vào nó, đổi Alignment sang Start on Edit và xem khác gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        },
+        {
+          "source": "manual",
+          "page": 1162
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thử khi thiếu handle",
+      "action": "Kéo một clip chưa cắt gì xuống Timeline, đặt cạnh clip khác, thử Command-T. Đọc ba lựa chọn trong hộp thoại rồi chọn Cancel.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1161
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Dán hiệu ứng sang clip khác",
+      "action": "Chọn clip đã có Blur, bấm Command-C, chọn hai clip khác, bấm Option-V (Alt-V trên Windows), đánh dấu hiệu ứng cần dán và bấm Apply.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1155
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Dùng Adjustment Clip",
+      "action": "Kéo Adjustment Clip từ Toolbox > Effects lên track trống phía trên, phủ ba clip, rồi áp một hiệu ứng cho nó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1154
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Trên nền tiếng đang nói, thêm một crossfade rất ngắn ở mỗi điểm cắt để tránh tiếng lụp bụp. Chọn mọi điểm cắt tiếng rồi bấm Shift-T.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "text": "Muốn đổi cùng một mức mà giữ khác biệt giữa các clip thì kéo thanh số. Muốn mọi clip về cùng một giá trị thì double-click vào ô số, gõ rồi Enter.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1153
+        }
+      ]
+    },
+    {
+      "text": "Nếu phải nghĩ xem nên dùng transition nào, hãy thử cắt thẳng trước. Cắt đúng chỗ thường tốt hơn một transition đẹp.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Kéo transition vào điểm cắt mà nó không nhận, hoặc chỉ nằm được một bên.",
+      "why": "Một trong hai clip đã dùng hết footage nên không còn handle.",
+      "fix": "Rút ngắn clip đó vài khung, hoặc chọn Trim Clips trong hộp thoại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1159
+        },
+        {
+          "source": "manual",
+          "page": 1161
+        }
+      ]
+    },
+    {
+      "mistake": "Thêm transition cho hình thì tiếng cũng hòa theo, nghe lẫn hai câu.",
+      "why": "Command-T thêm cho cả hình và tiếng.",
+      "fix": "Undo rồi dùng Option-T để chỉ thêm cho hình.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "mistake": "Smooth Cut làm khuôn mặt méo.",
+      "why": "Transition quá dài hoặc tư thế hai bên khác nhau nhiều.",
+      "fix": "Rút còn 2 đến 6 khung. Nếu vẫn lộ, phủ một cảnh minh họa lên điểm cắt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1166
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Transition lấy footage từ đâu",
+      "brief": "Hai clip trên hai hàng, mỗi clip có phần đang dùng và phần dư. Thanh trượt Handle đổi lượng footage dư mỗi bên, thanh trượt Độ dài đổi độ dài transition, nút chọn vị trí trước, giữa, sau điểm cắt. Vùng hòa hiện trên cả hai hàng; thiếu handle thì báo thiếu bao nhiêu khung ở clip nào.",
+      "alt": "Mô phỏng lượng handle cần cho transition theo độ dài và vị trí.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1159
+        },
+        {
+          "source": "manual",
+          "page": 1161
+        },
+        {
+          "source": "manual",
+          "page": 1162
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Chọn cách chuyển cảnh theo mục đích",
+      "brief": "Bốn cột: Cắt thẳng khi thời gian liền mạch, Cross Dissolve khi đổi thời gian hoặc nơi chốn, Dip to Color khi kết một phần, Smooth Cut khi giấu chỗ cắt trong phỏng vấn. Mỗi cột có độ dài gợi ý và một lưu ý.",
+      "alt": "So sánh cắt thẳng, Cross Dissolve, Dip to Color và Smooth Cut.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1165
+        },
+        {
+          "source": "manual",
+          "page": 1166
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Tìm hiệu ứng theo tên",
+      "mac": "Shift-Space",
+      "windows": "Shift-Space",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1144
+        }
+      ]
+    },
+    {
+      "action": "Thêm transition cho hình và tiếng",
+      "mac": "Command-T",
+      "windows": "Ctrl-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "action": "Chỉ thêm transition hình",
+      "mac": "Option-T",
+      "windows": "Alt-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "action": "Chỉ thêm transition tiếng",
+      "mac": "Shift-T",
+      "windows": "Shift-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "action": "Đổi độ dài transition đang chọn",
+      "mac": "Command-D",
+      "windows": "Ctrl-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "action": "Paste Attributes",
+      "mac": "Option-V",
+      "windows": "Alt-V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1155
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một đoạn phỏng vấn đã dựng. Thêm crossfade tiếng cho mọi điểm cắt, dùng Smooth Cut 4 khung ở một chỗ bị giật, đặt Dip to Color Dissolve ở cuối đoạn, và phủ một Adjustment Clip có viền tối lên toàn bộ.",
+    "hint": "Chọn mọi điểm cắt tiếng bằng Trim tool: bấm T rồi kéo khung quanh chúng, sau đó Shift-T.",
+    "self_check": [
+      "Không nghe tiếng lụp bụp ở điểm cắt",
+      "Smooth Cut dài không quá 6 khung",
+      "Tắt Adjustment Clip thì viền tối biến mất ở mọi clip"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Một transition 1 giây đặt giữa điểm cắt cần bao nhiêu footage dư?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Không cần"
+        },
+        {
+          "id": "b",
+          "text": "1 giây ở clip trước"
+        },
+        {
+          "id": "c",
+          "text": "Nửa giây ở mỗi clip"
+        },
+        {
+          "id": "d",
+          "text": "1 giây ở mỗi clip"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Transition đặt giữa thì mỗi bên góp một nửa độ dài.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1161
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Chỉ muốn tiếng hòa vào nhau, hình vẫn cắt thẳng. Bấm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shift-T"
+        },
+        {
+          "id": "b",
+          "text": "Command-T"
+        },
+        {
+          "id": "c",
+          "text": "Option-T"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Shift-T chỉ thêm transition tiếng, Option-T chỉ thêm hình.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1160
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Trường hợp nào hợp với Smooth Cut nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chuyển từ ngày sang đêm"
+        },
+        {
+          "id": "b",
+          "text": "Cảnh chạy xe rung lắc"
+        },
+        {
+          "id": "c",
+          "text": "Nối hai địa điểm khác nhau"
+        },
+        {
+          "id": "d",
+          "text": "Bỏ một tiếng ừm trong cảnh ngồi nói"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Smooth Cut cần nền tĩnh và tư thế hai bên gần giống nhau.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1166
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn 20 clip liền nhau có cùng một viền tối và dễ gỡ bỏ về sau. Cách gọn nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Áp hiệu ứng cho từng clip"
+        },
+        {
+          "id": "b",
+          "text": "Đặt một Adjustment Clip phía trên"
+        },
+        {
+          "id": "c",
+          "text": "Dùng Dip to Color"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Hiệu ứng trên Adjustment Clip tác động lên mọi clip dưới nó, xóa nó là gỡ hết.",
+      "concept_ids": [
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1154
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-04",
+    "m04-07",
+    "m05-02",
+    "m05-05",
+    "m07-11"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "c1,s1",
+    "H03": "c1,s1",
+    "H04": "c1,s1",
+    "H05": "c1,s1",
+    "H06": "c1,s1",
+    "H07": "skip: Biến composition Fusion thành hiệu ứng, thuộc bài m09-08",
+    "H08": "c2",
+    "H09": "c2",
+    "H10": "c2",
+    "H11": "c2",
+    "H12": "skip: Render in Place và cache, thuộc bài m12-01",
+    "H13": "skip: Render in Place và cache, thuộc bài m12-01",
+    "H14": "c10,s5,s6",
+    "H15": "c10,s5,s6",
+    "H16": "c10,s5,s6",
+    "H17": "skip: Tùy chọn phụ khi dán keyframe, speed effect và crop",
+    "H18": "skip: Tùy chọn phụ khi dán keyframe, speed effect và crop",
+    "H19": "skip: Tùy chọn phụ khi dán keyframe, speed effect và crop",
+    "H20": "c10",
+    "H21": "c4",
+    "H22": "c1",
+    "H23": "c4,c6,s2,s3",
+    "H24": "c5,s4",
+    "H25": "c5,s4",
+    "H26": "c6",
+    "H27": "c9",
+    "H28": "c9",
+    "H29": "c9",
+    "H30": "skip: Mở transition trong Fusion, thuộc bài m09-08",
+    "H31": "c7,c8",
+    "H32": "c7,c8",
+    "H33": "skip: Iris là kiểu cổ điển ít dùng, thông số tương tự các nhóm khác",
+    "H34": "c7",
+    "H35": "c7",
+    "H36": "c7",
+    "H37": "c9",
+    "H38": "c7",
+    "H39": "skip: Transition chuyên biệt và DCTL, tự khám phá khi cần",
+    "H40": "skip: Transition chuyên biệt và DCTL, tự khám phá khi cần",
+    "H41": "skip: Transition chuyên biệt và DCTL, tự khám phá khi cần",
+    "H42": "c4",
+    "H43": "c1"
+  },
+  "review_status": "draft"
+}

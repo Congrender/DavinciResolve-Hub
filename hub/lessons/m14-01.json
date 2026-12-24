@@ -1,0 +1,597 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m14-01",
+  "module_id": "m14",
+  "title_vi": "Công cụ AI mới",
+  "title_en": "New AI Tools",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "new_features",
+      "start": 38,
+      "end": 59
+    }
+  ],
+  "summary": "Resolve 21 thêm chín công cụ AI. Bài này không khen từng cái mà trả lời ba câu: nó cứu được việc gì, giới hạn ở đâu, và phải chuẩn bị gì trước khi dùng.",
+  "objectives": [
+    "Tìm clip bằng cách tả nội dung",
+    "Làm mờ hậu cảnh cho hình quay điện thoại",
+    "Biết cảnh nào Motion DeBlur và UltraSharpen cứu được",
+    "Dùng công cụ sửa mặt và giọng một cách có trách nhiệm"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Tải mô hình trước đã",
+      "term_en": "Extras Download Manager",
+      "explanation": "Nhiều công cụ AI không có sẵn trong bản cài. Mở DaVinci Resolve > Extras Download Manager để tải IntelliSearch, Speech Generator, Motion DeBlur, Slate ID. Tải khi có mạng tốt, trước ngày cần dùng. Cần kiểm lại: tính năng nào cần bản Studio.",
+      "example": "Ra hiện trường mới mở IntelliSearch thì không có mô hình để chạy.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 38,
+          "section": "AI IntelliSearch"
+        },
+        {
+          "source": "new_features",
+          "page": 42
+        },
+        {
+          "source": "new_features",
+          "page": 55
+        },
+        {
+          "source": "new_features",
+          "page": 57
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "IntelliSearch: tả là ra",
+      "term_en": "AI IntelliSearch",
+      "explanation": "Phân tích clip một lần, sau đó gõ điều bạn nhớ: đồ vật, màu, người, câu thoại. Chọn tìm trong hình, trong lời hay trong metadata. Kết quả ra cả clip hoặc chỉ đúng đoạn. Lưu thành Smart Bin được.",
+      "analogy": "Như hỏi một trợ lý đã xem hết footage: cảnh có con chó vàng ở đâu?",
+      "example": "Gõ 'red dress', chọn mặt Chloe: chỉ còn cảnh cô ấy mặc váy đỏ.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 38,
+          "section": "AI IntelliSearch"
+        },
+        {
+          "source": "new_features",
+          "page": 39
+        },
+        {
+          "source": "new_features",
+          "page": 40
+        },
+        {
+          "source": "new_features",
+          "page": 41
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Nhận mặt và đặt tên",
+      "term_en": "Face Gallery, Manage Faces",
+      "explanation": "Bật Identify Faces khi phân tích. Mỗi khuôn mặt thành một ảnh nhỏ, bấm vào để lọc. Mở Manage Faces để gõ tên, tên đó thành metadata People. Nhận nhầm thì right-click và chọn Not để sửa.",
+      "example": "Đám cưới 300 clip: bấm mặt bà ngoại, ra 11 clip.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 41,
+          "section": "AI IntelliSearch"
+        },
+        {
+          "source": "new_features",
+          "page": 42
+        },
+        {
+          "source": "new_features",
+          "page": 39
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "CineFocus: ống kính ảo",
+      "term_en": "AI CineFocus",
+      "explanation": "Nó đoán độ sâu của từng vùng rồi làm mờ như ống kính thật. Làm theo bốn tab: Depth xem bản đồ sâu, Focus chọn chỗ nét, Aperture chỉnh hình bokeh, Result xem kết quả. Đặt keyframe cho Focus Distance để chuyển nét.",
+      "example": "Quay điện thoại ở phố cổ: bấm vào người, phố phía sau mờ đi.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 45,
+          "section": "AI CineFocus"
+        },
+        {
+          "source": "new_features",
+          "page": 46
+        },
+        {
+          "source": "new_features",
+          "page": 47
+        },
+        {
+          "source": "new_features",
+          "page": 48
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Nét lại: UltraSharpen và Motion DeBlur",
+      "term_en": "AI UltraSharpen, AI Motion DeBlur",
+      "explanation": "UltraSharpen cho cảnh hơi sai nét, chỉ một thanh kéo. Motion DeBlur cho cảnh nhòe vì chuyển động, tạo clip mới và rất lâu, có thể tới 60 giây cho mỗi giây hình. Cả hai chỉ cứu cảnh hỏng nhẹ. Clip có vài frame nét thì kết quả tốt hơn.",
+      "example": "Cảnh cưới lấy nét trượt ra tai: UltraSharpen cứu được. Mờ hẳn thì không.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 56,
+          "section": "AI UltraSharpen"
+        },
+        {
+          "source": "new_features",
+          "page": 57
+        },
+        {
+          "source": "new_features",
+          "page": 58
+        },
+        {
+          "source": "new_features",
+          "page": 59
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Sửa mặt: ít thôi",
+      "term_en": "Face Reshaper, Age Transformer, Blemish Removal",
+      "explanation": "Blemish Removal làm mịn da bằng một thanh. Age Transformer thêm bớt tuổi nhưng chỉ ở mặt, cổ và tóc giữ nguyên. Face Reshaper đổi hình khối mắt, mũi, miệng, chỉ nên rất nhẹ. Hãy xin phép người trong hình trước khi sửa mặt họ.",
+      "example": "Phim hồi tưởng 10 năm trước: Age Offset -10, thêm mặt nạ để tóc không đổi.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 51,
+          "section": "AI Face Age Transformer"
+        },
+        {
+          "source": "new_features",
+          "page": 52
+        },
+        {
+          "source": "new_features",
+          "page": 54
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Speech Generator: đọc từ chữ",
+      "term_en": "AI Speech Generator",
+      "explanation": "Gõ chữ, chọn giọng, bấm Generate. Câu ngắn thì ổn, đoạn dài giọng dễ trôi. Dấu chấm nghỉ dài, dấu phẩy nghỉ ngắn. Tạo giọng riêng từ 20 giây thu sạch, và phải được chủ giọng đồng ý. Nguồn không nói rõ có hỗ trợ tiếng Việt hay không.",
+      "example": "Đọc nháp lời thuyết minh để dựng, sau đó thu giọng thật.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 42,
+          "section": "AI Speech Generator"
+        },
+        {
+          "source": "new_features",
+          "page": 43
+        },
+        {
+          "source": "new_features",
+          "page": 44
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Slate ID: đọc bảng clapper",
+      "term_en": "AI Slate Finder, Slate ID",
+      "explanation": "Resolve tìm bảng clapper trong clip, đánh dấu lúc đóng bảng, rồi đọc cảnh, take, góc máy để điền metadata. Tài liệu ghi tính năng còn đang hoàn thiện, nên kiểm lại kết quả.",
+      "example": "200 clip có slate rõ: Scene và Take tự điền.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 55,
+          "section": "AI Slate Finder and AI Slate ID"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tải mô hình",
+      "action": "Mở DaVinci Resolve > Extras Download Manager, tải IntelliSearch bản Faster.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 38
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Phân tích một bin",
+      "action": "Chọn vài chục clip, bấm AI Clip Analysis ở Media Pool, bật Analyze for IntelliSearch và Identify Faces, bấm Analyze.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tìm thử",
+      "action": "Bấm kính lúp, gõ một đồ vật. Đổi giữa Full Clips và Segments.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Thử CineFocus",
+      "action": "Kéo CineFocus vào một cảnh nét toàn bộ. Xem tab Depth trước, rồi bấm chọn điểm nét ở tab Focus.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 46
+        },
+        {
+          "source": "new_features",
+          "page": 47
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "So UltraSharpen",
+      "action": "Đặt lên một cảnh hơi sai nét, kéo Sharpen Amount, xem ở 100%.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 56
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Khử nhòe một đoạn ngắn",
+      "action": "Đặt In Out 2 giây, right-click > AI Tools > Remove Motion Blur, tích User selected mark in and out.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 58
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Chạy phân tích bản Better qua đêm. Tìm kiếm sau đó nhanh như nhau, chỉ khác độ chính xác.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 38
+        }
+      ]
+    },
+    {
+      "text": "CineFocus bị viền quanh tóc: chỉnh Separate Layers trước, đừng kéo Blur của depth map.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 49
+        }
+      ]
+    },
+    {
+      "text": "Xem kết quả AI ở tốc độ thật rồi mới xem từng frame. Lỗi hay gặp là nhấp nháy theo thời gian, ảnh tĩnh không thấy.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Tìm mà không ra gì.",
+      "why": "Clip chưa được phân tích, hoặc chưa tải mô hình.",
+      "fix": "Kiểm biểu tượng AI trên ảnh nhỏ của clip, chạy AI Clip Analysis.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 38
+        },
+        {
+          "source": "new_features",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "mistake": "Hậu cảnh và người cùng mờ.",
+      "why": "Bản đồ độ sâu sai, hai vùng cùng độ xám.",
+      "fix": "Vào tab Depth, bật Adjust Map Levels, chỉnh Near và Far Limit.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 46
+        },
+        {
+          "source": "new_features",
+          "page": 48
+        }
+      ]
+    },
+    {
+      "mistake": "Motion DeBlur chạy mãi không xong.",
+      "why": "Đang xử lý cả clip dài.",
+      "fix": "Đặt In Out quanh đoạn cần và chỉ render đoạn đó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 58
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Tìm bằng cách tả",
+      "brief": "Mười hai clip vẽ nhỏ. Gõ hoặc chọn từ: chó, đỏ, đêm, biển, và chọn khuôn mặt. Kết quả lọc ra, chọn Full Clips hoặc Segments. Đổi chế độ Visual, Transcript, Metadata.",
+      "alt": "Hiểu IntelliSearch tìm ở đâu và lọc thế nào.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 40
+        },
+        {
+          "source": "new_features",
+          "page": 41
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Bấm để chọn điểm nét",
+      "brief": "Cảnh phố có người gần, xe ở giữa, tháp ở xa. Xem bản đồ sâu, xem kết quả. Bấm vào hình để chọn điểm nét, thanh Aperture và Depth of Field.",
+      "alt": "Mô phỏng CineFocus.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 46
+        },
+        {
+          "source": "new_features",
+          "page": 47
+        },
+        {
+          "source": "new_features",
+          "page": 48
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Cứu được không?",
+      "brief": "Chọn loại lỗi: sai nét nhẹ, sai nét nặng, nhòe do lia, nhòe do chủ thể chạy nhanh, rung nhẹ. Cho biết công cụ, khả năng cứu, thời gian xử lý ước tính theo độ dài clip.",
+      "alt": "Chọn UltraSharpen hay Motion DeBlur.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 56
+        },
+        {
+          "source": "new_features",
+          "page": 58
+        },
+        {
+          "source": "new_features",
+          "page": 59
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy 50 clip cũ. Phân tích bằng IntelliSearch, tìm ba cảnh bạn nhớ mang máng. Chọn một cảnh quay điện thoại và làm mờ hậu cảnh bằng CineFocus.",
+    "hint": "Chọn cảnh có người đứng tách khỏi nền.",
+    "self_check": [
+      "Tìm ra cả ba cảnh trong một phút",
+      "Tóc và viền người không bị mờ lem",
+      "Phát ở tốc độ thật không thấy nhấp nháy"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Việc đầu tiên trước khi dùng IntelliSearch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đổi fps"
+        },
+        {
+          "id": "b",
+          "text": "Tải mô hình và phân tích clip"
+        },
+        {
+          "id": "c",
+          "text": "Tạo proxy"
+        },
+        {
+          "id": "d",
+          "text": "Bật HDR"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Chưa phân tích thì không có gì để tìm.",
+      "concept_ids": [
+        "c1",
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 38
+        },
+        {
+          "source": "new_features",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Tab nào của CineFocus cho biết AI đoán xa gần có đúng không?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Result"
+        },
+        {
+          "id": "b",
+          "text": "Aperture"
+        },
+        {
+          "id": "c",
+          "text": "Depth"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Vùng sáng là gần, vùng tối là xa.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 46
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Cảnh nào Motion DeBlur xử lý tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhòe nhẹ, vẫn có vài frame nét"
+        },
+        {
+          "id": "b",
+          "text": "Mất nét hoàn toàn"
+        },
+        {
+          "id": "c",
+          "text": "Lia cực nhanh"
+        },
+        {
+          "id": "d",
+          "text": "Hình đen"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Có frame nét làm mẫu thì kết quả tốt hơn.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 59
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Tạo giọng riêng cho Speech Generator cần gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hai giờ thu"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ một câu"
+        },
+        {
+          "id": "c",
+          "text": "Video có phụ đề"
+        },
+        {
+          "id": "d",
+          "text": "Khoảng 20 giây sạch và sự đồng ý"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Thu dài hơn cũng chỉ lấy 20 giây đầu.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 44
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m02-03",
+    "m07-12",
+    "m10-03",
+    "m14-02",
+    "m14-03"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2,c3",
+    "H03": "c7",
+    "H04": "c4",
+    "H05": "c6",
+    "H06": "c6",
+    "H07": "c6",
+    "H08": "c8",
+    "H09": "c5",
+    "H10": "c5"
+  },
+  "review_status": "draft"
+}

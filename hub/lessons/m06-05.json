@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-05",
+  "module_id": "m06",
+  "title_vi": "Primaries: Color Wheels, Bars và Log",
+  "title_en": "Primaries Palette",
+  "level": "co_ban",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3141,
+      "end": 3159
+    }
+  ],
+  "summary": "Primaries là nơi bắt đầu của gần như mọi clip. Ba cụm Lift, Gamma, Gain chỉnh vùng tối, vùng trung và vùng sáng; Offset chỉnh tất cả. Bài này cho bạn một trình tự cân bằng dùng được ngay và giải thích khi nào nên dùng Bars hoặc Log.",
+  "objectives": [
+    "Chỉnh tương phản bằng Lift, Gamma, Gain mà không mất chi tiết",
+    "Sửa ám màu bằng Temp, Tint và Parade",
+    "Phân biệt Wheels, Bars và Log",
+    "Chọn đúng giữa Saturation và Color Boost"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Ba vùng sáng tối chồng lên nhau",
+      "term_en": "Lift, Gamma, Gain",
+      "explanation": "Lift tác động mạnh nhất ở vùng tối, Gamma ở vùng trung, Gain ở vùng sáng. Ba vùng chồng lên nhau rất rộng, nên kéo cái này thì hai vùng kia cũng nhúc nhích theo. Nhờ vậy màu chuyển mượt, nhưng bạn sẽ phải đi qua lại giữa ba cụm vài lần mới vừa ý.",
+      "analogy": "Như ba người cùng khiêng một tấm nệm: một người nâng góc của mình thì hai góc kia cũng xê dịch.",
+      "example": "Tăng Gain cho bầu trời sáng lên thì khuôn mặt cũng sáng theo. Bạn hạ Gamma một chút để kéo mặt về.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3148,
+          "section": "Color Wheels and Bars"
+        },
+        {
+          "source": "manual",
+          "page": 3149
+        }
+      ],
+      "illustration_ids": [
+        "i1",
+        "i2"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Thanh Master: chỉnh sáng tối",
+      "term_en": "Master Wheels",
+      "explanation": "Thanh ngang dưới mỗi vòng tròn đổi độ sáng của vùng đó. Lift đặt điểm đen: kéo trái cho bóng đổ sâu. Gain đặt điểm trắng: kéo phải cho vùng sáng rực. Gamma đổi độ sáng chung mà ít đụng hai đầu. Vừa kéo vừa nhìn Waveform để đáy và đỉnh không dính mép.",
+      "example": "Cảnh xám nhạt: Lift sang trái tới khi đáy Waveform gần chạm 0, Gain sang phải tới khi đỉnh gần chạm 1023, Gamma cho khuôn mặt vừa mắt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3145,
+          "section": "Master Wheels"
+        },
+        {
+          "source": "manual",
+          "page": 3150,
+          "section": "3-Way Master Wheel Adjustments"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Vòng màu: thêm màu này là bớt màu kia",
+      "term_en": "Color Balance Controls",
+      "explanation": "Kéo trong vòng tròn đẩy vùng đó về phía một màu, đồng thời rút bớt màu đối diện. Bị ám vàng ở vùng tối thì kéo Lift về phía xanh dương. Double-click trong vòng để xóa riêng phần màu, nút Reset ở góc xóa cả màu lẫn sáng tối. Bạn không cần bấm đúng chấm giữa, kéo ở đâu trong vòng cũng được.",
+      "example": "Bóng đổ ngả xanh lá vì đèn huỳnh quang: kéo Lift nhẹ về phía tím hồng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3144,
+          "section": "Color Balance Controls"
+        },
+        {
+          "source": "manual",
+          "page": 3148
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Offset: dời cả khối",
+      "term_en": "Offset",
+      "explanation": "Offset thêm hoặc bớt đều cho toàn bộ hình, từ tối tới sáng. Dùng nó khi cả khung bị ám cùng một màu, hoặc cần sáng lên tối xuống như nhau. Sau Offset, ba vùng còn lại chỉ cần chỉnh rất ít.",
+      "example": "Cả shot ám cam đều từ bóng đổ tới vùng sáng: một lần kéo Offset về xanh dương là gần xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3150,
+          "section": "Offset Color and Master Controls"
+        },
+        {
+          "source": "manual",
+          "page": 3151
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Temp và Tint: sửa ám màu nhanh",
+      "term_en": "Temp, Tint",
+      "explanation": "Temp đi giữa ấm và lạnh, dùng khi quay sai cân bằng trắng. Tint đi giữa tím hồng và xanh lá, dùng khi có đèn huỳnh quang hoặc LED rẻ. Cả hai tác động như Gain nên mạnh nhất ở vùng sáng. Chỉnh theo Parade: chọn vật trung tính và kéo cho ba kênh bằng nhau.",
+      "example": "Áo sơ mi trắng ngả vàng xanh: Temp giảm một chút, Tint tăng một chút, ba kênh ở vùng áo ngang nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3146,
+          "section": "Shared Adjustment Controls"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Contrast và Pivot",
+      "term_en": "Contrast, Pivot",
+      "explanation": "Contrast đẩy phần sáng và phần tối ra xa nhau quanh một điểm giữa gọi là Pivot. Mặc định Resolve dùng đường cong chữ S nên hai đầu được nén mềm, ít mất chi tiết. Cảnh tối thì hạ Pivot để bóng đổ không bị ép quá; cảnh sáng thì nâng Pivot để vùng tối có thêm độ sâu.",
+      "example": "Cảnh đêm tăng Contrast lên 1.2 thì mất chi tiết áo đen. Hạ Pivot xuống, chi tiết trở lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3146,
+          "section": "Shared Adjustment Controls"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Saturation, Color Boost và các thanh còn lại",
+      "term_en": "Saturation, Color Boost, Highlights, Shadows",
+      "explanation": "Saturation tăng đều mọi màu, 50 là nguyên gốc. Color Boost tăng mạnh màu nhạt và nhẹ tay với màu đã đậm, nên thường an toàn hơn. Highlights kéo lại chi tiết vùng quá sáng, Shadows nâng chi tiết vùng tối. Midtone Detail dương làm nét cạnh, âm làm mềm; dùng số nhỏ.",
+      "example": "Phong cảnh nhạt màu có người mặc áo đỏ: Color Boost làm cỏ và trời đậm lên mà áo đỏ không bị chói.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3146,
+          "section": "Shared Adjustment Controls"
+        },
+        {
+          "source": "manual",
+          "page": 3147
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Bars: chỉnh từng kênh theo số",
+      "term_en": "Primaries Bars",
+      "explanation": "Bars hiện cùng những giá trị đó dưới dạng cột riêng cho Y, đỏ, xanh lá, xanh dương. Khi Parade cho thấy đúng một kênh lệch, kéo đúng cột đó. Cột Y chỉ đổi độ sáng, làm hình tương phản hơn mà màu trông nhạt đi, hợp với kiểu hình lạnh và gai góc. Đổi ở Bars thì Wheels đổi theo vì chúng là một.",
+      "example": "Parade: kênh xanh dương cao ở vùng sáng. Kéo cột xanh dương của Gain xuống cho bằng hai kênh kia.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3151,
+          "section": "Color Bars Mode"
+        },
+        {
+          "source": "manual",
+          "page": 3145
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Log: ba vùng tách bạch hơn",
+      "term_en": "Log Wheels",
+      "explanation": "Log có Shadow, Midtone, Highlight với ranh giới hẹp, chỉnh vùng này ít ảnh hưởng vùng kia. Hai thông số Low Range và High Range dời ranh giới đó. Trên hình đã chuyển về bình thường, dùng Log để tô màu riêng cho vùng tối hoặc vùng sáng. Trên footage log, chỉnh Log phải đứng trước bước chuyển về hình bình thường. Kéo quá tay dễ làm chỗ chuyển sắc bị gãy.",
+      "example": "Look xanh cam: Log Shadow đẩy về xanh lơ, Highlight đẩy về cam, da ở vùng trung gần như không đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3152,
+          "section": "Log Wheels Mode"
+        },
+        {
+          "source": "manual",
+          "page": 3153
+        },
+        {
+          "source": "manual",
+          "page": 3154
+        },
+        {
+          "source": "manual",
+          "page": 3155
+        },
+        {
+          "source": "manual",
+          "page": 3156
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Trình tự cân bằng một clip",
+      "term_en": "Balancing Workflow",
+      "explanation": "Làm theo thứ tự: Lift và Gain để đặt điểm đen, điểm trắng; Gamma cho khuôn mặt vừa sáng; Temp và Tint để hết ám màu; vòng màu của từng vùng cho phần còn lệch; cuối cùng là Saturation. Nút Auto (chữ A) cho một điểm khởi đầu, sau đó bạn vẫn cần chỉnh tay. Primaries hay HDR palette đều dùng để bắt đầu được; mới học thì dùng Primaries.",
+      "example": "Một shot phỏng vấn bình thường mất khoảng một phút với trình tự này.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3142,
+          "section": "Introduction to the Primaries Palette"
+        },
+        {
+          "source": "manual",
+          "page": 3143
+        },
+        {
+          "source": "manual",
+          "page": 3147
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mở scopes và một node trống",
+      "action": "Chọn clip, đặt tên node đầu là Cân bằng, mở Parade. Mở palette Primaries ở chế độ Wheels.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3142
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt điểm đen và điểm trắng",
+      "action": "Kéo thanh Master của Lift cho đáy đồ thị gần chạm 0. Kéo Gain cho đỉnh gần chạm 1023, chưa dính mép.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3150
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chỉnh độ sáng khuôn mặt",
+      "action": "Kéo Gamma cho mặt vừa mắt, rồi quay lại Lift và Gain sửa phần bị xê dịch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3150
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Khử ám màu",
+      "action": "Tìm vật trắng hoặc xám trong hình. Kéo Temp và Tint cho tới khi ba kênh ở chỗ đó cao bằng nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3146
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thêm màu",
+      "action": "So hai cách: tăng Saturation lên 65, đặt lại, rồi tăng Color Boost lên 30. Giữ cách trông tự nhiên hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3147
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thử Log",
+      "action": "Thêm một node mới, bấm Option-Z để sang Log, đẩy Shadow về xanh lơ và Highlight về cam. Dời Low Range và xem vùng tác động đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3152
+        },
+        {
+          "source": "manual",
+          "page": 3156
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Giữ Command khi kéo trong vòng màu để đổi độ sáng thay vì màu. Giữ Shift và bấm để nhảy tới ngay một màu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3144
+        }
+      ]
+    },
+    {
+      "text": "Double-click vào tên một thông số để đưa riêng nó về mặc định.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3146
+        },
+        {
+          "source": "manual",
+          "page": 3148
+        }
+      ]
+    },
+    {
+      "text": "Che nửa hình bằng tay hoặc nhìn hơi nheo mắt khi chỉnh Gamma. Bạn sẽ thấy độ sáng chung thay vì bị chi tiết kéo mắt đi.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Tăng Lift cho vùng tối sáng lên và cả hình thành xám mờ.",
+      "why": "Lift nâng luôn điểm đen nên hình mất màu đen thật.",
+      "fix": "Đưa Lift về, dùng Gamma hoặc thanh Shadows để mở chi tiết vùng tối.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3147
+        },
+        {
+          "source": "manual",
+          "page": 3150
+        }
+      ]
+    },
+    {
+      "mistake": "Sửa ám màu ở Gain xong, bóng đổ lại ngả màu ngược lại.",
+      "why": "Các vùng chồng lên nhau nên phần tối cũng bị đẩy theo.",
+      "fix": "Kéo Lift nhẹ về phía màu đối diện, hoặc dùng Offset nếu cả hình cùng ám.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3149
+        },
+        {
+          "source": "manual",
+          "page": 3150
+        }
+      ]
+    },
+    {
+      "mistake": "Tăng Saturation và da thành cam cháy.",
+      "why": "Saturation tăng cả những màu vốn đã đậm.",
+      "fix": "Trả về 50 và dùng Color Boost với mức nhỏ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3147
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Kéo Lift, Gamma, Gain, Offset",
+      "brief": "Cảnh vẽ sẵn, bốn thanh trượt Lift, Gamma, Gain, Offset, đồ thị vào ra và một Waveform nhỏ tính trực tiếp. Dòng dưới cảnh báo khi vùng sáng hoặc vùng tối mất chi tiết.",
+      "alt": "Mô phỏng Lift, Gamma, Gain và Offset trên hình, đường cong và Waveform.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3149
+        },
+        {
+          "source": "manual",
+          "page": 3150
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Vùng tác động của Wheels và Log",
+      "brief": "Hai đồ thị cùng trục từ đen tới trắng. Wheels: Lift, Gamma, Gain chồng nhau rộng. Log: Shadow, Midtone, Highlight chia gần thành ba phần, hai vạch Low Range và High Range ở ranh giới.",
+      "alt": "So vùng tác động của Lift, Gamma, Gain với Shadow, Midtone, Highlight.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3149
+        },
+        {
+          "source": "manual",
+          "page": 3155
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đổi giữa Primaries và Log",
+      "mac": "Option-Z",
+      "windows": "Alt-Z",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3152
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Cân bằng năm shot từ các nguồn khác nhau: ngoài trời nắng, trong nhà đèn vàng, văn phòng đèn huỳnh quang, trời âm u, cảnh đêm. Mỗi shot chỉ dùng một node và tối đa hai phút.",
+    "hint": "Làm đúng trình tự trong khái niệm cuối. Đừng thêm phong cách.",
+    "self_check": [
+      "Không shot nào dính mép trên hoặc mép dưới của Parade, trừ đèn hoặc mặt trời",
+      "Vật màu trắng có ba kênh gần bằng nhau",
+      "Bật tắt node bằng Command-D và shot nào cũng khá hơn bản gốc"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bóng đổ bị xám, muốn đen sâu hơn. Chỉnh gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gain sang phải"
+        },
+        {
+          "id": "b",
+          "text": "Lift sang trái"
+        },
+        {
+          "id": "c",
+          "text": "Saturation"
+        },
+        {
+          "id": "d",
+          "text": "Gamma sang phải"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Lift đặt điểm đen của hình.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3150
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Cả khung hình, từ tối tới sáng, đều ám cam như nhau. Công cụ nào gọn nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lift"
+        },
+        {
+          "id": "b",
+          "text": "Log Highlight"
+        },
+        {
+          "id": "c",
+          "text": "Offset"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Offset dời toàn bộ dải sáng tối cùng một lượng.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3150
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Cảnh nhạt màu có một chiếc áo đỏ rất đậm. Tăng màu bằng gì để áo không chói?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Color Boost"
+        },
+        {
+          "id": "b",
+          "text": "Saturation"
+        },
+        {
+          "id": "c",
+          "text": "Hue"
+        },
+        {
+          "id": "d",
+          "text": "Contrast"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Color Boost tác động mạnh vào màu nhạt và nhẹ với màu đã đậm.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3147
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Khác biệt chính giữa Wheels và Log là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Log chỉ dùng cho ảnh tĩnh"
+        },
+        {
+          "id": "b",
+          "text": "Wheels không chỉnh được màu"
+        },
+        {
+          "id": "c",
+          "text": "Log chạy nhanh hơn"
+        },
+        {
+          "id": "d",
+          "text": "Vùng tác động của Log hẹp và ít chồng nhau hơn"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Lift, Gamma, Gain chồng nhau rộng; Shadow, Midtone, Highlight tách bạch hơn.",
+      "concept_ids": [
+        "c1",
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3149
+        },
+        {
+          "source": "manual",
+          "page": 3155
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-03",
+    "m06-04",
+    "m06-06",
+    "m07-01",
+    "m07-03"
+  ],
+  "coverage": {
+    "H01": "c10",
+    "H02": "skip: Chỉnh HDR, thuộc bài m07-12",
+    "H03": "c10",
+    "H04": "c8",
+    "H05": "c8",
+    "H06": "c3",
+    "H07": "c2",
+    "H08": "c8",
+    "H09": "c5,c6,c7,s4,s5",
+    "H10": "c10",
+    "H11": "c3",
+    "H12": "c1",
+    "H13": "c2,s2,s3",
+    "H14": "c4",
+    "H15": "c8",
+    "H16": "c9,s6",
+    "H17": "c9,s6",
+    "H18": "c9,s6",
+    "H19": "c9,s6",
+    "H20": "c9,s6",
+    "H21": "c4",
+    "H22": "skip: Printer points là cách chỉnh theo phòng in phim, ít dùng khi mới học",
+    "H23": "skip: Printer points là cách chỉnh theo phòng in phim, ít dùng khi mới học",
+    "H24": "skip: Printer points là cách chỉnh theo phòng in phim, ít dùng khi mới học",
+    "H25": "skip: Printer points là cách chỉnh theo phòng in phim, ít dùng khi mới học"
+  },
+  "review_status": "draft"
+}

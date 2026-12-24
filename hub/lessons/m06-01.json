@@ -1,0 +1,494 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-01",
+  "module_id": "m06",
+  "title_vi": "Mục tiêu của chỉnh màu",
+  "title_en": "Introduction to Color Grading",
+  "level": "co_ban",
+  "estimated_minutes": 15,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3033,
+      "end": 3044
+    }
+  ],
+  "summary": "Trước khi học nút nào làm gì, hãy biết mình chỉnh màu để đạt điều gì. Bài này đi qua các mục tiêu của chỉnh màu theo thứ tự làm việc: sửa cho đúng, cho các cảnh khớp nhau, dẫn mắt người xem, rồi mới tạo phong cách và kiểm tra kỹ thuật.",
+  "objectives": [
+    "Kể được các mục tiêu chính của chỉnh màu",
+    "Phân biệt chỉnh toàn khung với chỉnh một vùng",
+    "Sắp xếp công việc chỉnh màu theo thứ tự hợp lý",
+    "Nhận ra khi nào hình đã mất chi tiết"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Chỉnh màu là chọn giữ lại gì",
+      "term_en": "Color Correction, Color Grading",
+      "explanation": "Máy quay ghi được nhiều thông tin hơn màn hình có thể hiện. Chỉnh màu là chọn phần nào của thông tin đó sẽ tới mắt người xem. Vì vậy mỗi quyết định đều có đánh đổi: giữ chi tiết ngoài cửa sổ thì trong phòng có thể tối đi. Hãy quyết định theo câu chuyện, không theo thói quen kéo hết các thanh trượt.",
+      "analogy": "Như rót nước từ vòi cứu hỏa vào ống tưới cây: không thể lấy hết, chỉ chọn phần cần.",
+      "example": "Cảnh phỏng vấn cạnh cửa sổ: người nói quan trọng hơn bầu trời, nên bạn giữ mặt sáng rõ và để cửa sổ hơi cháy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3034,
+          "section": "The Goals of Color Correction"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Mục tiêu 1: cho hình đẹp đúng ý",
+      "term_en": "Balancing",
+      "explanation": "Việc đầu tiên là đưa độ sáng, tương phản và cân bằng trắng về mức mà người quay mong muốn. Cảnh quay log trông xám và nhạt là bình thường; nó cần được chuyển về hình xem được trước khi đánh giá. Kết quả phụ thuộc nhiều vào chất lượng file gốc: file raw chịu được chỉnh mạnh, file nén nhiều thì nhanh vỡ màu và nhiễu.",
+      "example": "Cảnh trong nhà bị ám cam vì đèn vàng. Bạn kéo nhiệt độ màu về phía xanh cho tới khi áo trắng trông trắng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3034,
+          "section": "Maximizing the Look of Your Media"
+        },
+        {
+          "source": "manual",
+          "page": 3035
+        },
+        {
+          "source": "manual",
+          "page": 3036
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Mục tiêu 2: các cảnh khớp nhau",
+      "term_en": "Shot Matching",
+      "explanation": "Hai góc máy cùng một cảnh thường lệch nhau chút ít về màu và sáng. Người xem không gọi tên được lỗi này nhưng thấy bị giật khi cắt qua lại. Hãy chọn một shot làm chuẩn, lưu still của nó trong Gallery rồi so các shot khác bằng cách chia đôi Viewer. Bạn biết mình đã xong khi màu trôi qua các điểm cắt mà không ai để ý.",
+      "example": "Hội thoại hai người: shot bên trái hơi xanh. Bạn so nó với still của shot bên phải và thêm ấm cho tới khi da hai bên hợp nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3039,
+          "section": "Balancing Scenes"
+        },
+        {
+          "source": "manual",
+          "page": 3040
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Mục tiêu 3: dẫn mắt người xem",
+      "term_en": "Secondary Correction",
+      "explanation": "Mắt tìm tới chỗ sáng, đậm màu và tương phản. Bạn dùng điều đó để nhấn chủ thể và làm dịu phần gây xao nhãng. Chỉnh cả khung gọi là primary. Chỉnh riêng một vùng gọi là secondary, chọn vùng bằng Power Window (vẽ hình) hoặc Qualifier (chọn theo màu).",
+      "analogy": "Như chỉnh âm trong bản mix: không tăng hết, chỉ đẩy giọng hát lên và hạ thứ lấn át nó.",
+      "example": "Biển hiệu đỏ phía sau hút mắt hơn diễn viên. Bạn chọn màu đỏ đó và giảm độ đậm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3037,
+          "section": "Emphasizing What’s Important"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Màu người xem đã nhớ sẵn",
+      "term_en": "Memory Color",
+      "explanation": "Người xem có kỳ vọng rất rõ về màu da, cây lá và bầu trời. Lệch khỏi đó, họ thấy có gì sai sai dù không biết vì sao. Vì vậy hãy kiểm tra ba thứ này trước tiên. Bạn cũng có thể cố ý làm lệch để tạo cảm giác bất an, miễn là có chủ đích.",
+      "example": "Tông xanh lạnh rất hợp cảnh đêm, nhưng da diễn viên thành màu xanh như người bệnh. Bạn tách vùng da và thêm ấm lại một chút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3038,
+          "section": "Audience Expectations"
+        },
+        {
+          "source": "manual",
+          "page": 3039
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Mục tiêu 4: tạo phong cách",
+      "term_en": "Look",
+      "explanation": "Sau khi hình đã cân bằng và khớp, bạn mới thêm phong cách: ngả màu, tương phản mạnh, giảm màu, phát sáng. Làm phong cách trước khi cân bằng thì mỗi shot ngả một kiểu và rất khó cho khớp. Hãy để phong cách ở node riêng để chỉnh hoặc tắt mà không đụng phần sửa màu.",
+      "example": "Phim ngắn cần cảm giác hoài niệm: bạn cân bằng mọi shot, rồi thêm một node ngả ấm và giảm màu cho cả phim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3040,
+          "section": "Adding Style"
+        },
+        {
+          "source": "manual",
+          "page": 3041
+        },
+        {
+          "source": "manual",
+          "page": 3042
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Giữ chi tiết ở hai đầu",
+      "term_en": "Clipping, Crushing",
+      "explanation": "Vùng sáng bị đẩy quá mức sẽ thành mảng trắng trơn, vùng tối bị ép quá mức thành mảng đen đặc. Màn hình không phải lúc nào cũng cho thấy rõ, nên hãy nhìn Video Scopes. Nếu muốn cố ý ép sáng hoặc tối, Soft Clip làm chỗ mất chi tiết chuyển mềm hơn. Chương trình phát sóng còn có giới hạn tín hiệu mà khách yêu cầu.",
+      "example": "Váy cưới trắng mất hết đường ren sau khi tăng Gain. Waveform cho thấy vùng đó đã dính lên mép trên, nên bạn hạ Gain.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3043,
+          "section": "Quality Control"
+        },
+        {
+          "source": "manual",
+          "page": 3044
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Thứ tự làm việc gợi ý",
+      "term_en": "Grading Workflow",
+      "explanation": "Làm theo thứ tự: cân bằng từng shot, cho các shot trong cảnh khớp nhau, chỉnh vùng cần nhấn, thêm phong cách, cuối cùng kiểm tra scopes. Thứ tự này giúp bạn không phải làm lại, vì mỗi bước dựa trên bước trước. Đừng dừng ở một shot quá lâu; đi hết cảnh rồi quay lại sẽ thấy lỗi rõ hơn.",
+      "example": "Video 3 phút có 40 shot: cân bằng hết trong một giờ, rồi mới quay lại nhấn chủ thể ở mười shot quan trọng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3034,
+          "section": "The Goals of Color Correction"
+        },
+        {
+          "source": "manual",
+          "page": 3039
+        },
+        {
+          "source": "manual",
+          "page": 3040
+        },
+        {
+          "source": "manual",
+          "page": 3043
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Viết ra mục tiêu trước khi chỉnh",
+      "action": "Mở một video của bạn. Viết một câu cho mỗi cảnh: cảm giác cần có là gì và người xem phải nhìn vào đâu."
+    },
+    {
+      "id": "s2",
+      "title": "Tìm shot lệch",
+      "action": "Mở Color Page và nhìn dãy thumbnail của một cảnh. Đánh dấu những shot sáng hơn, tối hơn hoặc ngả màu khác hẳn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3039
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Kiểm tra ba màu quen thuộc",
+      "action": "Với mỗi cảnh, nhìn da, cây lá và bầu trời. Ghi lại cái nào trông không thật.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3038
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm tra hai đầu sáng tối",
+      "action": "Mở Video Scopes, xem Waveform của shot sáng nhất và shot tối nhất có bị dính vào mép trên hoặc mép dưới không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3043
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "So sánh bằng still trong Gallery thay vì trí nhớ. Mắt quen với màu sai chỉ sau vài phút.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3039
+        }
+      ]
+    },
+    {
+      "text": "Nghỉ mắt vài phút sau mỗi nửa giờ và nhìn vào một vật màu xám hoặc trắng. Khi quay lại bạn sẽ thấy ngay hình đang ngả màu nào.",
+      "basis": "practice"
+    },
+    {
+      "text": "Chỉnh màu trong phòng ánh sáng ổn định, không có nắng chiếu vào màn hình và không để tường màu mạnh ngay sau màn hình.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Áp ngay một look đẹp lên mọi clip rồi thấy mỗi clip ra một kiểu.",
+      "why": "Các clip chưa được cân bằng nên cùng một look cho kết quả khác nhau.",
+      "fix": "Cân bằng và cho các shot khớp nhau trước, thêm look sau cùng.",
+      "basis": "practice"
+    },
+    {
+      "mistake": "Kéo sáng một file nén nhiều và thấy sọc màu, hạt nhiễu.",
+      "why": "File không còn đủ dữ liệu ở vùng đó.",
+      "fix": "Chỉnh nhẹ hơn, chấp nhận vùng tối, và lần sau quay bằng định dạng nhiều dữ liệu hơn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3034
+        }
+      ]
+    },
+    {
+      "mistake": "Hình rực rỡ trên màn hình của bạn nhưng vùng sáng mất hết chi tiết.",
+      "why": "Chỉnh theo mắt mà không nhìn scopes.",
+      "fix": "Kiểm tra Waveform và hạ Gain cho tới khi vùng sáng rời khỏi mép trên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3043
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Một cảnh qua bốn mục tiêu",
+      "brief": "Một cảnh ngoài trời vẽ sẵn, ban đầu xám và ám xanh như footage log. Nút chọn: Gốc, Cân bằng, Nhấn chủ thể, Phong cách. Mỗi nút áp thêm một bước lên bước trước; dòng dưới nói bước đó vừa thay đổi gì.",
+      "alt": "Cùng một cảnh ở bốn giai đoạn chỉnh màu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3034
+        },
+        {
+          "source": "manual",
+          "page": 3037
+        },
+        {
+          "source": "manual",
+          "page": 3040
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Thứ tự làm việc",
+      "brief": "Bốn ô nối nhau: Cân bằng từng shot, Khớp các shot trong cảnh, Nhấn và làm dịu, Phong cách. Mỗi ô có câu hỏi cần trả lời trước khi sang ô kế.",
+      "alt": "Bốn bước chỉnh màu theo thứ tự.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3034
+        },
+        {
+          "source": "manual",
+          "page": 3039
+        },
+        {
+          "source": "manual",
+          "page": 3037
+        },
+        {
+          "source": "manual",
+          "page": 3040
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Chọn một cảnh có ít nhất năm shot. Lập bảng: shot nào làm chuẩn, mỗi shot còn lại lệch gì so với nó, và ở mỗi shot người xem cần nhìn vào đâu. Chưa chỉnh gì cả.",
+    "hint": "Thu nhỏ hình xuống thành dãy thumbnail để thấy sai lệch dễ hơn nhìn từng shot.",
+    "self_check": [
+      "Có một shot chuẩn và lý do chọn nó",
+      "Mỗi shot còn lại có mô tả sai lệch cụ thể, ví dụ tối hơn, ngả xanh",
+      "Mỗi shot có một điểm nhìn chính"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao nên cân bằng các shot trước khi thêm phong cách?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Để render nhanh hơn"
+        },
+        {
+          "id": "b",
+          "text": "Vì phong cách không áp được lên clip gốc"
+        },
+        {
+          "id": "c",
+          "text": "Để cùng một phong cách cho kết quả giống nhau trên mọi shot"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Cùng một look đặt lên các shot chưa khớp sẽ cho mỗi shot một kiểu.",
+      "concept_ids": [
+        "c6",
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3039
+        },
+        {
+          "source": "manual",
+          "page": 3040
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Footage log trông xám và nhạt có nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bình thường, hình cần được chuyển về dạng xem được"
+        },
+        {
+          "id": "b",
+          "text": "File bị hỏng"
+        },
+        {
+          "id": "c",
+          "text": "Máy quay sai cân bằng trắng"
+        },
+        {
+          "id": "d",
+          "text": "Màn hình cần cân chỉnh"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Quay log giữ nhiều dữ liệu cho hậu kỳ nên hình gốc luôn phẳng.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3034
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Việc nào là secondary correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng tương phản cả khung hình"
+        },
+        {
+          "id": "b",
+          "text": "Đổi nhiệt độ màu của cả clip"
+        },
+        {
+          "id": "c",
+          "text": "Giảm độ sáng toàn bộ"
+        },
+        {
+          "id": "d",
+          "text": "Chỉ giảm độ đậm của biển hiệu đỏ"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Secondary là chỉnh giới hạn trong một vùng hoặc một dải màu.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3037
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Ba màu nào người xem nhạy cảm nhất khi bị sai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đen, trắng, xám"
+        },
+        {
+          "id": "b",
+          "text": "Da, cây lá, bầu trời"
+        },
+        {
+          "id": "c",
+          "text": "Đỏ, vàng, tím"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Đây là những màu người xem đã có sẵn kỳ vọng rất rõ.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3038
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-02",
+    "m06-03",
+    "m06-05",
+    "m06-07",
+    "m06-10"
+  ],
+  "coverage": {
+    "H01": "c1,c8",
+    "H02": "c2",
+    "H03": "c4",
+    "H04": "c5",
+    "H05": "c3",
+    "H06": "c6",
+    "H07": "c7",
+    "H08": "skip: Lời khuyến khích thử nghiệm, không có kỹ thuật"
+  },
+  "review_status": "draft"
+}

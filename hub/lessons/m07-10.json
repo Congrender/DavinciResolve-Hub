@@ -1,0 +1,584 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-10",
+  "module_id": "m07",
+  "title_vi": "Stabilization, Noise Reduction và Blur",
+  "title_en": "Sizing, Motion Effects and Blur",
+  "level": "trung_binh",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3497,
+      "end": 3523
+    }
+  ],
+  "summary": "Bốn việc sửa hình hay gặp: chỉnh khung, chống rung, giảm nhiễu và làm nét hay làm mềm. Bài này chỉ rõ dùng nút nào, theo thứ tự nào, và cái giá phải trả khi quá tay.",
+  "objectives": [
+    "Chọn đúng chế độ Sizing cho từng việc",
+    "Chống rung mà không cắt mất nhiều hình",
+    "Giảm nhiễu mà da không thành nhựa",
+    "Làm nét đúng chỗ, không làm nổi nhiễu"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Năm chế độ Sizing",
+      "term_en": "Edit, Input, Output, Node, Reference Sizing",
+      "explanation": "Input Sizing chỉnh khung của một clip, chạy trước mọi node. Node Sizing chỉ dịch phần hình đi qua một node, nên chép được một mảng tường sang chỗ khác. Output Sizing chỉnh cả Timeline, chạy sau cùng. Edit Sizing chính là Inspector ở Edit Page. Reference Sizing dời still khi bật wipe để so.",
+      "example": "Cần phóng to một shot: Input Sizing. Thêm viền đen 2.39 cho cả phim: Output Sizing, phần Blanking.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3498,
+          "section": "The Five Color Page Sizing Modes"
+        },
+        {
+          "source": "manual",
+          "page": 3499
+        },
+        {
+          "source": "manual",
+          "page": 3500
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Che vật thừa bằng Node Sizing",
+      "term_en": "Node Sizing, Key Lock",
+      "explanation": "Khoanh vật thừa bằng Power Window và track nó. Dời cửa sổ sang mảng sạch bên cạnh, mở Node Sizing, bật Key Lock rồi dịch để mảng sạch phủ lên vật thừa. Hợp với tường, trời, cỏ. Nền phức tạp thì dùng Patch Replacer hoặc Fusion.",
+      "example": "Ổ điện trên tường trắng: track, phủ bằng mảng tường bên cạnh, xong trong một node.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3501,
+          "section": "Using Node Sizing for Channel and Paint Effects"
+        },
+        {
+          "source": "manual",
+          "page": 3502
+        },
+        {
+          "source": "manual",
+          "page": 3499
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Stabilizer: chọn mức vừa đủ",
+      "term_en": "Stabilizer, Perspective, Similarity, Translation",
+      "explanation": "Mở palette Tracker, chuyển sang Stabilizer, bấm Stabilize. Perspective sửa được nhiều nhất, nhưng cảnh gần có thể bị cong như thạch. Khi đó hạ xuống Similarity, rồi Translation. Smooth giữ chuyển động chính và bỏ rung nhỏ. Camera Lock cố khóa cứng như đặt chân máy.",
+      "example": "Đi bộ cầm tay: Similarity, Smooth 0.4. Máy đứng yên bị gió rung: Camera Lock.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3502,
+          "section": "Using the Stabilizer"
+        },
+        {
+          "source": "manual",
+          "page": 3503
+        },
+        {
+          "source": "manual",
+          "page": 3504
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chống rung phải trả bằng hình",
+      "term_en": "Cropping Ratio, Zoom",
+      "explanation": "Muốn hình đứng yên thì khung phải dịch, và mép hình lộ viền đen. Bật Zoom để phóng lên che viền. Cropping Ratio thấp thì chống mạnh hơn nhưng phóng nhiều hơn. Đổi Cropping Ratio hay Smooth xong phải bấm Stabilize lại. Nhòe do rung lúc quay thì không công cụ nào gỡ được.",
+      "example": "Clip 4K trên Timeline 1080p: phóng 20% vẫn nét. Clip 1080p trên Timeline 1080p: chỉ nên phóng dưới 10%.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3503,
+          "section": "Using the Stabilizer"
+        },
+        {
+          "source": "manual",
+          "page": 3504
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Temporal trước, Spatial sau",
+      "term_en": "Noise Reduction",
+      "explanation": "Chỉ có trong bản Studio. Temporal NR so nhiều frame với nhau: nhiễu đổi liên tục còn chi tiết thì đứng yên, nên giữ nét tốt ở vùng tĩnh. Spatial NR làm mịn trong từng frame, chạy được cả vùng chuyển động nhưng dễ mềm. Làm Temporal tới mức vừa đủ, rồi thêm Spatial ít thôi.",
+      "analogy": "Temporal như chụp nhiều tấm rồi lấy phần chung. Spatial như thoa nhẹ ngón tay lên tranh.",
+      "example": "Cảnh phỏng vấn tối: Temporal 2 frame, Threshold 15, rồi Spatial Enhanced 5.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3513,
+          "section": "Noise Reduction Controls"
+        },
+        {
+          "source": "manual",
+          "page": 3514
+        },
+        {
+          "source": "manual",
+          "page": 3515
+        },
+        {
+          "source": "manual",
+          "page": 3517
+        },
+        {
+          "source": "manual",
+          "page": 3518
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "UltraNR và nhiễu màu",
+      "term_en": "UltraNR, Luma, Chroma Threshold",
+      "explanation": "UltraNR là chế độ dùng AI trong Spatial NR. Bấm Analyze, nó tìm một mảng phẳng để đo nhiễu. Kết quả chưa ưng thì bật Show Patch và kéo ô vuông sang mảng phẳng khác. Nhiễu màu lấm tấm xanh đỏ thì tách khóa Luma và Chroma, tăng riêng Chroma, hình gần như không mất nét.",
+      "example": "Clip ISO cao lấm tấm màu: Chroma 40, Luma 10.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3515,
+          "section": "UltraNR Noise Reduction"
+        },
+        {
+          "source": "manual",
+          "page": 3516
+        },
+        {
+          "source": "manual",
+          "page": 3514
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Đặt giảm nhiễu ở đâu?",
+      "term_en": "Node order",
+      "explanation": "Đặt ở node đầu thì nhiễu không bị phóng to bởi các bước sau, hình mịn hơn nhưng mềm hơn một chút. Đặt ở cuối thì viền nét hơn nhưng còn hạt. Khoanh vùng tối bằng Qualifier để mặt người không bị chạm. Trong cùng một node, giảm nhiễu luôn chạy trước chỉnh màu.",
+      "example": "Kéo sáng cảnh thiếu sáng hai stop: đặt giảm nhiễu ở node 1.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3519,
+          "section": "Controlling the Order of Operations for Noise Reduction"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Blur, Sharpen và Mist",
+      "term_en": "Blur palette",
+      "explanation": "Radius 0.5 là không đổi. Kéo lên thì mờ, kéo xuống thì nét. Ở tab Sharpen, tăng Level để bỏ qua vùng phẳng như da và trời, chỉ làm nét đường viền. Tab Mist trộn nét và mờ, giống kính lọc sương: hạ Radius trước rồi hạ Mix.",
+      "example": "Mắt cần nét: Power Window quanh mắt, Radius 0.46, Level 5.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3520,
+          "section": "Blur"
+        },
+        {
+          "source": "manual",
+          "page": 3521
+        },
+        {
+          "source": "manual",
+          "page": 3522
+        },
+        {
+          "source": "manual",
+          "page": 3523
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Chỉnh khung",
+      "action": "Ở Color Page mở Sizing, chọn Input Sizing, đẩy Zoom lên 1.05 và chỉnh Tilt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3498
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Chống rung",
+      "action": "Mở Tracker, chuyển sang Stabilizer, chọn Similarity, bấm Stabilize. Bật tắt Bypass Stabilization để so.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3503
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Giảm rung ít lại",
+      "action": "Đặt Strength 0.7 và xem hình có tự nhiên hơn không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3503
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Bật Temporal NR",
+      "action": "Thêm node đầu tiên, mở Motion Effects, Number of Frames 2, tăng Threshold tới khi nhiễu vừa bớt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3517
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thêm Spatial NR",
+      "action": "Chọn Enhanced hoặc UltraNR, tăng ít một. Xem ở cỡ 100%, không phóng 400%.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3518
+        },
+        {
+          "source": "manual",
+          "page": 3519
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Làm nét viền",
+      "action": "Node cuối, tab Sharpen, hạ Radius còn 0.46, tăng Level cho da mịn trở lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3521
+        },
+        {
+          "source": "manual",
+          "page": 3522
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Copy Track Data từ Stabilizer của clip trước, dán sang clip trời thay thế với Strength -1.00, trời sẽ trôi theo máy quay.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3503
+        },
+        {
+          "source": "manual",
+          "page": 3510
+        }
+      ]
+    },
+    {
+      "text": "Muốn mịn da nhẹ: dùng Spatial NR trong vùng da đã chọn thay cho Blur. Lỗ chân lông vẫn còn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3519
+        }
+      ]
+    },
+    {
+      "text": "Bật cache cho node giảm nhiễu rồi khóa node đó. Các node sau chỉnh thoải mái mà không phải tính lại.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Chống rung xong hậu cảnh cong vênh.",
+      "why": "Perspective cố sửa cả phối cảnh, trong khi cảnh có vật ở gần.",
+      "fix": "Đổi sang Similarity hoặc Translation rồi bấm Stabilize lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3503
+        }
+      ]
+    },
+    {
+      "mistake": "Người chuyển động để lại bóng mờ.",
+      "why": "Temporal NR lấy quá nhiều frame hoặc Motion Threshold quá cao.",
+      "fix": "Giảm còn 1 frame, hạ Motion Threshold, chọn Motion Est. Better.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3513
+        },
+        {
+          "source": "manual",
+          "page": 3514
+        }
+      ]
+    },
+    {
+      "mistake": "Làm nét xong nhiễu nổi khắp trời.",
+      "why": "Sharpen áp lên cả vùng phẳng.",
+      "fix": "Tăng Level, thêm Coring Softness, hoặc giảm nhiễu trước.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3522
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "svg_diagram",
+      "title": "Sizing nào chạy lúc nào?",
+      "brief": "Đường xử lý từ clip tới đầu ra: Input Sizing, các node có Node Sizing, Output Sizing và Blanking. Bên dưới mỗi ô là việc nên dùng.",
+      "alt": "Thứ tự của các chế độ Sizing.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3498
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Chống rung và phần hình bị mất",
+      "brief": "Đường rung của máy quay và khung hình. Hai thanh kéo: Strength và Smooth. Nút phát. Khung hiện viền đen hoặc tự phóng to để che, kèm số phần trăm hình bị cắt.",
+      "alt": "Cho thấy đánh đổi giữa độ đứng yên và độ phóng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3503
+        },
+        {
+          "source": "manual",
+          "page": 3504
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Temporal và Spatial",
+      "brief": "Cảnh nhiễu có vật đứng yên và một quả bóng đang chạy. Thanh kéo số frame Temporal và mức Spatial. Bóng để lại vệt khi Temporal cao, chi tiết mất khi Spatial cao. Hiện độ nhiễu còn lại và độ nét.",
+      "alt": "So sánh hai cách giảm nhiễu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3513
+        },
+        {
+          "source": "manual",
+          "page": 3518
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Lấy một clip điện thoại quay tay trong nhà, thiếu sáng. Chống rung, giảm nhiễu, kéo sáng và làm nét mắt. Xuất bản trước và sau.",
+    "hint": "Giảm nhiễu ở node đầu, làm nét ở node cuối.",
+    "self_check": [
+      "Hình không bị phóng quá 10%",
+      "Tóc và mắt vẫn thấy sợi",
+      "Không có vệt mờ sau người đang di chuyển"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao nên làm Temporal NR trước Spatial NR?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vì nhanh hơn"
+        },
+        {
+          "id": "b",
+          "text": "Vì nó giữ chi tiết vùng tĩnh tốt hơn, bớt phải dùng Spatial"
+        },
+        {
+          "id": "c",
+          "text": "Vì Spatial cần bản Studio"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Dùng càng ít Spatial thì hình càng đỡ mềm.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3518
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Hậu cảnh cong vênh sau khi chống rung. Làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đổi Perspective sang Similarity"
+        },
+        {
+          "id": "b",
+          "text": "Tăng Zoom"
+        },
+        {
+          "id": "c",
+          "text": "Tăng Strength"
+        },
+        {
+          "id": "d",
+          "text": "Tắt Zoom"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Similarity bỏ phần sửa phối cảnh gây méo.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3503
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Thêm viền đen 2.39 cho cả phim ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Node Sizing"
+        },
+        {
+          "id": "b",
+          "text": "Input Sizing từng clip"
+        },
+        {
+          "id": "c",
+          "text": "Reference Sizing"
+        },
+        {
+          "id": "d",
+          "text": "Output Sizing, phần Blanking"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Output Sizing áp cho mọi clip và chạy sau cùng.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3499
+        },
+        {
+          "source": "manual",
+          "page": 3500
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Trong tab Sharpen, tăng Level để làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nét hơn"
+        },
+        {
+          "id": "b",
+          "text": "Tăng tương phản"
+        },
+        {
+          "id": "c",
+          "text": "Bỏ vùng ít chi tiết khỏi phần làm nét"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Nhờ vậy da và trời không nổi hạt.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3522
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-08",
+    "m07-08",
+    "m07-11",
+    "m08-05",
+    "m12-01"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "c1",
+    "H03": "c1",
+    "H04": "c1",
+    "H05": "skip: Nút reset",
+    "H06": "skip: Lưu preset khung hình, tự thấy khi dùng",
+    "H07": "c2",
+    "H08": "c3",
+    "H09": "c3,c4,s2,s3",
+    "H10": "skip: Bản Stabilizer cũ, chỉ cần khi cảnh có quá nhiều vật chuyển động",
+    "H11": "skip: Đã đưa vào pro_tips",
+    "H12": "c5",
+    "H13": "c5,s4,s5",
+    "H14": "c6",
+    "H15": "c7",
+    "H16": "c7",
+    "H17": "skip: Thêm nhòe chuyển động, ít gặp",
+    "H18": "c8",
+    "H19": "c8",
+    "H20": "c8,s6",
+    "H21": "c8"
+  },
+  "review_status": "draft"
+}

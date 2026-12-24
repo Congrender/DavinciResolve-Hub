@@ -1,0 +1,738 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m06-03",
+  "module_id": "m06",
+  "title_vi": "Viewer và Video Scopes",
+  "title_en": "Viewers, Monitoring, and Video Scopes",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3063,
+      "end": 3104
+    }
+  ],
+  "summary": "Mắt tự thích nghi nên dễ bị lừa; scopes thì không. Bài này dạy cách dùng Viewer để so sánh hai shot và cách đọc bốn loại scope: Waveform cho độ sáng, Parade cho cân bằng màu, Vectorscope cho sắc và độ đậm, Histogram cho phân bố.",
+  "objectives": [
+    "So hai shot bằng still và image wipe",
+    "Đọc Waveform để biết vùng nào mất chi tiết",
+    "Dùng Parade để tìm ám màu",
+    "Đọc hướng và độ dài trên Vectorscope"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Viewer là cửa sổ làm việc",
+      "term_en": "Color Viewer",
+      "explanation": "Viewer hiện khung tại playhead của clip đang chọn. Lăn con lăn để phóng to, nhấn giữ nút giữa để dời hình. Chấm xanh cạnh số khung trên giây nghĩa là phát đủ tốc độ, đỏ nghĩa là máy không kịp. Bật Loop để xem đi xem lại một clip trong lúc chỉnh. Unmix tạm bỏ transition và lớp chồng để bạn thấy riêng clip đó.",
+      "example": "Clip đang nằm dưới một Cross Dissolve nên màu bị lẫn. Bật Unmix để chỉnh, xong tắt đi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3065,
+          "section": "Using the Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 3076
+        },
+        {
+          "source": "manual",
+          "page": 3077
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Bật tắt để thấy mình đã làm gì",
+      "term_en": "Bypass Color Grades",
+      "explanation": "Bấm Shift-D để tắt toàn bộ grade rồi bật lại. Hãy làm việc này thường xuyên, vì sau vài phút bạn quên hình gốc trông thế nào. Nếu các điều khiển trên hình gây rối mắt, bấm Shift và phím dấu huyền để ẩn tạm chúng.",
+      "example": "Sau 10 phút chỉnh, bấm Shift-D và nhận ra da đã quá cam so với gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3072,
+          "section": "Bypass Color Grades and Fusion"
+        },
+        {
+          "source": "manual",
+          "page": 3074
+        },
+        {
+          "source": "manual",
+          "page": 3075
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "So hai shot bằng still",
+      "term_en": "Grab Still, Image Wipe",
+      "explanation": "Ở shot chuẩn, right-click vào Viewer và chọn Grab Still; ảnh vào Gallery. Sang shot khác, double-click vào still để chia đôi Viewer, rồi kéo trong Viewer để dời đường chia. Kiểu wipe có ngang, dọc, chéo, trộn và nhiều kiểu khác. Still còn giữ cả grade của shot gốc, nên middle-click vào nó sẽ chép grade sang clip đang chọn.",
+      "example": "Kéo đường chia qua hai khuôn mặt: bên trái ấm hơn hẳn, vậy shot bên phải cần thêm ấm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3084,
+          "section": "Comparing Clips in the Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 3085
+        },
+        {
+          "source": "manual",
+          "page": 3086
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Xem nhiều clip cùng lúc",
+      "term_en": "Split Screen",
+      "explanation": "Split Screen chia Viewer thành lưới. Neighbor Clips hiện các clip đứng trước và sau clip đang chỉnh, rất hợp để kiểm tra một cảnh có liền mạch không. Selected Clips hiện các clip bạn đã chọn, tối đa 16. Bạn cũng so được với một clip khác trên timeline: right-click vào thumbnail của nó và chọn Wipe Timeline Clip.",
+      "example": "Chọn sáu shot của cảnh bếp, bật Selected Clips, nhìn ra ngay shot thứ tư tối hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3087,
+          "section": "Using Split Screen Modes"
+        },
+        {
+          "source": "manual",
+          "page": 3088
+        },
+        {
+          "source": "manual",
+          "page": 3089
+        },
+        {
+          "source": "manual",
+          "page": 3090
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Waveform: độ sáng theo vị trí",
+      "term_en": "Waveform",
+      "explanation": "Trục ngang của Waveform trùng với chiều ngang của hình: bên trái đồ thị là bên trái khung hình. Trục dọc là độ sáng, thang 10-bit từ 0 là đen tới 1023 là trắng. Đồ thị dính bẹp ở mép trên là vùng sáng mất chi tiết, dính ở mép dưới là vùng tối mất chi tiết. Đồ thị cao là tương phản lớn, lùn là tương phản thấp.",
+      "analogy": "Như nhìn nghiêng một dãy núi: chỗ nào trong hình sáng thì núi ở đó cao.",
+      "example": "Cửa sổ ở bên phải hình tạo một mảng dính mép trên ở bên phải đồ thị: đó là chỗ cháy sáng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3097,
+          "section": "Waveform Monitor"
+        },
+        {
+          "source": "manual",
+          "page": 3093
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Parade: ba kênh đứng cạnh nhau",
+      "term_en": "Parade",
+      "explanation": "Parade tách Waveform thành đỏ, xanh lá và xanh dương. Vật màu trắng hoặc xám phải có ba kênh cao bằng nhau. Kênh nào cao hơn ở phần đỉnh thì vùng sáng ngả màu đó; cao hơn ở phần đáy thì vùng tối ngả màu đó. Đây là scope hữu ích nhất khi sửa ám màu.",
+      "example": "Tường trắng mà kênh xanh dương cao hơn hẳn: hình đang ám xanh ở vùng sáng, hạ xanh dương ở Gain.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3098,
+          "section": "Parade"
+        }
+      ],
+      "illustration_ids": [
+        "i1",
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Vectorscope: sắc nào, đậm bao nhiêu",
+      "term_en": "Vectorscope",
+      "explanation": "Vectorscope bỏ qua độ sáng, chỉ cho biết sắc và độ đậm. Tâm là không màu; càng xa tâm càng đậm. Hướng cho biết sắc: đỏ, vàng, xanh lá, xanh lơ, xanh dương, tím hồng. Cả đám lệch về một phía là hình bị ám màu đó. Bật Show Skin Tone Indicator để có một đường tham khảo cho màu da.",
+      "example": "Phóng to vào mặt trong Viewer, đám điểm nằm hơi lệch về phía vàng xanh so với đường da: thêm một chút đỏ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3098,
+          "section": "Vectorscope"
+        },
+        {
+          "source": "manual",
+          "page": 3099
+        },
+        {
+          "source": "manual",
+          "page": 3103
+        },
+        {
+          "source": "manual",
+          "page": 3094
+        }
+      ],
+      "illustration_ids": [
+        "i1",
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Histogram và CIE",
+      "term_en": "Histogram, CIE Chromaticity",
+      "explanation": "Histogram đếm số điểm ảnh ở từng mức sáng, trái là đen và phải là trắng. Nó cho biết hình nghiêng về tối hay sáng nhưng không cho biết ở chỗ nào trong khung. CIE Chromaticity cho thấy màu có nằm trong gamut giao hàng không; khi mới học bạn chưa cần tới.",
+      "example": "Histogram dồn hết về bên trái: cảnh đêm bình thường, hoặc một cảnh ngày bị thiếu sáng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3099,
+          "section": "Histogram (RGB/YRGB parade histogram)"
+        },
+        {
+          "source": "manual",
+          "page": 3100
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Mở và chỉnh scopes cho dễ đọc",
+      "term_en": "Video Scopes Window",
+      "explanation": "Bấm biểu tượng scopes ở góc phải hàng palette, hoặc Command-Shift-W để mở cửa sổ riêng chứa nhiều scope cùng lúc. Bật Colorize để đồ thị mang màu của hình, nhờ đó biết phần nào là vật nào. Bật Extents để thấy đỉnh cao nhất và thấp nhất. Máy yếu thì giảm Quality hoặc đóng scopes khi không dùng.",
+      "example": "Hai scope để mở thường xuyên: Parade và Vectorscope.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3091,
+          "section": "Using Video Scopes"
+        },
+        {
+          "source": "manual",
+          "page": 3092
+        },
+        {
+          "source": "manual",
+          "page": 3093
+        },
+        {
+          "source": "manual",
+          "page": 3095
+        },
+        {
+          "source": "manual",
+          "page": 3096
+        },
+        {
+          "source": "manual",
+          "page": 3101
+        },
+        {
+          "source": "manual",
+          "page": 3102
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Màn hình máy tính không phải chuẩn",
+      "term_en": "Monitoring",
+      "explanation": "Màu trong Viewer phụ thuộc màn hình và hệ điều hành, nên file xuất ra có thể trông khác ở phần mềm khác. Công việc chuyên nghiệp dùng màn hình đã cân chỉnh nối qua thiết bị video riêng. Nếu chỉ có màn hình thường, hãy dựa vào scopes nhiều hơn và xem thử file xuất trên điện thoại cùng một màn hình khác.",
+      "example": "Video trông ổn trên laptop nhưng ám xanh trên điện thoại. Kiểm tra Parade thì đúng là xanh dương cao.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3075,
+          "section": "Onscreen Controls and External Displays"
+        },
+        {
+          "source": "manual",
+          "page": 3076
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mở scopes",
+      "action": "Bấm Command-Shift-W (Ctrl-Shift-W trên Windows), chọn bố cục 2-Up và đặt Parade cạnh Vectorscope.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3093
+        },
+        {
+          "source": "manual",
+          "page": 3101
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Tìm vật trong Waveform",
+      "action": "Chuyển một ô sang Waveform, bật Colorize. Chỉ ra phần đồ thị ứng với bầu trời, khuôn mặt và vùng tối nhất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3097
+        },
+        {
+          "source": "manual",
+          "page": 3103
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo ám màu rồi sửa bằng Parade",
+      "action": "Kéo Temp lên cao, nhìn ba kênh lệch nhau ở phần đỉnh. Kéo Temp về cho tới khi vật màu trắng có ba kênh cao bằng nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3098
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đọc Vectorscope",
+      "action": "Đổi Saturation từ 50 xuống 0 rồi lên 80. Nhìn đám điểm co về tâm rồi tỏa ra.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3098
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "So hai shot",
+      "action": "Grab Still ở shot chuẩn, sang shot bên cạnh, double-click vào still và kéo đường chia trong Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3084
+        },
+        {
+          "source": "manual",
+          "page": 3085
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Kiểm tra cả cảnh",
+      "action": "Chọn các shot của một cảnh trong dãy thumbnail, bật Split Screen và chọn Selected Clips.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3088
+        },
+        {
+          "source": "manual",
+          "page": 3090
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Display Qualifier Focus trong menu scopes, chọn chế độ Qualifier rồi rê chuột trên Viewer: vòng tròn trên scope chỉ đúng chỗ của điểm ảnh đó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3096
+        }
+      ]
+    },
+    {
+      "text": "Muốn đọc màu da trên Vectorscope, hãy phóng to Viewer vào khuôn mặt hoặc dùng một Window khoanh mặt rồi bật Highlight, để màu nền không lẫn vào.",
+      "basis": "practice"
+    },
+    {
+      "text": "Khi hai shot không khớp mà không rõ vì sao, xem riêng từng kênh đỏ, xanh lá, xanh dương trong menu của Viewer.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3072
+        }
+      ]
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Cố ép mọi hình lấp đầy Waveform từ đáy tới đỉnh.",
+      "why": "Scope cho biết sự thật chứ không cho biết đẹp hay xấu. Cảnh sương mù hoặc đêm vốn không đầy.",
+      "fix": "Dùng scope để tìm lỗi và so sánh giữa các shot, còn mức sáng thì theo ý đồ của cảnh.",
+      "basis": "practice"
+    },
+    {
+      "mistake": "Không thấy điều khiển Power Window trên Viewer.",
+      "why": "Đang bật Split Screen nên mọi điều khiển trên hình bị ẩn.",
+      "fix": "Tắt Split Screen bằng Option-Command-W.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3088
+        }
+      ]
+    },
+    {
+      "mistake": "Sửa màu theo Viewer mà ba kênh trên Parade lệch hẳn.",
+      "why": "Mắt đã quen với màu ám trong phòng hoặc trên màn hình.",
+      "fix": "Tìm vật trung tính trong hình và chỉnh theo Parade, rồi mới tinh chỉnh bằng mắt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3098
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Kéo chỉnh và xem scopes phản ứng",
+      "brief": "Một cảnh vẽ sẵn cùng scope tính trực tiếp từ hình. Thanh trượt Sáng, Nhiệt độ màu, Độ đậm. Nút đổi giữa Waveform, Parade, Vectorscope, Histogram. Dòng dưới giải thích điều đang thấy.",
+      "alt": "Mô phỏng Waveform, Parade, Vectorscope và Histogram trên một cảnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3097
+        },
+        {
+          "source": "manual",
+          "page": 3098
+        },
+        {
+          "source": "manual",
+          "page": 3099
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Triệu chứng nào nhìn scope nào",
+      "brief": "Bốn cột ứng với bốn câu hỏi: có mất chi tiết không thì xem Waveform; có ám màu không thì xem Parade; màu có quá đậm hoặc da có đúng không thì xem Vectorscope; hình nghiêng tối hay sáng thì xem Histogram.",
+      "alt": "Chọn scope theo câu hỏi cần trả lời.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3097
+        },
+        {
+          "source": "manual",
+          "page": 3098
+        },
+        {
+          "source": "manual",
+          "page": 3099
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Bật hoặc tắt cửa sổ Video Scopes",
+      "mac": "Command-Shift-W",
+      "windows": "Ctrl-Shift-W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3093
+        }
+      ]
+    },
+    {
+      "action": "Tắt hoặc bật toàn bộ grade",
+      "mac": "Shift-D",
+      "windows": "Shift-D",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3072
+        }
+      ]
+    },
+    {
+      "action": "Grab Still",
+      "mac": "Option-Command-G",
+      "windows": "Ctrl-Alt-G",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3084
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt wipe với still",
+      "mac": "Command-W",
+      "windows": "Ctrl-W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3085
+        }
+      ]
+    },
+    {
+      "action": "Đảo hai nửa của wipe",
+      "mac": "Option-W",
+      "windows": "Alt-W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3086
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Split Screen",
+      "mac": "Option-Command-W",
+      "windows": "Ctrl-Alt-W",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3088
+        }
+      ]
+    },
+    {
+      "action": "Ẩn hoặc hiện điều khiển trên Viewer",
+      "mac": "Shift-` (dấu huyền)",
+      "windows": "Shift-` (dấu huyền)",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3074
+        }
+      ]
+    },
+    {
+      "action": "Tới, lùi một khung",
+      "mac": "Right Arrow, Left Arrow",
+      "windows": "Right Arrow, Left Arrow",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3077
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Chọn hai shot cùng cảnh mà bạn thấy lệch màu. Không chỉnh gì vội: dùng Parade viết ra kênh nào lệch và lệch ở vùng sáng hay vùng tối. Sau đó chỉnh shot thứ hai cho khớp shot thứ nhất và kiểm tra bằng image wipe.",
+    "hint": "Tìm cùng một vật trong hai shot, ví dụ áo trắng hoặc bức tường, rồi so chiều cao ba kênh tại đó.",
+    "self_check": [
+      "Mô tả sai lệch viết trước khi chỉnh",
+      "Khi kéo đường wipe qua vật chung, không thấy ranh giới rõ",
+      "Không kênh nào dính mép trên hoặc mép dưới của Parade"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Muốn biết tường trắng có bị ám xanh không, nhìn scope nào trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Histogram"
+        },
+        {
+          "id": "b",
+          "text": "CIE Chromaticity"
+        },
+        {
+          "id": "c",
+          "text": "Parade"
+        },
+        {
+          "id": "d",
+          "text": "Waveform ở chế độ Y"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Parade cho so chiều cao ba kênh; vật trung tính phải có ba kênh bằng nhau.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3098
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Trên Vectorscope, đám điểm co sát vào tâm nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hình rất sáng"
+        },
+        {
+          "id": "b",
+          "text": "Hình gần như không màu"
+        },
+        {
+          "id": "c",
+          "text": "Hình bị ám đỏ"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Khoảng cách từ tâm là độ đậm; ở tâm là không màu.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3098
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Mảng đồ thị dính bẹp ở mép trên, bên trái Waveform. Nó ứng với đâu trong hình?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vùng cháy sáng ở bên trái khung hình"
+        },
+        {
+          "id": "b",
+          "text": "Vùng tối ở bên trái"
+        },
+        {
+          "id": "c",
+          "text": "Bầu trời ở phía trên"
+        },
+        {
+          "id": "d",
+          "text": "Không xác định được"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Trục ngang của Waveform trùng với chiều ngang của hình, mép trên là trắng tối đa.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3097
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn xem sáu shot của một cảnh cạnh nhau trong Viewer, dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unmix"
+        },
+        {
+          "id": "b",
+          "text": "Cinema Viewer"
+        },
+        {
+          "id": "c",
+          "text": "Grab Still"
+        },
+        {
+          "id": "d",
+          "text": "Split Screen, Selected Clips"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Selected Clips hiện tối đa 16 clip đang chọn thành lưới.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3090
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-02",
+    "m06-05",
+    "m06-07",
+    "m06-10",
+    "m07-06"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "skip: Safe area và guides đã có ở bài m05-02",
+    "H04": "skip: Proxy và độ phân giải, thuộc bài m12-01",
+    "H05": "skip: Proxy và độ phân giải, thuộc bài m12-01",
+    "H06": "c2",
+    "H07": "skip: Đã đưa vào pro_tips",
+    "H08": "c3,c4",
+    "H09": "skip: Marker và annotation, thuộc bài m04-09",
+    "H10": "c2",
+    "H11": "c2",
+    "H12": "c10",
+    "H13": "c1",
+    "H14": "c1",
+    "H15": "c1",
+    "H16": "skip: Điều khiển phát và timecode đã có ở bài m01-02",
+    "H17": "skip: Điều khiển phát và timecode đã có ở bài m01-02",
+    "H18": "skip: Điều khiển phát và timecode đã có ở bài m01-02",
+    "H19": "skip: Điều khiển phát và timecode đã có ở bài m01-02",
+    "H20": "skip: Điều khiển phát và timecode đã có ở bài m01-02",
+    "H21": "skip: Các chế độ Viewer đã có ở bài m06-02",
+    "H22": "skip: Các chế độ Viewer đã có ở bài m06-02",
+    "H23": "skip: Các chế độ Viewer đã có ở bài m06-02",
+    "H24": "skip: Các chế độ Viewer đã có ở bài m06-02",
+    "H25": "skip: Safe area đã có ở bài m05-02",
+    "H26": "skip: Safe area đã có ở bài m05-02",
+    "H27": "skip: Cân chỉnh màn hình bằng phần mềm riêng, cần thiết bị đo",
+    "H28": "skip: Broadcast safe, thuộc khâu giao hàng phát sóng",
+    "H29": "c3,c4,s5",
+    "H30": "c3,c4,s5",
+    "H31": "c3,c4,s5",
+    "H32": "c3,c4,s5",
+    "H33": "c4,s6",
+    "H34": "skip: Marker, thuộc bài m04-09",
+    "H35": "skip: Marker, thuộc bài m04-09",
+    "H36": "c9,s1",
+    "H37": "c9,s1",
+    "H38": "c5,c9",
+    "H39": "c5,c9",
+    "H40": "skip: Đã đưa vào pro_tips",
+    "H41": "c5,s2",
+    "H42": "c5,s2",
+    "H43": "c6,s3",
+    "H44": "c7,s4",
+    "H45": "c8",
+    "H46": "c8",
+    "H47": "c9",
+    "H48": "c9"
+  },
+  "review_status": "draft"
+}

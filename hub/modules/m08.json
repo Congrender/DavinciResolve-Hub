@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m08",
+  "title_vi": "Fusion nền tảng",
+  "title_en": "Fusion Fundamentals",
+  "stage": 2,
+  "level": "trung_binh",
+  "tracks": [
+    "vfx",
+    "editor"
+  ],
+  "summary": "Tư duy node, ghép lớp, mask và animation.",
+  "lesson_ids": [
+    "m08-01",
+    "m08-02",
+    "m08-03",
+    "m08-04",
+    "m08-05",
+    "m08-06",
+    "m08-07",
+    "m08-08"
+  ]
+}

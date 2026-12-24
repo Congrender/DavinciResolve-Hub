@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m07",
+  "title_vi": "Chỉnh màu chuyên sâu",
+  "title_en": "Advanced Color",
+  "stage": 3,
+  "level": "nang_cao",
+  "tracks": [
+    "colorist"
+  ],
+  "summary": "Color management, HDR, matte và look điện ảnh.",
+  "lesson_ids": [
+    "m07-01",
+    "m07-02",
+    "m07-03",
+    "m07-04",
+    "m07-05",
+    "m07-06",
+    "m07-07",
+    "m07-08",
+    "m07-09",
+    "m07-10",
+    "m07-11",
+    "m07-12"
+  ]
+}

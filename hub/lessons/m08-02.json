@@ -1,0 +1,786 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m08-02",
+  "module_id": "m08",
+  "title_vi": "Làm việc trong Node Editor",
+  "title_en": "Working in the Node Editor",
+  "level": "trung_binh",
+  "estimated_minutes": 35,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1379,
+      "end": 1425
+    }
+  ],
+  "summary": "Dựng trong Fusion là nối các node đúng thứ tự, đúng đầu vào. Bài này dạy thao tác tay: nối, tách, chèn, đổi chỗ, nhân bản và giữ cho cây dễ đọc. Làm quen được phần này thì mọi bài Fusion sau đều nhẹ đi.",
+  "objectives": [
+    "Nối và ngắt node mà không nhầm đầu vào",
+    "Giải thích vì sao đổi thứ tự node làm đổi kết quả",
+    "Dùng Merge với đúng Background và Foreground",
+    "Chèn, rút và thay node không phải nối lại dây",
+    "Giữ cây node gọn để người khác đọc được"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Đầu vào, đầu ra",
+      "term_en": "Input, Output",
+      "explanation": "Mỗi node có một hoặc nhiều đầu vào hình mũi tên và đúng một đầu ra hình vuông. Kéo từ ô vuông của node trước tới mũi tên của node sau là nối xong. Thả dây lên thân node thì Fusion tự chọn đầu vào chính. Đầu ra màu trắng là đã nối đúng, xám là chưa nối, đỏ là có lỗi. Rê chuột lên mũi tên để xem tên đầu vào.",
+      "example": "Kéo từ MediaIn1 thả lên thân Blur1: dây tự vào đầu Input của Blur.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1394,
+          "section": "Node Basics"
+        },
+        {
+          "source": "manual",
+          "page": 1395
+        },
+        {
+          "source": "manual",
+          "page": 1397
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Chọn đúng đầu vào bằng Option",
+      "term_en": "Option-drag",
+      "explanation": "Node có nhiều đầu vào rất dễ nối nhầm, vì mũi tên tự chạy quanh node khi bạn dời nó. Giữ Option khi kéo dây và thả lên thân node: một menu hiện ra cho bạn chọn đầu vào theo tên. Node Mask như Rectangle hay Polygon tự nối vào Effect Mask, không phải lúc nào cũng là chỗ bạn muốn.",
+      "example": "Nối Polygon vào MatteControl để cắt hình: Option-kéo và chọn Garbage Matte, đừng để nó vào Effect Mask.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1396,
+          "section": "Attaching Connections to Specific Inputs"
+        },
+        {
+          "source": "manual",
+          "page": 1397
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Thứ tự làm nên kết quả",
+      "term_en": "Node order",
+      "explanation": "Mỗi node xử lý hình do node trước đưa tới. Làm mờ rồi thêm vạch quét TV thì vạch vẫn sắc. Thêm vạch trước rồi mới làm mờ thì vạch cũng mờ theo. Hiệu ứng ra khác ý, việc đầu tiên nên thử là đổi chỗ hai node.",
+      "analogy": "Phết bơ rồi nướng khác với nướng rồi phết bơ.",
+      "example": "Đổ bóng cho chữ rồi mới xoay: bóng xoay theo chữ. Xoay rồi mới đổ bóng: bóng luôn rơi cùng một hướng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1397,
+          "section": "Node Order Matters"
+        },
+        {
+          "source": "manual",
+          "page": 1398
+        },
+        {
+          "source": "manual",
+          "page": 1399
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Thượng nguồn và hạ nguồn",
+      "term_en": "Upstream, Downstream",
+      "explanation": "Đứng ở một node, mọi node dẫn tới nó là thượng nguồn, mọi node nhận từ nó là hạ nguồn. Sửa thượng nguồn thì mọi thứ phía sau đổi theo. Vị trí trái phải trên màn hình không nói lên điều này, chỉ dây nối mới nói. Right-click vào node và chọn Select > Upstream Nodes để chọn cả nhánh.",
+      "example": "Muốn dời cả cụm logo gồm sáu node: chọn Merge của logo, Select > Upstream Nodes rồi kéo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1400,
+          "section": "Upstream and Downstream Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1390
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Chẻ nhánh",
+      "term_en": "Branching",
+      "explanation": "Một đầu vào chỉ nhận một dây, nhưng một đầu ra cho được bao nhiêu dây cũng được. Nhờ vậy bạn dùng lại một hình ở nhiều chỗ mà không cần chép file. Thường gặp nhất: một nhánh lấy key, một nhánh sửa màu, rồi ghép lại.",
+      "example": "Tạo hiệu ứng nền mờ sau video dọc: một nhánh phóng to và làm mờ, một nhánh giữ nguyên, ghép bằng Merge.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1402,
+          "section": "Branching"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Merge: chồng hai lớp",
+      "term_en": "Merge, Background, Foreground",
+      "explanation": "Merge ghép đúng hai hình. Background, mũi tên cam, là lớp dưới và quyết định kích thước khung hình ra. Foreground, mũi tên xanh lá, là lớp trên và cần có vùng trong suốt. Effect Mask, xanh dương, giới hạn vùng ghép. Nối nhầm hai lớp thì chọn Merge và bấm Command-T để đổi chỗ.",
+      "analogy": "Background là tờ giấy, Foreground là hình dán. Khổ tranh do tờ giấy quyết định.",
+      "example": "Logo 400 pixel nằm nhầm ở Background: cả khung hình co lại còn 400 pixel. Bấm Command-T là xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1402,
+          "section": "Connecting Merge Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1403
+        },
+        {
+          "source": "manual",
+          "page": 1406
+        },
+        {
+          "source": "manual",
+          "page": 1407
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Để Fusion tự tạo Merge",
+      "term_en": "Auto Merge",
+      "explanation": "Ba cách nhanh: kéo clip từ Media Pool thả lên một dây nối; kéo đầu ra của node này thả lên đầu ra của node kia; hoặc chọn một node rồi bấm nút Text+ hay Background. Cách nào Fusion cũng tự chèn Merge. Khi thả đầu ra lên đầu ra, node bạn kéo đi sẽ thành lớp trên.",
+      "example": "Có năm sticker PNG: kéo cả năm từ thư mục vào Node Editor, Fusion nối sẵn bằng các Merge.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1403,
+          "section": "Automatically Creating a Merge Node When Adding Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1404
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Rút, chèn, thay node",
+      "term_en": "Extract, Insert, Replace",
+      "explanation": "Giữ Shift và kéo node ra: hai node hai bên tự nối lại với nhau. Giữ Shift và thả nó lên dây khác: node chèn vào đó. Kéo một node từ thanh công cụ thả đè lên node cũ để thay; thông số trùng tên được giữ. Xóa node cũng tự nối lại dây chính, nhưng dây mask thì đứt.",
+      "example": "Blur đứng sau Merge làm mờ cả chữ. Shift-kéo nó ra, thả lên dây giữa MediaIn và Merge: chỉ nền mờ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1407,
+          "section": "Extracting and Inserting Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1408
+        },
+        {
+          "source": "manual",
+          "page": 1385
+        },
+        {
+          "source": "manual",
+          "page": 1390,
+          "section": "Deleting Nodes"
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Tắt, khóa, nhân bản",
+      "term_en": "Pass Through, Lock, Instance",
+      "explanation": "Command-P tắt node mà không xóa, tiện để so trước sau. Command-L khóa thông số. Copy rồi Paste cho bản sao độc lập. Copy rồi Command-Shift-V cho bản Instance: sửa bản này thì bản kia đổi theo, có dây xanh lá nối hai bản. Muốn tách ra, right-click và chọn Deinstance.",
+      "example": "Bốn sticker cần cùng một kiểu chỉnh màu: tạo một ColorCorrector và ba Instance. Sửa một chỗ, cả bốn đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1423,
+          "section": "Node Modes Including Disable and Lock"
+        },
+        {
+          "source": "manual",
+          "page": 1424
+        },
+        {
+          "source": "manual",
+          "page": 1413,
+          "section": "Instancing Nodes"
+        },
+        {
+          "source": "manual",
+          "page": 1414
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Giữ cây dễ đọc",
+      "term_en": "Rename, Underlay, Sticky Note, Router",
+      "explanation": "Bấm F2 để đặt tên; tên chỉ gồm chữ và số, không dấu cách. Underlay là khung màu ôm một nhóm node, dời khung thì cả nhóm đi theo. Sticky Note để ghi chú. Option-click vào dây để thêm Router, một điểm bẻ góc cho dây khỏi đè lên node. Right-click nền và chọn Line Up All Tools to Grid để xếp thẳng hàng.",
+      "example": "Cây 40 node chia thành ba khung màu: Nền, Người, Chữ. Người khác mở ra hiểu ngay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1414,
+          "section": "Keeping Node Trees Organized"
+        },
+        {
+          "source": "manual",
+          "page": 1415
+        },
+        {
+          "source": "manual",
+          "page": 1416
+        },
+        {
+          "source": "manual",
+          "page": 1417
+        },
+        {
+          "source": "manual",
+          "page": 1405
+        },
+        {
+          "source": "manual",
+          "page": 1406
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Nối tay",
+      "action": "Bỏ chọn mọi node, thêm một Blur đứng rời. Kéo MediaIn1 vào Blur1, rồi Blur1 vào MediaOut1.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1394
+        },
+        {
+          "source": "manual",
+          "page": 1395
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đổi thứ tự",
+      "action": "Thêm node TV sau Blur và xem kết quả. Shift-kéo Blur ra rồi thả lên dây phía sau TV, so hai hình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1398
+        },
+        {
+          "source": "manual",
+          "page": 1399
+        },
+        {
+          "source": "manual",
+          "page": 1408
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo Merge tự động",
+      "action": "Thêm Text+ đứng rời, gõ một chữ. Kéo đầu ra của Text thả lên đầu ra của node nền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1404
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Đổi chỗ hai lớp",
+      "action": "Chọn Merge1 và bấm Command-T. Xem hình thay đổi rồi bấm lại lần nữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1406
+        },
+        {
+          "source": "manual",
+          "page": 1407
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Bật tắt để so",
+      "action": "Chọn Blur1, bấm Command-P hai lần và nhìn Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1424
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Dọn cây",
+      "action": "Bấm F2 đổi tên từng node. Chọn các node của phần chữ, bấm Shift-Space, gõ under, bấm Return để đóng khung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1416
+        },
+        {
+          "source": "manual",
+          "page": 1418
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Node chép ra được dạng chữ. Copy vài node, dán vào email, người nhận copy đoạn đó và dán vào Node Editor là có lại đúng các node.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1409
+        },
+        {
+          "source": "manual",
+          "page": 1410
+        }
+      ]
+    },
+    {
+      "text": "Hay chỉnh một node theo cùng một kiểu? Right-click node và chọn Settings > Save Default để lần sau nó mở ra đã đúng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1422
+        }
+      ]
+    },
+    {
+      "text": "Command-F tìm node theo tên trong cây lớn. Phím V bật tắt bản đồ thu nhỏ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1421
+        },
+        {
+          "source": "manual",
+          "page": 1382
+        }
+      ]
+    },
+    {
+      "text": "Dựng cây theo hướng cố định: nền chạy ngang, các lớp ghép đi từ trên xuống vào Merge. Nhìn cây nào cũng đọc được cùng một kiểu.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Khung hình bỗng nhỏ hoặc vuông.",
+      "why": "Hình nhỏ đang ở Background của Merge, mà Background quyết định kích thước ra.",
+      "fix": "Chọn Merge và bấm Command-T.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1403
+        },
+        {
+          "source": "manual",
+          "page": 1406
+        }
+      ]
+    },
+    {
+      "mistake": "Nối mask rồi nhưng hình không bị cắt.",
+      "why": "Dây vào nhầm đầu, thường là Effect Mask thay vì Garbage Matte.",
+      "fix": "Option-kéo dây và chọn đầu vào theo tên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1396
+        },
+        {
+          "source": "manual",
+          "page": 1397
+        }
+      ]
+    },
+    {
+      "mistake": "Xóa khung Underlay và mất luôn các node bên trong.",
+      "why": "Bấm Delete khi chọn cả khung sẽ xóa cả nội dung.",
+      "fix": "Option-click khung để chỉ chọn khung, rồi mới bấm Delete.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1418
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đổi chỗ hai node",
+      "brief": "Cây MediaIn, Blur, TV, MediaOut. Nút đổi chỗ Blur và TV. Hình bên dưới tính lại: một bên vạch quét sắc trên nền mờ, một bên cả vạch cũng mờ. Có thanh kéo độ mờ.",
+      "alt": "So sánh hai thứ tự của Blur và TV.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1397
+        },
+        {
+          "source": "manual",
+          "page": 1398
+        },
+        {
+          "source": "manual",
+          "page": 1399
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Merge: ai nền, ai trên?",
+      "brief": "Hai hình: cảnh rộng và logo nhỏ có nền trong. Nút đổi chỗ Background và Foreground, nút bật tắt alpha của logo. Kết quả hiện khung hình ra với đúng kích thước, kèm tên màu của đầu vào.",
+      "alt": "Kết quả của Merge khi đổi chỗ Background và Foreground.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1402
+        },
+        {
+          "source": "manual",
+          "page": 1403
+        },
+        {
+          "source": "manual",
+          "page": 1406
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đổi chỗ Background và Foreground",
+      "mac": "Command-T",
+      "windows": "Ctrl-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1406
+        }
+      ]
+    },
+    {
+      "action": "Rút hoặc chèn node",
+      "mac": "Shift-kéo node",
+      "windows": "Shift-kéo node",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1407
+        }
+      ]
+    },
+    {
+      "action": "Chọn đầu vào theo tên",
+      "mac": "Option-kéo dây",
+      "windows": "Alt-kéo dây",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1396
+        }
+      ]
+    },
+    {
+      "action": "Tắt bật node",
+      "mac": "Command-P",
+      "windows": "Ctrl-P",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1424
+        }
+      ]
+    },
+    {
+      "action": "Đổi tên node",
+      "mac": "F2",
+      "windows": "F2",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1416
+        }
+      ]
+    },
+    {
+      "action": "Dán Instance",
+      "mac": "Command-Shift-V",
+      "windows": "Ctrl-Shift-V",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1413
+        }
+      ]
+    },
+    {
+      "action": "Thêm Router vào dây",
+      "mac": "Option-click dây",
+      "windows": "Alt-click dây",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1406
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Dựng hiệu ứng nền mờ cho video dọc: từ một MediaIn chẻ hai nhánh, một nhánh phóng to và làm mờ làm nền, nhánh kia thu nhỏ ở giữa. Đặt tên node và đóng khung hai nhánh.",
+    "hint": "Nhánh nền dùng Transform rồi Blur. Nhánh nền vào Background của Merge.",
+    "self_check": [
+      "Chỉ có một MediaIn trong cây",
+      "Khung hình ra đúng kích thước Timeline",
+      "Nhìn tên node là biết việc của từng nhánh"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Merge ra khung hình 400x400 thay vì 1920x1080. Vì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Blur quá mạnh"
+        },
+        {
+          "id": "b",
+          "text": "Hình 400x400 đang nằm ở Background"
+        },
+        {
+          "id": "c",
+          "text": "Thiếu Effect Mask"
+        },
+        {
+          "id": "d",
+          "text": "Chưa render"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Background quyết định kích thước đầu ra của Merge.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1403
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn vạch quét TV sắc trên nền mờ, thứ tự nào đúng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TV rồi Blur"
+        },
+        {
+          "id": "b",
+          "text": "Hai node song song"
+        },
+        {
+          "id": "c",
+          "text": "Blur rồi TV"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "TV đứng sau nên vẽ vạch lên hình đã mờ và không bị mờ nữa.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1398
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bốn node chỉnh màu luôn phải giống nhau. Cách nào tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dán Instance"
+        },
+        {
+          "id": "b",
+          "text": "Copy và Paste thường"
+        },
+        {
+          "id": "c",
+          "text": "Ghi thông số ra giấy"
+        },
+        {
+          "id": "d",
+          "text": "Khóa cả bốn"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Instance nối thông số với bản gốc nên sửa một chỗ là đủ.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1413
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Cách nhanh nhất để đưa Blur từ sau Merge ra trước Merge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Xóa rồi tạo lại"
+        },
+        {
+          "id": "b",
+          "text": "Ngắt từng dây rồi nối tay"
+        },
+        {
+          "id": "c",
+          "text": "Đổi tên node"
+        },
+        {
+          "id": "d",
+          "text": "Shift-kéo node và thả lên dây khác"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Giữ Shift thì Fusion tự nối lại dây ở cả chỗ cũ và chỗ mới.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1407
+        },
+        {
+          "source": "manual",
+          "page": 1408
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-01",
+    "m08-03",
+    "m08-05",
+    "m08-06",
+    "m09-03",
+    "m06-04"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "skip: Dời và phóng Node Editor giống các vùng khác; phím chính đã có trong pro_tips",
+    "H03": "skip: Dời và phóng Node Editor giống các vùng khác; phím chính đã có trong pro_tips",
+    "H04": "skip: Dời và phóng Node Editor giống các vùng khác; phím chính đã có trong pro_tips",
+    "H05": "skip: Dời và phóng Node Editor giống các vùng khác; phím chính đã có trong pro_tips",
+    "H06": "c7,c8",
+    "H07": "c7,c8",
+    "H08": "skip: Thêm node đã có ở m08-01",
+    "H09": "skip: Thêm node đã có ở m08-01",
+    "H10": "c8",
+    "H11": "c8",
+    "H12": "skip: Node rời được bỏ qua, đã nói ở m08-01",
+    "H13": "c4",
+    "H14": "skip: Đưa node vào Viewer đã có ở m08-01",
+    "H15": "skip: Đưa node vào Viewer đã có ở m08-01",
+    "H16": "skip: Đưa node vào Viewer đã có ở m08-01",
+    "H17": "skip: Đưa node vào Viewer đã có ở m08-01",
+    "H18": "skip: Đưa node vào Viewer đã có ở m08-01",
+    "H19": "skip: Đưa node vào Viewer đã có ở m08-01",
+    "H20": "skip: Đưa node vào Viewer đã có ở m08-01",
+    "H21": "c1,s1",
+    "H22": "c1,s1",
+    "H23": "c1,s1",
+    "H24": "c1,c2",
+    "H25": "c3,s2",
+    "H26": "c4",
+    "H27": "c1",
+    "H28": "skip: Rê chuột để xem dây, tự thấy khi dùng",
+    "H29": "c5",
+    "H30": "c6",
+    "H31": "c7,s3",
+    "H32": "c7,s3",
+    "H33": "c10",
+    "H34": "c10",
+    "H35": "c6,s4",
+    "H36": "c8,s2",
+    "H37": "c9",
+    "H38": "c9",
+    "H39": "c9",
+    "H40": "skip: Đã đưa vào pro_tips",
+    "H41": "skip: Node nhiều lớp cho EXR và PSD, bản Studio, dành cho VFX",
+    "H42": "skip: Node nhiều lớp cho EXR và PSD, bản Studio, dành cho VFX",
+    "H43": "skip: Node nhiều lớp cho EXR và PSD, bản Studio, dành cho VFX",
+    "H44": "skip: Node nhiều lớp cho EXR và PSD, bản Studio, dành cho VFX",
+    "H45": "c9",
+    "H46": "c9",
+    "H47": "c9",
+    "H48": "c10",
+    "H49": "c10",
+    "H50": "c10,s6",
+    "H51": "skip: Đổi màu node, right-click là thấy",
+    "H52": "c10,s6",
+    "H53": "c10,s6",
+    "H54": "skip: Hiện hình nhỏ trên node, tùy thói quen",
+    "H55": "skip: Hiện hình nhỏ trên node, tùy thói quen",
+    "H56": "skip: Hiện hình nhỏ trên node, tùy thói quen",
+    "H57": "skip: Đã đưa vào pro_tips",
+    "H58": "skip: Đã đưa vào pro_tips",
+    "H59": "skip: Tìm bằng biểu thức chính quy, ít dùng",
+    "H60": "skip: Đã đưa vào pro_tips",
+    "H61": "skip: Lưu và nạp file thông số, để người dùng nâng cao",
+    "H62": "skip: Lưu và nạp file thông số, để người dùng nâng cao",
+    "H63": "skip: Lưu và nạp file thông số, để người dùng nâng cao",
+    "H64": "skip: Lưu và nạp file thông số, để người dùng nâng cao",
+    "H65": "c9,s5",
+    "H66": "skip: Tùy chọn hiển thị Node Editor",
+    "H67": "skip: Thông tin trên thanh trạng thái, tự thấy khi dùng"
+  },
+  "review_status": "draft"
+}

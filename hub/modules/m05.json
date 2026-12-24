@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m05",
+  "title_vi": "Hiệu ứng, tiêu đề và chuyển động",
+  "title_en": "Editing Effects & Transitions",
+  "stage": 2,
+  "level": "trung_binh",
+  "tracks": [
+    "editor",
+    "vfx"
+  ],
+  "summary": "Thêm transition, title, speed effect, keyframe và phụ đề.",
+  "lesson_ids": [
+    "m05-01",
+    "m05-02",
+    "m05-03",
+    "m05-04",
+    "m05-05",
+    "m05-06"
+  ]
+}

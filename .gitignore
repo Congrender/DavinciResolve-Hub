@@ -1,0 +1,18 @@
+# Tài liệu của Blackmagic Design: chỉ dẫn link, không đưa lên repo
+*.pdf
+/output/
+/hub/packs/
+/hub/tham_khao/
+
+# Bản nháp, bản lưu tạm trên máy
+/_to_delete/
+/hub/_backup_web_*/
+__pycache__/
+*.pyc
+*.tgz
+
+# Riêng của máy
+.claude/
+.env
+Thumbs.db
+desktop.ini

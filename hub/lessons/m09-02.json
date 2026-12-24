@@ -1,0 +1,614 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m09-02",
+  "module_id": "m09",
+  "title_vi": "Paint và Clean Plate",
+  "title_en": "Paint",
+  "level": "nang_cao",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1746,
+      "end": 1772
+    }
+  ],
+  "summary": "Muốn xóa sẹo, dây điện hay logo khỏi hình thì có hai con đường: tô lên từng frame hoặc sửa một frame rồi dán cho cả clip. Bài này dạy dùng node Paint để chép vùng sạch, và cách làm clean plate bám theo chuyển động.",
+  "objectives": [
+    "Chọn đúng loại nét cọ cho một frame hay cả clip",
+    "Clone từ chỗ khác hoặc từ frame khác",
+    "Gắn nét cọ vào Tracker",
+    "Dựng clean plate bám bằng Planar Tracker"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Nét cọ là vật thể sửa được",
+      "term_en": "Paint node, vector stroke",
+      "explanation": "Paint trong Fusion không ghi thẳng lên hình. Mỗi nét là một vật thể riêng, liệt kê trong tab Modifiers, đổi cỡ, đổi chỗ hoặc xóa lúc nào cũng được. Mask Paint thì chỉ tô lên alpha để làm mask. Xóa node Paint là hình trở lại như cũ.",
+      "example": "Tô che ổ điện hôm qua, hôm nay khách muốn giữ lại: xóa đúng Stroke3.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1747,
+          "section": "Paint Overview"
+        },
+        {
+          "source": "manual",
+          "page": 1756
+        },
+        {
+          "source": "manual",
+          "page": 1757
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Stroke hay Multistroke?",
+      "term_en": "Stroke, Clone Multistroke",
+      "explanation": "Stroke kéo dài cả comp, sửa được, gắn Tracker được. Dùng để che vết sẹo suốt clip. Multistroke và Clone Multistroke chỉ dài một frame và không sửa lại được, nhưng nhẹ hơn nhiều. Dùng để chấm bụi, xước ở từng frame. Muốn thấy các điểm của Stroke thì bấm Make Editable.",
+      "example": "Phim cũ lấm tấm bụi: Clone Multistroke, mỗi frame vài chấm. Sẹo trên trán: Stroke.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1749,
+          "section": "Select the Correct Paint Stroke Type"
+        },
+        {
+          "source": "manual",
+          "page": 1750
+        },
+        {
+          "source": "manual",
+          "page": 1751
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Clone: lấy chỗ sạch đắp vào chỗ hỏng",
+      "term_en": "Clone Apply Mode",
+      "explanation": "Chọn Clone ở hàng Apply Mode. Option-click vào chỗ sạch để lấy nguồn, rồi tô lên chỗ hỏng. Lấy nguồn ở gần và cùng hướng sáng thì khó thấy vết nối. Đổi cỡ cọ bằng cách giữ Command và kéo trong Viewer.",
+      "analogy": "Như vá áo bằng mảnh vải cắt ở gấu của chính cái áo đó.",
+      "example": "Cột cờ trước bầu trời: lấy trời ngay sát bên trái cột, cùng độ cao.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1752,
+          "section": "Choosing an Apply Mode"
+        },
+        {
+          "source": "manual",
+          "page": 1753
+        },
+        {
+          "source": "manual",
+          "page": 1754
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Mượn nền từ frame khác",
+      "term_en": "Time Offset, Source Tool",
+      "explanation": "Vật di chuyển thì nền phía sau sẽ lộ ra ở frame khác. Kéo MediaIn vào ô Source Tool, chỉnh Time Offset tới frame mà nền đã trống, bật Overlay để canh cho trùng, rồi tô. Đây là nền thật nên sạch hơn mọi cách chép.",
+      "example": "Máy bay bay ngang trời mây: lấy trời ở 20 frame sau, khi máy bay đã đi khỏi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1754,
+          "section": "Choosing an Apply Mode"
+        },
+        {
+          "source": "manual",
+          "page": 1755
+        },
+        {
+          "source": "manual",
+          "page": 1756
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Gắn nét cọ vào Tracker",
+      "term_en": "Tracker Position, Paint Group",
+      "explanation": "Máy quay chuyển động thì nét cọ phải đi theo. Chọn nét bằng công cụ Select, right-click tâm của nó > Modify With > Tracker Position. Kéo MediaIn vào ô Tracker Source, bấm Track Forward. Nhiều nét thì gom lại bằng Paint Group rồi track một lần.",
+      "example": "Năm vết xước trên cùng một bức tường: gom nhóm, một lần track.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1758,
+          "section": "Tracking a Paint Stroke"
+        },
+        {
+          "source": "manual",
+          "page": 1759
+        },
+        {
+          "source": "manual",
+          "page": 1760
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Giữ mặt phẳng đứng yên rồi tô",
+      "term_en": "PlanarTracker Steady",
+      "explanation": "Bề mặt vừa dịch vừa nghiêng thì track điểm không đủ. Dùng PlanarTracker track mặt phẳng, chuyển sang Steady để nó đứng yên, tô lên đó, rồi đặt bản sao PlanarTracker với Invert Steady Transform ở phía sau. Chuyển động trở lại và nét tô dính chặt.",
+      "example": "Sẹo trên trán người quay đầu nhẹ: Steady, clone, rồi Invert.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1761,
+          "section": "Using the Planar Tracker with the Paint Tool"
+        },
+        {
+          "source": "manual",
+          "page": 1762
+        },
+        {
+          "source": "manual",
+          "page": 1763
+        },
+        {
+          "source": "manual",
+          "page": 1766
+        },
+        {
+          "source": "manual",
+          "page": 1767
+        },
+        {
+          "source": "manual",
+          "page": 1768
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Clean plate: sửa một frame, dùng cho cả clip",
+      "term_en": "Clean plate",
+      "explanation": "Tô nhiều frame thì mỗi frame hơi khác nhau, phát lên thấy da lăn tăn. Clean plate tránh chuyện đó: đông cứng một frame bằng Time Stretcher, tô thật đẹp, cắt lấy đúng vùng sửa bằng MatteControl và Polygon, rồi ghép lại lên clip. Planar Transform cho vùng đó bám theo.",
+      "analogy": "Thay vì vẽ lại 200 tờ, vẽ một miếng dán thật đẹp và dán lên cả 200.",
+      "example": "Chỉ một mảng trán được sửa và dán lên 200 frame, không rung.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1768,
+          "section": "Painting a Clean Plate"
+        },
+        {
+          "source": "manual",
+          "page": 1769
+        },
+        {
+          "source": "manual",
+          "page": 1770
+        },
+        {
+          "source": "manual",
+          "page": 1771
+        },
+        {
+          "source": "manual",
+          "page": 1772
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Thêm Paint",
+      "action": "Chọn MediaIn1, thêm node Paint. Đưa Paint1 lên Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1748
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Clone một vết",
+      "action": "Chọn Stroke ở thanh trên Viewer, chọn Clone trong Inspector. Option-click chỗ sạch, tô lên vết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1753
+        },
+        {
+          "source": "manual",
+          "page": 1754
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sửa nét vừa tô",
+      "action": "Vào tab Modifiers, mở Stroke1, đổi Size và Softness.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1757
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Gắn Tracker",
+      "action": "Chọn nét, right-click tâm > Modify With > Tracker Position, kéo MediaIn vào Tracker Source, Track Forward.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1759
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử clean plate",
+      "action": "Rẽ nhánh từ MediaIn sang Time Stretcher, xóa keyframe mặc định, gõ số frame cần đông cứng, nối sang Paint.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1768
+        },
+        {
+          "source": "manual",
+          "page": 1769
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Cắt và ghép lại",
+      "action": "Paint > MatteControl, nối Polygon vào Garbage Matte, bật Invert, Merge lên clip gốc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1769
+        },
+        {
+          "source": "manual",
+          "page": 1770
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Giữ phím O để thấy lớp Overlay tạm thời khi đang clone từ frame khác.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1756
+        }
+      ]
+    },
+    {
+      "text": "Bấm Set để đặt Reference Frame trước khi track, và đông cứng đúng frame đó cho clean plate.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1762
+        },
+        {
+          "source": "manual",
+          "page": 1769
+        }
+      ]
+    },
+    {
+      "text": "Tô xong, xem ở tốc độ thật và ở cỡ 100%. Phóng to 400% luôn thấy lỗi mà người xem không bao giờ thấy.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Tô xong sang frame khác thì mất nét.",
+      "why": "Đang dùng Multistroke, mỗi nét chỉ dài một frame.",
+      "fix": "Dùng Stroke, hoặc tăng Stroke Duration trước khi tô.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1749
+        },
+        {
+          "source": "manual",
+          "page": 1750
+        }
+      ]
+    },
+    {
+      "mistake": "Chỗ tô lăn tăn khi phát.",
+      "why": "Nét clone lấy nguồn đang thay đổi ở mỗi frame.",
+      "fix": "Chuyển sang clean plate với một frame đông cứng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1768
+        }
+      ]
+    },
+    {
+      "mistake": "Clone từ node khác mà ra hình trống.",
+      "why": "Paint đang lấy nguồn từ nền trong suốt.",
+      "fix": "Kéo node chứa hình thật vào ô Source Tool.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1749
+        },
+        {
+          "source": "manual",
+          "page": 1766
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Đắp chỗ này bằng chỗ kia",
+      "brief": "Bầu trời chuyển màu có máy bay và một cái cột. Bấm chọn nguồn clone: sát bên, cao hơn, dưới đất, hoặc frame khác. Vết đắp hiện ra và có chấm điểm độ lộ.",
+      "alt": "Thử lấy nguồn clone ở các vị trí khác nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1753
+        },
+        {
+          "source": "manual",
+          "page": 1754
+        },
+        {
+          "source": "manual",
+          "page": 1755
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Tô từng frame hay clean plate?",
+      "brief": "Bức tường có vết bẩn, máy quay trôi nhẹ. Chọn: tô từng frame, một nét không track, clean plate có track. Nút phát. Tô từng frame thì lăn tăn, không track thì trượt, clean plate thì dính.",
+      "alt": "So sánh ba cách che một vết bẩn trong clip chuyển động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1758
+        },
+        {
+          "source": "manual",
+          "page": 1768
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Chọn nguồn clone",
+      "mac": "Option-click",
+      "windows": "Alt-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1753
+        }
+      ]
+    },
+    {
+      "action": "Đổi cỡ cọ",
+      "mac": "Command-kéo",
+      "windows": "Ctrl-kéo",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1752
+        }
+      ]
+    },
+    {
+      "action": "Xem Overlay tạm",
+      "mac": "O",
+      "windows": "O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1756
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Quay một clip 3 giây cầm tay có một vật nhỏ trên tường. Xóa vật đó bằng clean plate.",
+    "hint": "Tường phẳng thì PlanarTracker bám rất tốt.",
+    "self_check": [
+      "Phát ở tốc độ thật không thấy lăn tăn",
+      "Tắt bật Merge mới thấy chỗ sửa",
+      "Chỉ có một frame được tô"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Che vết sẹo suốt clip nên dùng nét nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multistroke"
+        },
+        {
+          "id": "b",
+          "text": "Clone Multistroke"
+        },
+        {
+          "id": "c",
+          "text": "Stroke"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Stroke kéo dài cả comp và gắn Tracker được.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1750
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vì sao clean plate không lăn tăn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vì chỉ có một frame được tô rồi dán cho cả clip"
+        },
+        {
+          "id": "b",
+          "text": "Vì dùng cọ mềm"
+        },
+        {
+          "id": "c",
+          "text": "Vì đã làm mờ"
+        },
+        {
+          "id": "d",
+          "text": "Vì tô nhiều lần"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Không có khác biệt giữa các frame nên không rung.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1768
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Máy bay cần xóa đang bay ngang. Nguồn tốt nhất ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cánh máy bay"
+        },
+        {
+          "id": "b",
+          "text": "Bầu trời ở mép kia khung"
+        },
+        {
+          "id": "c",
+          "text": "Mặt đất"
+        },
+        {
+          "id": "d",
+          "text": "Cùng chỗ đó ở frame khác"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Nền thật lộ ra khi máy bay đã đi qua.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1754
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Sau khi Steady và tô, làm sao trả lại chuyển động?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Xóa PlanarTracker"
+        },
+        {
+          "id": "b",
+          "text": "Chép PlanarTracker ra sau, bật Invert Steady Transform"
+        },
+        {
+          "id": "c",
+          "text": "Track lại từ đầu"
+        },
+        {
+          "id": "d",
+          "text": "Dùng Transform"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Bản sao đảo ngược phép giữ yên.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1767
+        },
+        {
+          "source": "manual",
+          "page": 1768
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m09-01",
+    "m08-06",
+    "m08-02",
+    "m07-10",
+    "m09-03"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "s1",
+    "H04": "skip: Độ phân giải lấy theo hình nối vào nền",
+    "H05": "c2",
+    "H06": "c2",
+    "H07": "c3",
+    "H08": "c3,c4,s2",
+    "H09": "c1",
+    "H10": "c1,s3",
+    "H11": "c1",
+    "H12": "c5",
+    "H13": "skip: Write-On để làm chữ viết tay, xem khi làm đồ họa",
+    "H14": "c5,s4",
+    "H15": "c6",
+    "H16": "c7,s5,s6"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,618 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m14-03",
+  "module_id": "m14",
+  "title_vi": "Điểm mới trong Color, Fairlight và Fusion",
+  "title_en": "New in Color, Fairlight & Fusion",
+  "level": "nang_cao",
+  "estimated_minutes": 35,
+  "core": false,
+  "sources": [
+    {
+      "source": "new_features",
+      "start": 88,
+      "end": 150
+    }
+  ],
+  "summary": "Phần mới của Color, Fairlight, Fusion và những cải tiến chung. Bài này tập trung vào những gì người làm phim nhỏ dùng được ngay, và nói rõ phần nào chỉ dành cho HDR, VR hay cảnh 3D nâng cao.",
+  "objectives": [
+    "Xem node dạng danh sách lớp",
+    "Đặt hình trong hình bằng một hiệu ứng",
+    "Cho đồ họa nhảy theo nhạc",
+    "Bật render nền đúng cách"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Node dạng danh sách lớp",
+      "term_en": "Layer List view",
+      "explanation": "Bấm biểu tượng ở góc trên trái Node Editor để xem node như các lớp xếp chồng, node 1 ở dưới cùng. Mỗi lớp có nút tắt bật, khóa, và biểu tượng công cụ đã dùng. Hợp với người quen Photoshop. Node nhánh song song thì vẫn nên xem dạng cây.",
+      "analogy": "Cùng một cây node, một bên là sơ đồ đường đi, một bên là danh sách trạm.",
+      "example": "Người mới sang: tắt từng lớp để biết lớp nào làm gì.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 91,
+          "section": "Node Graphs can be Viewed as a Layer List"
+        },
+        {
+          "source": "new_features",
+          "page": 92
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Nhóm có phiên bản, stack tới tám lớp",
+      "term_en": "Group versions, node stack",
+      "explanation": "Nhóm clip giờ có nhiều phiên bản màu, đổi một lần là cả nhóm đổi. Node stack tăng từ bốn lên tám lớp. Magic Mask xuất ra thành mask riêng để khỏi tính lại và dùng ở chỗ khác.",
+      "example": "Cảnh nhà bếp có hai phiên bản: ấm và lạnh, bấm để cả 12 shot đổi.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 91,
+          "section": "Clip Groups Support Grade Versioning"
+        },
+        {
+          "source": "new_features",
+          "page": 93
+        },
+        {
+          "source": "new_features",
+          "page": 90
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Film Look Creator có Aurora",
+      "term_en": "Film Look Creator Aurora",
+      "explanation": "Aurora cho màu rực và tương phản cao, giống phim nhựa hiện nay. Có thêm Fade Rolloff để vùng đen nhạt đi êm hơn, và Softness cho viền khung phim. Tài liệu gợi ý thêm tương phản khi dùng Aurora.",
+      "example": "Video ca nhạc ngoài trời: Aurora rồi tăng Contrast một chút.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 93,
+          "section": "Film Look Creator adds Aurora Preset and Fade Rolloff Controls"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Picture in Picture",
+      "term_en": "Resolve FX Picture in Picture",
+      "explanation": "Một hiệu ứng làm trọn việc thu nhỏ, bo góc, viền, đổ bóng. Đặt nền ở track dưới, clip nhỏ ở track trên, kéo hiệu ứng vào clip trên. Kéo khung ngay trong Viewer bằng Open FX Overlay. Rounding bằng 1 là hình tròn.",
+      "example": "Video hướng dẫn: màn hình ở nền, mặt người trong hình tròn góc phải.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 97,
+          "section": "Picture in Picture"
+        },
+        {
+          "source": "new_features",
+          "page": 98
+        },
+        {
+          "source": "new_features",
+          "page": 99
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Đồ họa nhảy theo âm thanh",
+      "term_en": "Fairlight Animator",
+      "explanation": "Trong Fusion, right-click một thông số > Modify With > Fairlight Animator. Chọn nguồn tiếng từ timeline hoặc Media Pool. Mức to nhỏ của tiếng điều khiển thông số đó. Không phải đặt keyframe nào.",
+      "example": "Vòng tròn quanh logo phồng theo tiếng trống.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 115,
+          "section": "Fusion Animation can be Creatively Driven by Fairlight Audio"
+        },
+        {
+          "source": "new_features",
+          "page": 116
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Fusion dễ thở hơn",
+      "term_en": "Krokodove, Multi-Inspector, Macro Editor",
+      "explanation": "Có sẵn hơn một trăm công cụ đồ họa Krokodove. Chọn nhiều node rồi chỉnh thông số chung cùng lúc bằng Multi-Inspector. MediaIn hiện tên clip thật. Macro Editor xem trước được Inspector.",
+      "example": "Chọn 8 node Text+, đổi phông một lần cho cả tám.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 108,
+          "section": "Krokodove Toolset Integrated into Fusion and Edit Effects"
+        },
+        {
+          "source": "new_features",
+          "page": 112
+        },
+        {
+          "source": "new_features",
+          "page": 130
+        },
+        {
+          "source": "new_features",
+          "page": 143
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Folder Track trong Fairlight",
+      "term_en": "Folder tracks",
+      "explanation": "Chọn vài track, right-click > Add Tracks to New Folder. Gập lại thì cả nhóm chiếm một dòng, vẫn cắt và tắt tiếng được cả nhóm. Lồng tối đa ba tầng.",
+      "example": "Mười track tiếng động gập thành một dòng FOLEY khi đang mix nhạc.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 105,
+          "section": "Folder Tracks"
+        },
+        {
+          "source": "new_features",
+          "page": 106
+        },
+        {
+          "source": "new_features",
+          "page": 107
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Render nền",
+      "term_en": "Background Rendering",
+      "explanation": "Xuất phim, tạo proxy và chép lời có thể chạy nền trong khi bạn làm tiếp. Mặc định tắt vì nặng máy. Bật trong Preferences > System > Background Tasks, và tích Pause background renders on foreground activity để máy không giật khi bạn đang làm.",
+      "example": "Đi ăn trưa: render nền tự chạy, quay lại làm thì nó tạm dừng.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 146,
+          "section": "Background Rendering"
+        },
+        {
+          "source": "new_features",
+          "page": 147
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xem dạng lớp",
+      "action": "Mở một clip có nhiều node, bấm biểu tượng Layer List ở góc trên trái Node Editor.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Làm hình trong hình",
+      "action": "Đặt hai clip chồng nhau, kéo Picture in Picture vào clip trên, bật Open FX Overlay và kéo khung.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 97
+        },
+        {
+          "source": "new_features",
+          "page": 98
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Bo góc và viền",
+      "action": "Kéo Rounding, bật Border và Drop Shadow.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Cho chữ theo nhạc",
+      "action": "Trong Fusion, right-click Size của Text+ > Modify With > Fairlight Animator, chọn track nhạc ở tab Modifiers.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 115
+        },
+        {
+          "source": "new_features",
+          "page": 116
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Gập track",
+      "action": "Trong Fairlight chọn các track tiếng động, right-click > Add Tracks to New Folder.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 107
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Bật render nền",
+      "action": "Preferences > System > Background Tasks, tích hai ô đầu.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 146
+        },
+        {
+          "source": "new_features",
+          "page": 147
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Preferences và Project Settings giờ có ô tìm kiếm. Gõ tên thiết lập thay vì mò từng mục.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 149
+        }
+      ]
+    },
+    {
+      "text": "Dấu phẩy và dấu chấm nhích keyframe trong Spline Editor của Fusion.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 144
+        }
+      ]
+    },
+    {
+      "text": "Đừng nâng cấp giữa phim. Thử tính năng mới bằng project nháp trên máy khác trước.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Picture in Picture ở trang Color có nền đen.",
+      "why": "Color chưa đưa độ trong suốt ra ngoài.",
+      "fix": "Right-click Node Graph > Add Alpha Output và nối cổng xanh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 98
+        }
+      ]
+    },
+    {
+      "mistake": "Máy ì hẳn khi đang dựng.",
+      "why": "Render nền đang chạy cùng lúc.",
+      "fix": "Tích Pause background renders on foreground activity, hoặc tắt render nền.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 146
+        },
+        {
+          "source": "new_features",
+          "page": 147
+        }
+      ]
+    },
+    {
+      "mistake": "Đồ họa rung liên tục theo nhạc nền.",
+      "why": "Fairlight Animator lấy mức của cả bản nhạc.",
+      "fix": "Chọn một track chỉ có trống, hoặc giảm khoảng thay đổi của thông số.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 115
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cùng một grade, hai cách nhìn",
+      "brief": "Bốn node nối tiếp và một nhánh song song. Chuyển giữa Node view và Layer List. Tắt bật từng cái, hình xem thử đổi theo ở cả hai kiểu xem.",
+      "alt": "Thấy Layer List tương ứng với node nào.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 91
+        },
+        {
+          "source": "new_features",
+          "page": 92
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Đặt hình trong hình",
+      "brief": "Khung màn hình và ô nhỏ kéo được bằng thanh. Thanh Position, Width, Rounding, Border, Shadow. Nút mẫu: góc tròn, chia đôi, thẻ bo góc.",
+      "alt": "Thử hiệu ứng Picture in Picture.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 97
+        },
+        {
+          "source": "new_features",
+          "page": 99
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Logo nhảy theo trống",
+      "brief": "Vạch âm lượng chạy, logo đổi cỡ theo. Chọn nguồn: cả bản nhạc hoặc chỉ trống, chọn thông số: cỡ, xoay, độ mờ, thanh độ mạnh. Có nút phát và nghe.",
+      "alt": "Hiểu Fairlight Animator.",
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 115
+        },
+        {
+          "source": "new_features",
+          "page": 116
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Làm video hướng dẫn 30 giây: màn hình ở nền, mặt bạn trong ô tròn, logo nhún theo nhạc ở đầu video.",
+    "hint": "Dùng Picture in Picture cho ô tròn, Fairlight Animator cho logo.",
+    "self_check": [
+      "Ô tròn không che chỗ quan trọng trên màn hình",
+      "Logo chỉ nhún theo trống",
+      "Vẫn làm việc được trong khi máy render nền"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Trong Layer List, node 1 nằm ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trên cùng"
+        },
+        {
+          "id": "b",
+          "text": "Dưới cùng"
+        },
+        {
+          "id": "c",
+          "text": "Giữa"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Node sau xếp chồng lên trên.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn đồ họa tự đổi theo âm lượng nhạc?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Loop"
+        },
+        {
+          "id": "b",
+          "text": "Keyframe Stretcher"
+        },
+        {
+          "id": "c",
+          "text": "Expression bằng tay"
+        },
+        {
+          "id": "d",
+          "text": "Fairlight Animator"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Nó đọc mức âm thanh và điều khiển thông số.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 115
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Vì sao Render nền mặc định tắt?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vì có thể làm máy chậm"
+        },
+        {
+          "id": "b",
+          "text": "Vì cần Internet"
+        },
+        {
+          "id": "c",
+          "text": "Vì chỉ có trên Mac"
+        },
+        {
+          "id": "d",
+          "text": "Vì làm giảm chất lượng"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Nó dùng chung sức máy với việc bạn đang làm.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 146
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Picture in Picture ở Color ra nền đen. Thiếu gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "LUT"
+        },
+        {
+          "id": "b",
+          "text": "Power Window"
+        },
+        {
+          "id": "c",
+          "text": "Alpha Output"
+        },
+        {
+          "id": "d",
+          "text": "Group"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Color cần cổng alpha để truyền độ trong suốt.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "new_features",
+          "page": 98
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m07-01",
+    "m07-09",
+    "m08-08",
+    "m10-03",
+    "m14-02"
+  ],
+  "coverage": {
+    "H01": "skip: Mục gom",
+    "H02": "skip: Quản lý bản trim HDR và SDR, dành cho giao nhiều chuẩn",
+    "H03": "c2",
+    "H04": "c2",
+    "H05": "c1",
+    "H06": "c2",
+    "H07": "c3",
+    "H08": "skip: Shared Node cho hình 3D lập thể",
+    "H09": "skip: Cải tiến HDR, Dolby Vision và ACES",
+    "H10": "skip: Cải tiến HDR, Dolby Vision và ACES",
+    "H11": "skip: Cải tiến HDR, Dolby Vision và ACES",
+    "H12": "skip: Cải tiến HDR, Dolby Vision và ACES",
+    "H13": "skip: Adobe RGB cho ảnh, dùng khi in",
+    "H14": "skip: Chuẩn mới cho nhà làm plugin",
+    "H15": "skip: Nút trên bàn Advanced Panel",
+    "H16": "skip: Tắt Color Management khi làm chung",
+    "H17": "skip: Dán tracking giữ hình window, tự thấy khi dùng",
+    "H18": "skip: Mục gom",
+    "H19": "skip: Video Collage có viền từng ô, giống Picture in Picture",
+    "H20": "c4",
+    "H21": "skip: Video VR và Apple Immersive",
+    "H22": "skip: Video VR và Apple Immersive",
+    "H23": "skip: Video VR và Apple Immersive",
+    "H24": "skip: Video VR và Apple Immersive",
+    "H25": "skip: Mục gom",
+    "H26": "c7",
+    "H27": "skip: Phím C, học ở m10-03",
+    "H28": "skip: Mục gom",
+    "H29": "c6",
+    "H30": "c6",
+    "H31": "c5",
+    "H32": "skip: Hoạt họa OGraf và Lottie, nhập như video",
+    "H33": "skip: Kiểm chính tả và phông màu, học ở m14-02",
+    "H34": "skip: Kiểm chính tả và phông màu, học ở m14-02",
+    "H35": "skip: Kiểm chính tả và phông màu, học ở m14-02",
+    "H36": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H37": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H38": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H39": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H40": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H41": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H42": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H43": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H44": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H45": "skip: Công cụ USD và Relief Map cho cảnh 3D nâng cao",
+    "H46": "c6",
+    "H47": "skip: Hình 3D lập thể và Deep Image, nâng cao",
+    "H48": "skip: Hình 3D lập thể và Deep Image, nâng cao",
+    "H49": "skip: Hình 3D lập thể và Deep Image, nâng cao",
+    "H50": "skip: Biến tự đặt trong biểu thức Fusion, nâng cao",
+    "H51": "skip: Cải tiến Lens Distort, vector và đường gióng",
+    "H52": "skip: Cải tiến Lens Distort, vector và đường gióng",
+    "H53": "skip: Cải tiến Lens Distort, vector và đường gióng",
+    "H54": "c6",
+    "H55": "skip: Tách cửa sổ Keyframe và Spline",
+    "H56": "skip: Đã đưa vào pro_tips",
+    "H57": "skip: Relight và Depth Map chạy nhanh hơn",
+    "H58": "skip: Relight và Depth Map chạy nhanh hơn",
+    "H59": "skip: Xem preview Fusion từ xa",
+    "H60": "skip: Node SpeedWarp, tương tự Retime ở m05-04",
+    "H61": "skip: Mục gom",
+    "H62": "c8",
+    "H63": "skip: Data Burn-In mới, học ở m12-06",
+    "H64": "skip: Đã đưa vào pro_tips",
+    "H65": "skip: Làm nhóm và Cloud, học ở m12-08",
+    "H66": "skip: Làm nhóm và Cloud, học ở m12-08",
+    "H67": "skip: Danh sách codec mới"
+  },
+  "review_status": "draft"
+}

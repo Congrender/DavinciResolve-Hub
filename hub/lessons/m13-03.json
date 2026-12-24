@@ -1,0 +1,532 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m13-03",
+  "module_id": "m13",
+  "title_vi": "Chụp tethering và xuất ảnh",
+  "title_en": "Tethering & Exporting Images",
+  "level": "trung_binh",
+  "estimated_minutes": 15,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 624,
+      "end": 633
+    }
+  ],
+  "summary": "Nối máy ảnh vào máy tính thì chụp xong là ảnh hiện ngay trên màn hình lớn, khách đứng cạnh xem luôn. Phần sau của bài là cách xuất ảnh cho web, cho in và xuất nhiều cỡ một lượt.",
+  "objectives": [
+    "Nối máy ảnh và chụp từ Resolve",
+    "Dùng ảnh phủ để canh bố cục",
+    "Chọn định dạng và cỡ xuất đúng việc",
+    "Xuất nhiều cỡ cùng lúc ở Deliver"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Chụp nối máy là gì?",
+      "term_en": "Tethering, Studio",
+      "explanation": "Cắm máy ảnh qua USB, mở tab Capture. Bên phải là điều khiển máy, giữa là hình trực tiếp, trái là tấm vừa chụp. Ảnh vào thẳng Media Pool hoặc album. Cần bản Studio. Chỉ có trên Windows và macOS.",
+      "example": "Chụp sản phẩm: khách nhìn màn hình 27 inch thay vì màn hình 3 inch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 625,
+          "section": "Capture (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 626
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Máy nào dùng được?",
+      "term_en": "Supported cameras",
+      "explanation": "Hầu hết Canon EOS và Sony đời mới, nhiều máy Fujifilm dòng X và GFX, Leica SL2 và SL3. Trên Windows, máy Sony cần cài thêm phần mềm của Sony. Máy ảnh phải bật chế độ điều khiển qua USB trong menu của nó.",
+      "example": "Fujifilm X-T5 cắm cáp USB-C, chọn chế độ tether trong menu máy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 625,
+          "section": "Supported Cameras for Camera Tethering"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Điều khiển từ màn hình",
+      "term_en": "Capture controls",
+      "explanation": "Chỉnh khẩu độ, tốc độ, ISO, bù sáng, cân bằng trắng ngay trong Resolve. Half Press để lấy nét, Shutter Release để chụp. Scopes chạy theo hình trực tiếp nên biết cháy sáng trước khi bấm.",
+      "example": "Máy trên giá cao 2 mét chụp bàn ăn: ngồi ghế mà chỉnh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 626,
+          "section": "Capture"
+        },
+        {
+          "source": "manual",
+          "page": 627
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Đặt tên và nơi lưu tự động",
+      "term_en": "Production settings",
+      "explanation": "Trong mục Production, đặt tên file bằng biến %, chọn thư mục lưu, bin, album và từ khóa. Đặt một lần trước buổi chụp thì cả buổi khỏi đổi tên. Bật Auto Select Latest để luôn xem tấm mới nhất.",
+      "example": "ACME_AO_%date_001 vào album ACME, từ khóa ao, trang.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 627,
+          "section": "Production"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Ảnh phủ để canh khung",
+      "term_en": "Overlay",
+      "explanation": "Chọn một ảnh cũ phủ mờ lên hình trực tiếp, chỉnh Opacity. Dùng để chụp loạt sản phẩm cùng một vị trí, hoặc canh chừa chỗ cho chữ trên bìa tạp chí.",
+      "analogy": "Như can hình bằng giấy bóng mờ.",
+      "example": "30 đôi giày đặt đúng một chỗ nhờ phủ ảnh đôi đầu tiên ở 40%.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 628,
+          "section": "Overlay"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Chọn định dạng nào?",
+      "term_en": "JPEG, PNG, HEIC, TIFF",
+      "explanation": "JPEG cho web và gửi khách, nhẹ, mở được ở đâu cũng được. PNG khi cần nền trong suốt. TIFF 16-bit khi còn chỉnh tiếp hoặc đem in kỹ. HEIC nhẹ hơn JPEG nhưng máy cũ có thể không mở được.",
+      "example": "Facebook: JPEG chất lượng 85. Nhà in: TIFF 16-bit.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 630,
+          "section": "Export Formats"
+        },
+        {
+          "source": "manual",
+          "page": 631
+        },
+        {
+          "source": "manual",
+          "page": 632
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Cỡ pixel và ppi",
+      "term_en": "Resolution, ppi",
+      "explanation": "Trên màn hình chỉ có số pixel là quan trọng, 72 hay 300 ppi không khác gì. Khi in thì chia số pixel cho 300 ra kích thước tính bằng inch. Ảnh 6000 pixel in được cạnh dài 20 inch, khoảng 51 cm.",
+      "example": "Khách in A3, cạnh dài 42 cm: cần khoảng 4960 pixel.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 631,
+          "section": "Export Parameters"
+        },
+        {
+          "source": "manual",
+          "page": 632
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Quick Export hay Deliver?",
+      "term_en": "Quick Export, Deliver",
+      "explanation": "Quick Export xuất một kiểu cho cả album hoặc ảnh đang chọn. Deliver cho nhiều kiểu: thêm job JPEG 2048 pixel, đổi cài đặt, thêm job TIFF cỡ gốc, rồi Render All. Có thể chọn cỡ theo cạnh dài, cạnh ngắn hoặc megapixel.",
+      "example": "Một album, ba job: web, Instagram, in.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 631,
+          "section": "Exporting Images from the Deliver Page"
+        },
+        {
+          "source": "manual",
+          "page": 630
+        },
+        {
+          "source": "manual",
+          "page": 632
+        },
+        {
+          "source": "manual",
+          "page": 633
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Nối máy",
+      "action": "Tắt mọi phần mềm ảnh khác. Cắm USB, bật máy ảnh, mở tab Capture.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 625
+        },
+        {
+          "source": "manual",
+          "page": 626
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt tên và nơi lưu",
+      "action": "Trong Production, đặt File Name có biến, chọn thư mục và album.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 627
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chụp thử",
+      "action": "Bấm Half Press rồi Shutter Release. Kiểm nét ở 100%, kiểm scope.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 626
+        },
+        {
+          "source": "manual",
+          "page": 627
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Dùng ảnh phủ",
+      "action": "Trong Overlay, Browse ảnh vừa chụp, để Opacity 40%, đặt vật thứ hai vào đúng chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 628
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Xuất nhanh",
+      "action": "Bấm Quick Export, chọn JPEG, chọn Selected, Quality 85.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 630
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xuất nhiều cỡ",
+      "action": "Sang Deliver, thêm hai job: Long Side 2048 JPEG và Original TIFF, bấm Render All.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 631
+        },
+        {
+          "source": "manual",
+          "page": 632
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Không thấy máy ảnh: khởi động lại Resolve sau khi đã cắm và bật máy.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 626
+        }
+      ]
+    },
+    {
+      "text": "Bỏ chọn Include Metadata khi đăng ảnh chụp ở nhà, vì trong đó có thể có vị trí.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 632
+        }
+      ]
+    },
+    {
+      "text": "Dán cáp USB vào bàn bằng băng dính. Tuột cáp giữa buổi chụp là lỗi hay gặp nhất.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Resolve không nhận máy ảnh.",
+      "why": "Phần mềm khác đang giữ kết nối, hoặc máy chưa bật chế độ tether.",
+      "fix": "Đóng các phần mềm ảnh, kiểm menu USB của máy, cài phần mềm Sony nếu cần.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 625
+        },
+        {
+          "source": "manual",
+          "page": 626
+        }
+      ]
+    },
+    {
+      "mistake": "Ảnh in ra bị vỡ.",
+      "why": "Đã xuất với Scale nhỏ hoặc Long Side cho web.",
+      "fix": "Xuất lại với Size là Original.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 630
+        },
+        {
+          "source": "manual",
+          "page": 632
+        }
+      ]
+    },
+    {
+      "mistake": "Nền trong suốt thành trắng hoặc đen.",
+      "why": "Xuất JPEG, định dạng này không có alpha.",
+      "fix": "Xuất PNG hoặc TIFF, bật Include Alpha Channel.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 632
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Canh vật bằng ảnh phủ",
+      "brief": "Khung trực tiếp có đôi giày kéo được, ảnh phủ mờ. Thanh Opacity và nút bật tắt phủ. Báo lệch bao nhiêu phần trăm.",
+      "alt": "Thấy ảnh phủ giúp đặt vật đúng chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 628
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Ảnh này in được bao to?",
+      "brief": "Chọn số pixel, chọn nơi dùng: web, Instagram, in A4, A3, poster. Hiện cỡ cần, ppi thật, nhận xét và định dạng nên dùng.",
+      "alt": "Hiểu pixel, ppi và cỡ in.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 631
+        },
+        {
+          "source": "manual",
+          "page": 632
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Chụp 6 đồ vật nhỏ đặt cùng một vị trí. Xuất một bộ cho web và một bộ cho in A4.",
+    "hint": "Không có máy hỗ trợ thì chụp thường rồi nhập, vẫn làm được phần xuất.",
+    "self_check": [
+      "Sáu tấm xếp cạnh nhau thấy vật cùng cỡ, cùng chỗ",
+      "Bộ web mỗi tấm dưới 1 MB",
+      "Bộ in đủ khoảng 3500 pixel cạnh dài"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Chụp nối máy cần gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bản miễn phí là đủ"
+        },
+        {
+          "id": "b",
+          "text": "iPad"
+        },
+        {
+          "id": "c",
+          "text": "Bản Studio và cáp USB"
+        },
+        {
+          "id": "d",
+          "text": "Linux"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Capture chỉ có ở Studio, trên Windows và macOS.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 625
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Ảnh cho web nên quan tâm con số nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Số pixel"
+        },
+        {
+          "id": "b",
+          "text": "ppi"
+        },
+        {
+          "id": "c",
+          "text": "Bit depth 16"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Màn hình hiển thị theo pixel.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 631
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Cần nền trong suốt thì xuất gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "JPEG"
+        },
+        {
+          "id": "b",
+          "text": "PNG"
+        },
+        {
+          "id": "c",
+          "text": "HEIC"
+        },
+        {
+          "id": "d",
+          "text": "PDF"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "JPEG không có alpha.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 630
+        },
+        {
+          "source": "manual",
+          "page": 632
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn hai cỡ cho cùng một album, nhanh nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quick Export hai lần"
+        },
+        {
+          "id": "b",
+          "text": "Tạo hai album"
+        },
+        {
+          "id": "c",
+          "text": "Chụp hai lần"
+        },
+        {
+          "id": "d",
+          "text": "Hai job trong Deliver"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Render All chạy cả hai.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 631
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m13-01",
+    "m13-02",
+    "m12-06",
+    "m11-01"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,c2,s1",
+    "H03": "c2",
+    "H04": "c3,s3",
+    "H05": "c3",
+    "H06": "c3",
+    "H07": "c4,s2",
+    "H08": "c5,s4",
+    "H09": "c8,s5",
+    "H10": "c6",
+    "H11": "c6,c7",
+    "H12": "c8,s6"
+  },
+  "review_status": "draft"
+}

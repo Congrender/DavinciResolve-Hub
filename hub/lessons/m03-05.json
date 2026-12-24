@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m03-05",
+  "module_id": "m03",
+  "title_vi": "Mini project: xuất video đầu tiên bằng Quick Export",
+  "title_en": "Quick Export",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 788,
+      "end": 790
+    },
+    {
+      "source": "manual",
+      "start": 4094,
+      "end": 4096
+    }
+  ],
+  "summary": "Bạn đã có đủ kỹ năng để hoàn thành một video. Bài này dẫn bạn đi trọn quy trình ở Cut Page, từ nhập footage đến xuất file bằng Quick Export. Bạn cũng sẽ biết cách chỉ xuất một đoạn và lưu preset riêng để lần sau xuất chỉ với vài cú bấm.",
+  "objectives": [
+    "Hoàn thành và xuất một video ngắn từ đầu đến cuối",
+    "Chọn đúng giữa Quick Export và Deliver Page",
+    "Xuất một đoạn của timeline bằng In và Out",
+    "Tạo preset xuất riêng"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Quick Export hay Deliver Page",
+      "term_en": "Quick Export",
+      "explanation": "Quick Export xuất timeline thành file chỉ với một preset có sẵn, gọi được từ mọi page. Nó hợp với bản duyệt, video mạng xã hội và những lần không cần chỉnh thông số. Bạn còn xuất và tải thẳng lên YouTube, Vimeo, TikTok, Dropbox và vài dịch vụ khác. Khi cần nhiều phiên bản, nhiều đoạn hoặc thông số riêng, hãy dùng Deliver Page.",
+      "analogy": "Quick Export như nút tự động trên máy ảnh, Deliver Page như chế độ chỉnh tay.",
+      "example": "Khách muốn xem bản nháp trong 10 phút nữa: Quick Export. Bản giao cuối cần ba định dạng: Deliver Page.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789,
+          "section": "Quick Export"
+        },
+        {
+          "source": "manual",
+          "page": 4094
+        },
+        {
+          "source": "manual",
+          "page": 4095,
+          "section": "Using Quick Export"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Xuất cả timeline hay một đoạn",
+      "term_en": "In and Out Points",
+      "explanation": "Không đặt In, Out thì Quick Export xuất toàn bộ timeline. Đặt In và Out trên Timeline thì chỉ đoạn đó được xuất. Vì vậy một điểm In hoặc Out bị bỏ quên từ lúc dựng có thể làm file xuất ra bị thiếu. Hãy nhìn thước Timeline trước khi bấm Export.",
+      "example": "Bạn chỉ cần gửi 15 giây mở đầu để khách duyệt chữ: đặt In ở đầu, Out ở giây 15 rồi Quick Export.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789,
+          "section": "Quick Export"
+        },
+        {
+          "source": "manual",
+          "page": 4095,
+          "section": "Using Quick Export"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Preset xuất của riêng bạn",
+      "term_en": "Custom Export Preset",
+      "explanation": "Nếu bạn luôn xuất với cùng thông số, hãy lưu thành preset. Vào Deliver Page, chọn Custom Export, chỉnh Video, Audio, File, rồi mở menu ba chấm và chọn Save as New Preset. Đặt tên, chọn icon và đánh dấu Add to quick export. Từ đó preset xuất hiện trong Quick Export ở mọi page. Chỉ thiết lập Single Clip mới lưu được thành preset, Individual Clips thì không.",
+      "example": "Kênh của bạn luôn đăng video dọc 1080 x 1920. Bạn lưu preset tên Dọc cho mạng xã hội và không phải chỉnh lại lần nào nữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        },
+        {
+          "source": "manual",
+          "page": 790,
+          "section": "Assign Icons to User Presets"
+        },
+        {
+          "source": "manual",
+          "page": 4095
+        },
+        {
+          "source": "manual",
+          "page": 4096
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Chuẩn bị project",
+      "action": "Tạo project mới, chọn độ phân giải ở menu góc trên bên phải Viewer của Cut Page. Nhập thư mục footage và chọn Change nếu được hỏi về frame rate. Xem lại bài m01-04 và m02-01 nếu cần."
+    },
+    {
+      "id": "s2",
+      "title": "Ráp mạch chính",
+      "action": "Ở Cut Page, dùng Source Tape, I, O và Append để ráp các đoạn vào Track 1. Xem lại bài m03-02 nếu cần."
+    },
+    {
+      "id": "s3",
+      "title": "Thêm hình và âm thanh",
+      "action": "Dùng Place On Top để phủ cảnh minh họa. Kéo nhạc nền xuống track âm thanh riêng và giảm âm lượng để nghe rõ lời nói."
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm tra trước khi xuất",
+      "action": "Phát từ đầu đến cuối một lần, không dừng. Kiểm tra: không còn khoảng đen, meter không chạm đỏ, không track nào còn Mute hoặc Solo, không còn In, Out thừa trên Timeline."
+    },
+    {
+      "id": "s5",
+      "title": "Xuất",
+      "action": "Chọn File > Quick Export, chọn một preset ở cột Export Settings bên trái rồi bấm Export. Chọn thư mục, đặt tên file và bấm Save.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        },
+        {
+          "source": "manual",
+          "page": 4095
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xem lại file đã xuất",
+      "action": "Mở file bằng trình phát video của máy, không phải trong Resolve. Kiểm tra độ dài, hình, tiếng và tỉ lệ khung hình."
+    },
+    {
+      "id": "s7",
+      "title": "Lưu preset riêng",
+      "action": "Sang Deliver Page, chọn Custom Export và chỉnh thông số. Trong menu ba chấm của Render Settings, chọn Save as New Preset, đặt tên, chọn icon, đánh dấu Add to quick export rồi bấm Save.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        },
+        {
+          "source": "manual",
+          "page": 4095
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Có nhiều preset thì chuyển hộp thoại Quick Export sang List View để đọc tên dễ hơn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 790
+        },
+        {
+          "source": "manual",
+          "page": 4096
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên file có ngày và số phiên bản, ví dụ gioi-thieu_2026-12-23_v2. Khách góp ý bản nào bạn sẽ biết ngay.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "File xuất ra chỉ có vài giây dù timeline dài hơn nhiều.",
+      "why": "Trên Timeline còn In và Out từ lúc dựng.",
+      "fix": "Xóa In và Out rồi xuất lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        }
+      ]
+    },
+    {
+      "mistake": "Không lưu được thiết lập thành preset.",
+      "why": "Bạn đang để chế độ xuất Individual Clips.",
+      "fix": "Chuyển Render Settings sang Single Clip rồi lưu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        },
+        {
+          "source": "manual",
+          "page": 4095
+        }
+      ]
+    },
+    {
+      "mistake": "Giao file ngay khi vừa xuất xong mà không xem lại.",
+      "why": "Lỗi như thiếu nhạc hoặc sai tỉ lệ khung chỉ lộ ra trong file thật.",
+      "fix": "Luôn mở file bằng một trình phát khác và xem ít nhất đoạn đầu, giữa và cuối.",
+      "basis": "practice"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "ui_screenshot",
+      "title": "Hộp thoại Quick Export",
+      "brief": "Chụp hộp thoại Quick Export mở từ Cut Page. Đánh số: 1 là hàng icon preset, 2 là nút List View, 3 là nút Export. Khoanh thêm một preset tự tạo nếu có.",
+      "alt": "Hộp thoại Quick Export với hàng preset và nút Export.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        },
+        {
+          "source": "manual",
+          "page": 790
+        }
+      ],
+      "asset": "assets/shots/m03-05-quick-export.jpg",
+      "callouts": [
+        "Các preset xuất. Preset tự tạo (nếu có) cũng nằm ở đây.",
+        "Nút List View: đổi các ô thành danh sách.",
+        "Nút Export: bắt đầu xuất với preset đang chọn."
+      ]
+    },
+    {
+      "id": "i2",
+      "type": "svg_diagram",
+      "title": "Phạm vi xuất",
+      "brief": "Hai timeline xếp trên dưới. Trên: không có In, Out, toàn bộ dải được tô và mũi tên dẫn tới file dài. Dưới: có In và Out, chỉ đoạn giữa được tô và mũi tên dẫn tới file ngắn.",
+      "alt": "Không có In, Out thì xuất hết; có In, Out thì chỉ xuất đoạn ở giữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Làm một video 30 đến 60 giây về một đồ vật trên bàn bạn: ít nhất năm cảnh, một đoạn lời nói hoặc lời bình, nhạc nền. Xuất hai file bằng Quick Export: một bản đầy đủ và một bản chỉ có 10 giây đầu.",
+    "hint": "Quay bằng điện thoại là đủ. Quay mọi cảnh ở cùng một frame rate và cùng chiều khung hình.",
+    "self_check": [
+      "File đầy đủ có độ dài bằng timeline",
+      "File thứ hai dài đúng 10 giây",
+      "Lời nói nghe rõ trên nền nhạc",
+      "Không có khung hình đen giữa các cảnh"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn cần gửi gấp một bản nháp cho khách xem. Cách nào gọn nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Archive project"
+        },
+        {
+          "id": "b",
+          "text": "Quick Export với preset có sẵn"
+        },
+        {
+          "id": "c",
+          "text": "Xuất file .drp"
+        },
+        {
+          "id": "d",
+          "text": "Tạo ba job trong Render Queue"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Quick Export tạo một file video hoàn chỉnh chỉ với một preset.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4095
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "File xuất ra ngắn hơn timeline. Nguyên nhân dễ gặp nhất là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preset sai codec"
+        },
+        {
+          "id": "b",
+          "text": "Media Pool còn clip thừa"
+        },
+        {
+          "id": "c",
+          "text": "Còn In và Out trên Timeline"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Quick Export chỉ xuất phần nằm giữa In và Out nếu chúng được đặt.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Để preset tự tạo hiện trong Quick Export, bạn phải làm gì khi lưu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đánh dấu Add to quick export"
+        },
+        {
+          "id": "b",
+          "text": "Đặt tên trùng với preset mặc định"
+        },
+        {
+          "id": "c",
+          "text": "Chọn chế độ Individual Clips"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Ô này đưa preset vào Quick Export ở mọi page; Individual Clips thì không lưu được thành preset.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 789
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-01",
+    "m03-02",
+    "m03-04",
+    "m11-01",
+    "m11-02"
+  ],
+  "coverage": {
+    "H01": "c1,c2,s5",
+    "H02": "c3,s7",
+    "H03": "c1,c2,s5",
+    "H04": "c3,s7"
+  },
+  "review_status": "draft"
+}

@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-03",
+  "module_id": "m04",
+  "title_vi": "Xem và đánh dấu clip trước khi dựng",
+  "title_en": "Preparing Clips for Editing",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 862,
+      "end": 886
+    }
+  ],
+  "summary": "Dựng nhanh hay chậm phụ thuộc vào lúc xem footage. Bài này dạy lướt clip bằng J K L, chọn đoạn hay bằng In Out, ghi lại bằng marker, và cách nhảy tới đúng chỗ bằng timecode.",
+  "objectives": [
+    "Xem hết footage nhanh bằng J K L",
+    "Đặt In Out và tách In Out cho hình và tiếng",
+    "Ghi nhiều đoạn hay trong cùng một clip",
+    "Nhảy bằng timecode không cần chuột"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Lướt để tìm, mở để chọn",
+      "term_en": "Hover scrub, Source Viewer",
+      "explanation": "Rê chuột qua hình nhỏ trong Media Pool là thấy nội dung. Bật Live Media Preview thì hình hiện to ở Source Viewer. Thấy được thì bấm đúp để mở hẳn. Khi Source Viewer đang được chọn, mũi tên lên xuống mở clip trước hoặc sau trong bin.",
+      "example": "50 clip B-roll: rê chuột 30 giây là biết cái nào đáng mở.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 865,
+          "section": "Browsing Clips in the Media Pool"
+        },
+        {
+          "source": "manual",
+          "page": 868
+        },
+        {
+          "source": "manual",
+          "page": 869
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "J K L",
+      "term_en": "JKL playback",
+      "explanation": "L chạy tới, J chạy lùi, K dừng. Bấm L nhiều lần để nhanh dần. Giữ K và L để chạy chậm. Giữ K rồi gõ L để đi từng frame. Ba ngón tay làm được hết, không cần chuột.",
+      "analogy": "Như bàn đạp ga: đạp thêm là nhanh hơn, K là phanh.",
+      "example": "Phỏng vấn 40 phút: bấm L hai lần, nghe tốc độ gấp đôi, còn 20 phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 871,
+          "section": "Using JKL to Control Playback"
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "In và Out",
+      "term_en": "In and Out points",
+      "explanation": "I đánh dấu đầu đoạn hay, O đánh dấu cuối. Chỉ đoạn này được đưa vào timeline. Alt-X để xóa. In Out được lưu cùng clip, mở lại project vẫn còn. Đặt được ngay trên hình nhỏ khi rê chuột.",
+      "example": "Chừa khoảng 1 giây trước và sau câu nói để sau này còn chỗ trim.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 881,
+          "section": "Setting In and Out Points"
+        },
+        {
+          "source": "manual",
+          "page": 882
+        },
+        {
+          "source": "manual",
+          "page": 883
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "In Out riêng cho hình và tiếng",
+      "term_en": "Split In and Out",
+      "explanation": "Right-click thanh thời gian > Mark Split để đặt In của tiếng sớm hơn In của hình. Đưa vào timeline là có J-cut ngay, khỏi chỉnh sau.",
+      "example": "Tiếng bước chân vào trước, nửa giây sau mới thấy người.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 882,
+          "section": "Setting Clip In and Out Points in the Source Viewer"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Một clip, nhiều đoạn hay",
+      "term_en": "Duration marker, Subclip",
+      "explanation": "Clip chỉ nhớ một cặp In Out. Muốn ghi nhiều đoạn thì đặt In Out rồi right-click > Convert In and Out to Duration Marker, làm lại cho đoạn khác. Cần đoạn nào thì đổi marker ngược thành In Out. Hoặc bấm Alt-B để tách thành subclip.",
+      "example": "Phỏng vấn 30 phút có 8 đoạn hay: 8 marker màu, mỗi cái ghi ba từ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 883,
+          "section": "Turning In and Out Points into Markers With Duration and Back Again"
+        },
+        {
+          "source": "manual",
+          "page": 884
+        },
+        {
+          "source": "manual",
+          "page": 885
+        },
+        {
+          "source": "manual",
+          "page": 880
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Nhảy bằng timecode",
+      "term_en": "Timecode entry",
+      "explanation": "Bấm dấu bằng, gõ số, Enter. Hai số cuối là frame, dấu chấm thay cho 00. Thêm dấu cộng hoặc trừ để nhảy tương đối. Đang chọn clip thì clip sẽ dời, không phải playhead.",
+      "example": "Gõ +5. là đi tới 5 giây. Gõ -12 là lùi 12 frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 877,
+          "section": "Moving the Playhead Using Timecode"
+        },
+        {
+          "source": "manual",
+          "page": 878
+        },
+        {
+          "source": "manual",
+          "page": 879
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Xem cả bin như một cuộn băng",
+      "term_en": "Source Tape",
+      "explanation": "Shift-Q nối mọi clip trong bin thành một dải dài để lướt. Bấm vào bin khác để thu hẹp. Nút Fast Review tự tăng tốc ở clip dài.",
+      "example": "Cuối ngày quay: xem cả thẻ nhớ trong 10 phút.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 876,
+          "section": "Source Tape in the Edit Page Source Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 877
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Xem lại chỗ vừa cắt",
+      "term_en": "Play Around, Loop",
+      "explanation": "Phím gạch chéo phát vài giây quanh chỗ đang chọn. Ctrl-gạch chéo để lặp. Alt-L phát lại từ chỗ vừa bắt đầu. Đừng xem lại cả phim sau mỗi lần cắt.",
+      "example": "Cắt xong bấm /, thấy ổn thì đi tiếp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 872,
+          "section": "Special-Purpose Playback Commands"
+        },
+        {
+          "source": "manual",
+          "page": 870
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mở bin và lướt",
+      "action": "Rê chuột qua từng clip. Right-click clip hỏng, đổi màu để bỏ qua.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 865
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Xem bằng J K L",
+      "action": "Mở clip, bấm L hai lần, chậm lại khi tới chỗ hay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 869
+        },
+        {
+          "source": "manual",
+          "page": 871
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Đặt In Out rộng tay",
+      "action": "I trước câu nói một giây, O sau một giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 882
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Ghi nhiều đoạn",
+      "action": "Right-click thanh thời gian > Convert In and Out to Duration Marker, Shift-M để đặt tên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 884
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Tách subclip",
+      "action": "Với take dài, đặt In Out rồi Alt-B.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 885
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Nhảy bằng số",
+      "action": "Bấm =, gõ +10. rồi Enter.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 878
+        },
+        {
+          "source": "manual",
+          "page": 879
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Gán phím cho lệnh đổi In Out thành marker, mặc định lệnh này chưa có phím.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 883
+        }
+      ]
+    },
+    {
+      "text": "Tìm đường gióng để canh chữ và logo: View > Rulers rồi kéo guide vào hình.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 873
+        },
+        {
+          "source": "manual",
+          "page": 874
+        }
+      ]
+    },
+    {
+      "text": "Xem lần đầu với giấy bút, ghi cảm giác đầu tiên. Lần thứ năm bạn sẽ không còn thấy cảnh đó bất ngờ nữa.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Đặt In Out mới thì mất đoạn cũ.",
+      "why": "Mỗi clip chỉ giữ một cặp In Out.",
+      "fix": "Đổi đoạn cũ thành duration marker trước.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 883
+        }
+      ]
+    },
+    {
+      "mistake": "Gõ timecode mà clip chạy mất chỗ.",
+      "why": "Đang có clip hoặc chỗ cắt được chọn.",
+      "fix": "Ctrl-Z, bấm vào chỗ trống để bỏ chọn, gõ lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 878
+        }
+      ]
+    },
+    {
+      "mistake": "Bấm I O mà dấu hiện ở timeline.",
+      "why": "Timeline đang được chọn, không phải Source Viewer.",
+      "fix": "Bấm vào Source Viewer trước.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 869
+        },
+        {
+          "source": "manual",
+          "page": 882
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Tìm đoạn hay bằng bàn phím",
+      "brief": "Cuộn băng 60 giây có 4 đoạn hay ẩn trong đó, nghe và nhìn thấy khi chạy qua. Nút J K L, I O và nút đổi thành marker. Đếm số đoạn đã ghi đúng.",
+      "alt": "Tập xem và ghi footage.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 871
+        },
+        {
+          "source": "manual",
+          "page": 882
+        },
+        {
+          "source": "manual",
+          "page": 884
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Gõ timecode",
+      "brief": "Ô gõ như trong Resolve, có timecode đang đứng. Hiện kết quả từng bước: hai số cuối là frame, dấu chấm là 00, cộng trừ là tương đối. Có nút ví dụ.",
+      "alt": "Quen cách gõ tắt timecode.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 878
+        },
+        {
+          "source": "manual",
+          "page": 879
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Phát lùi, dừng, phát tới",
+      "mac": "J K L",
+      "windows": "J K L",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 871
+        }
+      ]
+    },
+    {
+      "action": "Đặt In, Out",
+      "mac": "I / O",
+      "windows": "I / O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 864
+        }
+      ]
+    },
+    {
+      "action": "Xóa In Out",
+      "mac": "Option-X",
+      "windows": "Alt-X",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 882
+        }
+      ]
+    },
+    {
+      "action": "Tách subclip",
+      "mac": "Option-B",
+      "windows": "Alt-B",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 864
+        }
+      ]
+    },
+    {
+      "action": "Phát quanh chỗ chọn",
+      "mac": "/",
+      "windows": "/",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 864
+        }
+      ]
+    },
+    {
+      "action": "Tới In, tới Out",
+      "mac": "Shift-I / Shift-O",
+      "windows": "Shift-I / Shift-O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 864
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một clip dài trên 10 phút. Trong 5 phút, ghi 5 đoạn hay bằng duration marker, mỗi đoạn có tên ba từ.",
+    "hint": "Bấm L hai lần để nghe nhanh.",
+    "self_check": [
+      "Không cầm chuột khi đang xem",
+      "Tên marker đọc là nhớ ra nội dung",
+      "Mỗi đoạn dư ít nhất nửa giây hai đầu"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Giữ K và gõ L một lần thì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chạy gấp đôi"
+        },
+        {
+          "id": "b",
+          "text": "Lùi một giây"
+        },
+        {
+          "id": "c",
+          "text": "Đi tới một frame"
+        },
+        {
+          "id": "d",
+          "text": "Đặt Out"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Đây là cách đi từng frame không rời tay.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 871
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Ghi 6 đoạn hay trong một clip bằng cách nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đặt In Out sáu lần"
+        },
+        {
+          "id": "b",
+          "text": "Đổi từng In Out thành duration marker"
+        },
+        {
+          "id": "c",
+          "text": "Copy file sáu lần"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Một clip chỉ giữ một cặp In Out.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 883
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Đang ở 01:00:10:00, gõ +5. rồi Enter. Tới đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "01:00:15:00"
+        },
+        {
+          "id": "b",
+          "text": "01:00:10:05"
+        },
+        {
+          "id": "c",
+          "text": "01:05:10:00"
+        },
+        {
+          "id": "d",
+          "text": "01:00:05:00"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Dấu chấm là 00 frame, nên 5 là giây.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 879
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Muốn tiếng vào trước hình ngay khi đưa vào timeline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tắt tiếng"
+        },
+        {
+          "id": "b",
+          "text": "Dùng Loop"
+        },
+        {
+          "id": "c",
+          "text": "Đổi fps"
+        },
+        {
+          "id": "d",
+          "text": "Mark Split, đặt In của tiếng sớm hơn"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Đây là cách tạo J-cut từ Source Viewer.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 882
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m04-01",
+    "m04-04",
+    "m04-06",
+    "m04-09",
+    "m02-03"
+  ],
+  "coverage": {
+    "H01": "skip: Bảng phím tắt, đã chọn phím chính vào shortcuts",
+    "H02": "c1,s1",
+    "H03": "skip: Cách chọn clip, giống phần mềm khác",
+    "H04": "skip: Nhân đôi clip, ít dùng",
+    "H05": "c1",
+    "H06": "skip: Chế độ một Viewer, học ở m04-01",
+    "H07": "c1",
+    "H08": "skip: Nút điều khiển dưới Viewer, tự thấy khi dùng",
+    "H09": "c8",
+    "H10": "c2,s2",
+    "H11": "c8",
+    "H12": "skip: Đã đưa vào pro_tips",
+    "H13": "skip: Hình hút vào đường gióng, tự thấy khi dùng",
+    "H14": "skip: Bố cục tự đổi khi làm phim dọc",
+    "H15": "skip: Dừng thì quay về chỗ cũ, học ở m10-01",
+    "H16": "skip: Tắt tiếng khi rê playhead, tự thấy khi dùng",
+    "H17": "skip: Phát thêm vài giây sau cảnh cuối",
+    "H18": "c7",
+    "H19": "c7",
+    "H20": "c6",
+    "H21": "c6,s6",
+    "H22": "c6",
+    "H23": "c6",
+    "H24": "skip: Copy và dán timecode",
+    "H25": "skip: Khóa hai Viewer chạy cùng, dùng khi so độ dài",
+    "H26": "skip: Marker, học ở m04-09",
+    "H27": "c5",
+    "H28": "c3",
+    "H29": "c3",
+    "H30": "c3,c4,s3",
+    "H31": "c3",
+    "H32": "c3",
+    "H33": "c5,s4",
+    "H34": "c5,s5",
+    "H35": "skip: Đổi giới hạn subclip, học ở m02-04",
+    "H36": "skip: Tách một đoạn timeline thành timeline mới, học ở m04-12"
+  },
+  "review_status": "draft"
+}

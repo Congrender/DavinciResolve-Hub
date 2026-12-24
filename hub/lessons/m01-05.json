@@ -1,0 +1,597 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m01-05",
+  "module_id": "m01",
+  "title_vi": "Preferences và tùy biến phím tắt",
+  "title_en": "Preferences & Keyboard Customization",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 94,
+      "end": 128
+    }
+  ],
+  "summary": "Preferences là thiết lập của máy, không đi theo project. Bài này chỉ ra những mục đáng chỉnh ngay sau khi cài, mục nào nên để yên, và cách đổi phím tắt mà không gây xung đột.",
+  "objectives": [
+    "Phân biệt System với User",
+    "Đặt ổ cache và giới hạn RAM hợp lý",
+    "Bật sao lưu project và timeline",
+    "Đổi phím tắt và mang theo sang máy khác"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "System và User khác nhau thế nào?",
+      "term_en": "System, User preferences",
+      "explanation": "Mở bằng Ctrl-dấu phẩy. Trang System lo phần cứng: RAM, card đồ họa, ổ đĩa, loa. Trang User lo thói quen làm việc: ngôn ngữ, sao lưu, thời lượng mặc định. Đổi System thường phải khởi động lại, đổi User thì hiếm khi.",
+      "analogy": "System là chỉnh máy may. User là chỉnh ghế ngồi cho vừa người.",
+      "example": "Đổi ổ cache nằm ở System. Đổi ảnh tĩnh mặc định từ 5 giây xuống 3 giây nằm ở User.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 95,
+          "section": "DaVinci Resolve Preferences"
+        },
+        {
+          "source": "manual",
+          "page": 96
+        },
+        {
+          "source": "manual",
+          "page": 97
+        },
+        {
+          "source": "manual",
+          "page": 109
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Tìm thiết lập bằng ô tìm kiếm",
+      "term_en": "Searchable preferences",
+      "explanation": "Preferences và Project Settings đều có ô tìm kiếm. Gõ tên thiết lập, bấm vào kết quả là nhảy đúng trang và mục đó sáng lên. Không cần nhớ nó nằm ở đâu.",
+      "example": "Gõ 'still' là ra ngay Standard still duration.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 96,
+          "section": "Searchable Preferences and Project Settings"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "RAM và card đồ họa",
+      "term_en": "Memory and GPU",
+      "explanation": "Resolve được dùng tối đa 75% RAM, đó cũng là mức mặc định. Phần cho Fusion lấy từ chính phần này. Card đồ họa cứ để Auto. Nếu chỉnh tay: Nvidia dùng CUDA, AMD dùng OpenCL, Mac dùng Metal.",
+      "example": "Máy 32 GB: Resolve lấy tối đa 24 GB, còn 8 GB cho trình duyệt và Windows.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 97,
+          "section": "Memory and GPU"
+        },
+        {
+          "source": "manual",
+          "page": 98
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Ổ đầu tiên trong danh sách",
+      "term_en": "Media Storage",
+      "explanation": "Ổ đứng đầu danh sách Media Storage là nơi cất cache và still của Gallery. Hãy đặt ổ nhanh nhất lên đầu, tốt nhất là SSD không phải ổ cài Windows. Phần Cache Management cho tự xóa cache cũ sau số ngày bạn chọn.",
+      "example": "Ổ D là NVMe 1 TB: thêm vào và để ở dòng đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 98,
+          "section": "Media Storage"
+        },
+        {
+          "source": "manual",
+          "page": 113
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Live Save chưa phải là sao lưu",
+      "term_en": "Live Save, Project Backups, Timeline Backups",
+      "explanation": "Live Save lưu ngay từng thay đổi, kể cả thay đổi sai. Muốn quay về hôm qua thì cần Project Backups và Timeline Backups. Mặc định: cứ 10 phút một bản, giữ theo giờ 2 bản, giữ theo ngày 2 bản. Nên tăng số ngày. Bản khôi phục mở thành project riêng, không đè bản đang làm.",
+      "analogy": "Live Save là bút không tẩy được. Backup là ảnh chụp trang giấy cứ mười phút một lần.",
+      "example": "Lỡ xóa cảnh lúc 3 giờ, 5 giờ mới biết: mở bản sao lưu lúc 2 giờ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 111,
+          "section": "Project Save and Load"
+        },
+        {
+          "source": "manual",
+          "page": 112
+        },
+        {
+          "source": "manual",
+          "page": 113
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Vài ô đáng bật cho người dựng",
+      "term_en": "Editing preferences",
+      "explanation": "Standard still duration: ảnh tĩnh dài bao lâu. Automatic Smart Bins: tự gom clip theo metadata. Fast nudge: Shift-dấu phẩy nhích bao nhiêu frame. Show focus indicators: vạch màu cho biết panel nào đang nhận phím. Bỏ Align audio edits to frame boundaries nếu muốn cắt tiếng mịn hơn một frame.",
+      "example": "Làm slideshow: đặt ảnh tĩnh 3 giây trước khi kéo 200 ảnh vào.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 114,
+          "section": "Editing"
+        },
+        {
+          "source": "manual",
+          "page": 115
+        },
+        {
+          "source": "manual",
+          "page": 110
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Đổi phím tắt",
+      "term_en": "Keyboard Customization",
+      "explanation": "Mở DaVinci Resolve > Keyboard Customization. Chọn bộ phím giống phần mềm cũ của bạn, hoặc tự gán. Tìm lệnh, bấm cột Keystroke, gõ phím mới. Một lệnh nhận nhiều phím. Phím gán cho riêng một panel thì ưu tiên hơn phím chung khi panel đó đang được chọn.",
+      "example": "Dán màu ở Color và mở Clip Attributes ở Media Pool có thể dùng chung một phím.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 121,
+          "section": "Keyboard Customization"
+        },
+        {
+          "source": "manual",
+          "page": 122
+        },
+        {
+          "source": "manual",
+          "page": 123
+        },
+        {
+          "source": "manual",
+          "page": 124
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Xung đột phím và mang đi máy khác",
+      "term_en": "Shortcut conflicts, Export Preset",
+      "explanation": "Có biểu tượng vàng cạnh lệnh nghĩa là phím đó đã có chủ. Bấm vào để xem lệnh nào đang giữ. Lưu bộ phím bằng Save As New Preset, rồi Export Preset để mang đi. Từ bản 21.1, bộ phím tự tạo được cập nhật thêm phím mới mà không mất phím của bạn.",
+      "example": "Đi làm ở studio lạ: cắm USB, Import Preset, làm việc như ở nhà.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 125,
+          "section": "Remapping a Command to One or More Keys"
+        },
+        {
+          "source": "manual",
+          "page": 122
+        },
+        {
+          "source": "manual",
+          "page": 124
+        },
+        {
+          "source": "manual",
+          "page": 126
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xếp lại ổ lưu",
+      "action": "Ctrl-dấu phẩy > System > Media Storage. Thêm ổ nhanh nhất và để dòng đầu tiên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 98
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Bật sao lưu",
+      "action": "User > Project Save and Load. Bật Project Backups và Timeline Backups, đặt giữ 7 ngày, chọn nơi lưu ở ổ khác.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 111
+        },
+        {
+          "source": "manual",
+          "page": 113
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tự xóa cache",
+      "action": "Đặt Delete Cache files older than 30 ngày.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 113
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chỉnh thời lượng mặc định",
+      "action": "User > Editing, đặt still, generator và transition theo thói quen của bạn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 114
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Gán một phím",
+      "action": "Mở Keyboard Customization, tìm một lệnh bạn hay dùng mà chưa có phím, gán và Save.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 124
+        },
+        {
+          "source": "manual",
+          "page": 125
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xuất bộ phím",
+      "action": "Menu ba chấm > Export Preset, cất file lên cloud của bạn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 124
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Chỉ đổi tối đa ba phím mỗi tuần. Đổi cả bàn phím trong một ngày thì tay quên hết, tốc độ giảm hẳn.",
+      "basis": "practice"
+    },
+    {
+      "text": "Lưu User Preferences thành preset và xuất ra file .userprefs để cài lại máy cho nhanh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 109
+        }
+      ]
+    },
+    {
+      "text": "Màn hình chỉnh màu trong phòng tối thì bật Use gray background for user interface.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 110
+        }
+      ]
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Ổ C đầy dù project nằm ở ổ D.",
+      "why": "Cache đang ghi vào ổ đứng đầu danh sách Media Storage.",
+      "fix": "Đưa ổ D lên đầu và bật tự xóa cache cũ.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 98
+        },
+        {
+          "source": "manual",
+          "page": 113
+        }
+      ]
+    },
+    {
+      "mistake": "Bấm phím mà không có gì xảy ra.",
+      "why": "Panel khác đang được chọn, hoặc phím bị xung đột.",
+      "fix": "Bật focus indicators, bấm vào đúng panel, rồi kiểm biểu tượng vàng trong Keyboard Customization.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 123
+        },
+        {
+          "source": "manual",
+          "page": 125
+        }
+      ]
+    },
+    {
+      "mistake": "Resolve hay đứng khi khởi động sau khi cài plugin.",
+      "why": "Một plugin lỗi.",
+      "fix": "Tắt plugin đó trong Video Plugins hoặc Audio Plugins.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 103
+        },
+        {
+          "source": "manual",
+          "page": 104
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Thiết lập này nằm ở đâu?",
+      "brief": "Danh sách việc cần làm. Bấm một việc, hiện nó nằm ở System, User, Project Settings hay Keyboard Customization, và đường đi tới đó.",
+      "alt": "Nhớ cách chia các nhóm thiết lập.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 95
+        },
+        {
+          "source": "manual",
+          "page": 109
+        },
+        {
+          "source": "manual",
+          "page": 121
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Còn quay về được lúc nào?",
+      "brief": "Trục thời gian ba ngày làm việc với các chấm sao lưu theo phút, giờ, ngày. Thanh chỉnh số phút, số giờ, số ngày. Chọn thời điểm lỡ tay để biết mất bao nhiêu công.",
+      "alt": "Hiểu ba tầng sao lưu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 113
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Preferences",
+      "mac": "Command-,",
+      "windows": "Ctrl-,",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 95
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Đặt lại Preferences cho đúng máy bạn: ổ cache, sao lưu 7 ngày, thời lượng ảnh tĩnh, ba phím tắt mới. Xuất bộ phím ra file.",
+    "hint": "Dùng ô tìm kiếm thay vì mở từng trang.",
+    "self_check": [
+      "Ổ nhanh nhất ở dòng đầu Media Storage",
+      "Sao lưu nằm ở ổ khác với cache",
+      "Không còn biểu tượng vàng nào",
+      "Có file bộ phím để mang đi"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Cache được ghi vào ổ nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ổ C"
+        },
+        {
+          "id": "b",
+          "text": "Ổ cuối danh sách"
+        },
+        {
+          "id": "c",
+          "text": "Ổ đứng đầu danh sách Media Storage"
+        },
+        {
+          "id": "d",
+          "text": "Ổ trống nhiều nhất"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Vì vậy hãy đặt ổ nhanh nhất lên đầu.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 98
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Live Save đang bật. Có cần Project Backups không?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có, vì Live Save lưu cả lỗi"
+        },
+        {
+          "id": "b",
+          "text": "Không, đã đủ"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ cần khi quay 4K"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Live Save không cho quay về quá khứ.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 111
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn kéo ảnh vào timeline dài 3 giây mỗi tấm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Project Settings"
+        },
+        {
+          "id": "b",
+          "text": "Đổi fps"
+        },
+        {
+          "id": "c",
+          "text": "Clip Attributes"
+        },
+        {
+          "id": "d",
+          "text": "User > Editing > Standard still duration"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Đặt trước khi kéo ảnh vào.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 114
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Biểu tượng vàng cạnh một lệnh nghĩa là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lệnh mới"
+        },
+        {
+          "id": "b",
+          "text": "Phím bị trùng với lệnh khác"
+        },
+        {
+          "id": "c",
+          "text": "Lệnh chỉ có ở Studio"
+        },
+        {
+          "id": "d",
+          "text": "Lệnh đã khóa"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Bấm vào để xem các lệnh đang tranh nhau phím đó.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 125
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m01-02",
+    "m01-03",
+    "m01-04",
+    "m12-01"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "skip: Nút trả về mặc định trong menu ba chấm",
+    "H04": "c2",
+    "H05": "c1",
+    "H06": "c3",
+    "H07": "c4,s1",
+    "H08": "skip: Tùy chọn giải mã, để mặc định là đủ",
+    "H09": "skip: Cổng video và loa ngoài, học ở m10-01",
+    "H10": "skip: Đã đưa vào common_pitfalls",
+    "H11": "skip: Đã đưa vào common_pitfalls",
+    "H12": "skip: Bàn điều khiển, chỉ khi có thiết bị",
+    "H13": "skip: Mục chung, ít khi phải đổi",
+    "H14": "skip: Render nền, học ở m14-03",
+    "H15": "skip: Đăng nhập YouTube và dịch vụ, học ở m11-01",
+    "H16": "skip: Dành cho hệ thống SAN cũ",
+    "H17": "c1",
+    "H18": "skip: Đã đưa vào pro_tips",
+    "H19": "c6",
+    "H20": "c5,s2",
+    "H21": "c4,s3",
+    "H22": "c6,s4",
+    "H23": "skip: Tùy chọn riêng của Color, chỉnh khi đã quen m06",
+    "H24": "skip: Tùy chọn riêng của Fairlight, học ở m10",
+    "H25": "skip: Tùy chọn tăng tốc phát, học ở m12-01",
+    "H26": "skip: Độ nhạy bàn điều khiển",
+    "H27": "skip: Bộ metadata tự tạo, học ở m02-03",
+    "H28": "c7",
+    "H29": "c7",
+    "H30": "c7",
+    "H31": "c7",
+    "H32": "c8,s6",
+    "H33": "c7,c8,s5",
+    "H34": "skip: Tải mô hình AI, học ở m14-01",
+    "H35": "skip: Cài mô hình cho máy không có mạng"
+  },
+  "review_status": "draft"
+}

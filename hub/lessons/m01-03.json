@@ -1,0 +1,674 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m01-03",
+  "module_id": "m01",
+  "title_vi": "Project Manager, lưu và sao lưu",
+  "title_en": "Managing Projects",
+  "level": "co_ban",
+  "estimated_minutes": 20,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 72,
+      "end": 93
+    }
+  ],
+  "summary": "Project trong Resolve không phải là file nằm rải rác trên máy mà nằm trong một project library, quản lý qua Project Manager. Bài này hướng dẫn tạo, sắp xếp và chuyển project cho người khác. Quan trọng nhất, bạn sẽ bật đủ các lớp bảo vệ để không mất công việc.",
+  "objectives": [
+    "Tạo project với Media Location đúng chỗ",
+    "Phân biệt Live Save, Project Backups và Timeline Backups",
+    "Khôi phục một bản sao lưu mà không ghi đè bản hiện tại",
+    "Chọn đúng giữa file .drp và thư mục .dra khi bàn giao"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Project chỉ chứa liên kết tới media",
+      "term_en": "Project",
+      "explanation": "Một project gồm các timeline, chỉnh sửa và liên kết tới file video, âm thanh, hình ảnh. File gốc vẫn nằm nguyên trên ổ đĩa của bạn. Khi tạo project, ô Media Location là nơi lưu media do chính Resolve tạo ra, ví dụ file thu từ công cụ voiceover. Nó không di chuyển footage gốc.",
+      "analogy": "Project giống công thức nấu ăn: nó ghi dùng nguyên liệu nào, để ở đâu, chứ không chứa nguyên liệu.",
+      "example": "Bạn đổi tên thư mục chứa footage. Project vẫn mở được nhưng clip mất liên kết, vì project chỉ nhớ đường dẫn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 74,
+          "section": "Creating a New Project"
+        },
+        {
+          "source": "manual",
+          "page": 85
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Project library và ba kiểu lưu",
+      "term_en": "Project Library",
+      "explanation": "Resolve lưu project vào project library, không để bạn tự chọn chỗ cho từng file. Kiểu Local nằm trên máy bạn, là mặc định và hợp với người làm một mình. Kiểu Network nằm trên một máy chung trong mạng nội bộ của studio. Kiểu Cloud nằm trên Blackmagic Cloud cho nhóm làm từ nhiều nơi. Bạn có thể tạo nhiều library, ví dụ theo năm hoặc theo khách hàng, rồi copy project giữa chúng.",
+      "analogy": "Library như một tủ hồ sơ, project là từng tập hồ sơ bên trong.",
+      "example": "Bạn làm freelance cho ba khách. Tạo ba local library để danh sách project của mỗi khách tách riêng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 79,
+          "section": "Managing Project Libraries"
+        },
+        {
+          "source": "manual",
+          "page": 80
+        },
+        {
+          "source": "manual",
+          "page": 81
+        },
+        {
+          "source": "manual",
+          "page": 82
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Sắp xếp trong Project Manager",
+      "term_en": "Project Manager",
+      "explanation": "Bạn có thể tạo folder, kéo project vào folder, tìm theo tên hoặc định dạng, đổi giữa Thumbnail và List view. Poster Frame giúp nhận ra project bằng hình; đặt từ Media Pool. Open in Read Only Mode mở project để xem mà không lo thay đổi bản gốc. Project Notes là chỗ ghi chú chữ đi kèm project.",
+      "example": "Khách hỏi lại một dự án cũ. Bạn mở nó ở Read Only Mode để xem thiết lập, chắc chắn không làm thay đổi gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 74
+        },
+        {
+          "source": "manual",
+          "page": 76
+        },
+        {
+          "source": "manual",
+          "page": 77
+        },
+        {
+          "source": "manual",
+          "page": 78,
+          "section": "Organizing Projects in Folders"
+        },
+        {
+          "source": "manual",
+          "page": 90
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Live Save: lưu liên tục",
+      "term_en": "Live Save",
+      "explanation": "Live Save tự ghi lại thay đổi ngay khi bạn làm việc. Tính năng này bật sẵn và manual khuyên nên giữ. Nó bảo vệ bạn khi phần mềm gặp sự cố, nhưng lưu cả những thao tác sai, nên không thay thế được bản sao lưu. Nếu chưa lưu trong 15 phút, chữ Edited cạnh tên project chuyển vàng; sau 30 phút thì chuyển đỏ.",
+      "example": "Máy mất điện khi đang dựng. Mở lại Resolve, gần như toàn bộ thao tác vẫn còn nhờ Live Save.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 86,
+          "section": "Live Save"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Project Backups: quay về phiên bản cũ",
+      "term_en": "Project Backups",
+      "explanation": "Khi bật, Resolve định kỳ lưu một bản project hoàn chỉnh, không gồm still và LUT. Theo mặc định, mỗi 10 phút có một bản trong giờ gần nhất, sau đó giữ 2 bản theo giờ và 2 bản theo ngày. Trang 87 của manual ghi 8 và 5, nhưng Resolve 21.2.2 hiện 2 và 2; hãy tăng hai số này nếu dự án kéo dài. Bản cũ nhất bị bỏ trước. Khi mở, bản sao lưu thành một project riêng và không ghi đè project gốc.",
+      "analogy": "Như chụp ảnh lại bản vẽ theo giờ: vẽ hỏng thì xem lại tấm ảnh trước đó.",
+      "example": "Sáng nay bạn lỡ xóa một timeline và chỉ phát hiện vào buổi chiều. Bạn mở bản backup lúc 10 giờ để lấy lại nó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 87,
+          "section": "Project Backups"
+        },
+        {
+          "source": "manual",
+          "page": 88
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Timeline Backups: lùi riêng một timeline",
+      "term_en": "Timeline Backups",
+      "explanation": "Timeline Backups làm việc tương tự nhưng cho từng timeline. Khôi phục sẽ tạo một timeline mới có thêm chữ Backup, không đè lên bản hiện tại. Bạn cũng tự tạo được một mốc trước khi thay đổi lớn, và so sánh hiện tại với bản cũ bằng Compare with Timeline Backup. Hai loại sao lưu dùng chung số phút, số giờ và số ngày.",
+      "example": "Trước khi dựng lại đoạn mở đầu theo góp ý của khách, bạn tạo một backup đặt tên theo ngày, rồi thoải mái thử.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 88,
+          "section": "Timeline Backups"
+        },
+        {
+          "source": "manual",
+          "page": 89
+        },
+        {
+          "source": "manual",
+          "page": 90
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Export .drp: gửi project, không gửi media",
+      "term_en": "DaVinci Resolve Project (.drp)",
+      "explanation": "File .drp chứa project nhưng không chứa video gốc, nên rất nhẹ. Export Project xuất bản nhỏ nhất, không có LUT và still. Export Project With Stills and LUTs kèm cả hai, hợp khi người nhận không có LUT của bạn. Người nhận double-click file hoặc kéo vào Project Manager để nhập, rồi cần có sẵn media tương ứng.",
+      "example": "Colorist đã có ổ cứng chứa footage giống bạn. Bạn chỉ cần gửi file .drp qua email.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 75,
+          "section": "Importing and Exporting DaVinci Resolve Projects (.drp Files)"
+        },
+        {
+          "source": "manual",
+          "page": 76
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Archive .dra: gói cả project lẫn media",
+      "term_en": "Archive (.dra)",
+      "explanation": "Archive gom project và mọi media nó dùng vào một thư mục có đuôi .dra. Bạn chọn thêm proxy, render cache, LUT, still, hoặc chỉ lấy media có dùng trong timeline để gói nhỏ lại. Khi Restore, Resolve không di chuyển thư mục này mà liên kết thẳng tới media bên trong, nên hãy đặt nó ở ổ đủ nhanh trước khi khôi phục.",
+      "example": "Dự án đã nghiệm thu. Bạn Archive với tùy chọn Only include used media, cất vào ổ lưu trữ rồi mới dọn ổ làm việc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 91,
+          "section": "Archiving and Restoring Projects"
+        },
+        {
+          "source": "manual",
+          "page": 92
+        },
+        {
+          "source": "manual",
+          "page": 93
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Mở nhiều project cùng lúc",
+      "term_en": "Dynamic Project Switching",
+      "explanation": "Bật Dynamic Project Switching thì các project bạn mở được giữ trong RAM để chuyển qua lại nhanh. Nhờ vậy việc copy clip, timeline và thiết lập node giữa các project gọn hơn. Càng nhiều project lớn thì càng tốn RAM; đóng bớt bằng Close Projects in Memory.",
+      "example": "Bạn cần dùng lại đoạn intro của tập trước. Mở cả hai project, copy timeline intro ở Media Pool bên này rồi paste sang bên kia.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 91,
+          "section": "Dynamic Project Switching"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo project đúng cách",
+      "action": "Trong Project Manager bấm New Project, đặt tên, kiểm tra Media Location còn đủ dung lượng (đổi bằng Change Location nếu cần), rồi bấm Create.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 74,
+          "section": "Creating a New Project"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Bật các lớp sao lưu",
+      "action": "Vào DaVinci Resolve > Preferences > User > Project Save and Load. Kiểm tra Live Save đang bật, bật thêm Project Backups và Timeline Backups, chọn nơi lưu ở Project backup location, rồi bấm Save.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 86
+        },
+        {
+          "source": "manual",
+          "page": 87
+        },
+        {
+          "source": "manual",
+          "page": 88
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tạo mốc trước thay đổi lớn",
+      "action": "Chọn File > Create Timeline Backup, hoặc right-click vào timeline trong Media Pool và chọn Create Timeline Backup.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Khôi phục một timeline",
+      "action": "Right-click vào timeline trong Media Pool, chọn Restore Timeline Backup và chọn mốc thời gian. Bản khôi phục xuất hiện thành timeline mới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 88
+        },
+        {
+          "source": "manual",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Khôi phục cả project",
+      "action": "Trong Project Manager, right-click vào project, chọn Project Backups, chọn một bản và bấm Load.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 88,
+          "section": "Project Backups"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xuất file .drp",
+      "action": "Khi project đang mở, chọn File > Export Project, chọn nơi lưu rồi bấm Save. Muốn kèm still và LUT, right-click vào project trong Project Manager và chọn Export Project With Stills and LUTs.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Archive khi xong dự án",
+      "action": "Trong Project Manager, right-click vào project, chọn Archive, chọn ổ đủ lớn, đánh dấu loại media cần kèm rồi bấm Ok. Đọc các cảnh báo media bị thiếu ở cuối quá trình.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 92
+        },
+        {
+          "source": "manual",
+          "page": 93
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "Sao lưu cả library",
+      "action": "Mở sidebar Project Libraries, chọn library, bấm biểu tượng chữ i rồi bấm Back Up. Nên làm việc này trước khi nâng cấp library lên phiên bản Resolve mới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 83
+        },
+        {
+          "source": "manual",
+          "page": 84
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Mở lại nhanh project gần đây bằng File > Open Recent Project, không cần quay về Project Manager.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 85
+        }
+      ]
+    },
+    {
+      "text": "Đặt nơi lưu Project Backups ở một ổ khác với ổ hệ thống. Nếu một ổ hỏng, bạn vẫn còn bản kia.",
+      "basis": "practice"
+    },
+    {
+      "text": "Chọn nhiều project trong Project Manager rồi right-click để xuất chúng cùng lúc vào một thư mục.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 76
+        }
+      ]
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Xóa folder trong Project Manager vì nghĩ project bên trong vẫn còn.",
+      "why": "Xóa folder sẽ xóa luôn mọi project nằm trong đó.",
+      "fix": "Chuyển project ra ngoài trước rồi mới xóa folder.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 78
+        }
+      ]
+    },
+    {
+      "mistake": "Gửi file .drp cho người khác và họ mở ra toàn clip offline.",
+      "why": "File .drp không chứa media.",
+      "fix": "Gửi kèm media, hoặc dùng Archive để gói cả hai.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 76
+        },
+        {
+          "source": "manual",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "mistake": "Nâng cấp library ngay khi cài phiên bản Resolve mới mà không sao lưu.",
+      "why": "Nếu quá trình nâng cấp gặp lỗi, bạn không có bản để quay lại.",
+      "fix": "Dùng Back Up để xuất library trước, rồi mới bấm Upgrade Project Library.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 84
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "svg_diagram",
+      "title": "Library, folder và project",
+      "brief": "Ba tầng lồng nhau: project library (Local, Network, Cloud) chứa folder, folder chứa project. Từ một project vẽ đường nét đứt ra các file media nằm ngoài library, ghi: chỉ là liên kết.",
+      "alt": "Project nằm trong library, còn media nằm bên ngoài và chỉ được liên kết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 74
+        },
+        {
+          "source": "manual",
+          "page": 79
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Ba lớp bảo vệ",
+      "brief": "Trục thời gian một ngày làm việc. Ba hàng: Live Save là dải liền, Project Backups là các chấm theo 10 phút rồi theo giờ, Timeline Backups là các chấm riêng cho một timeline. Người học bấm vào một sự cố (mất điện, xóa nhầm timeline, thay đổi hỏng) để thấy nên dùng lớp nào.",
+      "alt": "Live Save cứu khi mất điện, hai loại backup cứu khi cần quay về phiên bản cũ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 86
+        },
+        {
+          "source": "manual",
+          "page": 87
+        },
+        {
+          "source": "manual",
+          "page": 88
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "svg_diagram",
+      "title": ".drp hay .dra",
+      "brief": "Hai gói cạnh nhau. Gói .drp nhỏ chỉ có project, tùy chọn thêm still và LUT; ghi: người nhận đã có media. Gói .dra lớn có project, media gốc và các tùy chọn proxy, cache, LUT, still; ghi: lưu trữ hoặc bàn giao trọn bộ.",
+      "alt": "File .drp chỉ có project, thư mục .dra có cả media.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 76
+        },
+        {
+          "source": "manual",
+          "page": 92
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Lưu project",
+      "mac": "Command-S",
+      "windows": "Ctrl-S",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 85
+        }
+      ]
+    },
+    {
+      "action": "Save Project As",
+      "mac": "Command-Shift-S",
+      "windows": "Ctrl-Shift-S",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 85
+        }
+      ]
+    },
+    {
+      "action": "Create Timeline Backup",
+      "mac": "Option-Command-S",
+      "windows": "Ctrl-Alt-S",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 89
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Tạo một project thử, bật Project Backups và Timeline Backups, đặt vài clip lên timeline rồi tạo một Timeline Backup thủ công. Xóa nửa timeline, sau đó khôi phục từ backup. Cuối cùng xuất project thành file .drp.",
+    "hint": "Bản khôi phục là một timeline mới trong Media Pool, không phải timeline bạn đang mở.",
+    "self_check": [
+      "Media Pool có thêm một timeline mang chữ Backup trong tên",
+      "Timeline đã bị xóa một nửa vẫn giữ nguyên, không bị ghi đè",
+      "Có một file .drp ở nơi bạn chọn"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn muốn gửi trọn dự án cho người chưa có footage. Dùng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Export Project (.drp)"
+        },
+        {
+          "id": "b",
+          "text": "Export Project With Stills and LUTs"
+        },
+        {
+          "id": "c",
+          "text": "Copy project sang library khác"
+        },
+        {
+          "id": "d",
+          "text": "Archive (.dra)"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chỉ Archive mới gom cả media vào cùng một thư mục.",
+      "concept_ids": [
+        "c7",
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Live Save đang bật. Vì sao vẫn nên bật Project Backups?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Live Save lưu cả thao tác sai nên không giúp quay về bản cũ"
+        },
+        {
+          "id": "b",
+          "text": "Live Save chỉ chạy trên Blackmagic Cloud"
+        },
+        {
+          "id": "c",
+          "text": "Project Backups lưu luôn footage gốc"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Live Save giữ trạng thái mới nhất; Project Backups giữ nhiều mốc trong quá khứ.",
+      "concept_ids": [
+        "c4",
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 86
+        },
+        {
+          "source": "manual",
+          "page": 87
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Khôi phục một Timeline Backup thì timeline hiện tại sẽ thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bị thay bằng bản cũ"
+        },
+        {
+          "id": "b",
+          "text": "Vẫn còn, bản cũ thành timeline mới"
+        },
+        {
+          "id": "c",
+          "text": "Bị chuyển sang project khác"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Bản khôi phục được thêm vào Media Pool thành timeline riêng có chữ Backup.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Bạn làm một mình trên một máy. Kiểu project library nào hợp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Network"
+        },
+        {
+          "id": "b",
+          "text": "Cloud"
+        },
+        {
+          "id": "c",
+          "text": "Local"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Local là mặc định và phù hợp nhất cho người dùng cá nhân.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 79
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m01-01",
+    "m01-04",
+    "m11-03",
+    "m12-07",
+    "m12-08"
+  ],
+  "coverage": {
+    "H01": "c3",
+    "H02": "c1,s1",
+    "H03": "c3",
+    "H04": "c7,s6",
+    "H05": "c3",
+    "H06": "c3",
+    "H07": "c3",
+    "H08": "c3",
+    "H09": "c2",
+    "H10": "c2",
+    "H11": "c2",
+    "H12": "c2",
+    "H13": "c2,s8",
+    "H14": "skip: Lối tắt nhỏ, đã đưa vào pro_tips",
+    "H15": "c1,c4",
+    "H16": "c4,s2",
+    "H17": "c5,s2,s5",
+    "H18": "c6,s3,s4",
+    "H19": "c6",
+    "H20": "c3",
+    "H21": "c9",
+    "H22": "c8,s7"
+  },
+  "review_status": "draft"
+}

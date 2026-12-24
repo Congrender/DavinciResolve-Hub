@@ -1,0 +1,662 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m12-08",
+  "module_id": "m12",
+  "title_vi": "Blackmagic Cloud và cộng tác",
+  "title_en": "Blackmagic Cloud & Collaboration",
+  "level": "nang_cao",
+  "estimated_minutes": 40,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4171,
+      "end": 4220
+    },
+    {
+      "source": "manual",
+      "start": 4242,
+      "end": 4255
+    }
+  ],
+  "summary": "Người dựng ở Hà Nội, người tô màu ở Sài Gòn, cùng mở một project. Blackmagic Cloud lo phần project và một phần media. Bài này đi từ thiết lập, tới cách chia việc bằng khóa bin và khóa clip, rồi gửi bản duyệt cho khách qua trình duyệt.",
+  "objectives": [
+    "Tạo project trên Cloud và mời người khác",
+    "Chọn đồng bộ proxy hay cả file gốc",
+    "Hiểu ai đang khóa cái gì",
+    "Gửi bản duyệt bằng Presentations"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Cloud giữ project, không nhất thiết giữ footage",
+      "term_en": "Cloud Project Library",
+      "explanation": "Thư viện Cloud chứa project, ai được mời đều mở được. Footage là chuyện riêng: mỗi máy phải có bản của mình, hoặc dùng Cloud Storage để đồng bộ. Dịch vụ thư viện thu phí hằng tháng. Cần kiểm lại: giá và hạn mức trên cloud.blackmagicdesign.com.",
+      "analogy": "Như cùng mở một bản nhạc trực tuyến: ai cũng thấy nốt, nhưng mỗi người phải có đàn riêng.",
+      "example": "Project mở được ngay ở Sài Gòn, nhưng clip đỏ vì ổ footage nằm ở Hà Nội.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4172,
+          "section": "Cloud Project Libraries"
+        },
+        {
+          "source": "manual",
+          "page": 4182
+        },
+        {
+          "source": "manual",
+          "page": 4187
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Ba mức đồng bộ",
+      "term_en": "Don't Sync, Sync Proxies Only, Sync Proxies and Originals",
+      "explanation": "Lúc tạo project có ba lựa chọn. Không đồng bộ: tự chép ổ cho nhau. Chỉ proxy: nhẹ, hợp với hầu hết nhóm, Resolve tự tạo proxy ở nền. Cả file gốc: tốn chỗ và băng thông rất nhiều. Có thể chọn vài clip để lấy riêng file gốc.",
+      "example": "Phim 1 TB: proxy khoảng vài chục GB, mạng gia đình tải được trong đêm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4188,
+          "section": "Setting up a Blackmagic Cloud Project in DaVinci Resolve"
+        },
+        {
+          "source": "manual",
+          "page": 4190
+        },
+        {
+          "source": "manual",
+          "page": 4191
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Đặt máy chủ gần người dựng",
+      "term_en": "Server region",
+      "explanation": "Lúc tạo thư viện phải chọn vùng máy chủ. Người dựng ghi dữ liệu nhiều nhất, mỗi lần thả chuột là một lần ghi. Người tô màu chỉ ghi khi đổi clip. Vì vậy chọn vùng gần người dựng.",
+      "example": "Người dựng ở Hà Nội: chọn vùng châu Á gần nhất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4174,
+          "section": "Optimization and Performance of a Cloud Project Library"
+        },
+        {
+          "source": "manual",
+          "page": 4175
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Bật làm việc chung",
+      "term_en": "Multiple User Collaboration",
+      "explanation": "Chọn Allow Multiple Simultaneous Users khi tạo project, hoặc File > Multiple User Collaboration. Khi bật, Live Save luôn chạy. Góc dưới phải có nút xem ai đang trong project và nút chat.",
+      "example": "Nút chat sáng lên: Minh vừa mở project.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4244,
+          "section": "Enabling Multiple User Collaboration"
+        },
+        {
+          "source": "manual",
+          "page": 4188
+        },
+        {
+          "source": "manual",
+          "page": 4245
+        },
+        {
+          "source": "manual",
+          "page": 4246
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Khóa bin: ai chọn trước thì giữ",
+      "term_en": "Bin locking",
+      "explanation": "Bạn chọn bin nào thì bin đó khóa cho bạn, người khác chỉ xem được. Timeline nằm trong bin nên cũng bị khóa. Vì vậy mỗi timeline một bin riêng. Chọn sang bin khác là mở khóa. Có thể khóa tay để giữ lâu.",
+      "example": "Hai người dựng hai tập phim: bin TAP_01 và bin TAP_02.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4246,
+          "section": "How Collaboration Works"
+        },
+        {
+          "source": "manual",
+          "page": 4243
+        },
+        {
+          "source": "manual",
+          "page": 4247
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Khóa clip: ở Color và Fusion",
+      "term_en": "Clip locking",
+      "explanation": "Trong Color, bạn đứng ở clip nào thì clip đó khóa cho bạn. Hai người tô màu cùng làm một timeline được, mỗi người một đoạn. Khóa ở Color và khóa ở Fusion tách riêng, nên một clip có thể vừa được tô màu vừa được làm hiệu ứng.",
+      "example": "Lan tô màu shot 1 tới 40, Minh từ 41 tới hết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4249,
+          "section": "Automatic Clip Locking"
+        },
+        {
+          "source": "manual",
+          "page": 4243
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Bấm nút làm mới để thấy",
+      "term_en": "Refresh changes",
+      "explanation": "Thay đổi của người khác được lưu ngay nhưng không tự nhảy vào màn hình bạn. Có dấu mũi tên tròn trên bin hoặc ở Viewer thì bấm để cập nhật. Nhờ vậy bạn không bị giật mình khi đang làm.",
+      "example": "Người dựng thêm ba shot, người tô màu bấm làm mới mới thấy.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4246,
+          "section": "How Collaboration Works"
+        },
+        {
+          "source": "manual",
+          "page": 4249
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Presentations: duyệt bằng trình duyệt",
+      "term_en": "Blackmagic Presentations",
+      "explanation": "Trong Deliver có preset Presentations. Khách mở trang web, xem đúng từng frame, gọi video và đặt marker. Marker đó hiện ngay trên Timeline của bạn với hình tròn. Manual ghi tính năng này còn thử nghiệm.",
+      "example": "Khách đánh dấu 14 chỗ buổi tối, sáng ra Timeline có sẵn 14 marker.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4194,
+          "section": "Blackmagic Presentations"
+        },
+        {
+          "source": "manual",
+          "page": 4200
+        },
+        {
+          "source": "manual",
+          "page": 4202
+        },
+        {
+          "source": "manual",
+          "page": 4203
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đăng nhập",
+      "action": "Tạo Blackmagic ID, trong Project Manager chọn Cloud và đăng nhập.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4172
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Tạo thư viện",
+      "action": "Bấm Go to Blackmagic Cloud, thêm thư viện, chọn vùng gần người dựng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4175
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Mời người",
+      "action": "Bấm chữ i cạnh thư viện > Share, nhập email Blackmagic ID.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4176
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tạo project",
+      "action": "New Project: chọn thư mục media, Allow Multiple Simultaneous Users, Sync Proxies Only.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4187
+        },
+        {
+          "source": "manual",
+          "page": 4188
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Chia bin",
+      "action": "Tạo bin riêng cho mỗi timeline và mỗi loại media. Nhìn huy hiệu khóa của từng người.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4246
+        },
+        {
+          "source": "manual",
+          "page": 4247
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Gửi duyệt",
+      "action": "Deliver > Presentations, chọn phòng duyệt, render. Mời khách bằng email.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4196
+        },
+        {
+          "source": "manual",
+          "page": 4202
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Sao lưu thư viện Cloud vẫn cần. Có nút Back Up và lịch sao lưu hằng ngày trên web.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4174
+        },
+        {
+          "source": "manual",
+          "page": 4178
+        }
+      ]
+    },
+    {
+      "text": "Dùng Google Drive hay Dropbox cũng được: mỗi máy đặt Path Mapping tới thư mục của mình.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4179
+        }
+      ]
+    },
+    {
+      "text": "Thống nhất trước ba điều: tên bin, ai được xóa, và nhắn gì trong chat trước khi rời máy.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Không sửa được timeline, có huy hiệu của người khác.",
+      "why": "Người đó đang chọn bin chứa timeline.",
+      "fix": "Nhắn họ chọn sang bin khác, hoặc tách timeline ra bin riêng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4246
+        },
+        {
+          "source": "manual",
+          "page": 4247
+        }
+      ]
+    },
+    {
+      "mistake": "Clip mới của đồng nghiệp hiện đỏ.",
+      "why": "File còn đang tải lên hoặc tải xuống.",
+      "fix": "Đợi, xem Cloud Sync Manager, nó tự nối khi tải xong.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4180
+        },
+        {
+          "source": "manual",
+          "page": 4190
+        }
+      ]
+    },
+    {
+      "mistake": "Người được mời xóa mất một project.",
+      "why": "Ai được chia sẻ thư viện cũng xóa được mọi project trong đó.",
+      "fix": "Chỉ mời người tin cậy, tách thư viện theo khách, bật sao lưu.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4176
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cái gì đi qua mạng?",
+      "brief": "Hai máy và Cloud ở giữa. Chọn ba mức đồng bộ, kéo dung lượng footage và tốc độ mạng. Hiện dung lượng phải tải và thời gian, clip nào online.",
+      "alt": "Chọn mức đồng bộ hợp với đường truyền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4188
+        },
+        {
+          "source": "manual",
+          "page": 4190
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Ai đang khóa?",
+      "brief": "Hai người dùng, ba bin và sáu clip ở trang Color. Bấm để cho từng người chọn bin hoặc clip. Huy hiệu khóa hiện ra, báo ai được sửa, có nút làm mới.",
+      "alt": "Hiểu bin locking và clip locking.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4243
+        },
+        {
+          "source": "manual",
+          "page": 4246
+        },
+        {
+          "source": "manual",
+          "page": 4249
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Cùng một người bạn mở chung một project Cloud nhỏ. Một người dựng, một người tô màu. Ghi lại lúc nào bị khóa và cách giải quyết.",
+    "hint": "Chưa muốn trả phí thì thử với Project Server trong cùng mạng.",
+    "self_check": [
+      "Cả hai thấy huy hiệu khóa của nhau",
+      "Thay đổi hiện ra sau khi làm mới",
+      "Không ai mất việc đã làm"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Nhóm có mạng gia đình, phim 800 GB. Chọn mức nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sync Proxies and Originals"
+        },
+        {
+          "id": "b",
+          "text": "Don't Sync và gửi email"
+        },
+        {
+          "id": "c",
+          "text": "Sync Proxies Only"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Proxy nhỏ hơn rất nhiều.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4188
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Đặt máy chủ gần ai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Khách hàng"
+        },
+        {
+          "id": "b",
+          "text": "Người dựng"
+        },
+        {
+          "id": "c",
+          "text": "Người tô màu"
+        },
+        {
+          "id": "d",
+          "text": "Người làm tiếng"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Người dựng ghi dữ liệu nhiều nhất.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4174
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Hai người muốn tô màu cùng một timeline thì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Được, mỗi clip khóa riêng"
+        },
+        {
+          "id": "b",
+          "text": "Không được"
+        },
+        {
+          "id": "c",
+          "text": "Phải nhân đôi timeline"
+        },
+        {
+          "id": "d",
+          "text": "Phải tắt collaboration"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Color khóa theo clip.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4243
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Marker khách đặt trong Presentations hiện ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Email"
+        },
+        {
+          "id": "b",
+          "text": "Media Pool"
+        },
+        {
+          "id": "c",
+          "text": "Gallery"
+        },
+        {
+          "id": "d",
+          "text": "Ngay trên Timeline"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Marker hai bên đồng bộ với nhau.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4200
+        },
+        {
+          "source": "manual",
+          "page": 4203
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m12-07",
+    "m02-02",
+    "m01-04",
+    "m07-09",
+    "m12-06"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,s1",
+    "H03": "skip: Danh sách My Cloud và Shared with me",
+    "H04": "skip: Trang web quản lý thư viện",
+    "H05": "c3",
+    "H06": "c3,s2",
+    "H07": "skip: Đổi tên, xóa, nâng cấp, giống thư viện Local",
+    "H08": "skip: Đổi tên, xóa, nâng cấp, giống thư viện Local",
+    "H09": "s3",
+    "H10": "skip: Bỏ người khỏi thư viện",
+    "H11": "skip: Đã đưa vào pro_tips",
+    "H12": "skip: Nhập project ATEM, dùng khi ghi hình trực tiếp",
+    "H13": "skip: Dùng dịch vụ lưu trữ khác, có ở pro_tips",
+    "H14": "c1",
+    "H15": "skip: Trang web lưu trữ, tự thấy khi dùng",
+    "H16": "skip: Thư mục dùng chung và thư mục cá nhân",
+    "H17": "skip: Thư mục dùng chung và thư mục cá nhân",
+    "H18": "c2,s4",
+    "H19": "skip: Cloud Sync Manager, nhắc ở common_pitfalls",
+    "H20": "c2",
+    "H21": "skip: Biểu tượng đồng bộ, tự thấy khi dùng",
+    "H22": "c2",
+    "H23": "skip: Nhập thư mục Cloud vào Media Pool",
+    "H24": "c8",
+    "H25": "skip: Tạo và quản lý phòng duyệt",
+    "H26": "skip: Tạo và quản lý phòng duyệt",
+    "H27": "skip: Tạo và quản lý phòng duyệt",
+    "H28": "skip: Tạo và quản lý phòng duyệt",
+    "H29": "skip: Tạo và quản lý phòng duyệt",
+    "H30": "skip: Tạo và quản lý phòng duyệt",
+    "H31": "skip: Tạo và quản lý phòng duyệt",
+    "H32": "c8",
+    "H33": "c8",
+    "H34": "c8",
+    "H35": "c8",
+    "H36": "c8",
+    "H37": "c8",
+    "H38": "c8,s6",
+    "H39": "c8",
+    "H40": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H41": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H42": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H43": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H44": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H45": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H46": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H47": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H48": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H49": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H50": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H51": "skip: Tài khoản tổ chức, dành cho công ty lớn",
+    "H52": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H53": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H54": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H55": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H56": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H57": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H58": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H59": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H60": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H61": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H62": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H63": "skip: Live Sync cho máy quay Blackmagic, dùng khi làm tin nhanh",
+    "H64": "c5,c6",
+    "H65": "skip: Chi tiết hỗ trợ khi làm chung",
+    "H66": "skip: Chi tiết hỗ trợ khi làm chung",
+    "H67": "skip: Chi tiết hỗ trợ khi làm chung",
+    "H68": "skip: Chi tiết hỗ trợ khi làm chung",
+    "H69": "skip: Chi tiết hỗ trợ khi làm chung",
+    "H70": "skip: Chi tiết hỗ trợ khi làm chung",
+    "H71": "skip: Chi tiết hỗ trợ khi làm chung",
+    "H72": "c1",
+    "H73": "c4",
+    "H74": "c4",
+    "H75": "c4",
+    "H76": "c5,c7",
+    "H77": "c5,s5",
+    "H78": "skip: Khóa tay, đã nhắc ở c5",
+    "H79": "skip: Khóa tay, đã nhắc ở c5",
+    "H80": "c6",
+    "H81": "c7",
+    "H82": "skip: Ví dụ chia việc, ý chính ở c5 và c6",
+    "H83": "skip: Ví dụ chia việc, ý chính ở c5 và c6",
+    "H84": "skip: Ví dụ chia việc, ý chính ở c5 và c6",
+    "H85": "skip: Ví dụ chia việc, ý chính ở c5 và c6",
+    "H86": "skip: Ví dụ chia việc, ý chính ở c5 và c6",
+    "H87": "skip: Ví dụ chia việc, ý chính ở c5 và c6",
+    "H88": "skip: Ví dụ chia việc, ý chính ở c5 và c6",
+    "H89": "skip: Ghi chú bằng marker, học ở m04-09",
+    "H90": "c4"
+  },
+  "review_status": "draft"
+}

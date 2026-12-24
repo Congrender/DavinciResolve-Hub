@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m11-02",
+  "module_id": "m11",
+  "title_vi": "Render Settings và Render Queue",
+  "title_en": "Rendering Media",
+  "level": "trung_binh",
+  "estimated_minutes": 35,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 4103,
+      "end": 4135
+    }
+  ],
+  "summary": "Render Settings có rất nhiều tùy chọn, nhưng mỗi lần xuất bạn chỉ quyết định vài thứ. Bài này chỉ ra những ô đáng để ý, ô nào để nguyên, và cách xếp hàng nhiều bản xuất mà không ghi đè lên nhau.",
+  "objectives": [
+    "Chọn format và codec theo nơi nhận file",
+    "Đặt chất lượng, độ phân giải và âm thanh hợp lý",
+    "Đặt tên để không file nào bị ghi đè",
+    "Quản lý nhiều việc trong Render Queue"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Quy trình bốn bước",
+      "term_en": "Render workflow",
+      "explanation": "Lần nào cũng vậy: chọn thông số, chọn đoạn Timeline, bấm Add to Render Queue, rồi render. Queue ghi lại thông số tại lúc bạn bấm thêm. Đổi ô nào đó trong Render Settings sau đó không ảnh hưởng tới việc đã nằm trong queue.",
+      "example": "Thêm bản 4K vào queue, đổi độ phân giải thành 1080p rồi thêm lần nữa. Bạn có hai việc, bấm Start Render một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4103,
+          "section": "Rendering Media"
+        },
+        {
+          "source": "manual",
+          "page": 4130,
+          "section": "Using the Render Queue"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Bắt đầu từ preset",
+      "term_en": "Render Presets",
+      "explanation": "H.264 Master hợp với bản duyệt và web. H.265 Master nhỏ hơn và là 10-bit, nhưng máy cũ khó phát. ProRes 422 HQ là master để lưu kho hoặc dựng tiếp. YouTube, Vimeo, TikTok đặt sẵn MP4 H.264 và tải lên luôn được nếu đã đăng nhập trong Preferences > Internet Accounts. Với TikTok, nhớ bật Use Vertical Resolution.",
+      "example": "Giao khách hai bản: ProRes 422 HQ để lưu và H.264 Master để xem.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4104,
+          "section": "Using Presets for Fast Rendering"
+        },
+        {
+          "source": "manual",
+          "page": 4105
+        },
+        {
+          "source": "manual",
+          "page": 4106
+        },
+        {
+          "source": "manual",
+          "page": 4107
+        },
+        {
+          "source": "manual",
+          "page": 4108
+        },
+        {
+          "source": "manual",
+          "page": 4109
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Format là hộp, codec là cách gói",
+      "term_en": "Format, Codec, Type",
+      "explanation": "Format là loại file chứa: QuickTime, MP4, MXF. Codec là cách nén hình bên trong: H.264, H.265, ProRes, DNxHR. Type là biến thể của codec, ví dụ ProRes 422 HQ hay 4444. Cùng đuôi .mov có thể chứa H.264 rất nhẹ hoặc ProRes rất nặng, nên khi hỏi bên nhận phải hỏi cả hai. Menu Codec đổi theo Format đã chọn.",
+      "analogy": "Format là hộp giấy, codec là cách gấp áo để vừa hộp.",
+      "example": "Khách nói cần file mov. Hỏi thêm một câu: ProRes hay H.264? Hai file có thể chênh nhau hàng chục lần dung lượng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4115,
+          "section": "Video Panel"
+        },
+        {
+          "source": "manual",
+          "page": 4116
+        },
+        {
+          "source": "manual",
+          "page": 4117
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chất lượng của H.264 và H.265",
+      "term_en": "Quality, Multi-pass, Encoding Profile",
+      "explanation": "Quality có thể để Automatic hoặc giới hạn bằng Restrict to, tính theo Kb/s. Số càng cao, file càng to và ít vỡ khối. Multi-pass chậm hơn nhưng đẹp hơn khi phải giữ file nhỏ. H.265 dùng profile Main10 để có 10-bit, đỡ sọc ở bầu trời. Card NVIDIA hiện thêm tùy chọn mã hóa bằng phần cứng, nhanh hơn nhiều.",
+      "example": "Cổng nộp bài giới hạn 500 MB cho 5 phút: khoảng 13.000 Kb/s cho cả hình lẫn tiếng. Đặt Restrict to 12000 cho chắc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4118,
+          "section": "Optional MP4, H.264, H.265, VP9, or HEVC Controls"
+        },
+        {
+          "source": "manual",
+          "page": 4119
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Độ phân giải và frame rate",
+      "term_en": "Resolution, Frame rate",
+      "explanation": "Mặc định cả hai theo Timeline, và nên để vậy trong hầu hết trường hợp. Đổi Resolution khi cần thêm một bản nhỏ từ Timeline lớn. Đừng dùng ô Frame rate để đổi 25 thành 30: ô này dành cho chênh lệch nhỏ như 23.976 và 24, chủ yếu thay thông tin ghi trong file. Chapters from Markers gắn chương vào QuickTime và MP4 theo marker.",
+      "example": "Timeline 4K, khách cần thêm bản 1080p: việc thứ hai trong queue chỉ khác ô Resolution.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4117,
+          "section": "Codec"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Advanced: phần lớn để nguyên",
+      "term_en": "Advanced Settings",
+      "explanation": "Data Levels để Auto. Sai chỗ này thì hình bạc hoặc bết đen. Color Space Tag và Gamma Tag ghi vào file để trình phát hiểu màu; để Same as Project khi dùng Color Management. Data Burn-In mặc định Same as Project, nên timecode bạn bật để duyệt nháp sẽ in luôn lên bản cuối. Phụ đề nằm ở cuối tab Video: xuất file rời, in lên hình, hoặc nhúng vào file.",
+      "example": "Bản cuối gửi đi vẫn còn dòng timecode chạy ở góc: Data Burn-In chưa đổi thành None.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4119,
+          "section": "Advanced Controls"
+        },
+        {
+          "source": "manual",
+          "page": 4120
+        },
+        {
+          "source": "manual",
+          "page": 4123,
+          "section": "Subtitle Controls"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Cache và proxy: nhanh nhưng coi chừng",
+      "term_en": "Use proxy media, Use render cached images",
+      "explanation": "Ba ô Use optimized media, Use proxy media, Use render cached images cho Resolve dùng lại file nhẹ đã tạo. Chỉ bật khi các file đó ngang chất lượng bản cần xuất. Bypass re-encode when possible thì khác: nó chép nguyên hình khi codec nguồn trùng codec đích và clip không bị chỉnh gì, vừa nhanh vừa không mất chất lượng.",
+      "example": "Đã có master ProRes, chỉ thay bản mix mới: đặt master lên Timeline, thay tiếng, bật Bypass re-encode. Hình không bị nén lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4120,
+          "section": "Advanced Controls"
+        },
+        {
+          "source": "manual",
+          "page": 4121
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Tab Audio",
+      "term_en": "Audio Panel, Output Track",
+      "explanation": "Output Track chọn bus sẽ xuất; bấm dấu cộng để thêm bus khác vào cùng file. Có thể chọn All Timeline Tracks để giữ từng track riêng. Linear PCM không nén, hợp với master; AAC nhẹ, hợp với web. Audio Normalization tự đưa bản xuất về một chuẩn loudness mà không đổi mix. Cần kiểm lại: trang 4124 nói mã hóa AAC chỉ có trên macOS, nhưng các preset H.264 và YouTube lại mặc định AAC trên mọi máy.",
+      "example": "Master giao đài: track 1 là bản đủ, track 2 là bản không thoại. Hai bus, một file.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4123,
+          "section": "Audio Panel"
+        },
+        {
+          "source": "manual",
+          "page": 4124
+        },
+        {
+          "source": "manual",
+          "page": 4125
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Đặt tên để không ghi đè",
+      "term_en": "Filename, Use unique filenames",
+      "explanation": "Resolve ghi đè file trùng tên. Với Single Clip, đặt tên có số bản. Với Individual Clips, nhiều clip cắt từ cùng một file gốc sẽ trùng tên nhau. Ba cách tránh: Use unique filenames thêm số track và số clip, và chỉ hiện khi Filename Uses để Custom Name; Place clips in separate folders cho mỗi clip một thư mục; Add source frame count thêm số khung. Ô tên cũng nhận biến metadata như %scene.",
+      "example": "Phỏng vấn một file gốc cắt thành 12 đoạn: xuất theo tên gốc chỉ còn lại đoạn cuối. Đặt Custom Name rồi bật Use unique filenames, đủ 12 file.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4125,
+          "section": "File"
+        },
+        {
+          "source": "manual",
+          "page": 4126
+        },
+        {
+          "source": "manual",
+          "page": 4128,
+          "section": "How to Avoid Overwriting Clips When Rendering Output Media"
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Làm chủ Render Queue",
+      "term_en": "Render Queue",
+      "explanation": "Chọn vài việc thì chỉ các việc đó được render; không chọn gì thì render hết. Bấm bút chì để nạp lại thông số, sửa xong bấm Update Job. Việc đã xong muốn chạy lại thì right-click, chọn Clear Render Status. Resolve cảnh báo khi Timeline có clip offline. Create Additional Output cho một việc xuất ra nhiều định dạng. Show All Projects gom queue của mọi project.",
+      "example": "Render qua đêm ba tập phim ở ba project: đặt việc trong từng project, lưu, bật Show All Projects rồi bấm Start Render.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4130,
+          "section": "Using the Render Queue"
+        },
+        {
+          "source": "manual",
+          "page": 4131
+        },
+        {
+          "source": "manual",
+          "page": 4132
+        },
+        {
+          "source": "manual",
+          "page": 4127,
+          "section": "Additional Outputs"
+        },
+        {
+          "source": "manual",
+          "page": 4128
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đặt bản web",
+      "action": "Chọn preset H.264 Master, đặt tên có số bản như Phim_v03_web, chọn nơi lưu rồi bấm Add to Render Queue.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4108
+        },
+        {
+          "source": "manual",
+          "page": 4113
+        },
+        {
+          "source": "manual",
+          "page": 4130
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt bản master",
+      "action": "Đổi sang preset ProRes 422 HQ, đặt tên Phim_v03_master, thêm vào queue.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4109
+        },
+        {
+          "source": "manual",
+          "page": 4130
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chọn đoạn xuất",
+      "action": "Để Entire Timeline trong menu Render. Muốn xuất thử, bấm I và O quanh một đoạn khó như cảnh tối hoặc chuyển động nhanh.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4128
+        },
+        {
+          "source": "manual",
+          "page": 4129
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Kiểm tiếng",
+      "action": "Trong tab Audio, xem Output Track đúng bus chính. Nếu cần, bật Audio Normalization và chọn chuẩn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4124
+        },
+        {
+          "source": "manual",
+          "page": 4125
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Render và kiểm",
+      "action": "Bấm Start Render. Xong, right-click vào việc và chọn Reveal in Media Storage để tìm file.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4131
+        },
+        {
+          "source": "manual",
+          "page": 4132
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Sửa một việc",
+      "action": "Bấm bút chì, đổi thông số, rồi bấm Update Job hoặc Add New Job nếu muốn giữ bản cũ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4132
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Review Before Upload trong menu của Render Queue dừng lại sau khi render để bạn xem file trước, rồi mới cho tải lên YouTube.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4108
+        }
+      ]
+    },
+    {
+      "text": "Bản Studio có Remote Rendering: gửi việc sang máy khác trong mạng. Hai máy phải thấy cùng project library và cùng tên ổ đĩa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4133
+        },
+        {
+          "source": "manual",
+          "page": 4134
+        }
+      ]
+    },
+    {
+      "text": "Preset của bạn xuất được thành file .xml. Gửi cho cả nhóm để mọi người giao file giống nhau.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4112
+        },
+        {
+          "source": "manual",
+          "page": 4113
+        }
+      ]
+    },
+    {
+      "text": "Render thử 20 giây khó nhất trước khi render cả phim. Lỗi sọc, vỡ khối và lệch màu lộ ra ngay ở đoạn đó.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Bản cuối mềm và vỡ dù codec tốt.",
+      "why": "Đang bật Use proxy media hoặc Use render cached images với file nhẹ.",
+      "fix": "Tắt cả ba ô dùng media nhẹ khi xuất master.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4121
+        }
+      ]
+    },
+    {
+      "mistake": "Individual Clips xuất 12 clip mà thư mục chỉ có một file.",
+      "why": "Các clip cùng file gốc nên trùng tên và ghi đè lên nhau.",
+      "fix": "Chọn Custom Name rồi bật Use unique filenames, hoặc bật Place clips in separate folders.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4128
+        },
+        {
+          "source": "manual",
+          "page": 4125
+        }
+      ]
+    },
+    {
+      "mistake": "Đặt In và Out nhưng Individual Clips vẫn xuất cả clip.",
+      "why": "Ở chế độ này In và Out tự bám vào mép clip, không xuất nửa clip được.",
+      "fix": "Dùng Single Clip nếu cần đúng một đoạn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4129
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "File nặng bao nhiêu?",
+      "brief": "Chọn nơi nhận: xem duyệt, đưa lên web, lưu kho, dựng tiếp có nền trong. Thanh kéo số phút. Hiện format, codec, và cột so sánh dung lượng ước tính ở 1080p 25 fps của H.265, H.264, ProRes 422 HQ, ProRes 4444.",
+      "alt": "So sánh dung lượng ước tính của các codec thường dùng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4108
+        },
+        {
+          "source": "manual",
+          "page": 4109
+        },
+        {
+          "source": "manual",
+          "page": 4116
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Vì sao file bị ghi đè?",
+      "brief": "Timeline có bốn clip, ba clip cắt từ cùng một file gốc. Nút chọn cách đặt tên: tên gốc, tên riêng, tên riêng kèm Use unique filenames, mỗi clip một thư mục. Danh sách bên dưới cho thấy tên file từng clip, file nào bị ghi đè thì gạch ngang, và tổng số file còn lại.",
+      "alt": "Mô phỏng tên file xuất ra và file bị ghi đè.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4125
+        },
+        {
+          "source": "manual",
+          "page": 4126
+        },
+        {
+          "source": "manual",
+          "page": 4128
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đánh dấu đầu, cuối đoạn xuất",
+      "mac": "I, O",
+      "windows": "I, O",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4129
+        }
+      ]
+    },
+    {
+      "action": "Chọn nhiều việc rời nhau trong queue",
+      "mac": "Command-click",
+      "windows": "Ctrl-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4131
+        }
+      ]
+    },
+    {
+      "action": "Chọn một dãy việc liền nhau",
+      "mac": "Shift-click",
+      "windows": "Shift-click",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4131
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Xuất cùng một Timeline thành ba bản trong một lần render: master ProRes 422 HQ, bản web H.264 1080p, và bản duyệt H.264 có timecode in trên hình. So dung lượng ba file.",
+    "hint": "Timecode bật ở Workspace > Data Burn-In. Hai bản kia đặt Data burn-in là None.",
+    "self_check": [
+      "Ba file tên khác nhau và có số bản",
+      "Chỉ bản duyệt có timecode",
+      "Bạn giải thích được vì sao master nặng hơn bản web"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "MP4 và H.264 khác nhau thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Là hai tên của một thứ"
+        },
+        {
+          "id": "b",
+          "text": "MP4 là format, H.264 là codec"
+        },
+        {
+          "id": "c",
+          "text": "MP4 là codec, H.264 là format"
+        },
+        {
+          "id": "d",
+          "text": "MP4 chỉ chứa âm thanh"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Format là loại file chứa, codec là cách nén hình bên trong.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4116
+        },
+        {
+          "source": "manual",
+          "page": 4117
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Bạn đã thêm việc vào queue rồi đổi codec trong Render Settings. Việc trong queue thay đổi không?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Có, ngay lập tức"
+        },
+        {
+          "id": "b",
+          "text": "Có, khi bấm Start Render"
+        },
+        {
+          "id": "c",
+          "text": "Không, trừ khi bấm bút chì rồi Update Job"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Mỗi việc giữ thông số lúc được thêm vào.",
+      "concept_ids": [
+        "c1",
+        "c10"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4130
+        },
+        {
+          "source": "manual",
+          "page": 4132
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn thay bản mix trong master ProRes mà không nén lại hình, bật gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bypass re-encode when possible"
+        },
+        {
+          "id": "b",
+          "text": "Use proxy media"
+        },
+        {
+          "id": "c",
+          "text": "Multi-pass encode"
+        },
+        {
+          "id": "d",
+          "text": "Render at source resolution"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Hình được chép nguyên khi codec trùng và clip không bị chỉnh.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4120
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Xuất Individual Clips từ phỏng vấn cắt nhiều đoạn. Bật gì để không mất file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Export Alpha"
+        },
+        {
+          "id": "b",
+          "text": "Data burn-in"
+        },
+        {
+          "id": "c",
+          "text": "Field rendering"
+        },
+        {
+          "id": "d",
+          "text": "Use unique filenames"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Nó thêm số track và số clip vào tên nên không file nào trùng nhau.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 4125
+        },
+        {
+          "source": "manual",
+          "page": 4128
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m03-05",
+    "m10-08",
+    "m11-01",
+    "m11-04",
+    "m11-05",
+    "m12-06"
+  ],
+  "coverage": {
+    "H01": "c2",
+    "H02": "c2",
+    "H03": "c2",
+    "H04": "c2,s1",
+    "H05": "skip: Preset cho máy HyperDeck, khác H.264 Master ở chỗ khóa thông số",
+    "H06": "c2",
+    "H07": "c2,s2",
+    "H08": "skip: Thuộc bài m11-05",
+    "H09": "skip: Thuộc bài m11-04",
+    "H10": "skip: Thuộc bài m11-04",
+    "H11": "c8",
+    "H12": "skip: Thuộc bài m11-04",
+    "H13": "skip: Thuộc bài m11-04",
+    "H14": "skip: Định dạng riêng của Tencent",
+    "H15": "skip: Dành cho kính VR, ngoài phạm vi bài cốt lõi",
+    "H16": "skip: Dành cho kính VR, ngoài phạm vi bài cốt lõi",
+    "H17": "skip: Tạo preset đã học ở m11-01",
+    "H18": "skip: Đã đưa vào pro_tips",
+    "H19": "s1,c9",
+    "H20": "skip: Single và Individual đã học kỹ ở m11-01",
+    "H21": "skip: Single và Individual đã học kỹ ở m11-01",
+    "H22": "skip: Single và Individual đã học kỹ ở m11-01",
+    "H23": "c3,c4,c5,c6,c7",
+    "H24": "c3,c4,c5,c6,c7",
+    "H25": "c8,s4",
+    "H26": "c9",
+    "H27": "c10",
+    "H28": "c9",
+    "H29": "s3",
+    "H30": "skip: Chọn version màu, thuộc module Color",
+    "H31": "c1,c10,s5,s6",
+    "H32": "c10",
+    "H33": "skip: Đã đưa vào pro_tips",
+    "H34": "skip: Đã đưa vào pro_tips",
+    "H35": "skip: Đã đưa vào pro_tips",
+    "H36": "skip: Đã đưa vào pro_tips",
+    "H37": "skip: Đã đưa vào pro_tips",
+    "H38": "skip: Đã đưa vào pro_tips"
+  },
+  "review_status": "draft"
+}

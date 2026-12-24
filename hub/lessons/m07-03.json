@@ -1,0 +1,590 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m07-03",
+  "module_id": "m07",
+  "title_vi": "HDR Palette",
+  "title_en": "HDR Palette",
+  "level": "nang_cao",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 3160,
+      "end": 3182
+    }
+  ],
+  "summary": "HDR Palette nghe như chỉ dành cho HDR, thật ra dùng cho mọi phim. Nó chia hình thành các vùng sáng tối theo stop và chỉnh từng vùng mà màu không bị gắt lên. Bài này dạy chỉnh toàn cục trước, từng vùng sau, và dời ranh giới vùng cho khớp với hình.",
+  "objectives": [
+    "Dùng Global và Black Offset làm nền cho grade",
+    "Chỉnh đúng vùng Shadow, Dark, Light, Highlight",
+    "Đọc Zone Graph để biết vì sao một nút không có tác dụng",
+    "Dời Range và Falloff cho hợp với hình"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Khác gì Lift, Gamma, Gain?",
+      "term_en": "HDR palette",
+      "explanation": "Hai khác biệt lớn. Một, bạn chỉnh theo vùng sáng tối cụ thể, số vùng thêm bớt được. Hai, tăng tương phản không làm màu đậm lên theo, nên vùng sáng mạnh không bị rực. Muốn đậm màu thì tự kéo Saturation. Palette này có trong cả bản miễn phí và dùng tốt cho phim SDR.",
+      "example": "Đẩy sáng đèn đường ban đêm: Gain làm đèn cam gắt, HDR Palette chỉ làm đèn sáng hơn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3161,
+          "section": "Introduction to the HDR Palette"
+        },
+        {
+          "source": "manual",
+          "page": 3162
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Bắt đầu từ Global",
+      "term_en": "Global controls",
+      "explanation": "Cột Global ở bên phải chỉnh cả hình. Exposure sang phải thì kéo vùng sáng lên, đáy đen đứng yên. Temp và Tint chỉnh theo cách mắt người cảm nhận khi đổi đèn. Contrast và Pivot ở hàng dưới kéo giãn sáng tối quanh một điểm. Hình tối thì hạ Pivot để không bết đen.",
+      "example": "Cảnh nội thất hơi tối và vàng: tăng Global Exposure 0.4, hạ Temp một chút, xong phần nền.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3165,
+          "section": "Making Global Adjustments"
+        },
+        {
+          "source": "manual",
+          "page": 3166
+        },
+        {
+          "source": "manual",
+          "page": 3167
+        },
+        {
+          "source": "manual",
+          "page": 3168
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Black Offset: đặt sàn cho màu đen",
+      "term_en": "Black Offset",
+      "explanation": "Black Offset quyết định chỗ tối nhất của hình. Mọi nút khác trong palette không đẩy xuống dưới mức này. Tăng nó thì vùng đen sữa ra, giống lóa nhẹ trong ống kính. Giảm nó thì đen sâu hơn. Đặt trước hay sau các chỉnh khác đều được.",
+      "analogy": "Như đặt sàn nhà: đồ đạc kéo thấp tới đâu cũng dừng ở sàn.",
+      "example": "Muốn cảnh hồi tưởng có đen hơi xám: nâng Black Offset, rồi hạ Shadow thoải mái mà không lo mất chi tiết.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3169,
+          "section": "Black Offset Explained"
+        },
+        {
+          "source": "manual",
+          "page": 3170
+        },
+        {
+          "source": "manual",
+          "page": 3171
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Sáu vùng chồng lên nhau",
+      "term_en": "Zones",
+      "explanation": "Mặc định có Black, Dark, Shadow cho phần tối, và Light, Highlight, Specular cho phần sáng. Shadow và Light rộng nhất, gặp nhau ở giữa. Các vùng còn lại nằm bên trong, hẹp dần về hai đầu. Chỉnh vùng nào cũng cộng dồn với vùng chứa nó, nên chuyển tiếp luôn mượt.",
+      "example": "Tăng Light rồi tăng Highlight: phần sáng nhất nhận cả hai lần tăng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3171,
+          "section": "Making Zone-Based Adjustments"
+        },
+        {
+          "source": "manual",
+          "page": 3172
+        },
+        {
+          "source": "manual",
+          "page": 3173
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Exposure của vùng kéo từ một mốc ra tận cùng",
+      "term_en": "Zone Exposure, Range",
+      "explanation": "Khác với Gamma, Exposure của một vùng bắt đầu từ ranh giới và kéo hết về một phía. Light bắt đầu từ -1 stop và kéo mọi thứ sáng hơn. Shadow bắt đầu từ 1 stop và kéo mọi thứ tối hơn. Số 0 là xám 18%. Đẩy Light quá cao thì hạ Light, phần nhấn ở Highlight vẫn giữ tỷ lệ.",
+      "example": "Trời mây nhạt: tăng Light cho sáng chung, tăng Highlight cho mây nổi khỏi trời, rồi hạ Light nếu chói.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3174,
+          "section": "Zone-Based Exposure Adjustments"
+        },
+        {
+          "source": "manual",
+          "page": 3175
+        },
+        {
+          "source": "manual",
+          "page": 3176
+        },
+        {
+          "source": "manual",
+          "page": 3177
+        },
+        {
+          "source": "manual",
+          "page": 3178
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Màu riêng cho vùng tối và vùng sáng",
+      "term_en": "Zone color",
+      "explanation": "Mỗi vùng có bánh xe màu và Saturation riêng. Kéo Shadow về xanh, Light về cam là có look ấm lạnh chỉ với hai thao tác, không cần Qualifier. Muốn đen thật vẫn trung tính thì chỉnh ngược lại một chút ở Black.",
+      "example": "Phim tối: Dark ngả xanh lá, Black kéo về trung tính để màu đen không ám.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3172,
+          "section": "Zone-Based Color Adjustments"
+        },
+        {
+          "source": "manual",
+          "page": 3173
+        },
+        {
+          "source": "manual",
+          "page": 3174
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Nút không có tác dụng? Xem Zone Graph",
+      "term_en": "Zones panel, Zone Graph",
+      "explanation": "Zone Graph đặt các ranh giới lên histogram của hình. Ranh giới nằm ngoài histogram thì nút của vùng đó không làm gì. Specular hay gặp chuyện này vì cảnh thường không có gì sáng tới 4 stop. Kéo ranh giới vào chạm histogram là nút hoạt động. Bấm biểu tượng Range để thấy ngay trong Viewer vùng nào bị ảnh hưởng.",
+      "example": "Kéo Specular Exposure mà hình đứng yên: mở Zones, thấy vạch Specular nằm bên phải hết histogram.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3181,
+          "section": "Zones Graph"
+        },
+        {
+          "source": "manual",
+          "page": 3177
+        },
+        {
+          "source": "manual",
+          "page": 3179
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Dời ranh giới, lưu preset",
+      "term_en": "Range, Falloff, Preset",
+      "explanation": "Range là chỗ vùng bắt đầu, Falloff là độ mềm khi hòa sang vùng bên. Falloff bằng 0 thì có đường ranh rõ. Chỉnh cho một shot thường dùng được cho cả cảnh, nên lưu bằng Save As New Preset. Cần kiểm lại: trang 3180 ghi vùng tối là Min Zone ở hộp Create Zone, nhưng phần còn lại của chương gọi vùng tối là Max.",
+      "example": "Cảnh đêm toàn vùng tối: dời Shadow xuống -1 stop, Dark xuống -3 stop, lưu preset Dem.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3179,
+          "section": "Customizing Zones Using the Zone Panel"
+        },
+        {
+          "source": "manual",
+          "page": 3180
+        },
+        {
+          "source": "manual",
+          "page": 3182
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Đặt nền",
+      "action": "Mở HDR palette, chỉnh Global Exposure, Temp và Contrast tới khi hình cân bằng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3165
+        },
+        {
+          "source": "manual",
+          "page": 3166
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Đặt đáy đen",
+      "action": "Kéo Black Offset lên xuống và nhìn đáy Waveform.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3169
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Tách sáng và tối",
+      "action": "Tăng Light Exposure, hạ Shadow Exposure. So với Contrast của Primaries.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3175
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Mở hai panel cạnh nhau",
+      "action": "Bấm nút Side-by-side để thấy bánh xe và Zone Graph cùng lúc. Bấm biểu tượng Range của Highlight để xem vùng ảnh hưởng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3164
+        },
+        {
+          "source": "manual",
+          "page": 3179
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Dời ranh giới",
+      "action": "Kéo vạch Specular vào chạm mép phải histogram rồi tăng Specular Exposure.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3177
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Command-Option-click vào nút reset chính để xóa phần màu mà giữ ranh giới vùng. Command-Shift-click thì ngược lại.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3182
+        }
+      ]
+    },
+    {
+      "text": "Không dùng Color Management? Vào menu của palette và đặt Color Space, Gamma cho đúng với footage, các vùng mới chia đúng.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3162
+        }
+      ]
+    },
+    {
+      "text": "Dùng HDR Palette ở một node riêng, Primaries ở node khác. Trộn cả hai trong một node thì khó biết nút nào gây ra điều gì.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Tăng tương phản xong hình nhạt màu.",
+      "why": "Palette này giữ nguyên độ đậm khi đổi tương phản, mắt lại quen với màu đậm lên.",
+      "fix": "Tự tăng Global Saturation một chút.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3167
+        }
+      ]
+    },
+    {
+      "mistake": "Kéo Specular hoặc Black mà không có gì xảy ra.",
+      "why": "Ranh giới vùng nằm ngoài histogram.",
+      "fix": "Kéo Range vào trong histogram.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3181
+        }
+      ]
+    },
+    {
+      "mistake": "Có viền hoặc đường ranh lạ ở bầu trời.",
+      "why": "Falloff quá nhỏ hoặc hai vùng cạnh nhau bị đẩy ngược chiều quá mạnh.",
+      "fix": "Tăng Falloff và giảm bớt một trong hai.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3176
+        },
+        {
+          "source": "manual",
+          "page": 3182
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Sáu vùng, bốn thanh kéo",
+      "brief": "Hình cảnh, dải xám chuẩn và đồ thị vùng theo stop. Thanh kéo Exposure cho Dark, Shadow, Light, Highlight. Dải xám và hình đổi theo, đường cong hiện tổng tác động.",
+      "alt": "Mô phỏng các vùng của HDR Palette trên dải xám và cảnh thật.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3171
+        },
+        {
+          "source": "manual",
+          "page": 3172
+        },
+        {
+          "source": "manual",
+          "page": 3175
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Tăng sáng mà không gắt màu",
+      "brief": "Hai hình cùng một mức tăng sáng: trái theo kiểu Gain trên RGB, phải theo kiểu giữ độ đậm. Thanh kéo mức tăng. Hiện độ đậm trung bình trước và sau.",
+      "alt": "So sánh tăng tương phản kiểu RGB và kiểu giữ nguyên độ đậm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3162
+        },
+        {
+          "source": "manual",
+          "page": 3167
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Reset màu, giữ vùng",
+      "mac": "Command-Option-click nút reset",
+      "windows": "Ctrl-Alt-click nút reset",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3182
+        }
+      ]
+    },
+    {
+      "action": "Reset vùng, giữ màu",
+      "mac": "Command-Shift-click nút reset",
+      "windows": "Ctrl-Shift-click nút reset",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3182
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một cảnh có bầu trời và người. Chỉ dùng HDR Palette: cân bằng bằng Global, làm trời nổi mây bằng Light và Highlight, làm bóng ngả xanh bằng Shadow. Lưu preset vùng.",
+    "hint": "Chỉnh Range trước khi tăng Exposure của vùng.",
+    "self_check": [
+      "Da không đậm hơn lúc đầu dù tương phản cao hơn",
+      "Không có đường ranh trong bầu trời",
+      "Bật tắt từng vùng thấy rõ nó làm gì"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Số 0 trên Zone Graph là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đen tuyệt đối"
+        },
+        {
+          "id": "b",
+          "text": "Trắng tuyệt đối"
+        },
+        {
+          "id": "c",
+          "text": "Xám 18%"
+        },
+        {
+          "id": "d",
+          "text": "Giá trị mặc định của Pivot"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Vùng tối nằm bên trái số 0, vùng sáng nằm bên phải, tính bằng stop.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3175
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Kéo Specular không thấy gì. Kiểm gì trước?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vạch Specular có nằm trong histogram không"
+        },
+        {
+          "id": "b",
+          "text": "Máy có hỗ trợ HDR không"
+        },
+        {
+          "id": "c",
+          "text": "Clip có phải raw không"
+        },
+        {
+          "id": "d",
+          "text": "Đã bật Dolby Vision chưa"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Nút chỉ tác động lên phần hình nằm trong vùng.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3181
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Black Offset làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đổi toàn bộ hình sang tối"
+        },
+        {
+          "id": "b",
+          "text": "Đặt mức tối nhất mà các nút khác không vượt qua"
+        },
+        {
+          "id": "c",
+          "text": "Tắt vùng Black"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Các chỉnh Exposure đều kéo giãn từ mức này.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3169
+        },
+        {
+          "source": "manual",
+          "page": 3170
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Tăng sáng mạnh bằng HDR Palette thì độ đậm màu ra sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng theo"
+        },
+        {
+          "id": "b",
+          "text": "Giảm về 0"
+        },
+        {
+          "id": "c",
+          "text": "Đảo ngược"
+        },
+        {
+          "id": "d",
+          "text": "Gần như giữ nguyên"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Bạn phải tự kéo Saturation nếu muốn đậm hơn.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 3162
+        },
+        {
+          "source": "manual",
+          "page": 3167
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m06-05",
+    "m06-06",
+    "m07-01",
+    "m07-12",
+    "m06-03"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1",
+    "H03": "c7,s4",
+    "H04": "skip: Chuyển qua lại giữa các vùng, tự thấy khi dùng",
+    "H05": "c2,s1",
+    "H06": "c3,s2",
+    "H07": "c4",
+    "H08": "c6",
+    "H09": "c5,s3",
+    "H10": "c5,s5",
+    "H11": "c5,c7",
+    "H12": "c8",
+    "H13": "c8",
+    "H14": "c7",
+    "H15": "c8",
+    "H16": "skip: Đã đưa vào pro_tips"
+  },
+  "review_status": "draft"
+}

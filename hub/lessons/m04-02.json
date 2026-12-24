@@ -1,0 +1,707 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-02",
+  "module_id": "m04",
+  "title_vi": "Tạo và quản lý Timeline",
+  "title_en": "Creating and Working with Timelines",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 836,
+      "end": 861
+    }
+  ],
+  "summary": "Timeline là nơi chứa bản dựng của bạn, và một project có thể có nhiều timeline. Bài này hướng dẫn tạo timeline theo ba cách, giữ phiên bản cũ an toàn, sắp xếp track và di chuyển nhanh trong một timeline dài.",
+  "objectives": [
+    "Tạo timeline trống, từ bin, và với thiết lập riêng",
+    "Nhân bản và tắt timeline cũ để giữ lịch sử bản dựng",
+    "Thêm, xóa, đặt tên và sắp xếp track",
+    "Zoom và di chuyển trong Timeline không cần thanh cuộn"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Tạo một timeline",
+      "term_en": "New Timeline",
+      "explanation": "Có ba cách. Kéo clip đầu tiên xuống vùng Timeline trống, Resolve tự tạo timeline. Chọn File > New Timeline để đặt tên, timecode bắt đầu, số track hình và tiếng. Bỏ dấu Empty Timeline trong hộp thoại đó thì timeline mới chứa sẵn mọi clip trong Media Pool. Timeline được lưu trong bin đang chọn, nên hãy chọn bin trước.",
+      "example": "Đầu dự án, bạn tạo bin tên Timelines, chọn nó, rồi tạo timeline tên Phim_v01. Về sau mọi phiên bản nằm chung một chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 838,
+          "section": "Creating and Duplicating Timelines"
+        },
+        {
+          "source": "manual",
+          "page": 839
+        },
+        {
+          "source": "manual",
+          "page": 840
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Timeline có thiết lập riêng",
+      "term_en": "Use Project Settings",
+      "explanation": "Mặc định timeline theo thiết lập chung của project. Bỏ chọn Use Project Settings trong hộp thoại New Timeline thì bạn đặt riêng độ phân giải, frame rate, đầu ra và màu cho nó. Sửa lại về sau bằng cách right-click vào timeline, chọn Timelines > Timeline Settings.",
+      "example": "Cùng một project cần bản ngang 1920 x 1080 cho YouTube và bản dọc 1080 x 1920 cho mạng xã hội: tạo hai timeline với hai độ phân giải.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 838,
+          "section": "Individual Timeline Settings for Format, Monitoring, Output, and Color"
+        },
+        {
+          "source": "manual",
+          "page": 839
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Ráp thô từ bin hoặc clip đã chọn",
+      "term_en": "Create Timeline Using Bin",
+      "explanation": "Right-click vào bin và chọn Create Timeline Using Bin, hoặc chọn vài clip rồi dùng Create Timeline Using Selected Clips. Clip xếp theo thứ tự sort của Media Pool. Đánh dấu Use Selected Mark In/Out thì chỉ đoạn đã đánh dấu của mỗi clip được dùng. Cách này biến việc chọn cảnh thành một bản ráp chỉ trong vài giây.",
+      "example": "Bạn đã đặt In, Out cho 30 clip và ghi số cảnh. Sort theo Scene, tạo timeline từ bin, và có ngay bản ráp theo kịch bản.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 840,
+          "section": "Creating Timelines From Bins and Selections"
+        },
+        {
+          "source": "manual",
+          "page": 841
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Giữ phiên bản cũ",
+      "term_en": "Duplicate Timeline, Disable Timeline",
+      "explanation": "Trước mỗi thay đổi lớn, nhân bản timeline bằng Edit > Duplicate Timeline. Bản sao có chữ copy trong tên. Nhiều timeline cũ có thể làm project nặng, nên right-click và chọn Disable Timeline cho những bản không dùng. Timeline đã tắt không được nạp vào RAM và biến khỏi menu chọn timeline, nhưng vẫn nằm trong Media Pool để bật lại. Ngoài ra bạn có Timeline Backups như đã học ở bài m01-03.",
+      "example": "Khách chọn lại bản dựng tuần trước. Bạn bật lại timeline v03 đang tắt, không phải dựng lại từ đầu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 841,
+          "section": "Duplicating Timelines"
+        },
+        {
+          "source": "manual",
+          "page": 842
+        },
+        {
+          "source": "manual",
+          "page": 844
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Thêm, xóa và sắp xếp track",
+      "term_en": "Add Track, Tracks Index",
+      "explanation": "Mọi lệnh nằm trong menu right-click ở vùng đầu track: Add Track, Add Tracks để thêm nhiều track một lúc, Delete Track, Delete Empty Tracks, Move Track Up và Down. Xóa track là xóa luôn clip trên đó. Bấm vào tên track để đổi tên. Khi có nhiều track, mở Index > Tracks để thấy toàn bộ trong một danh sách và kéo số thứ tự để đổi chỗ. Muốn khóa nhiều track, nhấn giữ ở nút khóa rồi rê dọc xuống.",
+      "example": "Timeline nhận từ người khác có 18 track, nhiều track trống. Delete Empty Tracks dọn gọn trong một lần.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 848,
+          "section": "Modifying Timeline Tracks"
+        },
+        {
+          "source": "manual",
+          "page": 849
+        },
+        {
+          "source": "manual",
+          "page": 850
+        },
+        {
+          "source": "manual",
+          "page": 851
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Đổi cách Timeline hiển thị",
+      "term_en": "Timeline View Options",
+      "explanation": "Nút đầu tiên bên trái trên thanh công cụ đổi cách vẽ Timeline: hiện hay ẩn waveform, tên clip, độ dài; clip hiện dạng Filmstrip, Thumbnail hoặc màu trơn. Hai thanh trượt chỉnh chiều cao mọi track hình và mọi track tiếng. Kéo đường ngang giữa hai vùng để chia chỗ. Tùy chọn Fixed Playhead giữ playhead đứng yên như Cut Page.",
+      "example": "Lúc chỉnh lời thoại, bạn tăng chiều cao track tiếng và bật waveform để thấy khoảng lặng giữa các câu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 846,
+          "section": "Timeline View Options"
+        },
+        {
+          "source": "manual",
+          "page": 847
+        },
+        {
+          "source": "manual",
+          "page": 848
+        },
+        {
+          "source": "manual",
+          "page": 855
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Snapping và zoom",
+      "term_en": "Snapping, Zoom",
+      "explanation": "Snapping làm clip, marker và playhead tự hít vào nhau. Bấm N để bật tắt, kể cả khi đang kéo clip. Zoom luôn lấy playhead làm tâm: Command kèm dấu bằng để phóng to, kèm dấu trừ để thu nhỏ. Shift-Z thu cả Timeline vừa màn hình, bấm lần nữa để trở lại mức cũ. Nếu thích zoom quanh con trỏ, bật View > Zoom Around Mouse Pointer.",
+      "example": "Đang sửa ở phút 2, cần sang phút 9: Shift-Z, bấm vào phút 9, Shift-Z lần nữa. Bạn đã ở đúng chỗ với mức zoom cũ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 851,
+          "section": "Using Timeline Snapping and Zooming"
+        },
+        {
+          "source": "manual",
+          "page": 852
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Di chuyển trong timeline dài",
+      "term_en": "Scrolling Through the Timeline",
+      "explanation": "Nhấn giữ nút giữa của chuột và kéo để dời khung nhìn. Lăn con lăn kèm phím: Command để đi tới lui, Option để zoom, Shift để đổi chiều cao track. Phím C đưa playhead tới ngay vị trí con trỏ, không cần bấm lên thước. Khi không chọn clip nào, dấu bầu dục trên playhead cho biết Inspector đang làm việc với clip nào.",
+      "example": "Con trỏ đang ở giữa đoạn nhạc: bấm C, playhead nhảy tới đó, bấm Spacebar để nghe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 853,
+          "section": "Scrolling Through the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 854
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Mở nhiều timeline cùng lúc",
+      "term_en": "Tabbed and Stacked Timelines",
+      "explanation": "Bật Display Stacked Timelines trong Timeline View Options để mỗi timeline là một tab. Nút Add Timeline ở cuối hàng tab xếp hai timeline chồng lên nhau, kéo clip từ cái này sang cái kia được. Một cách khác: right-click vào timeline trong Media Pool và chọn Open in Timeline with Source Viewer; timeline đó thành nguồn chỉ đọc để bạn lấy đoạn.",
+      "example": "Bạn gom câu hay của cuộc phỏng vấn vào một timeline Selects ở trên, rồi kéo từng câu xuống timeline chính ở dưới.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 855,
+          "section": "Tabbed and Stacked Timelines"
+        },
+        {
+          "source": "manual",
+          "page": 856
+        },
+        {
+          "source": "manual",
+          "page": 857
+        },
+        {
+          "source": "manual",
+          "page": 858
+        },
+        {
+          "source": "manual",
+          "page": 859
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "So sánh hai phiên bản",
+      "term_en": "Compare With Current Timeline",
+      "explanation": "Mở một timeline, right-click vào timeline kia và chọn Compare With Current Timeline. Hai bản hiện chồng nhau, đoạn khác được tô sáng. Right-click vào đoạn khác và chọn Accept Change để đưa đoạn đó vào timeline đang mở. Compare with Timeline Backup làm điều tương tự với bản sao lưu. Trong một timeline, View > Show Duplicate Frames đánh dấu đoạn hình bị dùng hai lần.",
+      "example": "Đồng nghiệp sửa một bản sao của timeline. Bạn so sánh và chỉ nhận ba thay đổi hợp ý.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 859,
+          "section": "Comparing Timelines"
+        },
+        {
+          "source": "manual",
+          "page": 860
+        },
+        {
+          "source": "manual",
+          "page": 861
+        },
+        {
+          "source": "manual",
+          "page": 846
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Tạo timeline có tên rõ ràng",
+      "action": "Tạo và chọn bin Timelines, bấm Command-N (Ctrl-N trên Windows), đặt tên có số phiên bản, chọn số track rồi bấm Create New Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 839
+        },
+        {
+          "source": "manual",
+          "page": 840
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Ráp thô từ clip đã chọn",
+      "action": "Đặt In, Out cho vài clip, chọn chúng, right-click và chọn Create Timeline Using Selected Clips. Đánh dấu Use Selected Mark In/Out.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 841
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sắp xếp track",
+      "action": "Right-click vào đầu track, chọn Add Tracks để thêm một track hình và một track tiếng. Bấm vào tên từng track để đổi tên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 848
+        },
+        {
+          "source": "manual",
+          "page": 849
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Tập nhảy bằng Shift-Z",
+      "action": "Phóng to một điểm cắt, bấm Shift-Z, bấm vào chỗ khác trên thước, bấm Shift-Z lần nữa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 852
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Giữ phiên bản",
+      "action": "Nhân bản timeline, đổi tên bản mới thành v02, rồi right-click vào bản v01 và chọn Disable Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 841
+        },
+        {
+          "source": "manual",
+          "page": 842
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "So sánh",
+      "action": "Sửa vài clip ở v02. Bật lại v01, right-click vào nó và chọn Compare With Current Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 842
+        },
+        {
+          "source": "manual",
+          "page": 859
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Bật Smart Bin cho Timelines trong User Preferences, mục Editing, để thấy mọi timeline ở một chỗ dù chúng nằm ở nhiều bin.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 838
+        }
+      ]
+    },
+    {
+      "text": "Đang kéo clip mà bị hít nhầm chỗ, bấm N ngay khi còn giữ chuột để tắt Snapping cho lần kéo đó.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 852
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên timeline theo mẫu Tên_v01, Tên_v02 thay cho chữ cuối hay bản mới nhất. Sau mười lần sửa, chỉ số phiên bản còn đáng tin.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Không tìm thấy timeline cũ trong menu chọn của Viewer.",
+      "why": "Timeline đã tắt không xuất hiện trong menu này.",
+      "fix": "Tìm nó trong Media Pool (có biểu tượng con mắt gạch chéo), right-click và chọn Enable Timeline.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 842
+        }
+      ]
+    },
+    {
+      "mistake": "Xóa một track để dọn dẹp và mất luôn clip.",
+      "why": "Delete Track xóa cả clip nằm trên track.",
+      "fix": "Bấm Undo ngay. Để dọn an toàn, dùng Delete Empty Tracks vì lệnh này chỉ xóa track trống.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 849
+        }
+      ]
+    },
+    {
+      "mistake": "Tạo timeline từ bin nhưng clip xếp sai thứ tự.",
+      "why": "Thứ tự trong timeline lấy theo cách sort của bin lúc đó.",
+      "fix": "Sort Media Pool đúng cột trước, rồi tạo lại timeline.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 840
+        },
+        {
+          "source": "manual",
+          "page": 841
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "svg_diagram",
+      "title": "Ba cách tạo timeline",
+      "brief": "Ba cột. Trống: New Timeline, chọn số track, dùng khi dựng từ đầu. Từ bin: mọi clip theo thứ tự sort. Từ clip đã chọn: chỉ clip bạn chọn, theo In và Out nếu có. Mỗi cột ghi lệnh và lúc nên dùng.",
+      "alt": "So sánh timeline trống, timeline từ bin và timeline từ clip đã chọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 839
+        },
+        {
+          "source": "manual",
+          "page": 840
+        },
+        {
+          "source": "manual",
+          "page": 841
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Shift-Z và zoom quanh playhead",
+      "brief": "Một timeline mô phỏng mười phút có nhiều clip. Nút phóng to, thu nhỏ và Shift-Z; bấm lên Timeline để đặt playhead. Khi zoom, playhead luôn ở giữa. Shift-Z thu cả timeline, bấm lần nữa quay lại mức zoom cũ tại vị trí playhead mới.",
+      "alt": "Mô phỏng zoom Timeline với playhead làm tâm và phím Shift-Z.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 852
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Tạo timeline mới",
+      "mac": "Command-N",
+      "windows": "Ctrl-N",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 839
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt Snapping",
+      "mac": "N",
+      "windows": "N",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 852
+        }
+      ]
+    },
+    {
+      "action": "Phóng to, thu nhỏ Timeline",
+      "mac": "Command-=, Command-–",
+      "windows": "Ctrl-=, Ctrl-–",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 852
+        }
+      ]
+    },
+    {
+      "action": "Vừa màn hình, bấm lại để trở về",
+      "mac": "Shift-Z",
+      "windows": "Shift-Z",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 852
+        }
+      ]
+    },
+    {
+      "action": "Đưa playhead tới con trỏ",
+      "mac": "C",
+      "windows": "C",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 853
+        }
+      ]
+    },
+    {
+      "action": "Bật hoặc tắt timeline ở Source Viewer",
+      "mac": "Option-Q",
+      "windows": "Alt-Q",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 858
+        }
+      ]
+    },
+    {
+      "action": "Create Timeline Backup",
+      "mac": "Option-Command-S",
+      "windows": "Ctrl-Alt-S",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 844
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Từ khoảng mười clip, tạo hai timeline: một bản ráp tự động từ clip đã chọn có dùng In và Out, một timeline dọc 1080 x 1920 với thiết lập riêng. Mở cả hai dạng xếp chồng và kéo ba clip từ bản ráp sang bản dọc.",
+    "hint": "Bỏ chọn Use Project Settings để hiện các tab thiết lập cho timeline dọc.",
+    "self_check": [
+      "Bản ráp chỉ chứa đoạn nằm giữa In và Out",
+      "Viewer hiện khung dọc khi bạn chọn timeline thứ hai",
+      "Ba clip xuất hiện ở timeline dọc mà bản ráp không đổi"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Cần thêm một bản dọc trong project đang có bản ngang. Cách gọn nhất là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tạo project mới"
+        },
+        {
+          "id": "b",
+          "text": "Đổi Timeline resolution của project"
+        },
+        {
+          "id": "c",
+          "text": "Xoay Viewer"
+        },
+        {
+          "id": "d",
+          "text": "Tạo timeline mới có thiết lập riêng"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Mỗi timeline có thể có độ phân giải riêng khi bỏ chọn Use Project Settings.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 838
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Tắt một timeline (Disable) khác gì với xóa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Không khác, chỉ khác tên gọi"
+        },
+        {
+          "id": "b",
+          "text": "Timeline vẫn còn trong Media Pool và bật lại được"
+        },
+        {
+          "id": "c",
+          "text": "Timeline bị chuyển thành file .drt"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Timeline đã tắt không chiếm RAM nhưng vẫn được giữ để dùng lại.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 842
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Bạn đang zoom sát ở phút 2 và cần tới phút 9 với cùng mức zoom. Cách nhanh nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shift-Z, bấm vào phút 9, Shift-Z"
+        },
+        {
+          "id": "b",
+          "text": "Kéo thanh cuộn ngang"
+        },
+        {
+          "id": "c",
+          "text": "Bấm N rồi kéo playhead"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Shift-Z chuyển qua lại giữa toàn cảnh và mức zoom trước đó, tại vị trí playhead mới.",
+      "concept_ids": [
+        "c7"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 852
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Thứ tự clip trong timeline tạo từ bin lấy từ đâu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ngày tạo file"
+        },
+        {
+          "id": "b",
+          "text": "Thứ tự bạn nhập clip"
+        },
+        {
+          "id": "c",
+          "text": "Cách sort hiện tại của bin"
+        },
+        {
+          "id": "d",
+          "text": "Tên clip theo bảng chữ cái"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Resolve dùng thứ tự sort của bin tại thời điểm tạo.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 840
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m01-03",
+    "m01-04",
+    "m04-01",
+    "m04-04"
+  ],
+  "coverage": {
+    "H01": "c1,s1",
+    "H02": "c2",
+    "H03": "c1",
+    "H04": "c1",
+    "H05": "c3,s2",
+    "H06": "skip: Tạo timeline từ gói IMF, DCP, thuộc bài m11-05",
+    "H07": "c4,s5",
+    "H08": "c4,s5",
+    "H09": "skip: Gửi timeline tới Render Queue, thuộc bài m11-02",
+    "H10": "skip: File .drt đã có ở bài m02-01",
+    "H11": "c4",
+    "H12": "c4",
+    "H13": "c10",
+    "H14": "c6",
+    "H15": "c5,s3",
+    "H16": "c5,s3",
+    "H17": "c5",
+    "H18": "c5",
+    "H19": "c5",
+    "H20": "c7,s4",
+    "H21": "c7,s4",
+    "H22": "c8",
+    "H23": "c8",
+    "H24": "c8",
+    "H25": "c8",
+    "H26": "skip: Hiển thị subframe và audio sample, ít dùng khi mới học",
+    "H27": "c6",
+    "H28": "c9",
+    "H29": "c9",
+    "H30": "c9",
+    "H31": "c9",
+    "H32": "c10",
+    "H33": "c10,s6",
+    "H34": "c10,s6"
+  },
+  "review_status": "draft"
+}

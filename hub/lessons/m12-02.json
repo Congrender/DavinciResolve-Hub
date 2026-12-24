@@ -1,0 +1,587 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m12-02",
+  "module_id": "m12",
+  "title_vi": "Resolution Independence và Sizing",
+  "title_en": "Image Sizing",
+  "level": "nang_cao",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 283,
+      "end": 297
+    }
+  ],
+  "summary": "Trong Resolve, bạn trộn 8K, HD và video điện thoại trên cùng một Timeline, rồi xuất ra bất cứ cỡ nào. Bài này giải thích vì sao phóng to thu nhỏ nhiều lần mà hình vẫn nét, và những chỗ quy tắc đó bị phá.",
+  "objectives": [
+    "Đoán được clip lệch cỡ sẽ hiện ra thế nào",
+    "Biết phóng tới đâu thì bắt đầu mềm",
+    "Xuất nhiều cỡ từ một Timeline",
+    "Tránh ba chỗ làm mất độ nét"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Cỡ Timeline chỉ là khung ngắm",
+      "term_en": "Resolution independence, Timeline resolution",
+      "explanation": "Timeline HD không làm clip 4K mất chi tiết. Mọi phép phóng, dời đều tính từ file gốc rồi mới đặt vào khung. Đổi cỡ Timeline thì chữ, window, tracking và hiệu ứng tự co giãn theo. Vì vậy có thể dựng ở HD cho nhẹ rồi đổi sang 4K lúc xuất.",
+      "analogy": "Như nhìn bức tranh lớn qua khung cửa sổ: đổi cửa sổ to nhỏ không làm bức tranh thay đổi.",
+      "example": "Dựng HD cả tháng, hôm cuối đổi Timeline sang UHD: mọi thứ vẫn đúng chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 285,
+          "section": "About Resolution Independence"
+        },
+        {
+          "source": "manual",
+          "page": 283
+        },
+        {
+          "source": "manual",
+          "page": 286
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Phóng bao nhiêu thì mềm?",
+      "term_en": "Native resolution",
+      "explanation": "Chia cỡ clip cho cỡ Timeline là ra mức phóng còn nét. Clip 4K trên Timeline HD phóng được 200%. Clip HD trên Timeline HD thì đã hết chỗ, phóng quá 110 tới 120% là thấy mềm. Hơn nữa thì dùng Super Scale.",
+      "example": "Clip 6K trên Timeline 4K: phóng tới khoảng 150% vẫn nét.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 286,
+          "section": "Using High Resolution Media in Lower Resolution Projects"
+        },
+        {
+          "source": "manual",
+          "page": 287
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Clip lệch cỡ hiện ra thế nào?",
+      "term_en": "Mismatched resolution files",
+      "explanation": "Có bốn cách. Scale entire image to fit là mặc định: hiện đủ hình, thừa thì có viền đen. Scale full frame with crop: đầy khung, cắt phần dư. Center crop with no resizing: giữ đúng từng pixel. Stretch: kéo méo cho đầy, chỉ dùng cho hình anamorphic.",
+      "example": "Clip dọc trên Timeline ngang: mặc định có hai viền đen, chọn crop thì đầy khung nhưng mất đầu mất chân.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 292,
+          "section": "Image Scaling"
+        },
+        {
+          "source": "manual",
+          "page": 293
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Chỉnh riêng cho một clip",
+      "term_en": "Retime and Scaling in Inspector",
+      "explanation": "Thiết lập chung nằm ở Project Settings > Image Scaling. Clip nào cần khác thì chỉnh trong Inspector, mục Retime and Scaling. Đừng đổi cả project chỉ vì một clip.",
+      "example": "99 clip để mặc định, riêng clip tư liệu 4:3 chọn crop.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 294,
+          "section": "Image Scaling"
+        },
+        {
+          "source": "manual",
+          "page": 291
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Các tầng phóng hình nối tiếp nhau",
+      "term_en": "Sizing pipeline",
+      "explanation": "Thứ tự là Edit sizing, ổn định hình, Input sizing, Node sizing, Output sizing, rồi viền đen. Ba tầng đầu luôn nhìn về file gốc nên thu nhỏ rồi phóng lại không mất gì. Node sizing và Output sizing thì không: chúng làm trên hình đã thu.",
+      "example": "Edit thu 20%, Input phóng lại 500%: nét như gốc. Output phóng lại: mờ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 294,
+          "section": "Edit Sizing in the Cut and Edit pages"
+        },
+        {
+          "source": "manual",
+          "page": 295
+        },
+        {
+          "source": "manual",
+          "page": 296
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Fusion là điểm cắt",
+      "term_en": "Fusion effective resolution",
+      "explanation": "Clip vào Fusion ở cỡ gốc. Nhưng cỡ ra ở node cuối trở thành cỡ gốc mới cho mọi trang sau. Trong Fusion, Transform vẫn nhớ gốc còn Resize thì không. Gộp thành Fusion Clip thì hình bị đưa về cỡ Timeline ngay.",
+      "example": "Clip 6K gộp thành Fusion Clip trên Timeline HD: từ đó chỉ còn HD.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 289,
+          "section": "Fusion Effects and Resolution"
+        },
+        {
+          "source": "manual",
+          "page": 290
+        }
+      ],
+      "illustration_ids": [
+        "i3"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Super Scale tạo thêm pixel",
+      "term_en": "Super Scale",
+      "explanation": "Nó dùng thuật toán để dựng thêm chi tiết, tăng cỡ thật của clip lên 2, 3 hoặc 4 lần. Cần bản Studio và rất nặng, nên tạo Optimized Media sau khi bật. Sharpness cao thì nhiễu cũng nét theo.",
+      "example": "Tư liệu 720p vào phim 4K: Super Scale 3x, Sharpness Medium.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 288,
+          "section": "“Super Scale” High Quality Upscaling (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 287
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Một Timeline, nhiều cỡ xuất",
+      "term_en": "Output resolution, Disable sizing",
+      "explanation": "Trong Deliver, đổi Resolution rồi thêm vào hàng đợi, lặp lại cho mỗi cỡ. Timeline riêng chỉ cần khi mỗi bản phải canh hình khác nhau. Trả clip cho phần mềm khác thì có thể tắt sizing để giữ cỡ gốc và gửi thông số phóng trong XML.",
+      "example": "UHD cho YouTube, HD cho TV, 720p để duyệt: ba job, một Timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 286,
+          "section": "You Don’t Need Separate Timelines to Output Different Resolutions"
+        },
+        {
+          "source": "manual",
+          "page": 296
+        },
+        {
+          "source": "manual",
+          "page": 297
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xem cỡ hiện tại",
+      "action": "Mở Project Settings > Master Settings, xem Timeline resolution.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 285
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Trộn cỡ",
+      "action": "Kéo một clip 4K và một clip dọc vào Timeline HD. Xem viền đen của clip dọc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 285
+        },
+        {
+          "source": "manual",
+          "page": 293
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thử bốn cách",
+      "action": "Chọn clip dọc, mở Inspector > Retime and Scaling > Scaling, thử Fit, Fill, Crop, Stretch.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 294
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Phóng tới giới hạn",
+      "action": "Phóng clip 4K lên 200%, rồi 300%. So độ nét ở 100% Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 286
+        },
+        {
+          "source": "manual",
+          "page": 287
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thử đổi cỡ Timeline",
+      "action": "Nhân đôi timeline, đổi sang UHD, kiểm chữ và window có đúng chỗ không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 285
+        },
+        {
+          "source": "manual",
+          "page": 286
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Xếp ba job",
+      "action": "Trong Deliver, thêm ba job với ba Resolution khác nhau.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 286
+        },
+        {
+          "source": "manual",
+          "page": 296
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Nhập XML mà clip bị to gấp đôi: đổi sang Center crop with no resizing.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 293
+        }
+      ]
+    },
+    {
+      "text": "Resize Filter để Sharper cho hầu hết phim. Máy yếu thì để Bilinear khi dựng, nhớ đổi lại trước khi xuất.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 291
+        }
+      ]
+    },
+    {
+      "text": "Quay 4K để giao HD: bạn có sẵn một cỡ cảnh cận trong mỗi shot. Hãy đóng khung rộng hơn một chút khi quay.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Hình mờ sau khi qua Fusion.",
+      "why": "Node cuối ra cỡ nhỏ, hoặc clip đã gộp thành Fusion Clip.",
+      "fix": "Dùng Transform thay Resize, mở clip gốc trong Fusion thay vì gộp.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 289
+        },
+        {
+          "source": "manual",
+          "page": 290
+        }
+      ]
+    },
+    {
+      "mistake": "Tư liệu 4:3 bị béo ngang.",
+      "why": "Đang chọn Stretch, hoặc sai Pixel Aspect Ratio.",
+      "fix": "Chọn Fit và kiểm PAR trong Clip Attributes.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 287
+        },
+        {
+          "source": "manual",
+          "page": 293
+        }
+      ]
+    },
+    {
+      "mistake": "Phóng lại ở Output sizing thấy mềm.",
+      "why": "Output sizing làm trên hình đã thu ở tầng trước.",
+      "fix": "Phóng bằng Edit hoặc Input sizing.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 296
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Còn phóng được bao nhiêu?",
+      "brief": "Chọn cỡ clip và cỡ Timeline, kéo Zoom. Khung cho thấy vùng lấy từ file gốc, số pixel gốc trên mỗi pixel ra, và hình xem thử nét hay mềm.",
+      "alt": "Hiểu quan hệ giữa cỡ clip, cỡ Timeline và mức phóng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 286
+        },
+        {
+          "source": "manual",
+          "page": 287
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Bốn cách xử lý clip lệch cỡ",
+      "brief": "Chọn clip dọc, clip 4:3 hoặc clip rất rộng, và một trong bốn cách. Hiện khung Timeline, viền đen, phần bị cắt, độ méo.",
+      "alt": "So bốn tùy chọn Mismatched resolution.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 292
+        },
+        {
+          "source": "manual",
+          "page": 293
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i3",
+      "type": "interactive_demo",
+      "title": "Thu nhỏ rồi phóng lại",
+      "brief": "Chọn tầng để thu 20% và tầng để phóng lại 100%. Hình xem thử nét hoặc mờ thật, kèm lý do.",
+      "alt": "Thấy tầng nào nhớ file gốc, tầng nào không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 290
+        },
+        {
+          "source": "manual",
+          "page": 295
+        },
+        {
+          "source": "manual",
+          "page": 296
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [],
+  "exercise": {
+    "task": "Làm một video 30 giây trộn ba cỡ clip. Xuất ra UHD và HD từ cùng một Timeline, và ghi lại clip nào đã phóng quá cỡ gốc.",
+    "hint": "Chia cỡ clip cho cỡ Timeline để biết giới hạn.",
+    "self_check": [
+      "Không có viền đen ngoài ý muốn",
+      "Biết mức phóng tối đa của từng clip",
+      "Chữ ở hai bản nằm đúng cùng một chỗ"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Clip 4K trên Timeline HD phóng 200% thì sao?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vẫn nét"
+        },
+        {
+          "id": "b",
+          "text": "Rất mờ"
+        },
+        {
+          "id": "c",
+          "text": "Bị cắt mất tiếng"
+        },
+        {
+          "id": "d",
+          "text": "Không cho phép"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Vẫn còn đủ một pixel gốc cho mỗi pixel ra.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 286
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Tùy chọn mặc định cho clip lệch cỡ là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Crop"
+        },
+        {
+          "id": "b",
+          "text": "Stretch"
+        },
+        {
+          "id": "c",
+          "text": "Scale entire image to fit"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Hiện đủ hình và thêm viền đen nếu thừa.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 293
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Tầng nào không nhìn về file gốc?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Edit sizing"
+        },
+        {
+          "id": "b",
+          "text": "Output sizing"
+        },
+        {
+          "id": "c",
+          "text": "Input sizing"
+        },
+        {
+          "id": "d",
+          "text": "Ổn định hình"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Output sizing làm trên hình của tầng trước.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 296
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Cần UHD, HD và 720p giống hệt nhau. Nên làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ba project"
+        },
+        {
+          "id": "b",
+          "text": "Ba Timeline"
+        },
+        {
+          "id": "c",
+          "text": "Ba clip"
+        },
+        {
+          "id": "d",
+          "text": "Một Timeline, ba job"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Chỉ cần đổi Resolution trong Deliver.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 286
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m05-02",
+    "m09-04",
+    "m11-01",
+    "m07-12",
+    "m12-01"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c1,s1",
+    "H03": "c1,c3",
+    "H04": "c1,s5",
+    "H05": "c8",
+    "H06": "c8,s6",
+    "H07": "c2",
+    "H08": "c2",
+    "H09": "skip: Tỷ lệ pixel, đã nhắc ở common_pitfalls",
+    "H10": "c2",
+    "H11": "c5",
+    "H12": "c7",
+    "H13": "c6",
+    "H14": "c3,c4",
+    "H15": "c5",
+    "H16": "c5",
+    "H17": "c5",
+    "H18": "c5",
+    "H19": "c5",
+    "H20": "c5",
+    "H21": "c8",
+    "H22": "c8"
+  },
+  "review_status": "draft"
+}

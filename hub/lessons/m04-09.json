@@ -1,0 +1,661 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-09",
+  "module_id": "m04",
+  "title_vi": "Marker, Flag và tìm clip",
+  "title_en": "Marking and Finding Clips",
+  "level": "trung_binh",
+  "estimated_minutes": 20,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1010,
+      "end": 1034
+    }
+  ],
+  "summary": "Phim càng dài càng khó nhớ chỗ nào cần sửa. Marker, flag và màu clip là ba loại giấy nhớ, mỗi loại một việc. Bài này cũng dạy cách nhảy ngược từ timeline về clip gốc trong một phím.",
+  "objectives": [
+    "Phân biệt marker, flag và clip color",
+    "Ghi và lọc việc cần làm bằng marker",
+    "Dùng Match Frame để tìm footage gốc",
+    "Tìm khoảng đen và clip offline"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Ba loại giấy nhớ",
+      "term_en": "Marker, Flag, Clip Color",
+      "explanation": "Marker đánh dấu một khoảnh khắc. Flag đánh dấu cả nguồn: gắn cho một clip thì mọi đoạn cùng nguồn đều có. Clip Color chỉ tô đúng một đoạn trên timeline. Chọn sai loại thì dấu lan khắp nơi hoặc biến mất.",
+      "analogy": "Marker là ghim trên trang sách. Flag là nhãn dán bìa. Màu là bút dạ tô một dòng.",
+      "example": "Clip này chưa xin phép: Flag đỏ, mọi đoạn cùng file đều hiện.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1012,
+          "section": "Using Flags"
+        },
+        {
+          "source": "manual",
+          "page": 1026
+        },
+        {
+          "source": "manual",
+          "page": 1027
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đặt marker không cần dừng",
+      "term_en": "Adding markers",
+      "explanation": "Không chọn clip nào rồi bấm M: marker nằm trên thước timeline. Đang chọn clip: marker nằm trên clip và đi theo clip. Bấm M hai lần để mở ô ghi chú, phim tự dừng, đóng ô thì chạy tiếp.",
+      "example": "Xem cả phim, bấm M ở mỗi chỗ thấy chán, chưa sửa gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1012,
+          "section": "Adding Markers to Clips"
+        },
+        {
+          "source": "manual",
+          "page": 1013
+        },
+        {
+          "source": "manual",
+          "page": 1014
+        },
+        {
+          "source": "manual",
+          "page": 1016
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Marker có độ dài",
+      "term_en": "Duration marker",
+      "explanation": "Giữ Alt và kéo marker để nó dài ra, dùng để đánh dấu cả một đoạn: cần nhạc ở đây, cảnh này cần chỉnh màu. Bật Timeline > Ripple Timeline Markers để marker dời theo khi bạn cắt phía trước.",
+      "example": "Marker xanh dài 12 giây, ghi: nhạc buồn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1015,
+          "section": "Saving In and Out Point Ranges As Markers with Duration"
+        },
+        {
+          "source": "manual",
+          "page": 1017
+        },
+        {
+          "source": "manual",
+          "page": 1018
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Mỗi màu một việc, rồi lọc",
+      "term_en": "Marker Index",
+      "explanation": "Mở Index > Markers để thấy mọi marker thành danh sách. Lọc theo màu, tìm theo chữ, bấm đúp để nhảy tới. Sửa ghi chú ngay trong bảng. Xuất ra .csv để gửi người khác.",
+      "example": "Đỏ: phải sửa. Xanh lá: tiếng. Tím: màu. Trước khi giao, không còn đỏ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1023,
+          "section": "Using Markers in the Marker Index"
+        },
+        {
+          "source": "manual",
+          "page": 1024
+        },
+        {
+          "source": "manual",
+          "page": 1025
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Vẽ lên hình",
+      "term_en": "Annotations",
+      "explanation": "Chọn Annotations trong menu ở góc trái dưới Viewer, vẽ mũi tên hoặc khoanh tròn ngay trên frame. Hình vẽ nằm trong một marker, nên lọc và xóa như marker.",
+      "example": "Khoanh micro lọt khung và ghi: che giúp.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1019,
+          "section": "Drawn Annotations on the Viewer"
+        },
+        {
+          "source": "manual",
+          "page": 1020
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Về clip gốc bằng Match Frame",
+      "term_en": "Match Frame",
+      "explanation": "Đặt playhead trên clip, bấm F: clip gốc mở ở Source Viewer, đúng frame, đúng In Out. Alt-F để thấy nó nằm ở bin nào. Bấm F từ Source Viewer thì ngược lại, tìm chỗ clip đó trên timeline.",
+      "example": "Muốn câu trả lời dài thêm 2 giây: F, xem phần sau nói gì.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1031,
+          "section": "Finding Media Using Match Frame Operations"
+        },
+        {
+          "source": "manual",
+          "page": 1032
+        },
+        {
+          "source": "manual",
+          "page": 1033
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Tìm chỗ hỏng",
+      "term_en": "Gaps, offline clips",
+      "explanation": "Ctrl-Alt-dấu nháy nhảy tới khoảng trống kế tiếp, chỉ xét track đang bật Auto Select. Edit Index có mục Show Offline Clips Only. Hai lệnh này nên chạy trước mỗi lần xuất.",
+      "example": "Phim 40 phút: 5 giây là biết có khoảng đen nào không.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1029,
+          "section": "Finding Offline Clips in the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 1030
+        },
+        {
+          "source": "manual",
+          "page": 1031
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Clip nào đã dùng rồi?",
+      "term_en": "Usage",
+      "explanation": "Hình nhỏ trong Media Pool có vạch màu ở dưới cho biết đoạn nào đang nằm trên timeline. Right-click để xem danh sách và nhảy tới. Cột Usage đếm trên mọi timeline, nhưng phải bấm Update Usage. Clip có cả hình và tiếng thì tính là 2.",
+      "example": "Tránh dùng một cảnh flycam ba lần mà không hay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1033,
+          "section": "Tracking Media Usage"
+        },
+        {
+          "source": "manual",
+          "page": 1034
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Quy ước màu",
+      "action": "Viết ra ba màu và ý nghĩa, ghi vào marker đầu tiên của timeline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1014
+        },
+        {
+          "source": "manual",
+          "page": 1016
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Xem một lượt và bấm M",
+      "action": "Bỏ chọn mọi clip, phát, bấm M mỗi khi thấy cần sửa.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1014
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Ghi chú",
+      "action": "Shift-lên xuống để đi qua từng marker, bấm M để mở, ghi việc cần làm.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1016
+        },
+        {
+          "source": "manual",
+          "page": 1021
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Lọc và làm",
+      "action": "Mở Index > Markers, chọn Show Only màu đỏ, sửa rồi xóa từng cái.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1023
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Kéo dài một câu",
+      "action": "Đặt playhead, bấm F, xem phần còn lại trong Source Viewer.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1032
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Kiểm trước khi xuất",
+      "action": "Nhảy qua các khoảng trống và lọc clip offline.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1029
+        },
+        {
+          "source": "manual",
+          "page": 1030
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Marker trên timeline cùng một màu có thể thành chương trong file MP4 hoặc QuickTime: tích Chapters from Markers ở Deliver.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1022
+        }
+      ]
+    },
+    {
+      "text": "Tô màu cả track thay vì từng clip: right-click tiêu đề track > Change Track Color.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1027
+        },
+        {
+          "source": "manual",
+          "page": 1028
+        }
+      ]
+    },
+    {
+      "text": "Ghi việc cần làm bằng động từ: rút 10 frame, thay nhạc. Ghi chú kiểu cảnh này hơi kỳ thì mai đọc không hiểu.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Bấm M mà marker dính vào clip, xóa clip là mất.",
+      "why": "Clip đang được chọn.",
+      "fix": "Bấm vào chỗ trống trước, hoặc dùng marker timeline cho ghi chú chung.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1013
+        },
+        {
+          "source": "manual",
+          "page": 1014
+        }
+      ]
+    },
+    {
+      "mistake": "Trim xong, marker lệch hết.",
+      "why": "Ripple Timeline Markers đang tắt.",
+      "fix": "Bật Timeline > Ripple Timeline Markers trước khi cắt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1017
+        }
+      ]
+    },
+    {
+      "mistake": "Bấm F ra clip ở track khác.",
+      "why": "Match Frame lấy clip ở track cao nhất.",
+      "fix": "Bấm chọn đúng clip trước khi bấm F.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1032
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Marker, flag hay màu?",
+      "brief": "Timeline tám clip, ba clip cùng nguồn. Chọn loại dấu rồi bấm vào clip để thấy dấu lan tới đâu. Danh sách Index bên dưới cập nhật, lọc theo màu, có nút xóa clip để xem dấu nào mất.",
+      "alt": "Hiểu phạm vi của từng loại dấu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1012
+        },
+        {
+          "source": "manual",
+          "page": 1026
+        },
+        {
+          "source": "manual",
+          "page": 1023
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Match Frame",
+      "brief": "Timeline bên dưới, clip gốc bên trên. Kéo playhead rồi bấm F: thanh clip gốc hiện In Out và vị trí. Nút đảo chiều từ clip gốc về timeline.",
+      "alt": "Thấy quan hệ giữa clip và nguồn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1031
+        },
+        {
+          "source": "manual",
+          "page": 1032
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Đặt marker",
+      "mac": "M",
+      "windows": "M",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1013
+        }
+      ]
+    },
+    {
+      "action": "Đặt và ghi chú",
+      "mac": "Command-M",
+      "windows": "Ctrl-M",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1013
+        }
+      ]
+    },
+    {
+      "action": "Marker trước / sau",
+      "mac": "Shift-Up / Down",
+      "windows": "Shift-Lên / Xuống",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1021
+        }
+      ]
+    },
+    {
+      "action": "Gắn flag",
+      "mac": "G",
+      "windows": "G",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1012
+        }
+      ]
+    },
+    {
+      "action": "Match Frame",
+      "mac": "F",
+      "windows": "F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1032
+        }
+      ]
+    },
+    {
+      "action": "Tìm trong Media Pool",
+      "mac": "Option-F",
+      "windows": "Alt-F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1033
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Mở một phim cũ của bạn. Xem một lượt không dừng, chỉ bấm M. Sau đó phân màu, ghi việc và sửa hết marker đỏ.",
+    "hint": "Lượt đầu không được sửa gì.",
+    "self_check": [
+      "Mỗi marker có một động từ",
+      "Index không còn màu đỏ",
+      "Không còn khoảng trống và clip offline"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Muốn mọi đoạn cắt từ cùng một file đều có dấu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clip Color"
+        },
+        {
+          "id": "b",
+          "text": "Marker trên timeline"
+        },
+        {
+          "id": "c",
+          "text": "Flag"
+        },
+        {
+          "id": "d",
+          "text": "Tên clip"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Flag gắn với nguồn trong Media Pool.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1012
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Muốn ghi chú không đi theo clip nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bỏ chọn mọi clip rồi bấm M"
+        },
+        {
+          "id": "b",
+          "text": "Chọn clip rồi bấm M"
+        },
+        {
+          "id": "c",
+          "text": "Bấm G"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Khi đó marker nằm trên thước timeline.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1014
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Muốn xem câu nói này còn gì phía sau trong clip gốc?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shift-M"
+        },
+        {
+          "id": "b",
+          "text": "Ctrl-T"
+        },
+        {
+          "id": "c",
+          "text": "D"
+        },
+        {
+          "id": "d",
+          "text": "F"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Match Frame mở clip gốc đúng frame.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1032
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Clip có hình và tiếng dùng một lần thì cột Usage ghi mấy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Mỗi phần hình và tiếng được đếm riêng.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1034
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m04-03",
+    "m04-04",
+    "m12-06",
+    "m12-08",
+    "m02-03"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "c2",
+    "H03": "c2",
+    "H04": "c2,s2",
+    "H05": "c3",
+    "H06": "c2,s3",
+    "H07": "c3",
+    "H08": "skip: Copy marker sang timeline khác, dùng Ctrl-C và Ctrl-V",
+    "H09": "skip: Hiện ghi chú lên hình, học ở m12-06",
+    "H10": "c5",
+    "H11": "skip: Rê chuột để đọc ghi chú, tự thấy khi dùng",
+    "H12": "s3",
+    "H13": "skip: Đã đưa vào pro_tips",
+    "H14": "c4,s4",
+    "H15": "c4",
+    "H16": "skip: Marker thành subclip trong Media Pool, học ở m04-03",
+    "H17": "c4",
+    "H18": "skip: Xóa marker theo màu trong menu Mark",
+    "H19": "skip: Đổi tên clip riêng cho timeline, tự thấy ở tab File",
+    "H20": "c1",
+    "H21": "c1",
+    "H22": "skip: Màu hiện ở đâu, tự thấy khi dùng",
+    "H23": "c1",
+    "H24": "skip: Đã đưa vào pro_tips",
+    "H25": "c7",
+    "H26": "skip: Tìm theo tên trong Edit Index, giống ô tìm kiếm",
+    "H27": "c7,s6",
+    "H28": "skip: Edit Index sáng theo playhead",
+    "H29": "c6",
+    "H30": "c4",
+    "H31": "c7",
+    "H32": "skip: Tìm timeline đang mở trong Media Pool",
+    "H33": "c6",
+    "H34": "c6,s5",
+    "H35": "c6",
+    "H36": "c6",
+    "H37": "c6",
+    "H38": "c6",
+    "H39": "c8",
+    "H40": "c8",
+    "H41": "c8"
+  },
+  "review_status": "draft"
+}

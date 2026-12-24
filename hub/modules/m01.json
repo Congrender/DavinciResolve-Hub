@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "type": "module",
+  "id": "m01",
+  "title_vi": "Bắt đầu với DaVinci Resolve",
+  "title_en": "Getting Started",
+  "stage": 1,
+  "level": "co_ban",
+  "tracks": [
+    "editor",
+    "colorist",
+    "vfx",
+    "audio",
+    "photo"
+  ],
+  "summary": "Hiểu các page, tạo project an toàn và đặt đúng thiết lập trước khi dựng.",
+  "lesson_ids": [
+    "m01-01",
+    "m01-02",
+    "m01-03",
+    "m01-04",
+    "m01-05"
+  ]
+}

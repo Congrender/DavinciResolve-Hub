@@ -1,0 +1,651 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m04-08",
+  "module_id": "m04",
+  "title_vi": "Âm thanh trong Edit Page",
+  "title_en": "Working with Audio in the Edit Page",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1091,
+      "end": 1134
+    }
+  ],
+  "summary": "Phần lớn video bị tắt giữa chừng vì tiếng, không phải vì hình. Bài này đủ để bạn dựng tiếng sạch ngay trong Edit Page: đặt kênh, cân mức, fade, làm rõ lời, và đè nhạc xuống khi có người nói.",
+  "objectives": [
+    "Chọn đúng loại track cho tiếng",
+    "Cân mức bằng volume, normalize và keyframe",
+    "Xóa tiếng lụp bụp ở chỗ cắt",
+    "Thu lời đọc ngay trên timeline"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Loại track quyết định nghe thấy gì",
+      "term_en": "Mono, Stereo, Adaptive tracks",
+      "explanation": "Track Mono chỉ phát một kênh, Stereo phát hai, Adaptive tới 24. Clip nhiều kênh hơn track thì kênh dư bị câm. Đổi bằng right-click tiêu đề track > Change Track Type To. Lời dùng Mono, nhạc dùng Stereo.",
+      "example": "Nhạc stereo trên track Mono: mất nửa số nhạc cụ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1099,
+          "section": "Using Multi-Channel Timeline Tracks"
+        },
+        {
+          "source": "manual",
+          "page": 1100
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Đổi micro cho từng clip",
+      "term_en": "Audio Channel",
+      "explanation": "Máy ghi 5 kênh, bạn đang nghe bản trộn, câu này micro cài áo rõ hơn. Right-click clip > Audio Channel, chọn kênh. Chọn nhiều clip rồi đổi một lượt. Muốn hiện nhiều track hơn thì phải sửa ở Media Pool rồi đưa vào lại.",
+      "example": "Câu 3 bị gió: đổi sang micro cài áo, chỉ câu đó.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1103,
+          "section": "Switch Mono Audio Channels of a Clip on the Timeline"
+        },
+        {
+          "source": "manual",
+          "page": 1104
+        },
+        {
+          "source": "manual",
+          "page": 1102
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Mức to nhỏ",
+      "term_en": "Volume overlay, Normalize",
+      "explanation": "Kéo đường ngang trên clip để chỉnh âm lượng, giữ Shift để chỉnh mịn. Right-click > Normalize Audio Levels đưa nhiều clip về cùng mức: Independent chỉnh từng clip, Relative giữ chênh lệch giữa chúng. Gợi ý: lời đỉnh khoảng -12 tới -6 dB, nhạc nền -25 tới -20 dB.",
+      "example": "Mười clip phỏng vấn to nhỏ khác nhau: Normalize, Independent.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1108,
+          "section": "Setting Volume"
+        },
+        {
+          "source": "manual",
+          "page": 1109
+        },
+        {
+          "source": "manual",
+          "page": 1110
+        },
+        {
+          "source": "manual",
+          "page": 1111
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Vẽ âm lượng bằng keyframe",
+      "term_en": "Volume keyframes",
+      "explanation": "Giữ Alt và bấm lên đường âm lượng để thêm keyframe. Cần bốn keyframe để hạ nhạc: hai cái đầu là dốc xuống, hai cái sau là dốc lên. Dốc khoảng nửa giây thì nghe tự nhiên.",
+      "example": "Nhạc hạ từ -12 xuống -24 dB khi MC nói, rồi lên lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1111,
+          "section": "Keyframing Audio"
+        },
+        {
+          "source": "manual",
+          "page": 1112
+        },
+        {
+          "source": "manual",
+          "page": 1113
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Hết tiếng lụp bụp",
+      "term_en": "Fade handles, Crossfade",
+      "explanation": "Cắt giữa sóng sinh ra tiếng tách. Kéo tay nắm ở góc clip để fade 2 tới 4 frame. Giữa hai clip liền nhau thì thêm crossfade bằng Shift-T. Cùng tiếng nền thì crossfade dài hơn sẽ mượt hơn.",
+      "analogy": "Như chuốt mép giấy vừa cắt cho khỏi cứa tay.",
+      "example": "Mỗi chỗ cắt lời: crossfade 2 frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1113,
+          "section": "Audio Fade Handles"
+        },
+        {
+          "source": "manual",
+          "page": 1114
+        },
+        {
+          "source": "manual",
+          "page": 1115
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Cắt mịn hơn một frame",
+      "term_en": "Subframe editing",
+      "explanation": "Một frame dài 1/24 giây, trong khi một âm b chỉ vài phần nghìn giây. Tiếng cắt mịn hơn frame được, chỉ cần Alt-bấm chọn riêng tiếng, phóng to timeline và tắt Snapping. Hình thì không.",
+      "example": "Xóa một tiếng tặc lưỡi dài 10 mili giây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1106,
+          "section": "Resizing Audio Clips in Subframe Increments"
+        },
+        {
+          "source": "manual",
+          "page": 1107
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Làm rõ lời và hạ nhạc tự động",
+      "term_en": "Dialogue Leveler, Voice Isolation, Ducker",
+      "explanation": "Theo thứ tự: Voice Isolation bỏ ồn (Studio, 70 tới 80), Dialogue Leveler làm đều to nhỏ, rồi Ducker trên track nhạc với nguồn là track lời. Audio Assistant làm cả bài trong một nút, cũng cần Studio, hợp để lấy bản nháp.",
+      "example": "Phỏng vấn ngoài phố: ba công cụ này đủ cho video đăng mạng.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1115,
+          "section": "Voice Isolation (Studio Version Only)"
+        },
+        {
+          "source": "manual",
+          "page": 1116
+        },
+        {
+          "source": "manual",
+          "page": 1120
+        },
+        {
+          "source": "manual",
+          "page": 1123
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Mixer và khi nào sang Fairlight",
+      "term_en": "Audio Mixer",
+      "explanation": "Mixer trong Edit có fader, pan, Mute, Solo cho từng track. Không ghi được automation ở đây. Cần nhiều bus, EQ kỹ, ADR hoặc loudness chuẩn thì sang Fairlight. Nhớ bỏ Mute và Solo trước khi xuất, vì chúng ảnh hưởng tới file.",
+      "example": "Track nhạc -18 dB bằng một fader, khỏi chỉnh từng clip.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1125,
+          "section": "The Audio Mixer"
+        },
+        {
+          "source": "manual",
+          "page": 1126
+        },
+        {
+          "source": "manual",
+          "page": 1093
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Xếp track",
+      "action": "A1 lời (Mono), A2 tiếng động, A3 nhạc (Stereo). Đặt tên và khóa track nhạc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1100
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Cân lời trước",
+      "action": "Chọn mọi clip lời, Normalize Audio Levels, Independent.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1110
+        },
+        {
+          "source": "manual",
+          "page": 1111
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Chuốt chỗ cắt",
+      "action": "Chọn các chỗ cắt lời, Shift-T, rút còn 2 frame.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1114
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Hạ nhạc",
+      "action": "Bật Ducker trên track nhạc, nguồn là A1. Hoặc vẽ bốn keyframe.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1120
+        },
+        {
+          "source": "manual",
+          "page": 1112
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Thu lời đọc",
+      "action": "Bấm biểu tượng micro, chọn đầu vào và track, bật đếm ngược 3 giây, thu.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1107
+        },
+        {
+          "source": "manual",
+          "page": 1108
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Nghe lại",
+      "action": "Nghe bằng tai nghe, rồi bằng loa điện thoại ở âm lượng nhỏ."
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Alt-Shift-dấu bằng và Alt-Shift-dấu trừ để tăng giảm 3 dB trong khi vẫn đang phát.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1110
+        }
+      ]
+    },
+    {
+      "text": "Lấy đoạn không ai nói trong clip gốc để vá khoảng trống, đừng để im hoàn toàn.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1105
+        },
+        {
+          "source": "manual",
+          "page": 1106
+        }
+      ]
+    },
+    {
+      "text": "Nghe hết phim một lần với mắt nhắm. Chỗ nào giật mình là chỗ cần sửa.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Chỉ nghe một nửa bản nhạc.",
+      "why": "Clip stereo nằm trên track Mono.",
+      "fix": "Right-click tiêu đề track > Change Track Type To > Stereo.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1099
+        },
+        {
+          "source": "manual",
+          "page": 1100
+        }
+      ]
+    },
+    {
+      "mistake": "Xuất phim ra mất nhạc.",
+      "why": "Track đang Mute hoặc track khác đang Solo.",
+      "fix": "Bỏ hết Mute và Solo trước khi sang Deliver.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1126
+        }
+      ]
+    },
+    {
+      "mistake": "Không kéo mịn được tiếng.",
+      "why": "Linked Selection hoặc Snapping đang bật.",
+      "fix": "Alt-bấm để chọn riêng tiếng, bấm N tắt hút dính.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1107
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Cân lời với nhạc",
+      "brief": "Hai track có sóng: lời và nhạc. Thanh mức lời, mức nhạc, ô hạ nhạc khi có lời và thanh độ dốc. Đồng hồ mức, lời nhận xét, nút nghe thật.",
+      "alt": "Tập đặt mức và hạ nhạc.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1109
+        },
+        {
+          "source": "manual",
+          "page": 1112
+        },
+        {
+          "source": "manual",
+          "page": 1120
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Vì sao có tiếng tách?",
+      "brief": "Hai đoạn sóng nối nhau, bậc thang ở chỗ cắt được khoanh đỏ. Thanh fade từ 0 tới 6 frame, thanh dời điểm cắt. Nút nghe trước và sau.",
+      "alt": "Thấy và nghe tiếng tách biến mất.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1113
+        },
+        {
+          "source": "manual",
+          "page": 1114
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Crossfade tiếng",
+      "mac": "Shift-T",
+      "windows": "Shift-T",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1114
+        }
+      ]
+    },
+    {
+      "action": "Tăng / giảm 1 dB",
+      "mac": "Option-Command-= / -",
+      "windows": "Ctrl-Alt-= / -",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1110
+        }
+      ]
+    },
+    {
+      "action": "Tăng / giảm 3 dB",
+      "mac": "Option-Shift-= / -",
+      "windows": "Alt-Shift-= / -",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1110
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một video 60 giây có lời và nhạc. Làm cho nghe rõ từng chữ ở loa điện thoại với âm lượng một nửa.",
+    "hint": "Hạ nhạc xuống thấp hơn bạn nghĩ.",
+    "self_check": [
+      "Không có tiếng tách ở chỗ cắt",
+      "Các câu to đều nhau",
+      "Nhạc vẫn nghe được khi không ai nói",
+      "Không track nào đang Mute hay Solo"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Mười clip lời to nhỏ khác nhau, muốn đều nhau?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Normalize, Independent"
+        },
+        {
+          "id": "b",
+          "text": "Normalize, Relative"
+        },
+        {
+          "id": "c",
+          "text": "Ducker"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Relative giữ nguyên chênh lệch giữa các clip.",
+      "concept_ids": [
+        "c3"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1111
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Cần tối thiểu mấy keyframe để nhạc hạ rồi lên lại?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Hai cho dốc xuống, hai cho dốc lên.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1112
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Xóa tiếng tách ở chỗ cắt bằng gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tăng volume"
+        },
+        {
+          "id": "b",
+          "text": "Crossfade hoặc fade vài frame"
+        },
+        {
+          "id": "c",
+          "text": "Đổi track sang 5.1"
+        },
+        {
+          "id": "d",
+          "text": "Voice Convert"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Âm lượng về 0 ngay tại chỗ nối nên không còn bậc nhảy.",
+      "concept_ids": [
+        "c5"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1113
+        },
+        {
+          "source": "manual",
+          "page": 1114
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Việc nào phải sang Fairlight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fade"
+        },
+        {
+          "id": "b",
+          "text": "Chỉnh volume"
+        },
+        {
+          "id": "c",
+          "text": "Ghi automation"
+        },
+        {
+          "id": "d",
+          "text": "Mute track"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Mixer trong Edit không ghi automation.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1125
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m10-03",
+    "m10-05",
+    "m10-08",
+    "m03-04",
+    "m02-04",
+    "m10-04"
+  ],
+  "coverage": {
+    "H01": "c8",
+    "H02": "skip: Danh sách định dạng tiếng đọc được",
+    "H03": "skip: Gán kênh ở Media Pool, học ở m02-04",
+    "H04": "skip: Gán kênh ở Media Pool, học ở m02-04",
+    "H05": "skip: Clip có nhiều loại track, học ở m02-04",
+    "H06": "skip: Ghép file mono có đuôi L, R, tự động",
+    "H07": "c1",
+    "H08": "skip: Dùng Source Viewer dạng sóng, học ở m04-03",
+    "H09": "skip: Hiện sóng chồng lên hình, bật trong menu Viewer",
+    "H10": "c1,s1",
+    "H11": "skip: Timeline từ preset Fairlight, học ở m10-02",
+    "H12": "skip: Mỗi micro một track, học ở m02-04",
+    "H13": "c2",
+    "H14": "skip: Cách hiện dạng sóng, tự thấy trong Timeline View Options",
+    "H15": "c2",
+    "H16": "c2",
+    "H17": "skip: Copy đoạn tiếng bằng In Out, đã đưa vào pro_tips",
+    "H18": "c6",
+    "H19": "c6",
+    "H20": "c6",
+    "H21": "skip: Đưa chỗ cắt về đúng frame, dùng khi giao hàng",
+    "H22": "skip: Thu lời đọc, làm ở bước s5 và học ở m10-04",
+    "H23": "c3",
+    "H24": "c3",
+    "H25": "c3",
+    "H26": "c3",
+    "H27": "skip: Phím âm lượng, có ở shortcuts và pro_tips",
+    "H28": "c3,s2",
+    "H29": "c4",
+    "H30": "c4",
+    "H31": "c4,s4",
+    "H32": "c6",
+    "H33": "c5",
+    "H34": "c5,s3",
+    "H35": "c7",
+    "H36": "c7",
+    "H37": "skip: Music Remixer, học ở m03-04",
+    "H38": "skip: Music Editor, học ở m03-04",
+    "H39": "skip: Dialogue Separator, học ở m10-07",
+    "H40": "c7",
+    "H41": "skip: Beat Detector, học ở m03-04",
+    "H42": "skip: Khớp màu giọng giữa hai lần thu, bấm Capture rồi Apply",
+    "H43": "c7",
+    "H44": "skip: Cắt khoảng lặng, học ở m03-04",
+    "H45": "c8",
+    "H46": "c8",
+    "H47": "c8",
+    "H48": "skip: Đồng hồ mức, học ở m10-08",
+    "H49": "skip: Compound clip tiếng, học ở m04-12",
+    "H50": "skip: Tiếng của clip nhiều tốc độ, học ở m05-04",
+    "H51": "skip: Plugin tiếng, học ở m10-07",
+    "H52": "skip: Cài plugin VST, học ở m10-07",
+    "H53": "skip: Đổi giọng bằng AI, ít dùng và phải xin phép chủ giọng",
+    "H54": "skip: Đổi giọng bằng AI, ít dùng và phải xin phép chủ giọng",
+    "H55": "skip: Đổi giọng bằng AI, ít dùng và phải xin phép chủ giọng",
+    "H56": "skip: Speech Generator, học ở m14-01",
+    "H57": "skip: Speech Generator, học ở m14-01",
+    "H58": "skip: Speech Generator, học ở m14-01",
+    "H59": "skip: Speech Generator, học ở m14-01",
+    "H60": "c8"
+  },
+  "review_status": "draft"
+}

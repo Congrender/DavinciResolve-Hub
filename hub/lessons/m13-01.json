@@ -1,0 +1,598 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m13-01",
+  "module_id": "m13",
+  "title_vi": "Photo Page và Photo Album",
+  "title_en": "Photo Page & Albums",
+  "level": "co_ban",
+  "estimated_minutes": 25,
+  "core": false,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 571,
+      "end": 594
+    }
+  ],
+  "summary": "Photo Page biến Resolve thành nơi quản lý và chỉnh ảnh, dùng chung công cụ màu với phim. Bài này dạy nhập ảnh, xếp vào album, lọc bằng phím và chuyển sang Color hoặc Fusion khi cần.",
+  "objectives": [
+    "Biết album khác bin ở đâu",
+    "Lọc 500 ảnh còn 30 chỉ bằng bàn phím",
+    "Lưu nhiều phiên bản cho một ảnh",
+    "Đưa ảnh sang Color và Fusion"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Photo Page dành cho việc gì?",
+      "term_en": "Photo page",
+      "explanation": "Đây là phần mềm chỉnh ảnh nằm trong Resolve. Media Pool ở đây chỉ hiện ảnh và album, video và âm thanh được ẩn đi. Điểm mạnh là ảnh giữ nguyên độ phân giải gốc và dùng được mọi công cụ màu làm phim.",
+      "example": "Chụp hậu trường cho phim: chỉnh ảnh cùng tông màu với phim, ngay trong một project.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 572,
+          "section": "The Photo Page"
+        },
+        {
+          "source": "manual",
+          "page": 573
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Album khác bin ở đâu?",
+      "term_en": "Photo Album",
+      "explanation": "Bin là thư mục cất ảnh. Album là nơi bạn làm việc: chỉnh, chấm sao, lọc, xuất. Album giống một timeline của ảnh nhưng không có cỡ khung hay fps cố định, nên ảnh dọc, ảnh ngang, 12 hay 60 megapixel ở chung được.",
+      "analogy": "Bin là tủ đựng ảnh. Album là cuốn sách bạn chọn ảnh dán vào.",
+      "example": "Bin ANH_CUOI chứa 800 ảnh, album GIAO_KHACH chỉ có 60.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 588,
+          "section": "Understanding Photo Albums"
+        },
+        {
+          "source": "manual",
+          "page": 575
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Đưa ảnh vào",
+      "term_en": "Importing photos",
+      "explanation": "Bấm Import Media, hoặc Import Media Folder để lấy cả thư mục. Nhập được cả catalog của Lightroom qua File > Import > Lightroom Catalog, nhưng ảnh về trạng thái gốc, mọi chỉnh sửa ở Lightroom không theo sang.",
+      "example": "Chuyển từ Lightroom: nhập catalog, chỉnh lại từ đầu, hoặc xuất ảnh đã chỉnh rồi nhập.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 585,
+          "section": "Importing Photos Into the Photo Page"
+        },
+        {
+          "source": "manual",
+          "page": 583
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Lọc ảnh bằng phím",
+      "term_en": "Tagging, star rating",
+      "explanation": "Xem từng ảnh và bấm: S là giữ, X là bỏ, 1 tới 5 là số sao, 0 là xóa sao. Bấm lại phím đó để bỏ nhãn. Phím mũi tên đi tới ảnh sau hoặc trước. Đi một lượt nhanh chỉ để loại ảnh hỏng, lượt hai mới chấm sao.",
+      "example": "500 ảnh, mỗi ảnh hai giây: 17 phút là loại xong.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580,
+          "section": "Keyboard Shortcuts"
+        },
+        {
+          "source": "manual",
+          "page": 579
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Bộ lọc của album",
+      "term_en": "Album filters",
+      "explanation": "Trên album có hàng nút lọc theo nhãn, sao, cờ, màu, từ khóa. Bấm để bật, right-click để đặt điều kiện, ví dụ từ 4 sao trở lên. Menu nâng cao có ảnh đã chỉnh, chưa chỉnh, theo người. Không kéo để đổi thứ tự ảnh được, chỉ sắp theo tiêu chí.",
+      "example": "Chỉ hiện ảnh từ 4 sao và chưa chỉnh: đó là việc còn lại hôm nay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 589,
+          "section": "Filtering a Photo Album"
+        },
+        {
+          "source": "manual",
+          "page": 590
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Phiên bản",
+      "term_en": "Versions",
+      "explanation": "Right-click ảnh > New Version để lưu một cách chỉnh, rồi thử cách khác. Tạo bao nhiêu cũng được. Nhưng chỉ phiên bản đang chọn mới được xuất. Một ảnh nằm ở hai album vẫn dùng chung chỉnh sửa, nên muốn khác nhau thì dùng phiên bản.",
+      "example": "Một bản màu, một bản đen trắng, một bản cho Instagram.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 592,
+          "section": "Adding Versions in a Photo Album"
+        },
+        {
+          "source": "manual",
+          "page": 589
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Lightbox và Viewer",
+      "term_en": "Lightbox, preview resolution",
+      "explanation": "Lightbox hiện mọi ảnh dạng lưới, chỉnh một ảnh và thấy ngay nó lạc tông với các ảnh khác hay không. Viewer có thể giảm cỡ xem cho nhẹ, còn khi xuất luôn dùng cỡ gốc. Giữ H rồi bấm đúp để xem 100%.",
+      "example": "Bộ ảnh 12 tấm lên lưới: tấm số 7 vàng hơn hẳn, sửa ngay.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 578,
+          "section": "Lightbox"
+        },
+        {
+          "source": "manual",
+          "page": 579
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Sang Color và Fusion",
+      "term_en": "Albums in Color and Fusion",
+      "explanation": "Mở album rồi bấm sang Color: album thành một timeline, mỗi ảnh là một clip, chỉnh ở Photo thành node đầu tiên. Dùng được window, qualifier, Magic Mask. Fusion thì ghép chữ, ghép hình, cảnh 3D. Quay lại Photo là thấy kết quả.",
+      "example": "Đổi riêng màu tóc bằng Color Warper, không đụng tới da.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 593,
+          "section": "Using Photo Albums with the Color Page"
+        },
+        {
+          "source": "manual",
+          "page": 592
+        },
+        {
+          "source": "manual",
+          "page": 594
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Nhập một thư mục",
+      "action": "Mở Photo Page, bấm Import Media > Import Media Folder.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 585
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Tạo album",
+      "action": "Right-click trong Media Pool > New Photo Album. Chọn ảnh, right-click > Add Photo(s) to Album.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 588
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Loại ảnh hỏng",
+      "action": "Bấm phím mũi tên để đi qua từng ảnh, X để loại, S để giữ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Chấm sao và lọc",
+      "action": "Chấm 1 tới 5 sao. Right-click nút Rating, đặt từ 4 trở lên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580
+        },
+        {
+          "source": "manual",
+          "page": 589
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Xem lưới",
+      "action": "Bấm Lightbox và tìm ảnh lạc tông.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 578
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Thử Color",
+      "action": "Bấm sang Color, thêm một node và một Power Window, rồi quay lại Photo.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 593
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Smart Bin tự gom ảnh theo EXIF, ví dụ mọi ảnh chụp ở ISO trên 3200.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 584
+        }
+      ]
+    },
+    {
+      "text": "Bật Identify Faces khi phân tích để lọc album theo người.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 583
+        },
+        {
+          "source": "manual",
+          "page": 590
+        }
+      ]
+    },
+    {
+      "text": "Loại ảnh bằng câu hỏi tấm này có hơn tấm kia không, đừng hỏi tấm này có đẹp không. Nhanh hơn nhiều.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Chỉnh ảnh ở album này, album kia cũng đổi.",
+      "why": "Chỉnh sửa gắn với ảnh, không gắn với album.",
+      "fix": "Tạo New Version cho cách chỉnh thứ hai.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 589
+        },
+        {
+          "source": "manual",
+          "page": 592
+        }
+      ]
+    },
+    {
+      "mistake": "Xuất ra thiếu bản đen trắng.",
+      "why": "Chỉ phiên bản đang chọn được xuất.",
+      "fix": "Chọn phiên bản, xuất, đổi phiên bản, xuất lần nữa.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 592
+        }
+      ]
+    },
+    {
+      "mistake": "Không thấy video trong Media Pool.",
+      "why": "Photo Page chỉ hiện ảnh và album.",
+      "fix": "Sang trang Media hoặc Edit để thấy video.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 573
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Lọc bộ ảnh",
+      "brief": "Lưới 12 ảnh, có nút S, X, sao và phím bấm tương ứng. Bộ lọc theo nhãn và số sao. Đếm còn bao nhiêu ảnh.",
+      "alt": "Tập quy trình lọc ảnh hai lượt.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580
+        },
+        {
+          "source": "manual",
+          "page": 589
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Mỗi trang làm được gì với ảnh?",
+      "brief": "Chọn việc cần làm: sáng tối, đổi màu một vùng, ghép chữ, mờ hậu cảnh. Hiện trang nên dùng, công cụ và hình trước sau.",
+      "alt": "Chọn giữa Photo, Color và Fusion.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 593
+        },
+        {
+          "source": "manual",
+          "page": 594
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Giữ / loại",
+      "mac": "S / X",
+      "windows": "S / X",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580
+        }
+      ]
+    },
+    {
+      "action": "Chấm sao, xóa sao",
+      "mac": "1 tới 5, 0",
+      "windows": "1 tới 5, 0",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580
+        }
+      ]
+    },
+    {
+      "action": "Xoay trái / phải",
+      "mac": "Command-[ / Command-]",
+      "windows": "Ctrl-[ / Ctrl-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580
+        }
+      ]
+    },
+    {
+      "action": "Lật ngang / dọc",
+      "mac": "Shift-[ / Shift-]",
+      "windows": "Shift-[ / Shift-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy 100 ảnh của một chuyến đi. Trong 15 phút, chọn ra đúng 10 tấm và xếp thành album.",
+    "hint": "Lượt một chỉ bấm X. Lượt hai chấm sao. Lượt ba so các tấm 4 sao.",
+    "self_check": [
+      "Không đụng chuột trong lượt đầu",
+      "Album có đúng 10 ảnh",
+      "Không có hai tấm gần giống nhau"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Album khác timeline ở điểm nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Không chỉnh màu được"
+        },
+        {
+          "id": "b",
+          "text": "Không có cỡ khung và fps cố định"
+        },
+        {
+          "id": "c",
+          "text": "Chỉ chứa 10 ảnh"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Vì vậy ảnh giữ nguyên cỡ gốc.",
+      "concept_ids": [
+        "c2"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 588
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Phím nào để loại ảnh?",
+      "options": [
+        {
+          "id": "a",
+          "text": "D"
+        },
+        {
+          "id": "b",
+          "text": "S"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "X"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "S là giữ, X là loại.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 580
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Một ảnh có ba phiên bản. Quick Export xuất mấy bản?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chỉ bản đang chọn"
+        },
+        {
+          "id": "b",
+          "text": "Cả ba"
+        },
+        {
+          "id": "c",
+          "text": "Bản đầu tiên"
+        },
+        {
+          "id": "d",
+          "text": "Không xuất"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Muốn cả ba thì xuất ba lần.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 592
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Chỉnh ở Photo hiện thế nào khi sang Color?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Biến mất"
+        },
+        {
+          "id": "b",
+          "text": "Thành LUT"
+        },
+        {
+          "id": "c",
+          "text": "Thành node đầu tiên"
+        },
+        {
+          "id": "d",
+          "text": "Thành still"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Bạn làm tiếp ở các node sau.",
+      "concept_ids": [
+        "c8"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 593
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m13-02",
+    "m13-03",
+    "m02-03",
+    "m06-01",
+    "m07-11"
+  ],
+  "coverage": {
+    "H01": "c1",
+    "H02": "skip: Hàng nút trên cùng, tự thấy khi dùng",
+    "H03": "c1",
+    "H04": "skip: Thư viện hiệu ứng, học ở m13-02",
+    "H05": "c2",
+    "H06": "skip: Quick Export, học ở m13-03",
+    "H07": "skip: Metadata, học ở m02-03",
+    "H08": "skip: Chụp nối máy, học ở m13-03",
+    "H09": "skip: Inspector, học ở m13-02",
+    "H10": "c7",
+    "H11": "c7",
+    "H12": "c7,s5",
+    "H13": "c7",
+    "H14": "c4",
+    "H15": "c4,s3",
+    "H16": "c1",
+    "H17": "c3",
+    "H18": "skip: Bin và Smart Bin, học ở m02-02",
+    "H19": "c3,s1",
+    "H20": "c3",
+    "H21": "skip: IntelliSearch, học ở m14-01",
+    "H22": "skip: Metadata, học ở m02-03",
+    "H23": "c2",
+    "H24": "c2,s2",
+    "H25": "c6",
+    "H26": "c5,s4",
+    "H27": "c5",
+    "H28": "skip: Biểu tượng trên ảnh nhỏ, tự thấy khi dùng",
+    "H29": "c6",
+    "H30": "c8",
+    "H31": "c8,s6",
+    "H32": "c8",
+    "H33": "skip: Album ở Cut và Edit, manual ghi ít tác dụng"
+  },
+  "review_status": "draft"
+}

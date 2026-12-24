@@ -1,0 +1,775 @@
+{
+  "schema_version": "1.0",
+  "type": "lesson",
+  "id": "m08-01",
+  "module_id": "m08",
+  "title_vi": "Fusion là gì và giao diện",
+  "title_en": "Introduction & Fusion Interface",
+  "level": "trung_binh",
+  "estimated_minutes": 30,
+  "core": true,
+  "sources": [
+    {
+      "source": "manual",
+      "start": 1278,
+      "end": 1330
+    }
+  ],
+  "summary": "Fusion là phòng kỹ xảo nằm sẵn trong Resolve. Mỗi clip có một bản dựng riêng ở đó, ghép từ các khối nhỏ gọi là node. Bài này giúp bạn không ngợp trong lần đầu mở Fusion: biết nhìn đâu, bấm gì, và vì sao phát lại thường chậm.",
+  "objectives": [
+    "Biết việc nào nên làm ở Edit, Color hay Fusion",
+    "Chỉ ra bốn vùng chính của Fusion Page",
+    "Đưa đúng node vào đúng Viewer",
+    "Thêm node và chỉnh trong Inspector",
+    "Hiểu vạch vàng và vạch xanh trên Time Ruler"
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "Fusion để làm gì?",
+      "term_en": "Fusion page",
+      "explanation": "Fusion ghép nhiều lớp hình, làm chữ động, tách phông xanh, xóa vật thể và dựng cảnh 3D. Chồng hai lớp hay tạo bảng tên đơn giản thì Edit nhanh hơn. Làm đẹp da, che lỗi nhỏ thì Color nhanh hơn. Khi hiệu ứng có hơn hai ba lớp, hoặc cần bám chuyển động chính xác, hãy qua Fusion.",
+      "example": "Thêm logo góc màn hình: làm ở Edit. Gắn logo lên thùng xe đang chạy: làm ở Fusion.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1279,
+          "section": "What Is Fusion?"
+        },
+        {
+          "source": "manual",
+          "page": 1280
+        },
+        {
+          "source": "manual",
+          "page": 1281
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Từ MediaIn tới MediaOut",
+      "term_en": "MediaIn, MediaOut, composition",
+      "explanation": "Đặt playhead lên một clip rồi bấm nút Fusion. Clip hiện thành node MediaIn1, nối tới MediaOut1. Hình đi vào từ MediaIn, qua các node bạn thêm ở giữa, ra ở MediaOut và quay về Timeline. Không phải xuất hay nhập gì. Mỗi clip có một bản dựng riêng, gọi là composition. Clip có hiệu ứng Fusion mang một biểu tượng nhỏ trên Timeline.",
+      "analogy": "Dây chuyền rửa xe: xe bẩn vào đầu này, qua từng trạm, xe sạch ra đầu kia.",
+      "example": "Thêm Blur giữa MediaIn và MediaOut, quay lại Edit: clip đã mờ, các clip khác không đổi.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1279,
+          "section": "The Fusion Page within DaVinci Resolve"
+        },
+        {
+          "source": "manual",
+          "page": 1280
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Bốn vùng của màn hình",
+      "term_en": "Fusion User Interface",
+      "explanation": "Trên là Viewer. Dưới là vùng làm việc, chứa Node Editor, Spline và Keyframes. Phải là Inspector. Trái là Effects Library, dùng chung chỗ với Media Pool. Thanh trên cùng bật tắt từng vùng. Lúc mới học chỉ cần ba thứ: Viewer, Node Editor và Inspector. Màn hình rối thì chọn Workspace > Layout Presets > Fusion Presets > Default.",
+      "example": "Tắt Media Pool, Effects và Keyframes. Còn ba vùng, đủ làm phần lớn bài tập đầu tiên.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1286,
+          "section": "The Fusion User Interface"
+        },
+        {
+          "source": "manual",
+          "page": 1287
+        },
+        {
+          "source": "manual",
+          "page": 1288
+        },
+        {
+          "source": "manual",
+          "page": 1310
+        }
+      ],
+      "illustration_ids": [
+        "i1"
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Viewer xem được bất kỳ node nào",
+      "term_en": "Viewers",
+      "explanation": "Viewer không tự hiện kết quả cuối. Nó hiện đúng node bạn đưa vào. Chọn node rồi bấm 1 để xem ở Viewer trái, 2 để xem ở Viewer phải; bấm lại để gỡ. Hai chấm nhỏ dưới node cho biết nó đang được xem ở đâu. Nhờ vậy bạn đặt node đang chỉnh bên trái và kết quả cuối bên phải.",
+      "analogy": "Vòi thử nước gắn dọc đường ống: gắn ở đâu thì nếm nước ở đoạn đó.",
+      "example": "Chỉnh Blur mà hình không đổi? Viewer đang hiện MediaIn1, đứng trước Blur. Chọn MediaOut1 rồi bấm 2.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1289,
+          "section": "Viewers"
+        },
+        {
+          "source": "manual",
+          "page": 1290,
+          "section": "Loading Nodes Into Viewers"
+        },
+        {
+          "source": "manual",
+          "page": 1291
+        }
+      ],
+      "illustration_ids": [
+        "i2"
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Đọc cây node",
+      "term_en": "Node Editor",
+      "explanation": "Mỗi node làm một việc. Dây nối cho biết hình đi từ đâu tới đâu: mũi tên là đầu vào, ô vuông là đầu ra. Vị trí node trên màn hình không quan trọng, chỉ dây nối mới quan trọng. Muốn hiểu một cây lạ, bắt đầu từ MediaOut và lần ngược lại. Cây lớn thì có ô bản đồ thu nhỏ ở góc phải trên.",
+      "example": "Cây có 20 node nhưng bạn chỉ cần chữ to hơn: lần ngược từ MediaOut tới khi gặp node Text.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1306,
+          "section": "Node Editor"
+        },
+        {
+          "source": "manual",
+          "page": 1307
+        },
+        {
+          "source": "manual",
+          "page": 1308
+        },
+        {
+          "source": "manual",
+          "page": 1309
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Thêm node nhanh",
+      "term_en": "Toolbar, Select Tool",
+      "explanation": "Thanh công cụ dưới Viewer có các node hay dùng. Bấm một nút thì node mới nằm ngay sau node đang chọn. Nhanh hơn nữa: bấm Shift-Space, gõ vài chữ của tên node rồi bấm Return. Không chọn node nào trước đó thì node mới đứng rời, chưa nối vào đâu. Effects Library có đủ mọi node, kèm mẫu dựng sẵn trong mục Templates.",
+      "example": "Chọn MediaIn1, bấm Shift-Space, gõ blur, bấm Return. Node Blur đã nằm đúng chỗ.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1304,
+          "section": "Toolbar"
+        },
+        {
+          "source": "manual",
+          "page": 1305
+        },
+        {
+          "source": "manual",
+          "page": 1307,
+          "section": "Adding Nodes to Your Composition"
+        },
+        {
+          "source": "manual",
+          "page": 1312
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Inspector: nơi chỉnh thông số",
+      "term_en": "Inspector, Tools, Modifiers",
+      "explanation": "Chọn node thì thông số của nó hiện trong Inspector. Các biểu tượng dưới tên node là các tab. Panel Modifiers chứa phần bổ sung như rung ngẫu nhiên. Trên đầu mỗi node có Versions để lưu sáu bộ thông số, Pin để giữ lại khi chọn node khác, Lock để khỏi sửa nhầm và Reset.",
+      "example": "So hai kiểu chữ: lưu kiểu đầu ở Version 1, bấm Version 2, chỉnh kiểu khác, rồi bấm qua lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1313,
+          "section": "The Inspector"
+        },
+        {
+          "source": "manual",
+          "page": 1314
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Time Ruler và vạch vàng",
+      "term_en": "Time Ruler, Render Range",
+      "explanation": "Thước thời gian hiện toàn bộ clip gốc, tính bằng khung hình. Hai vạch vàng đánh dấu đoạn thật sự được dùng trên Timeline; ngoài đó là phần dư. Kéo vạch vàng chỉ đổi đoạn xem thử, không cắt clip. Muốn trở lại như cũ, right-click vào thước và chọn Auto Render Range.",
+      "example": "Hiệu ứng dài 10 giây nhưng bạn chỉ sửa giây cuối: Command-kéo trên thước để khoanh đoạn đó và lặp lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1293,
+          "section": "Time Ruler Controls in the Fusion Page"
+        },
+        {
+          "source": "manual",
+          "page": 1294
+        },
+        {
+          "source": "manual",
+          "page": 1295
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Vì sao phát lại giật?",
+      "term_en": "RAM Cache, High Quality, Proxy",
+      "explanation": "Fusion tính từng khung khi phát, nên lần đầu thường chậm hơn thật. Khung nào tính xong được giữ trong RAM và có vạch xanh lá dưới thước. Phát lại đoạn xanh thì mượt. Khi cần nhanh hơn, right-click vào vùng nút phát, tắt High Quality hoặc bật Proxy. File xuất cuối luôn ở chất lượng cao nhất, bất kể các ô này.",
+      "example": "Chữ động trông giật. Để nó phát hết một lượt cho hiện vạch xanh, rồi mới đánh giá chuyển động.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1303,
+          "section": "The Fusion RAM Cache for Playback"
+        },
+        {
+          "source": "manual",
+          "page": 1304
+        },
+        {
+          "source": "manual",
+          "page": 1296
+        },
+        {
+          "source": "manual",
+          "page": 1298
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Nhiều phiên bản cho một clip",
+      "term_en": "Clips, Create New Composition",
+      "explanation": "Bấm nút Clips để hiện dãy thumbnail của Timeline và nhảy sang clip khác. Right-click thumbnail để tạo composition mới, đổi tên, đổi qua lại hoặc xóa hết làm lại bằng Reset Current Composition. Nhờ vậy bạn thử hướng khác mà không mất bản đang dùng.",
+      "example": "Khách muốn xem hai kiểu bảng tên: giữ bản đầu, tạo composition mới cho bản thứ hai và cho khách chọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1320,
+          "section": "Thumbnail Timeline in the Fusion Page"
+        },
+        {
+          "source": "manual",
+          "page": 1321
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Mở clip trong Fusion",
+      "action": "Ở Edit, đặt playhead lên một clip và bấm nút Fusion. Nhìn hai node MediaIn1 và MediaOut1.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1280
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Dọn màn hình",
+      "action": "Tắt Media Pool và Effects ở thanh trên. Chỉ giữ Nodes và Inspector.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1286
+        },
+        {
+          "source": "manual",
+          "page": 1287
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Thêm Blur",
+      "action": "Chọn MediaIn1, bấm Shift-Space, gõ blur, bấm Return. Kéo Blur Size trong Inspector.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1307
+        },
+        {
+          "source": "manual",
+          "page": 1313
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "So trước và sau",
+      "action": "Chọn MediaIn1, bấm 1. Chọn MediaOut1, bấm 2. Hai Viewer hiện hình gốc và kết quả.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1291
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Đợi vạch xanh",
+      "action": "Bấm Space và để phát hết một lượt. Xem vạch xanh lá chạy dưới thước, rồi phát lại.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1303
+        },
+        {
+          "source": "manual",
+          "page": 1304
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Quay về Edit",
+      "action": "Bấm Shift-4 và tìm biểu tượng Fusion trên clip. Quay lại Fusion, right-click thumbnail và chọn Reset Current Composition để dọn.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1280
+        },
+        {
+          "source": "manual",
+          "page": 1321
+        }
+      ]
+    }
+  ],
+  "pro_tips": [
+    {
+      "text": "Kéo clip từ Media Pool thả lên một dây nối, Fusion tự thêm Merge để chồng clip đó lên trên.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1321
+        }
+      ]
+    },
+    {
+      "text": "Bấm C để xem hình màu, A để xem kênh alpha. Đây là cách kiểm nhanh vùng nào trong suốt.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1292
+        }
+      ]
+    },
+    {
+      "text": "Fusion nằm trước Color trong đường xử lý của Resolve, nên Viewer của Fusion chưa có màu đã chỉnh.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1292
+        }
+      ]
+    },
+    {
+      "text": "Đặt tên cho node ngay khi thêm node thứ ba. Mười phút sau bạn sẽ không nhớ Blur2 mờ cái gì.",
+      "basis": "practice"
+    }
+  ],
+  "common_pitfalls": [
+    {
+      "mistake": "Chỉnh thông số mà hình không đổi.",
+      "why": "Viewer đang hiện một node đứng trước node bạn chỉnh.",
+      "fix": "Chọn MediaOut1 và bấm 2.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1290
+        },
+        {
+          "source": "manual",
+          "page": 1291
+        }
+      ]
+    },
+    {
+      "mistake": "Đánh giá chuyển động khi máy còn đang tính.",
+      "why": "Phát lần đầu thường không đủ tốc độ thật.",
+      "fix": "Đợi đoạn đó có vạch xanh lá rồi mới xem.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1296
+        },
+        {
+          "source": "manual",
+          "page": 1303
+        }
+      ]
+    },
+    {
+      "mistake": "Kéo vạch vàng để cắt clip nhưng Timeline không đổi.",
+      "why": "Render Range chỉ dùng cho xem thử.",
+      "fix": "Trim clip ở Edit hoặc Cut.",
+      "basis": "manual",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1294
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "i1",
+      "type": "interactive_demo",
+      "title": "Bản đồ Fusion Page",
+      "brief": "Sơ đồ các vùng: thanh nút, Effects Library, Viewer trái, Viewer phải, Inspector, Time Ruler và nút phát, thanh công cụ, Node Editor. Bấm vào vùng thì hiện công dụng.",
+      "alt": "Sơ đồ bấm được các vùng của Fusion Page.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1286
+        },
+        {
+          "source": "manual",
+          "page": 1287
+        },
+        {
+          "source": "manual",
+          "page": 1289
+        },
+        {
+          "source": "manual",
+          "page": 1293
+        },
+        {
+          "source": "manual",
+          "page": 1304
+        }
+      ],
+      "asset": null
+    },
+    {
+      "id": "i2",
+      "type": "interactive_demo",
+      "title": "Viewer đang nhìn vào đâu?",
+      "brief": "Cây node: MediaIn1, BrightnessContrast1, Blur1, Merge1 có Text1, MediaOut1. Bấm vào node thì hình lớn hiện đúng kết quả tại node đó. Có nhận xét node nào đã tác động và node nào chưa.",
+      "alt": "Bấm từng node để thấy hình tại đúng điểm đó của cây.",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1289
+        },
+        {
+          "source": "manual",
+          "page": 1290
+        },
+        {
+          "source": "manual",
+          "page": 1291
+        }
+      ],
+      "asset": null
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "Mở Fusion Page",
+      "mac": "Shift-5",
+      "windows": "Shift-5",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1280
+        }
+      ]
+    },
+    {
+      "action": "Đưa node vào Viewer trái, phải",
+      "mac": "1, 2",
+      "windows": "1, 2",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1291
+        }
+      ]
+    },
+    {
+      "action": "Tìm và thêm node",
+      "mac": "Shift-Space",
+      "windows": "Shift-Space",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1307
+        }
+      ]
+    },
+    {
+      "action": "Xem màu, xem alpha",
+      "mac": "C, A",
+      "windows": "C, A",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1292
+        }
+      ]
+    },
+    {
+      "action": "Vừa khung Viewer",
+      "mac": "F",
+      "windows": "F",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1290
+        }
+      ]
+    },
+    {
+      "action": "Keyframe trước, sau trên Time Ruler",
+      "mac": "Option-[, Option-]",
+      "windows": "Alt-[, Alt-]",
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1303
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "task": "Lấy một clip 5 giây, thêm Blur và một node Text+. Đặt hình gốc ở Viewer trái, kết quả ở Viewer phải. Sau đó tạo composition thứ hai với chữ khác và đổi qua lại giữa hai bản.",
+    "hint": "Chọn Blur1 rồi bấm nút Text+ trên thanh công cụ, Fusion tự thêm Merge giúp bạn.",
+    "self_check": [
+      "Hai Viewer hiện hai hình khác nhau",
+      "Time Ruler có vạch xanh lá suốt đoạn giữa hai vạch vàng",
+      "Ở Edit, clip có biểu tượng Fusion"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn kéo Blur nhưng Viewer không đổi. Nguyên nhân thường gặp nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Máy yếu"
+        },
+        {
+          "id": "b",
+          "text": "Viewer đang hiện node đứng trước Blur"
+        },
+        {
+          "id": "c",
+          "text": "Clip bị khóa"
+        },
+        {
+          "id": "d",
+          "text": "Chưa lưu project"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Viewer chỉ hiện node được đưa vào nó, không phải kết quả cuối.",
+      "concept_ids": [
+        "c4"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1290
+        },
+        {
+          "source": "manual",
+          "page": 1291
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Vạch xanh lá dưới Time Ruler cho biết điều gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Khung đã được giữ trong RAM"
+        },
+        {
+          "id": "b",
+          "text": "Đoạn được dùng trên Timeline"
+        },
+        {
+          "id": "c",
+          "text": "Khung có keyframe"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Đoạn có vạch xanh phát lại đúng tốc độ.",
+      "concept_ids": [
+        "c9"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1303
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Việc nào nên làm trong Fusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cắt bỏ 3 giây đầu"
+        },
+        {
+          "id": "b",
+          "text": "Cân bằng trắng cả phim"
+        },
+        {
+          "id": "c",
+          "text": "Đổi nhạc nền"
+        },
+        {
+          "id": "d",
+          "text": "Tách người khỏi phông xanh rồi ghép ba lớp nền"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Ghép nhiều lớp và tách phông là thế mạnh của Fusion.",
+      "concept_ids": [
+        "c1"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1280
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Không chọn node nào rồi bấm nút Blur trên thanh công cụ. Chuyện gì xảy ra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Blur nối vào MediaOut"
+        },
+        {
+          "id": "b",
+          "text": "Báo lỗi"
+        },
+        {
+          "id": "c",
+          "text": "Blur được tạo nhưng đứng rời"
+        },
+        {
+          "id": "d",
+          "text": "Blur thay MediaIn"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Node mới chỉ tự nối khi có đúng một node đang chọn.",
+      "concept_ids": [
+        "c6"
+      ],
+      "manual_page_ref": [
+        {
+          "source": "manual",
+          "page": 1304
+        },
+        {
+          "source": "manual",
+          "page": 1307
+        }
+      ]
+    }
+  ],
+  "related_lesson_ids": [
+    "m08-02",
+    "m08-03",
+    "m08-04",
+    "m08-05",
+    "m08-07",
+    "m06-04"
+  ],
+  "coverage": {
+    "H01": "c1,c2,s1",
+    "H02": "c1,c2,s1",
+    "H03": "skip: Bản Fusion Studio đứng riêng, khóa học chỉ dùng Fusion trong Resolve",
+    "H04": "c1",
+    "H05": "skip: Lời động viên người học",
+    "H06": "c3,s2",
+    "H07": "c3,s2",
+    "H08": "c3,s2",
+    "H09": "skip: Vạch focus đã có ở m01-02",
+    "H10": "c4",
+    "H11": "skip: Phóng to và dời Viewer thuộc bài m08-04, phím chính đã có trong shortcuts",
+    "H12": "c4,s4",
+    "H13": "c4",
+    "H14": "skip: Các nút trên Viewer thuộc bài m08-04",
+    "H15": "c8",
+    "H16": "c8",
+    "H17": "skip: Chỉ có trong Fusion Studio",
+    "H18": "c8",
+    "H19": "skip: Thanh phóng to của Time Ruler, tự thấy khi dùng",
+    "H20": "c9",
+    "H21": "skip: Bật tắt tiếng khi phát",
+    "H22": "skip: Ô số khung hình, tự thấy khi dùng",
+    "H23": "skip: Chỉ có trong Fusion Studio",
+    "H24": "skip: Đổi khung hình sang timecode trong Fusion Settings",
+    "H25": "skip: Đã đưa vào shortcuts",
+    "H26": "c9,s5",
+    "H27": "c6",
+    "H28": "skip: Tự tạo thanh công cụ riêng, để người dùng nâng cao",
+    "H29": "c5",
+    "H30": "c6,s3",
+    "H31": "skip: Xóa node thuộc bài m08-02",
+    "H32": "c5",
+    "H33": "c5",
+    "H34": "c5",
+    "H35": "skip: Bố cục Node Editor dọc, tùy thói quen",
+    "H36": "skip: Sắp xếp node thuộc bài m08-02",
+    "H37": "skip: Thanh trạng thái, thuộc bài m08-02",
+    "H38": "c6",
+    "H39": "c7",
+    "H40": "c7",
+    "H41": "c7",
+    "H42": "c7",
+    "H43": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H44": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H45": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H46": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H47": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H48": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H49": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H50": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H51": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H52": "skip: Thuộc bài m08-07 Keyframes Editor và Spline Editor",
+    "H53": "c10,s6",
+    "H54": "skip: Thêm clip từ Media Pool thuộc bài m08-03 và m08-05",
+    "H55": "skip: Thêm clip từ Media Pool thuộc bài m08-03 và m08-05",
+    "H56": "skip: Chỉ có trong Fusion Studio",
+    "H57": "skip: Chỉ có trong Fusion Studio",
+    "H58": "skip: Chỉ có trong Fusion Studio",
+    "H59": "skip: Console dành cho viết script",
+    "H60": "skip: Fusion Settings, để mặc định khi mới học",
+    "H61": "skip: Fusion Settings, để mặc định khi mới học",
+    "H62": "c3",
+    "H63": "c3",
+    "H64": "skip: Chỉ có trong Fusion Studio",
+    "H65": "skip: Đổi phím tắt đã có ở m01-05",
+    "H66": "skip: Chỉ có trong Fusion Studio",
+    "H67": "skip: Undo dùng chung mọi page"
+  },
+  "review_status": "draft"
+}
