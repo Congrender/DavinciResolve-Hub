@@ -4,6 +4,7 @@ Trang web tự học DaVinci Resolve 21.1 bằng tiếng Việt: lộ trình bà
 
 ## Mở Hub
 
+- Xem trực tuyến: https://congrender.github.io/DavinciResolve-Hub/
 - Mở `hub/web/index.html` bằng trình duyệt, không cần cài gì.
 - Trên Windows có Python, chạy `Mo-Resolve-Hub.bat` để đọc và tìm trong manual ngay trong Hub. Cách này cần các tệp PDF và dữ liệu nêu ở dưới.
 
